@@ -9,7 +9,8 @@
   <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
   <script src="../../../dist/components/select.js"></script>
   <script src="../scripts/guanlan-controls.js" defer></script>
-  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-interactions.js?v=20260918-nav" defer></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+<script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
   <script>
     JquanUI.use(JquanUIComponents.select);
   </script>
@@ -32,7 +33,6 @@
         <section class="gl-content">
           <header class="gl-toolbar">
             <div><p class="gl-kicker mb-3">Workspace / Content library</p><h1 class="gl-section-title">Articles & products</h1><p class="mt-2 text-sm text-muted">管理已发布内容、产品资料和待审核条目。</p></div>
-            <div class="flex flex-wrap items-center gap-3"><button type="button" class="gl-action-soft"><i class="ph ph-download-simple text-lg"></i><span>Export</span></button><a href="form.html" class="gl-action"><i class="ph ph-plus text-lg"></i><span>Create new</span></a></div>
           </header>
           <nav aria-label="内容工作流" class="gl-link-tabs mt-5">
             <a href="list.html" class="gl-link-tab gl-link-tab-active"><i class="ph ph-list-dashes"></i>All content</a>
@@ -40,10 +40,11 @@
             <a href="list.html?type=product" class="gl-link-tab"><i class="ph ph-package"></i>Products</a>
             <a href="form.html" class="gl-link-tab"><i class="ph ph-plus-circle"></i>New article</a>
           </nav>
-          <div class="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(180px,220px)_auto]">
+          <div class="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(180px,220px)_auto_auto]">
             <label class="relative min-w-0"><span class="sr-only">搜索内容</span><i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-lg text-faint"></i><input class="gl-input pl-11" type="search" placeholder="Search title, owner or ID"></label>
             <select class="gl-select" aria-label="内容类型" data-jq-select data-placeholder="All types" data-select-searchable="false" data-select-clearable="false"><option value="all">All types</option><option value="article">Article</option><option value="product">Product</option></select>
             <button type="button" class="gl-action-soft lg:min-w-32 data-[state=open]:border-primary/30 data-[state=open]:bg-primary/10 data-[state=open]:text-primary" data-gl-filter="#advanced-filters" aria-controls="advanced-filters" aria-expanded="false"><i class="ph ph-faders text-lg"></i><span>Filters</span></button>
+            <div class="flex flex-wrap items-center justify-end gap-2"><button type="button" class="gl-action-soft"><i class="ph ph-download-simple text-lg"></i><span>Export</span></button><a href="form.html" class="gl-action"><i class="ph ph-plus text-lg"></i><span>Create new</span></a></div>
           </div>
           <div id="advanced-filters" data-state="closed" hidden class="gl-filter-panel mt-4 sm:grid-cols-3">
             <select class="gl-select" aria-label="状态" data-jq-select data-placeholder="Any status" data-select-searchable="false" data-select-clearable="false"><option value="any">Any status</option><option value="published">Published</option><option value="draft">Draft</option><option value="review">Review</option></select><select class="gl-select" aria-label="负责人" data-jq-select data-placeholder="Any owner" data-select-searchable="false" data-select-clearable="false"><option value="any">Any owner</option><option value="mina">Mina Chen</option><option value="alex">Alex Wu</option></select><input class="gl-input" type="date" aria-label="更新时间">

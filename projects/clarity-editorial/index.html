@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace overview | Clarity Editorial</title>
+  <meta name="description" content="Clarity Editorial workspace: articles, authors, assets, calendar and publishing settings.">
+  <link rel="stylesheet" href="../../assets/phosphor/regular/style.css">
+  <script>window.CE_PAGE_BASE='pages/';window.CE_ASSET_BASE='assets/articles/';</script>
+  <script src="design-system/tokens/clarity-jquan.config.js"></script>
+  <script src="../../dist/core/JquanUI@Core.js"></script>
+  <script src="../../dist/components/i18n.js"></script>
+  <script src="../../dist/components/popover.js"></script>
+  <script src="../../dist/components/msg.js"></script>
+  <script src="scripts/clarity-content.js"></script>
+  <script src="scripts/clarity-preferences.js?v=20261114-i18n-theme-1" defer></script>
+  <script src="scripts/clarity-interactions.js?v=20261114-workspace-1" defer></script>
+  <script>JquanUI.use(JquanUIComponents.popover);JquanUI.use(JquanUIComponents.msg);</script>
+</head>
+<body class="ce-page overflow-x-hidden" data-ce-page="index">
+<main class="ce-stage"><section class="ce-screen"><div class="ce-shell">
+  <aside class="ce-sidebar"><a href="pages/articles.html" class="text-primary" aria-label="Clarity Editorial home"><i class="ph ph-bank text-3xl"></i></a><nav aria-label="Primary navigation" class="flex flex-col items-center gap-6 max-md:flex-row max-md:gap-3"><div class="ce-nav-group" data-ce-menu><a href="pages/articles.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Articles"><i class="ph ph-identification-card text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Content</p><a href="pages/articles.html" class="ce-flyout-link"><i class="ph ph-images"></i>Articles</a><a href="pages/blog.html" class="ce-flyout-link"><i class="ph ph-newspaper"></i>Blog articles</a><a href="pages/article-detail.html" class="ce-flyout-link"><i class="ph ph-file-text"></i>Article detail</a><a href="pages/article-editor.html" class="ce-flyout-link"><i class="ph ph-pencil-simple"></i>New article</a></div></div><div class="ce-nav-group" data-ce-menu><a href="pages/media-library.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Media"><i class="ph ph-aperture text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Library</p><a href="pages/media-library.html" class="ce-flyout-link"><i class="ph ph-image-square"></i>Media library</a><a href="pages/authors.html" class="ce-flyout-link"><i class="ph ph-user-focus"></i>Authors</a><a href="pages/author-detail.html" class="ce-flyout-link"><i class="ph ph-user"></i>Author profile</a></div></div><div class="ce-nav-group" data-ce-menu><a href="pages/profile.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Settings"><i class="ph ph-wallet text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Account</p><a href="pages/profile.html" class="ce-flyout-link"><i class="ph ph-user"></i>Profile</a><a href="pages/login.html" class="ce-flyout-link"><i class="ph ph-sign-in"></i>Login</a><a href="pages/signup.html" class="ce-flyout-link"><i class="ph ph-user-plus"></i>Signup</a></div></div><a href="pages/calendar.html" class="ce-nav-icon" title="Calendar" aria-label="Calendar"><i class="ph ph-calendar-blank text-2xl"></i></a></nav><a href="pages/articles.html" class="ce-nav-icon" title="Menu" aria-label="Workspace menu" data-ce-workspace-menu><i class="ph ph-list text-2xl"></i></a></aside>
+  <section class="ce-workspace"><header class="ce-header"><label class="ce-search" for="global-search"><i class="ph ph-magnifying-glass text-2xl text-faint"></i><input id="global-search" data-ce-search class="w-64 border-0 bg-transparent text-base text-muted outline-none placeholder:text-muted" placeholder="Search" autocomplete="off"></label><div class="flex items-center gap-7 text-muted"><a href="pages/profile.html" class="ce-account flex items-center gap-3 text-muted"><span class="ce-avatar"><img class="h-full w-full object-cover" src="assets/articles/1560250097-0b93528c311a.jpg" alt="Danny Figueros"></span><span>Danny Figueros</span><i class="ph ph-caret-down text-faint"></i></a><button type="button" class="ce-create text-faint hover:text-primary" aria-label="Create"><i class="ph ph-plus-circle text-3xl"></i></button><a href="pages/login.html" class="text-faint hover:text-primary" aria-label="Logout"><i class="ph ph-power text-3xl"></i></a></div></header><div class="ce-content"><div class="ce-main">
+  <section class="ce-panel-padded">
+    <p class="ce-kicker">JquanUI case · 4.7</p>
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h1 class="text-5xl font-light leading-tight text-ink">Clarity Editorial</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted">A light editorial workspace built with JquanUI: content, authors, assets, and publishing in one calm shell.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="ce-button" href="pages/articles.html"><i class="ph ph-images"></i>Open Articles</a>
+        <a class="ce-button-soft" href="pages/article-editor.html"><i class="ph ph-plus"></i>New article</a>
+      </div>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-ce-overview-stats>
+      <div class="border border-line bg-surface-soft p-4"><p class="text-4xl font-light text-ink" data-ce-stat>0</p><p class="ce-kicker mt-2">Articles</p></div>
+      <div class="border border-line bg-surface-soft p-4"><p class="text-4xl font-light text-ink" data-ce-stat>0</p><p class="ce-kicker mt-2">Authors</p></div>
+      <div class="border border-line bg-surface-soft p-4"><p class="text-4xl font-light text-ink" data-ce-stat>0</p><p class="ce-kicker mt-2">Assets</p></div>
+      <div class="border border-line bg-surface-soft p-4"><p class="text-4xl font-light text-ink" data-ce-stat>0</p><p class="ce-kicker mt-2">Pages</p></div>
+    </div>
+  </section>
+  <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <section class="ce-panel-padded">
+      <h2 class="ce-title">Pages</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/articles.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-images text-xl"></i></span><span><span class="block text-base text-ink">Articles</span><span class="mt-1 block text-sm leading-6 text-muted">Photography gallery, time ranges and real pagination.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/blog.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-newspaper text-xl"></i></span><span><span class="block text-base text-ink">Blog layout</span><span class="mt-1 block text-sm leading-6 text-muted">Feature story, card grid and related posts.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/article-detail.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-file-text text-xl"></i></span><span><span class="block text-base text-ink">Article detail</span><span class="mt-1 block text-sm leading-6 text-muted">Status, tags, revisions, comments and related work.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/article-editor.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-pencil-simple text-xl"></i></span><span><span class="block text-base text-ink">Article editor</span><span class="mt-1 block text-sm leading-6 text-muted">Validation, cover picker, word count and simulated publish.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/authors.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-user-focus text-xl"></i></span><span><span class="block text-base text-ink">Authors</span><span class="mt-1 block text-sm leading-6 text-muted">Directory with role filter and search.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/author-detail.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-user text-xl"></i></span><span><span class="block text-base text-ink">Author profile</span><span class="mt-1 block text-sm leading-6 text-muted">Portfolio with working pagination and follow.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/media-library.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-aperture text-xl"></i></span><span><span class="block text-base text-ink">Media library</span><span class="mt-1 block text-sm leading-6 text-muted">Folder filter, selection and simulated upload.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/calendar.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-calendar-blank text-xl"></i></span><span><span class="block text-base text-ink">Calendar</span><span class="mt-1 block text-sm leading-6 text-muted">Month grid with scheduled stories.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/search.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-magnifying-glass text-xl"></i></span><span><span class="block text-base text-ink">Search</span><span class="mt-1 block text-sm leading-6 text-muted">Archive search with highlighted matches.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/profile.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-sliders-horizontal text-xl"></i></span><span><span class="block text-base text-ink">Settings</span><span class="mt-1 block text-sm leading-6 text-muted">Profile, security and notification forms.</span></span></a>
+        <a class="group flex items-start gap-4 border border-line bg-white p-4 transition-colors hover:border-primary/50" href="pages/login.html"><span class="grid size-10 shrink-0 place-items-center bg-primary/10 text-primary"><i class="ph ph-sign-in text-xl"></i></span><span><span class="block text-base text-ink">Login</span><span class="mt-1 block text-sm leading-6 text-muted">Validation and simulated sign-in.</span></span></a>
+      </div>
+    </section>
+    <aside class="ce-panel-padded">
+      <div class="flex items-center justify-between gap-3"><h2 class="ce-title">Recent articles</h2><a class="ce-link text-sm" href="pages/articles.html">All articles</a></div>
+      <div class="mt-4" data-ce-overview-recent></div>
+    </aside>
+  </div>
+</div></div></section>
+</div></section></main>
+</body>
+</html>

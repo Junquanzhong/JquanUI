@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增内容模型 | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-controls.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
+        <section class="gl-content">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">CMS / Models</p><h1 class="gl-section-title">新增内容模型</h1><p class="mt-2 text-sm text-muted">定义一类内容的表结构、编辑表单和展示模板。</p></div><a href="model-designer.html" class="gl-action-soft"><i class="ph ph-arrow-left"></i><span>返回模型总览</span></a></header>
+          <div class="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.6fr)]">
+            <form class="gl-form-section" data-gl-model-form>
+              <div class="mb-5 flex items-start gap-3"><span class="gl-icon bg-violet"><i class="ph ph-cube"></i></span><div><h2 class="text-lg font-black text-ink">模型信息</h2><p class="mt-1 text-xs text-muted">创建后会自动生成基础字段，可继续在字段配置页调整。</p></div></div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div><label class="gl-field-label" for="model-name">模型名称</label><input id="model-name" class="gl-input" name="modelName" placeholder="例如：资料下载" required></div>
+                <div><label class="gl-field-label" for="model-code">模型标识</label><input id="model-code" class="gl-input font-mono" name="modelCode" placeholder="download" required><p class="mt-1 text-xs text-muted">小写字母、数字和下划线，创建后不可修改。</p></div>
+                <div><label class="gl-field-label" for="table-name">数据表名</label><input id="table-name" class="gl-input font-mono" name="tableName" placeholder="cms_download"></div>
+                <div><label class="gl-field-label" for="model-icon">列表图标</label><select id="model-icon" class="gl-select" name="modelIcon"><option value="ph-files">文件</option><option value="ph-package">产品</option><option value="ph-megaphone">公告</option><option value="ph-briefcase">业务</option><option value="ph-folder">资料</option></select></div>
+                <div><label class="gl-field-label" for="list-template">列表模板</label><select id="list-template" class="gl-select" name="listTemplate"><option value="list-default">标准列表</option><option value="list-card">卡片网格</option><option value="list-compact">紧凑列表</option></select></div>
+                <div><label class="gl-field-label" for="detail-template">详情模板</label><select id="detail-template" class="gl-select" name="detailTemplate"><option value="detail-default">标准详情</option><option value="detail-wide">宽幅详情</option><option value="detail-report">报告式详情</option></select></div>
+                <div class="sm:col-span-2"><label class="gl-field-label" for="model-description">模型说明</label><textarea id="model-description" class="gl-input min-h-28 resize-y" name="description" placeholder="这个模型用于承载什么内容？"></textarea></div>
+              </div>
+              <div class="mt-6 flex flex-wrap items-center gap-3"><button type="submit" class="gl-action"><i class="ph ph-check"></i><span>创建并配置字段</span></button><button type="reset" class="gl-action-soft"><span>重置</span></button></div>
+            </form>
+            <aside class="space-y-4">
+              <section class="gl-form-section"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-black text-ink">现有模型</h2><span class="gl-chip">3</span></div><div class="space-y-2" data-gl-model-list></div></section>
+              <section class="gl-form-section"><div class="mb-3 flex items-center gap-2 text-sm font-black text-ink"><i class="ph ph-info text-primary"></i>命名建议</div><ul class="space-y-3 text-xs leading-6 text-muted"><li>模型标识用于生成数据表和 URL，发布后不要修改。</li><li>一篇文章、一个产品都应绑定一个模型。</li><li>基础字段创建后仍可在字段配置页增删。</li></ul></section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

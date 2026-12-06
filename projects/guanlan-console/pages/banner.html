@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轮播图管理 | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-controls.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
+        <section class="gl-content">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">CMS / Extension / Banner</p><h1 class="gl-section-title">轮播图管理</h1><p class="mt-2 text-sm text-muted">按分组管理图片与视频素材，支持本地上传、链接引用和视频背景预览。</p></div></header>
+          <div class="mt-4 flex flex-wrap gap-3"><span class="gl-chip"><i class="ph ph-images-square"></i>素材总数 <strong data-gl-banner-total>5</strong></span><span class="gl-chip bg-mint/12 text-mint"><i class="ph ph-broadcast"></i>展示中 <strong data-gl-banner-live>4</strong></span><span class="gl-chip bg-sky/12 text-sky"><i class="ph ph-image"></i>图片 <strong data-gl-banner-images>4</strong></span><span class="gl-chip bg-violet/12 text-violet"><i class="ph ph-film-strip"></i>视频 <strong data-gl-banner-videos>1</strong></span><span class="gl-chip"><i class="ph ph-folder-open"></i>分组 <strong data-gl-banner-groups-total>3</strong></span></div>
+
+          <section class="gl-form-section mt-4">
+            <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-lg font-black text-ink">轮播分组</h2><p class="mt-1 text-xs text-muted">仿 PbootCMS 的轮播栏目分组：不同位置使用独立分组、尺寸和素材队列。</p></div><div class="flex flex-wrap gap-2"><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-gl-banner-group-add><i class="ph ph-folder-plus"></i>新增分组</button><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-gl-banner-group-edit><i class="ph ph-pencil-simple"></i>编辑当前分组</button></div></div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap gap-2" data-gl-banner-groups></div><button type="button" class="gl-action ml-auto" data-gl-banner-add><i class="ph ph-upload-simple"></i><span>新增轮播图</span></button></div>
+          </section>
+
+          <div class="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(340px,0.75fr)]">
+            <section class="gl-form-section overflow-hidden p-0" data-gl-banner-stage>
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-5 py-4"><div><h2 class="text-lg font-black text-ink">素材实时预览</h2><p class="mt-1 text-xs text-muted">前台轮播的所见即所得预览，图片与视频背景都按分组画布展示。</p></div><span class="gl-status bg-mint/12 text-mint"><i class="ph ph-eye"></i>实时预览</span></div>
+              <div class="p-4 sm:p-5">
+                <div class="relative min-h-[430px] overflow-hidden rounded-3xl bg-ink">
+                  <img class="gl-banner-media" data-banner-stage-image alt="" hidden>
+                  <video class="gl-banner-media" data-banner-stage-video muted loop playsinline hidden></video>
+                  <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,18,38,0.18),rgba(12,18,38,0.82))]"></div>
+                  <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,18,38,0.72),transparent_62%)]"></div>
+                  <div class="absolute bottom-24 right-10 hidden text-right text-white/30 sm:block"><p class="text-[5rem] font-black leading-none tracking-tight" data-banner-stage-big>01</p><p class="mt-2 text-xs font-black uppercase tracking-[0.24em]">Featured</p></div>
+                  <div class="relative flex min-h-[430px] flex-col justify-between p-6 text-white sm:p-8">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                      <div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-bold backdrop-blur-sm"><i class="ph ph-folder-open"></i><span data-banner-stage-group>首页主视觉</span></span><span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white/90"><span class="size-1.5 rounded-full bg-white"></span><span data-banner-stage-status>展示中</span></span><span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-ink/20 px-3 py-1.5 text-xs font-bold text-white/85" data-banner-stage-format>图片 · 链接引用</span></div>
+                      <span class="font-mono text-xs text-white/60" data-banner-stage-size>1920 × 900</span>
+                    </div>
+                    <div class="max-w-xl">
+                      <p class="text-xs font-black uppercase tracking-[0.22em] text-white/65" data-banner-stage-eyebrow>BNR-001 · 首页主视觉 · 图片</p>
+                      <h2 class="mt-3 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl" data-banner-stage-title>Q4 增长报告</h2>
+                      <p class="mt-4 max-w-md text-sm leading-6 text-white/80" data-banner-stage-desc>区域增长与内容运营的季度观察</p>
+                      <div class="mt-6 flex flex-wrap items-center gap-3"><button type="button" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-black text-ink transition hover:bg-white/90" data-banner-open><span>查看落地页</span><i class="ph ph-arrow-up-right"></i></button><span class="text-xs text-white/65" data-banner-stage-date>2026-10-01 至 2026-12-31</span></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2" data-banner-dots></div><div class="flex items-center gap-2"><button type="button" class="inline-flex size-9 items-center justify-center rounded-full border border-white/25 text-white transition hover:bg-white/15" data-banner-prev aria-label="上一条"><i class="ph ph-arrow-left"></i></button><span class="min-w-12 text-center font-mono text-xs text-white/70" data-banner-stage-index>01 / 05</span><button type="button" class="inline-flex size-9 items-center justify-center rounded-full border border-white/25 text-white transition hover:bg-white/15" data-banner-next aria-label="下一条"><i class="ph ph-arrow-right"></i></button></div></div>
+                  </div>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2 text-xs text-muted"><i class="ph ph-info"></i><span data-banner-stage-id>当前选中 BNR-001</span></div><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-banner-open><i class="ph ph-link"></i>打开落地页</button></div>
+              </div>
+            </section>
+            <aside class="space-y-4">
+              <section class="gl-form-section">
+                <div class="mb-3 flex items-center justify-between gap-3"><div><h2 class="text-base font-black text-ink">当前分组队列</h2><p class="mt-1 text-xs text-muted">仅展示所选分组，按顺序循环播放。</p></div><span class="gl-status bg-primary/10 text-primary" data-banner-queue-count>5 条</span></div>
+                <div class="space-y-2" data-gl-banner-queue></div>
+                <div class="mt-4 grid grid-cols-2 gap-2"><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-banner-up-selected><i class="ph ph-arrow-up"></i>上移</button><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-banner-down-selected><i class="ph ph-arrow-down"></i>下移</button><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-banner-edit-selected><i class="ph ph-pencil-simple"></i>编辑</button><button type="button" class="gl-action-soft px-3 py-2 text-xs text-orange" data-banner-toggle-selected><i class="ph ph-power"></i>启停</button></div>
+                <button type="button" class="gl-action-soft mt-2 w-full px-3 py-2 text-xs text-rose" data-banner-delete-selected><i class="ph ph-trash"></i>删除当前轮播</button>
+              </section>
+              <section class="gl-form-section">
+                <div class="flex items-center justify-between gap-3"><h2 class="text-base font-black text-ink">素材与分组规则</h2><span class="gl-status bg-sky/12 text-sky">Banner</span></div>
+                <dl class="mt-4 space-y-3 text-sm"><div class="flex items-center justify-between gap-3"><dt class="text-muted">当前分组</dt><dd class="font-bold text-ink" data-banner-active-group>首页主视觉</dd></div><div class="flex items-center justify-between gap-3"><dt class="text-muted">建议画布</dt><dd class="font-bold text-ink" data-banner-active-size>1920 × 900</dd></div><div class="flex items-center justify-between gap-3"><dt class="text-muted">图片格式</dt><dd class="font-bold text-ink">JPG / PNG / WebP</dd></div><div class="flex items-center justify-between gap-3"><dt class="text-muted">视频格式</dt><dd class="font-bold text-ink">MP4 / WebM</dd></div><div class="flex items-center justify-between gap-3"><dt class="text-muted">素材来源</dt><dd class="font-bold text-ink">本地上传 / URL</dd></div><div class="flex items-center justify-between gap-3"><dt class="text-muted">轮播间隔</dt><dd class="font-bold text-ink">6 秒 · 淡入淡出</dd></div></dl>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030711">
+  <meta name="description" content="A quiet, interactive 3D Earth in deep space.">
+  <title>Watched Earth</title>
+  <script src="../../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="m-0 h-screen w-screen overflow-hidden bg-[#030711]">
+  <main class="fixed inset-0 h-screen w-screen overflow-hidden bg-[#030711]" aria-label="Earth in orbit">
+    <h1 class="sr-only">Earth in orbit</h1>
+    <canvas id="earth-scene" class="fixed inset-0 block h-screen w-screen touch-none cursor-grab active:cursor-grabbing" aria-hidden="true"></canvas>
+    <canvas id="earth-fallback" class="fixed inset-0 hidden h-screen w-screen" aria-hidden="true"></canvas>
+  </main>
+  <script type="module" src="./js/earth-scene.js"></script>
+</body>
+</html>

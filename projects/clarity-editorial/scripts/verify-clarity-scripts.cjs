@@ -7,6 +7,7 @@ const files = [
   'projects/clarity-editorial/jquan.config.cjs',
   'projects/clarity-editorial/design-system/tokens/clarity-jquan.config.js',
   'projects/clarity-editorial/scripts/clarity-interactions.js',
+  'projects/clarity-editorial/scripts/clarity-content.js',
   'projects/clarity-editorial/scripts/clarity-preferences.js',
   'scripts/verify-clarity-pages.cjs'
 ];

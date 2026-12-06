@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表单数据 | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-controls.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
+        <section class="gl-content">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">CMS / Extension</p><h1 class="gl-section-title" data-gl-submission-title>表单数据</h1><p class="mt-2 text-sm text-muted">查看、筛选并处理来自站点表单的提交记录。</p></div></header>
+          <div class="mt-4 flex flex-wrap gap-3"><span class="gl-chip"><i class="ph ph-tray"></i>当前结果 <strong data-gl-submission-count>7</strong></span><span class="gl-chip bg-amber/12 text-orange"><i class="ph ph-clock"></i>待处理需人工跟进</span><a href="forms.html" class="gl-chip"><i class="ph ph-arrow-left"></i>返回表单管理</a></div>
+          <section class="gl-form-section mt-4">
+            <div class="mb-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_180px_160px] lg:grid-cols-[minmax(0,1fr)_180px_160px_auto]"><label class="relative"><span class="sr-only">搜索表单数据</span><i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-faint"></i><input class="gl-input pl-9" type="search" placeholder="搜索姓名、邮箱或公司"></label><select class="gl-select" data-gl-filter-form aria-label="按表单筛选"></select><select class="gl-select" data-gl-filter-status aria-label="按状态筛选"><option value="">全部状态</option><option value="new">待处理</option><option value="handled">已处理</option></select><div class="flex flex-wrap items-center justify-end gap-2 md:col-span-3 lg:col-span-1"><button type="button" class="gl-action-soft" data-gl-submission-export><i class="ph ph-download-simple"></i><span>导出 CSV</span></button></div></div>
+            <div class="overflow-x-auto"><table class="gl-table"><thead><tr><th class="px-5 py-3 text-left">提交人</th><th class="px-5 py-3 text-left">表单</th><th class="px-5 py-3 text-left">公司</th><th class="px-5 py-3 text-left">状态</th><th class="px-5 py-3 text-left">提交时间</th><th class="px-5 py-3 text-right">操作</th></tr></thead><tbody data-gl-submission-rows></tbody></table></div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

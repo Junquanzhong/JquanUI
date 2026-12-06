@@ -57,6 +57,16 @@
     'Comment mentions': { 'zh-CN': '评论提及', 'en-US': 'Comment mentions' },
     'Upload': { 'zh-CN': '上传', 'en-US': 'Upload' },
     'Storage': { 'zh-CN': '存储', 'en-US': 'Storage' },
+    'Search assets': { 'zh-CN': '搜索素材', 'en-US': 'Search assets' },
+    'All folders': { 'zh-CN': '全部文件夹', 'en-US': 'All folders' },
+    'Password': { 'zh-CN': '密码', 'en-US': 'Password' },
+    'Show': { 'zh-CN': '显示', 'en-US': 'Show' },
+    'Hide': { 'zh-CN': '隐藏', 'en-US': 'Hide' },
+    'Forgot password?': { 'zh-CN': '忘记密码？', 'en-US': 'Forgot password?' },
+    'Demo account: danny@clarity.example / clarity-demo': { 'zh-CN': '演示账号：danny@clarity.example / clarity-demo', 'en-US': 'Demo account: danny@clarity.example / clarity-demo' },
+    'Use demo account': { 'zh-CN': '填入演示账号', 'en-US': 'Use demo account' },
+    'New to the workspace?': { 'zh-CN': '第一次使用这个工作区？', 'en-US': 'New to the workspace?' },
+    'Recent covers': { 'zh-CN': '最近封面', 'en-US': 'Recent covers' },
     'Select assets for a story': { 'zh-CN': '为故事选择素材', 'en-US': 'Select assets for a story' }
   };
   Object.assign(textMap, {
@@ -179,6 +189,79 @@
     'Market table': { 'zh-CN': '集市餐桌', 'en-US': 'Market table' },
     'Studio session': { 'zh-CN': '工作室拍摄', 'en-US': 'Studio session' }
   });
+  Object.assign(textMap, {
+    'Workspace overview': { 'zh-CN': '工作区总览', 'en-US': 'Workspace overview' },
+    'A light editorial workspace built with JquanUI: content, authors, assets, and publishing in one calm shell.': { 'zh-CN': '用 JquanUI 构建的轻量编辑工作区：内容、作者、素材与发布，收在同一个安静的界面里。', 'en-US': 'A light editorial workspace built with JquanUI: content, authors, assets, and publishing in one calm shell.' },
+    'Open Articles': { 'zh-CN': '打开文章', 'en-US': 'Open Articles' },
+    'Pages': { 'zh-CN': '页面', 'en-US': 'Pages' },
+    'Recent articles': { 'zh-CN': '最近文章', 'en-US': 'Recent articles' },
+    'All articles': { 'zh-CN': '全部文章', 'en-US': 'All articles' },
+    'Photography gallery, time ranges and real pagination.': { 'zh-CN': '摄影画廊、时间范围与真实分页。', 'en-US': 'Photography gallery, time ranges and real pagination.' },
+    'Feature story, card grid and related posts.': { 'zh-CN': '特色故事、卡片网格与相关文章。', 'en-US': 'Feature story, card grid and related posts.' },
+    'Status, tags, revisions, comments and related work.': { 'zh-CN': '状态、标签、修订、评论与相关作品。', 'en-US': 'Status, tags, revisions, comments and related work.' },
+    'Validation, cover picker, word count and simulated publish.': { 'zh-CN': '校验、封面选择、字数统计与模拟发布。', 'en-US': 'Validation, cover picker, word count and simulated publish.' },
+    'Directory with role filter and search.': { 'zh-CN': '支持角色筛选与搜索的作者目录。', 'en-US': 'Directory with role filter and search.' },
+    'Portfolio with working pagination and follow.': { 'zh-CN': '作品集、可用分页与关注。', 'en-US': 'Portfolio with working pagination and follow.' },
+    'Folder filter, selection and simulated upload.': { 'zh-CN': '文件夹筛选、选择与模拟上传。', 'en-US': 'Folder filter, selection and simulated upload.' },
+    'Month grid with scheduled stories.': { 'zh-CN': '按月排布已排期故事的网格。', 'en-US': 'Month grid with scheduled stories.' },
+    'Archive search with highlighted matches.': { 'zh-CN': '带高亮匹配的档案检索。', 'en-US': 'Archive search with highlighted matches.' },
+    'Profile, security and notification forms.': { 'zh-CN': '资料、安全与通知表单。', 'en-US': 'Profile, security and notification forms.' },
+    'Validation and simulated sign-in.': { 'zh-CN': '表单校验与模拟登录。', 'en-US': 'Validation and simulated sign-in.' },
+    'The people who report, photograph, and edit the archive.': { 'zh-CN': '负责报道、摄影与编辑这个档案的人。', 'en-US': 'The people who report, photograph, and edit the archive.' },
+    'Search across titles, authors, tags, and excerpts.': { 'zh-CN': '在标题、作者、标签和摘要中检索。', 'en-US': 'Search across titles, authors, tags, and excerpts.' },
+    'Plan the month, open a draft, and keep the publishing rhythm visible.': { 'zh-CN': '规划当月、打开草稿，让发布节奏保持可见。', 'en-US': 'Plan the month, open a draft, and keep the publishing rhythm visible.' },
+    'Archive': { 'zh-CN': '档案', 'en-US': 'Archive' },
+    'Upcoming': { 'zh-CN': '待发布', 'en-US': 'Upcoming' },
+    'Today': { 'zh-CN': '今天', 'en-US': 'Today' },
+    'Editorial calendar': { 'zh-CN': '编辑日历', 'en-US': 'Editorial calendar' },
+    'Invite author': { 'zh-CN': '邀请作者', 'en-US': 'Invite author' },
+    'Search authors': { 'zh-CN': '搜索作者', 'en-US': 'Search authors' },
+    'Filter by role': { 'zh-CN': '按角色筛选', 'en-US': 'Filter by role' },
+    'New article': { 'zh-CN': '新建文章', 'en-US': 'New article' },
+    'Unsaved changes': { 'zh-CN': '有未保存的修改', 'en-US': 'Unsaved changes' },
+    'Cancel': { 'zh-CN': '取消', 'en-US': 'Cancel' },
+    'Title': { 'zh-CN': '标题', 'en-US': 'Title' },
+    'Slug': { 'zh-CN': '链接别名', 'en-US': 'Slug' },
+    'Excerpt': { 'zh-CN': '摘要', 'en-US': 'Excerpt' },
+    'Body': { 'zh-CN': '正文', 'en-US': 'Body' },
+    'Cover image': { 'zh-CN': '封面图', 'en-US': 'Cover image' },
+    'Choose a cover': { 'zh-CN': '选择封面', 'en-US': 'Choose a cover' },
+    'Status': { 'zh-CN': '状态', 'en-US': 'Status' },
+    'Author': { 'zh-CN': '作者', 'en-US': 'Author' },
+    'Save draft': { 'zh-CN': '保存草稿', 'en-US': 'Save draft' },
+    'Publish': { 'zh-CN': '发布', 'en-US': 'Publish' },
+    'Preview': { 'zh-CN': '预览', 'en-US': 'Preview' },
+    'Draft': { 'zh-CN': '草稿', 'en-US': 'Draft' },
+    'In review': { 'zh-CN': '审核中', 'en-US': 'In review' },
+    'Ready': { 'zh-CN': '待发布', 'en-US': 'Ready' },
+    'Published': { 'zh-CN': '已发布', 'en-US': 'Published' },
+    'A headline that earns the image': { 'zh-CN': '配得上这张图的标题', 'en-US': 'A headline that earns the image' },
+    'One or two sentences that set the frame.': { 'zh-CN': '用一两句话定下故事的框架。', 'en-US': 'One or two sentences that set the frame.' },
+    'Write the story. Separate paragraphs with a blank line.': { 'zh-CN': '写下故事，段落之间用空行分隔。', 'en-US': 'Write the story. Separate paragraphs with a blank line.' },
+    'Picker preview': { 'zh-CN': '选择器预览', 'en-US': 'Picker preview' },
+    'Usage': { 'zh-CN': '用途', 'en-US': 'Usage' },
+    '8 demo assets · images only': { 'zh-CN': '8 个演示素材 · 仅图片', 'en-US': '8 demo assets · images only' },
+    'The JquanUI Media Picker mounted with Clarity classes. Selection is local to this demo.': { 'zh-CN': '使用 Clarity 样式挂载的 JquanUI Media Picker，选择状态仅用于本演示。', 'en-US': 'The JquanUI Media Picker mounted with Clarity classes. Selection is local to this demo.' },
+    'Drop an image here, or choose a file': { 'zh-CN': '把图片拖到这里，或选择文件', 'en-US': 'Drop an image here, or choose a file' },
+    'Files stay in this browser session.': { 'zh-CN': '文件只在当前浏览器会话中保留。', 'en-US': 'Files stay in this browser session.' },
+    'Choose a file': { 'zh-CN': '选择文件', 'en-US': 'Choose a file' },
+    'Upload asset': { 'zh-CN': '上传素材', 'en-US': 'Upload asset' },
+    'Add to story': { 'zh-CN': '加入故事', 'en-US': 'Add to story' },
+    'Clear': { 'zh-CN': '清除', 'en-US': 'Clear' },
+    'Show': { 'zh-CN': '显示', 'en-US': 'Show' },
+    'Forgot password?': { 'zh-CN': '忘记密码？', 'en-US': 'Forgot password?' },
+    'Demo account: danny@clarity.example / clarity-demo': { 'zh-CN': '演示账号：danny@clarity.example / clarity-demo', 'en-US': 'Demo account: danny@clarity.example / clarity-demo' },
+    'Use demo account': { 'zh-CN': '填入演示账号', 'en-US': 'Use demo account' },
+    'Confirm password': { 'zh-CN': '确认密码', 'en-US': 'Confirm password' },
+    'I agree to the editorial guidelines': { 'zh-CN': '我同意编辑规范', 'en-US': 'I agree to the editorial guidelines' },
+    'Change photo': { 'zh-CN': '更换头像', 'en-US': 'Change photo' },
+    'Current password': { 'zh-CN': '当前密码', 'en-US': 'Current password' },
+    'New password': { 'zh-CN': '新密码', 'en-US': 'New password' },
+    'Confirm new password': { 'zh-CN': '确认新密码', 'en-US': 'Confirm new password' },
+    'Save notifications': { 'zh-CN': '保存通知设置', 'en-US': 'Save notifications' },
+    'Editor in chief': { 'zh-CN': '主编', 'en-US': 'Editor in chief' }
+  });
+
   var phrasePairs = [
     ['Articles', '文章'], ['Blog articles', '博客文章'], ['Article detail', '文章详情'], ['Media library', '媒体库'],
     ['Profile', '资料'], ['Author', '作者'], ['Login', '登录'], ['Signup', '注册'],
@@ -193,6 +276,19 @@
     ['places', '地点'], ['city notes', '城市笔记'], ['still life', '静物'], ['process', '过程'],
     ['startup', '创业'], ['funding', '融资'], ['feature', '专题'], ['image', '图片'], ['video', '视频'], ['file', '文件']
   ];
+  phrasePairs.push(
+    ['Workspace overview', '工作区总览'],
+    ['Article editor', '文章编辑'],
+    ['Editorial calendar', '编辑日历'],
+    ['Profile settings', '资料设置'],
+    ['Author profile', '作者资料'],
+    ['Media library', '媒体库'],
+    ['Blog articles', '博客文章'],
+    ['Article detail', '文章详情'],
+    ['Authors', '作者'],
+    ['Calendar', '日历'],
+    ['Search', '搜索']
+  );
   var reverseMap = buildReverseMap();
   var nodeKeys = new WeakMap();
 
@@ -305,19 +401,21 @@
   }
 
   function applyLocale(locale) {
-    var ready = Promise.resolve();
-    if (window.JquanUIComponents && JquanUIComponents.i18nApi) {
-      ready = JquanUIComponents.i18nApi.setLocale(locale).catch(function () {});
-    } else {
-      document.documentElement.lang = locale;
-    }
-    return ready.then(function () {
-      translateText(locale, document.body);
-      refreshPagination();
-      document.querySelectorAll('[data-ce-locale]').forEach(function (button) {
-        button.setAttribute('aria-pressed', button.getAttribute('data-ce-locale') === locale ? 'true' : 'false');
-      });
+    document.documentElement.lang = locale;
+    translateText(locale, document.body);
+    refreshPagination();
+    document.querySelectorAll('[data-ce-locale]').forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-ce-locale') === locale ? 'true' : 'false');
     });
+    if (window.JquanUIComponents && JquanUIComponents.i18nApi) {
+      try {
+        var pending = JquanUIComponents.i18nApi.setLocale(locale);
+        if (pending && typeof pending.catch === 'function') pending.catch(function () {});
+      } catch (error) {
+        /* our textMap translation above already applied */
+      }
+    }
+    return Promise.resolve();
   }
 
   function refreshPagination() {
@@ -346,8 +444,8 @@
     controls.className = 'ce-preferences';
     controls.setAttribute('data-ce-preferences', '');
     controls.innerHTML = '<span class="ce-preferences-label lang-en:tracking-wide" data-i18n="preferences">Prefs</span>';
-    controls.appendChild(createButton('中', '', { 'data-ce-locale': 'zh-CN', 'data-i18n-switcher': 'zh-CN', 'aria-label': '切换到中文' }));
-    controls.appendChild(createButton('EN', '', { 'data-ce-locale': 'en-US', 'data-i18n-switcher': 'en-US', 'aria-label': 'Switch to English' }));
+    controls.appendChild(createButton('中', '', { 'data-ce-locale': 'zh-CN', 'aria-label': '切换到中文' }));
+    controls.appendChild(createButton('EN', '', { 'data-ce-locale': 'en-US', 'aria-label': 'Switch to English' }));
     controls.appendChild(createButton('', prefs.theme === 'dark' ? 'ph-sun' : 'ph-moon', { 'data-ce-theme-toggle': '', 'aria-label': 'Toggle theme' }));
     if (headerActions) headerActions.insertAdjacentElement('afterbegin', controls);
     else host.insertAdjacentElement('afterbegin', controls);
@@ -399,14 +497,14 @@ html:lang(zh-CN) .ce-title,html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacin
     var prefs = readPreferences();
     injectStyle();
     mountControls(prefs);
-    initI18n(prefs).then(function () { applyLocale(prefs.locale); });
+    initI18n(prefs).then(function () { applyLocale(prefs.locale); }).catch(function () { applyLocale(prefs.locale); });
     applyTheme(prefs.theme);
     document.addEventListener('click', function (event) {
       var localeButton = event.target.closest('[data-ce-locale]');
       if (localeButton) {
         prefs.locale = localeButton.getAttribute('data-ce-locale') || defaultLocale;
         writePreferences(prefs);
-        applyLocale(prefs.locale);
+        window.location.reload();
       }
       var themeButton = event.target.closest('[data-ce-theme-toggle]');
       if (themeButton) {

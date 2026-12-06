@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article editor | Clarity Editorial</title>
+  <meta name="description" content="Clarity Editorial — a light editorial workspace built with JquanUI.">
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script>window.CE_PAGE_BASE='';window.CE_ASSET_BASE='../assets/articles/';</script>
+  <script src="../design-system/tokens/clarity-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script>
+  <script src="../../../dist/components/i18n.js"></script>
+  <script src="../../../dist/components/popover.js"></script>
+  <script src="../../../dist/components/msg.js"></script>
+  <script src="../scripts/clarity-content.js"></script>
+  <script src="../scripts/clarity-preferences.js?v=20261114-i18n-theme-1" defer></script>
+  <script src="../scripts/clarity-interactions.js?v=20261114-workspace-1" defer></script>
+  <script>JquanUI.use(JquanUIComponents.popover);JquanUI.use(JquanUIComponents.msg);</script>
+</head>
+<body class="ce-page overflow-x-hidden" data-ce-page="article-editor">
+<main class="ce-stage"><section class="ce-screen"><div class="ce-shell">
+  <aside class="ce-sidebar"><a href="articles.html" class="text-primary" aria-label="Clarity Editorial home"><i class="ph ph-bank text-3xl"></i></a><nav aria-label="Primary navigation" class="flex flex-col items-center gap-6 max-md:flex-row max-md:gap-3"><div class="ce-nav-group" data-ce-menu><a href="articles.html" class="ce-nav-icon ce-nav-active" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Articles"><span class="ce-nav-active-bar"></span><i class="ph ph-identification-card text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Content</p><a href="articles.html" class="ce-flyout-link"><i class="ph ph-images"></i>Articles</a><a href="blog.html" class="ce-flyout-link"><i class="ph ph-newspaper"></i>Blog articles</a><a href="article-detail.html" class="ce-flyout-link"><i class="ph ph-file-text"></i>Article detail</a><a href="article-editor.html" class="ce-flyout-link"><i class="ph ph-pencil-simple"></i>New article</a></div></div><div class="ce-nav-group" data-ce-menu><a href="media-library.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Media"><i class="ph ph-aperture text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Library</p><a href="media-library.html" class="ce-flyout-link"><i class="ph ph-image-square"></i>Media library</a><a href="authors.html" class="ce-flyout-link"><i class="ph ph-user-focus"></i>Authors</a><a href="author-detail.html" class="ce-flyout-link"><i class="ph ph-user"></i>Author profile</a></div></div><div class="ce-nav-group" data-ce-menu><a href="profile.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Settings"><i class="ph ph-wallet text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Account</p><a href="profile.html" class="ce-flyout-link"><i class="ph ph-user"></i>Profile</a><a href="login.html" class="ce-flyout-link"><i class="ph ph-sign-in"></i>Login</a><a href="signup.html" class="ce-flyout-link"><i class="ph ph-user-plus"></i>Signup</a></div></div><a href="calendar.html" class="ce-nav-icon" title="Calendar" aria-label="Calendar"><i class="ph ph-calendar-blank text-2xl"></i></a></nav><a href="articles.html" class="ce-nav-icon" title="Menu" aria-label="Workspace menu" data-ce-workspace-menu><i class="ph ph-list text-2xl"></i></a></aside>
+  <section class="ce-workspace"><header class="ce-header"><label class="ce-search" for="global-search"><i class="ph ph-magnifying-glass text-2xl text-faint"></i><input id="global-search" data-ce-search class="w-64 border-0 bg-transparent text-base text-muted outline-none placeholder:text-muted" placeholder="Search" autocomplete="off"></label><div class="flex items-center gap-7 text-muted"><a href="profile.html" class="ce-account flex items-center gap-3 text-muted"><span class="ce-avatar"><img class="h-full w-full object-cover" src="../assets/articles/1560250097-0b93528c311a.jpg" alt="Danny Figueros"></span><span>Danny Figueros</span><i class="ph ph-caret-down text-faint"></i></a><button type="button" class="ce-create text-faint hover:text-primary" aria-label="Create"><i class="ph ph-plus-circle text-3xl"></i></button><a href="login.html" class="text-faint hover:text-primary" aria-label="Logout"><i class="ph ph-power text-3xl"></i></a></div></header><div class="ce-content"><div class="ce-main">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="ce-kicker">Content</p>
+      <h1 class="ce-title mt-2" data-ce-editor-heading>New article</h1>
+      <p class="ce-meta mt-2" data-ce-editor-date></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="hidden text-sm text-warm" data-ce-dirty>Unsaved changes</span>
+      <a class="ce-button-soft" href="articles.html"><i class="ph ph-x"></i>Cancel</a>
+    </div>
+  </div>
+  <form class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]" data-ce-editor novalidate>
+    <div class="ce-panel-padded grid gap-5">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="editor-title">Title</label>
+          <input id="editor-title" class="ce-input" name="title" placeholder="A headline that earns the image" autocomplete="off">
+          <p class="mt-1 hidden text-sm text-red-500" data-error="title"></p>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="editor-slug">Slug</label>
+          <input id="editor-slug" class="ce-input" name="slug" placeholder="auto-from-title" autocomplete="off">
+        </div>
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-ink" for="editor-excerpt">Excerpt</label>
+        <textarea id="editor-excerpt" class="ce-input min-h-20" name="excerpt" placeholder="One or two sentences that set the frame."></textarea>
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-ink" for="editor-body">Body</label>
+        <textarea id="editor-body" class="ce-input min-h-[340px] leading-7" name="body" placeholder="Write the story. Separate paragraphs with a blank line."></textarea>
+        <p class="mt-1 hidden text-sm text-red-500" data-error="body"></p>
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-ink" for="editor-tags">Tags</label>
+        <input id="editor-tags" class="ce-input" name="tags" placeholder="funding, startup, feature" autocomplete="off">
+        <p class="mt-1 hidden text-sm text-red-500" data-error="tags"></p>
+      </div>
+    </div>
+    <aside class="space-y-4">
+      <div class="ce-panel-padded">
+        <p class="ce-kicker">Cover image</p>
+        <div class="mt-3" data-ce-cover-preview></div>
+        <p class="mt-1 hidden text-sm text-red-500" data-error="cover"></p>
+        <button type="button" class="ce-button-soft mt-3 w-full" data-ce-open-cover><i class="ph ph-image"></i>Choose a cover</button>
+      </div>
+      <div class="ce-panel-padded grid gap-4">
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="editor-status">Status</label>
+          <select id="editor-status" class="ce-input" name="status">
+            <option value="Draft">Draft</option>
+            <option value="In review">In review</option>
+            <option value="Ready">Ready</option>
+            <option value="Published">Published</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="editor-author">Author</label>
+          <select id="editor-author" class="ce-input" name="author"></select>
+        </div>
+      </div>
+      <div class="ce-panel-padded">
+        <div class="flex items-center justify-between gap-3 text-sm text-muted"><span data-ce-word-count>0 words</span><span data-ce-saved-at></span></div>
+        <div class="mt-4 grid gap-2">
+          <button type="submit" class="ce-button-soft w-full"><i class="ph ph-floppy-disk"></i>Save draft</button>
+          <button type="button" class="ce-button w-full" data-ce-publish><i class="ph ph-paper-plane-tilt"></i>Publish</button>
+          <button type="button" class="ce-button-soft w-full" data-ce-preview><i class="ph ph-eye"></i>Preview</button>
+        </div>
+      </div>
+    </aside>
+  </form>
+  <div class="fixed inset-0 z-50 hidden grid place-items-center bg-ink/40 p-4" data-ce-cover-modal role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="max-h-[86vh] w-full max-w-3xl overflow-y-auto border border-line bg-surface p-6 shadow-float">
+      <div class="flex items-center justify-between gap-4"><h2 id="cover-title" class="text-xl text-ink">Choose a cover</h2><button type="button" class="text-faint hover:text-primary" data-ce-close-modal aria-label="Close"><i class="ph ph-x text-2xl"></i></button></div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-4" data-ce-cover-grid></div>
+    </div>
+  </div>
+  <div class="fixed inset-0 z-50 hidden grid place-items-center bg-ink/40 p-4" data-ce-preview-modal role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="max-h-[86vh] w-full max-w-2xl overflow-y-auto border border-line bg-surface p-6 shadow-float">
+      <div class="flex items-center justify-between gap-4"><h2 id="preview-title" class="text-xl text-ink">Preview</h2><button type="button" class="text-faint hover:text-primary" data-ce-close-modal aria-label="Close"><i class="ph ph-x text-2xl"></i></button></div>
+      <div class="mt-5" data-ce-preview-body></div>
+    </div>
+  </div>
+</div></div></section>
+</div></section></main>
+</body>
+</html>

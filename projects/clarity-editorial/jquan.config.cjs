@@ -4,7 +4,7 @@ module.exports = {
     './design-system/**/*.js',
     './scripts/**/*.js'
   ],
-  blocklist: ['ph', /^ph-/],
+  blocklist: ['ph', /^ph-/, 'ce-account', 'ce-create'],
   theme: {
     extend: {
       colors: {

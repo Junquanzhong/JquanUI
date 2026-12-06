@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员中心 | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-controls.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
+        <section class="gl-content">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">CMS / Audience</p><h1 class="gl-section-title">会员中心</h1><p class="mt-2 text-sm text-muted">统一管理注册会员、等级、来源与账号状态，支持详情、编辑和导出。</p></div></header>
+          <div class="mt-4 flex flex-wrap gap-3"><span class="gl-chip"><i class="ph ph-users-three"></i>会员总数 <strong data-gl-member-total>8</strong></span><span class="gl-chip bg-sky/12 text-sky"><i class="ph ph-user-plus"></i>本月新增 <strong data-gl-member-new>1</strong></span><span class="gl-chip bg-mint/12 text-mint"><i class="ph ph-pulse"></i>活跃会员 <strong data-gl-member-active>5</strong></span><span class="gl-chip bg-amber/15 text-orange"><i class="ph ph-clock"></i>待审核 <strong data-gl-member-review>1</strong></span></div>
+          <div class="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.62fr)]">
+            <section class="gl-form-section min-w-0">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-lg font-black text-ink">会员列表</h2><p class="mt-1 text-xs text-muted">按等级或状态筛选，搜索姓名、邮箱和公司。</p></div><span class="gl-status bg-primary/10 text-primary"><i class="ph ph-users"></i><span data-gl-member-count>8</span> 位会员</span></div>
+              <div class="mb-4 grid gap-2 md:grid-cols-[minmax(0,1fr)_140px_140px_auto] lg:grid-cols-[minmax(0,1fr)_140px_140px_auto_auto]"><label class="relative"><span class="sr-only">搜索会员</span><i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-faint"></i><input class="gl-input pl-9" type="search" placeholder="搜索姓名、邮箱或公司" data-gl-member-search></label><select class="gl-select" data-gl-member-level aria-label="会员等级"><option value="">全部等级</option><option value="gold">金卡</option><option value="silver">银卡</option><option value="corporate">企业</option><option value="basic">普通</option></select><select class="gl-select" data-gl-member-status aria-label="会员状态"><option value="">全部状态</option><option value="active">正常</option><option value="review">待审核</option><option value="disabled">已停用</option></select><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-gl-member-reset><i class="ph ph-arrow-counterclockwise"></i>重置</button><div class="flex flex-wrap items-center justify-end gap-2 md:col-span-4 lg:col-span-1"><button type="button" class="gl-action-soft" data-gl-member-export><i class="ph ph-download-simple"></i><span>导出会员</span></button><button type="button" class="gl-action" data-gl-member-add><i class="ph ph-user-plus"></i><span>新增会员</span></button></div></div>
+              <div class="overflow-x-auto"><table class="gl-table"><thead><tr><th class="px-5 py-3 text-left">会员</th><th class="px-5 py-3 text-left">等级</th><th class="px-5 py-3 text-left">来源</th><th class="px-5 py-3 text-left">订单 / 积分</th><th class="px-5 py-3 text-left">最近登录</th><th class="px-5 py-3 text-left">状态</th><th class="px-5 py-3 text-right">操作</th></tr></thead><tbody data-gl-member-rows></tbody></table></div>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-muted"><span>显示 <strong class="text-ink" data-gl-member-visible>8</strong> / <span data-gl-member-count>8</span> 位会员</span><span>会员数据仅用于前端演示，存储在本机浏览器。</span></div>
+            </section>
+            <aside class="space-y-4">
+              <section class="gl-form-section">
+                <div class="flex items-center justify-between gap-3"><div><h2 class="text-base font-black text-ink">会员结构</h2><p class="mt-1 text-xs text-muted">按等级查看会员占比。</p></div><span class="gl-status bg-violet/12 text-violet">Live</span></div>
+                <div class="mt-4 space-y-4" data-gl-member-levels></div>
+              </section>
+              <section class="gl-form-section">
+                <div class="flex items-center justify-between gap-3"><h2 class="text-base font-black text-ink">最近活跃</h2><span class="text-xs text-muted">按登录时间</span></div>
+                <div class="mt-3 space-y-3" data-gl-member-recent></div>
+              </section>
+              <section class="gl-form-section">
+                <h2 class="text-base font-black text-ink">会员权益</h2>
+                <div class="mt-3 grid grid-cols-2 gap-2 text-xs"><span class="rounded-xl bg-amber/12 px-3 py-2 font-bold text-orange"><i class="ph ph-crown-simple"></i> 金卡优先支持</span><span class="rounded-xl bg-sky/12 px-3 py-2 font-bold text-sky"><i class="ph ph-calendar-check"></i> 活动优先报名</span><span class="rounded-xl bg-violet/12 px-3 py-2 font-bold text-violet"><i class="ph ph-briefcase"></i> 企业专属席位</span><span class="rounded-xl bg-mint/12 px-3 py-2 font-bold text-mint"><i class="ph ph-envelope-simple"></i> 月度简报</span></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表单字段设计 | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-controls.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
+  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
+        <section class="gl-content">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">CMS / Forms / Builder</p><h1 class="gl-section-title" data-builder-title>表单字段设计</h1><p class="mt-2 text-sm text-muted" data-builder-meta>FRM-001 · contact</p></div><div class="flex flex-wrap gap-3"><a class="gl-action-soft" href="forms.html" data-builder-back><i class="ph ph-arrow-left"></i><span>表单列表</span></a><button type="button" class="gl-action-soft" data-gl-field-add><i class="ph ph-plus"></i><span>添加字段</span></button><button type="button" class="gl-action" data-gl-field-save><i class="ph ph-check"></i><span>保存字段</span></button></div></header>
+          <div class="mt-4 flex flex-wrap gap-3"><span class="gl-chip"><i class="ph ph-list-dashes"></i>字段数 <strong data-gl-field-count>6</strong></span><span class="gl-chip"><i class="ph ph-shapes"></i>类型 <strong data-builder-type-count>5</strong></span><span class="gl-chip" data-builder-dirty-state><i class="ph ph-circle"></i><span data-builder-dirty-label>已保存</span></span><span class="gl-chip"><i class="ph ph-paper-plane-tilt"></i>修改后立即影响表单收集</span></div>
+          <div class="mt-4 grid items-start gap-4 xl:grid-cols-[250px_minmax(0,1fr)_310px]" data-gl-builder data-builder-kind="form">
+            <aside class="gl-form-section xl:sticky xl:top-4">
+              <div class="mb-3"><h2 class="text-base font-black text-ink">字段类型</h2><p class="mt-1 text-xs text-muted">点击即可追加到画布末尾。</p></div>
+              <div class="space-y-2" data-builder-palette></div>
+              <div class="mt-4 rounded-2xl bg-primary/5 p-3 text-xs leading-6 text-muted"><i class="ph ph-lightbulb text-primary"></i> 表单字段决定前台收集项和后台数据结构，保存后立即生效。</div>
+            </aside>
+            <section class="gl-form-section min-w-0">
+              <div class="mb-4 flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-lg font-black text-ink">字段画布</h2><p class="mt-1 text-xs text-muted">拖拽调整顺序，点击字段在右侧编辑属性。</p></div><span class="gl-status bg-sky/12 text-sky">拖拽排序</span></div>
+              <div class="space-y-3" data-gl-field-rows></div>
+              <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-dashed border-primary/20 bg-primary/5 px-4 py-3 text-xs text-muted"><span><i class="ph ph-info text-primary"></i> 字段标识用于 API 与表单数据导出，已有提交的标识不建议修改。</span><button type="button" class="gl-action-soft px-3 py-2 text-xs" data-gl-field-add><i class="ph ph-plus"></i>添加字段</button></div>
+            </section>
+            <aside class="gl-form-section xl:sticky xl:top-4" data-builder-inspector>
+              <div class="mb-4 flex items-center justify-between gap-3"><div><h2 class="text-base font-black text-ink">字段设置</h2><p class="mt-1 text-xs text-muted" data-builder-selected-label>选中一个字段</p></div><span class="gl-status bg-primary/10 text-primary" data-builder-inspector-type>Text</span></div>
+              <div class="space-y-4" data-builder-inspector-fields>
+                <label class="block"><span class="gl-label">显示名称</span><input class="gl-input mt-2" data-builder-inspector-name placeholder="例如：副标题"></label>
+                <label class="block"><span class="gl-label">API 标识</span><input class="gl-input mt-2 font-mono text-xs" data-builder-inspector-code placeholder="例如：subtitle"></label>
+                <label class="block"><span class="gl-label">字段类型</span><select class="gl-select mt-2" data-builder-inspector-type-select></select></label>
+                <label class="block"><span class="gl-label">占位提示</span><input class="gl-input mt-2" data-builder-inspector-placeholder placeholder="输入框里的提示文字"></label>
+                <div class="grid gap-2 sm:grid-cols-2"><label class="flex items-center gap-2 rounded-xl border border-line bg-white/70 px-3 py-2.5 text-xs font-bold text-ink"><input type="checkbox" class="size-4 accent-primary" data-builder-inspector-required>必填字段</label><label class="flex items-center gap-2 rounded-xl border border-line bg-white/70 px-3 py-2.5 text-xs font-bold text-ink" data-builder-list-wrap><input type="checkbox" class="size-4 accent-primary" data-builder-inspector-list>列表显示</label></div>
+                <div class="rounded-2xl bg-primary/5 p-3 text-xs leading-6 text-muted"><i class="ph ph-code text-primary"></i> 表单提交数据中通过 <code class="font-mono text-primary" data-builder-code-hint>fields.name</code> 读取该字段。</div>
+                <div class="flex gap-2"><button type="button" class="gl-action flex-1" data-builder-apply><i class="ph ph-check"></i>应用设置</button><button type="button" class="gl-action-soft px-3 py-2 text-xs text-rose" data-builder-delete><i class="ph ph-trash"></i></button></div>
+              </div>
+              <div class="rounded-2xl border border-dashed border-line px-4 py-8 text-center text-sm text-muted" data-builder-inspector-empty><i class="ph ph-cursor-click text-2xl text-primary"></i><p class="mt-3">从画布中选择一个字段<br>即可编辑名称、类型和校验规则。</p></div>
+            </aside>
+          </div>
+          <div class="mt-4 rounded-2xl bg-primary/5 p-4 text-xs leading-6 text-muted"><i class="ph ph-info text-primary"></i> 字段调整只影响展示结构，不删除已提交的数据；拖拽排序后请点击右上角“保存字段”。</div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

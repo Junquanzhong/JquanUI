@@ -1,3 +1,69 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Signup | Clarity Editorial</title><link rel="stylesheet" href="../../../assets/phosphor/regular/style.css"><script src="../design-system/tokens/clarity-jquan.config.js"></script><script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script><script src="../../../dist/components/popover.js"></script><script src="../../../dist/components/select.js?v=select-floating-1"></script><script src="../scripts/clarity-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/clarity-interactions.js" defer></script><script>JquanUI.use(JquanUIComponents.popover);JquanUI.use(JquanUIComponents.select);</script></head>
-<body class="ce-page overflow-x-hidden"><main class="ce-stage"><section class="ce-screen"><div class="ce-shell"><aside class="ce-sidebar"><a href="articles.html" class="text-primary" aria-label="Clarity Editorial home"><i class="ph ph-bank text-3xl"></i></a><nav aria-label="Primary navigation" class="flex flex-col items-center gap-6 max-md:flex-row max-md:gap-3"><div class="ce-nav-group" data-ce-menu><a href="articles.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Articles"><i class="ph ph-identification-card text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Content</p><a href="articles.html" class="ce-flyout-link"><i class="ph ph-images"></i>Articles</a><a href="blog.html" class="ce-flyout-link"><i class="ph ph-newspaper"></i>Blog articles</a><a href="article-detail.html" class="ce-flyout-link"><i class="ph ph-file-text"></i>Article detail</a></div></div><div class="ce-nav-group" data-ce-menu><a href="media-library.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Media"><i class="ph ph-aperture text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Library</p><a href="media-library.html" class="ce-flyout-link"><i class="ph ph-image-square"></i>Media library</a><a href="author-detail.html" class="ce-flyout-link"><i class="ph ph-user-focus"></i>Authors</a></div></div><div class="ce-nav-group" data-ce-menu><a href="profile.html" class="ce-nav-icon ce-nav-active" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Settings"><span class="ce-nav-active-bar"></span><i class="ph ph-wallet text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Account</p><a href="profile.html" class="ce-flyout-link"><i class="ph ph-user"></i>Profile</a><a href="login.html" class="ce-flyout-link ce-flyout-link-active"><i class="ph ph-sign-in"></i>Login</a></div></div><a href="profile.html" class="ce-nav-icon" title="Calendar"><i class="ph ph-calendar-blank text-2xl"></i></a></nav><a href="login.html" class="ce-nav-icon" title="Menu"><i class="ph ph-list text-2xl"></i></a></aside><section class="ce-workspace"><header class="ce-header"><label class="ce-search" for="global-search"><i class="ph ph-magnifying-glass text-2xl text-faint"></i><input id="global-search" data-ce-search class="w-64 border-0 bg-transparent text-base text-muted outline-none placeholder:text-muted" placeholder="Search"></label><div class="flex items-center gap-7 text-muted"><a href="profile.html" class="flex items-center gap-3 text-muted"><span class="ce-avatar"><img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Danny Figueros"></span><span>Danny Figueros</span><i class="ph ph-caret-down text-faint"></i></a><button type="button" class="text-faint hover:text-primary" aria-label="Create"><i class="ph ph-plus-circle text-3xl"></i></button><a href="login.html" class="text-faint hover:text-primary" aria-label="Logout"><i class="ph ph-power text-3xl"></i></a></div></header><div class="ce-content grid place-items-center"><form class="ce-auth-card"><p class="ce-kicker">Join workspace</p><h1 class="mt-3 text-3xl font-light text-ink">Create your account</h1><div class="mt-7 grid gap-4"><label><span class="mb-2 block text-sm text-ink">Name</span><input class="ce-input" value="Mina Chen"></label><label><span class="mb-2 block text-sm text-ink">Email</span><input class="ce-input" type="email" value="mina@clarity.example"></label><label><span class="mb-2 block text-sm text-ink">Team role</span><select class="ce-input" data-jq-select data-select-searchable="false"><option>Editor</option><option>Photo editor</option><option>Reviewer</option></select></label><button class="ce-button mt-2" type="button" data-ce-feedback="Created">Signup</button><p class="text-sm text-muted">Already have access? <a class="ce-link" href="login.html">Login</a></p></div></form></div></section></div></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signup | Clarity Editorial</title>
+  <meta name="description" content="Clarity Editorial — a light editorial workspace built with JquanUI.">
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script>window.CE_PAGE_BASE='';window.CE_ASSET_BASE='../assets/articles/';</script>
+  <script src="../design-system/tokens/clarity-jquan.config.js"></script>
+  <script src="../../../dist/core/JquanUI@Core.js"></script>
+  <script src="../../../dist/components/i18n.js"></script>
+  <script src="../../../dist/components/popover.js"></script>
+  <script src="../../../dist/components/select.js"></script>
+  <script src="../../../dist/components/msg.js"></script>
+  <script src="../scripts/clarity-content.js"></script>
+  <script src="../scripts/clarity-preferences.js?v=20261114-i18n-theme-1" defer></script>
+  <script src="../scripts/clarity-interactions.js?v=20261114-workspace-1" defer></script>
+  <script>JquanUI.use(JquanUIComponents.popover);JquanUI.use(JquanUIComponents.select);JquanUI.use(JquanUIComponents.msg);</script>
+</head>
+<body class="ce-page overflow-x-hidden" data-ce-page="signup">
+<main class="ce-stage"><section class="ce-screen"><div class="ce-shell">
+  <aside class="ce-sidebar"><a href="articles.html" class="text-primary" aria-label="Clarity Editorial home"><i class="ph ph-bank text-3xl"></i></a><nav aria-label="Primary navigation" class="flex flex-col items-center gap-6 max-md:flex-row max-md:gap-3"><div class="ce-nav-group" data-ce-menu><a href="articles.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Articles"><i class="ph ph-identification-card text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Content</p><a href="articles.html" class="ce-flyout-link"><i class="ph ph-images"></i>Articles</a><a href="blog.html" class="ce-flyout-link"><i class="ph ph-newspaper"></i>Blog articles</a><a href="article-detail.html" class="ce-flyout-link"><i class="ph ph-file-text"></i>Article detail</a><a href="article-editor.html" class="ce-flyout-link"><i class="ph ph-pencil-simple"></i>New article</a></div></div><div class="ce-nav-group" data-ce-menu><a href="media-library.html" class="ce-nav-icon" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Media"><i class="ph ph-aperture text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Library</p><a href="media-library.html" class="ce-flyout-link"><i class="ph ph-image-square"></i>Media library</a><a href="authors.html" class="ce-flyout-link"><i class="ph ph-user-focus"></i>Authors</a><a href="author-detail.html" class="ce-flyout-link"><i class="ph ph-user"></i>Author profile</a></div></div><div class="ce-nav-group" data-ce-menu><a href="profile.html" class="ce-nav-icon ce-nav-active" data-ce-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Settings"><span class="ce-nav-active-bar"></span><i class="ph ph-wallet text-2xl"></i></a><div class="ce-flyout" data-ce-menu-panel data-state="closed" role="menu"><p class="ce-flyout-title">Account</p><a href="profile.html" class="ce-flyout-link"><i class="ph ph-user"></i>Profile</a><a href="login.html" class="ce-flyout-link"><i class="ph ph-sign-in"></i>Login</a><a href="signup.html" class="ce-flyout-link"><i class="ph ph-user-plus"></i>Signup</a></div></div><a href="calendar.html" class="ce-nav-icon" title="Calendar" aria-label="Calendar"><i class="ph ph-calendar-blank text-2xl"></i></a></nav><a href="articles.html" class="ce-nav-icon" title="Menu" aria-label="Workspace menu" data-ce-workspace-menu><i class="ph ph-list text-2xl"></i></a></aside>
+  <section class="ce-workspace"><header class="ce-header"><label class="ce-search" for="global-search"><i class="ph ph-magnifying-glass text-2xl text-faint"></i><input id="global-search" data-ce-search class="w-64 border-0 bg-transparent text-base text-muted outline-none placeholder:text-muted" placeholder="Search" autocomplete="off"></label><div class="flex items-center gap-7 text-muted"><a href="profile.html" class="ce-account flex items-center gap-3 text-muted"><span class="ce-avatar"><img class="h-full w-full object-cover" src="../assets/articles/1560250097-0b93528c311a.jpg" alt="Danny Figueros"></span><span>Danny Figueros</span><i class="ph ph-caret-down text-faint"></i></a><button type="button" class="ce-create text-faint hover:text-primary" aria-label="Create"><i class="ph ph-plus-circle text-3xl"></i></button><a href="login.html" class="text-faint hover:text-primary" aria-label="Logout"><i class="ph ph-power text-3xl"></i></a></div></header><div class="ce-content"><div class="grid w-full max-w-5xl gap-10 lg:grid-cols-[1fr_420px]">
+    <div class="hidden self-center lg:block">
+      <p class="ce-kicker">Join workspace</p>
+      <h1 class="mt-4 max-w-lg text-5xl font-light leading-tight text-ink">Start with a clean page, then give it a photograph.</h1>
+      <img class="mt-10 ce-aspect-16-9 w-full object-cover" src="../assets/articles/1496307653780-42ee777d4833.jpg" alt="White plaza">
+    </div>
+    <form class="ce-auth-card" data-ce-signup novalidate>
+      <p class="ce-kicker">Join workspace</p>
+      <h1 class="mt-3 text-3xl font-light text-ink">Create your account</h1>
+      <div class="mt-7 grid gap-4">
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="signup-name">Name</label>
+          <input id="signup-name" class="ce-input" name="name" value="Mina Chen" autocomplete="name">
+          <p class="mt-1 hidden text-sm text-red-500" data-error="name"></p>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="signup-email">Email</label>
+          <input id="signup-email" class="ce-input" name="email" type="email" value="mina@clarity.example" autocomplete="email">
+          <p class="mt-1 hidden text-sm text-red-500" data-error="email"></p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-2 block text-sm text-ink" for="signup-password">Password</label>
+            <input id="signup-password" class="ce-input" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+            <p class="mt-1 hidden text-sm text-red-500" data-error="password"></p>
+          </div>
+          <div>
+            <label class="mb-2 block text-sm text-ink" for="signup-confirm">Confirm password</label>
+            <input id="signup-confirm" class="ce-input" name="confirm" type="password" placeholder="Repeat password" autocomplete="new-password">
+            <p class="mt-1 hidden text-sm text-red-500" data-error="confirm"></p>
+          </div>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm text-ink" for="signup-role">Team role</label>
+          <select id="signup-role" class="ce-input" name="role" data-jq-select data-select-searchable="false"><option>Editor</option><option>Photo editor</option><option>Reviewer</option></select>
+        </div>
+        <label class="flex items-start gap-3 border border-line bg-surface-soft p-3"><input class="mt-1 size-4 accent-primary" type="checkbox" name="terms"><span class="text-sm leading-6 text-muted">I agree to the editorial guidelines</span></label>
+        <p class="hidden text-sm text-red-500" data-error="terms"></p>
+        <button class="ce-button mt-2" type="submit">Signup</button>
+        <p class="text-sm text-muted">Already have access? <a class="ce-link" href="login.html">Login</a></p>
+      </div>
+    </form>
+  </div></div></section>
+</div></section></main>
+</body>
+</html>
