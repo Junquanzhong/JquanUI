@@ -34,6 +34,9 @@
     }
 
     function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
         if (!target) return null;
         if (typeof target === 'string') return document.querySelector(target);
         return target.nodeType === 1 ? target : null;
@@ -414,7 +417,7 @@
     JquanUIComponents.filterBuilderApi = filterBuilderApi;
     JquanUIComponents.filterBuilder = {
         name: 'jquanui-filter-builder',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBehaviors({

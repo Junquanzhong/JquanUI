@@ -30,11 +30,19 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
-        return 'jq-tree-' + runtime.seed;
+        let id;
+        do { id = 'jq-tree-' + (++runtime.seed); } while (runtime.instances.has(id));
+        return id;
+    }
+
+    function live(instance) {
+        return runtime.instances.get(instance.id) === instance;
     }
 
     function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
         if (!target) return null;
         if (typeof target === 'string') return document.querySelector(target);
         return target.nodeType === 1 ? target : null;
@@ -220,10 +228,10 @@
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-tree-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
+        const existing = Array.from(runtime.instances.values()).find(item => item.root === root);
+        if (existing) return existing.handle;
 
-        const id = existingId || root.id || nextId();
+        const id = root.getAttribute('data-tree-id') || root.id || nextId();
         const merged = Object.assign({}, defaults, options || {});
         merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
         const instance = {
@@ -235,6 +243,7 @@
             checkedKeys: new Set((merged.checkedKeys || []).map(String)),
             selectedKey: merged.selectedKey != null ? String(merged.selectedKey) : null,
             state() {
+                if (!live(instance)) return null;
                 return {
                     id: id,
                     selectedKey: instance.selectedKey,
@@ -254,6 +263,7 @@
         }
 
         const onClick = function (event) {
+            if (!live(instance) || event.target.closest('[data-tree-id]') !== root) return;
             const toggle = event.target.closest('[jq-tree-toggle]');
             if (toggle && root.contains(toggle)) {
                 const key = String(toggle.getAttribute('data-key'));
@@ -272,6 +282,7 @@
         };
 
         const onChange = function (event) {
+            if (!live(instance) || event.target.closest('[data-tree-id]') !== root) return;
             const checkbox = event.target.closest('[jq-tree-check]');
             if (!checkbox || !root.contains(checkbox)) return;
             const key = String(checkbox.getAttribute('data-key'));
@@ -381,13 +392,23 @@
             destroy() {
                 root.removeEventListener('click', onClick);
                 root.removeEventListener('change', onChange);
-                root.removeAttribute('data-tree-id');
+                if (root.getAttribute('data-tree-id') === id) root.removeAttribute('data-tree-id');
                 runtime.instances.delete(id);
                 return true;
             }
         };
 
+        // Bind every operation to its original record, including Core cleanup.
+        Object.keys(handle).forEach(function (name) {
+            const operation = handle[name];
+            if (typeof operation !== 'function') return;
+            handle[name] = function () {
+                if (!live(instance)) return name === 'state' || name === 'tree' ? null : false;
+                return operation.apply(handle, arguments);
+            };
+        });
         instance.handle = handle;
+        runtime.instances.get(id)?.handle.destroy();
         root.setAttribute('data-tree-id', id);
         root.addEventListener('click', onClick);
         root.addEventListener('change', onChange);
@@ -403,14 +424,14 @@
             if (!root) return false;
             const id = root.getAttribute('data-tree-id');
             const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
+            return instance && instance.root === root ? instance.handle.destroy() : false;
         }
     };
 
     JquanUIComponents.treeApi = treeApi;
     JquanUIComponents.tree = {
         name: 'jquanui-tree',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({

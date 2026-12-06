@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "operational": {
+    "modal": [
+      "overlayManager"
+    ],
+    "popover": [
+      "overlayManager"
+    ],
+    "select": [
+      "overlayManager"
+    ],
+    "table": [
+      "pagination"
+    ],
+    "crud": [
+      "modal",
+      "formValidator",
+      "table",
+      "http"
+    ],
+    "storage": [
+      "localStorage",
+      "sessionStorage",
+      "cookie"
+    ],
+    "recentActivityFeed": [
+      "dom"
+    ],
+    "quickActionLauncher": [
+      "dom"
+    ],
+    "siteLocaleSwitcher": [
+      "dom"
+    ],
+    "reviewQueuePanel": [
+      "dom"
+    ],
+    "assetFolderTree": [
+      "dom"
+    ],
+    "taskInbox": [
+      "dom"
+    ],
+    "notificationCenterPanel": [
+      "dom"
+    ],
+    "workspaceSwitcher": [
+      "dom"
+    ],
+    "dataFilterPresetBar": [
+      "dom"
+    ],
+    "roleMemberAssigner": [
+      "dom"
+    ],
+    "contentOutlinePanel": [
+      "dom"
+    ],
+    "mediaLibraryPanel": [
+      "dom"
+    ],
+    "revisionCompare": [
+      "dom"
+    ],
+    "publishScheduler": [
+      "dom"
+    ],
+    "kanbanBoard": [
+      "dom"
+    ],
+    "approvalFlow": [
+      "dom"
+    ],
+    "commentThread": [
+      "dom"
+    ],
+    "navigationBuilder": [
+      "dom"
+    ],
+    "dashboardStats": [
+      "dom"
+    ],
+    "auditTimeline": [
+      "dom"
+    ],
+    "permissionMatrix": [
+      "dom"
+    ],
+    "collectionFieldDesigner": [
+      "dom"
+    ],
+    "recordMetaPanel": [
+      "dom"
+    ],
+    "batchActions": [
+      "dom"
+    ],
+    "queryToolbar": [
+      "dom"
+    ],
+    "filterBuilder": [
+      "dom"
+    ],
+    "tree": [
+      "dom"
+    ],
+    "schemaForm": [
+      "dom"
+    ],
+    "mediaPicker": [
+      "dom"
+    ],
+    "relationPicker": [
+      "dom"
+    ],
+    "watermark": [
+      "dom"
+    ],
+    "export": [
+      "dom"
+    ],
+    "video": [
+      "dom"
+    ],
+    "audio": [
+      "dom"
+    ],
+    "tagInput": [
+      "dom"
+    ]
+  },
+  "optional": {
+    "overlayPreset": [],
+    "overlayManager": [],
+    "uiPreset": [],
+    "template": [],
+    "appShell": [
+      "dom",
+      "permission",
+      "router"
+    ],
+    "button": [],
+    "cookie": [],
+    "copy": [],
+    "reviewMode": [
+      "carousel",
+      "popover",
+      "select",
+      "tabs"
+    ],
+    "codeBlock": [],
+    "dialog": [],
+    "drawer": [],
+    "dropdown": [],
+    "formValidator": [
+      "i18n"
+    ],
+    "http": [],
+    "i18n": [
+      "localStorage",
+      "storage"
+    ],
+    "localStorage": [],
+    "map": [],
+    "mdViewer": [
+      "codeBlock",
+      "dom"
+    ],
+    "modal": [
+      "formValidator"
+    ],
+    "msg": [],
+    "select": [
+      "dom"
+    ],
+    "pagination": [
+      "dom",
+      "i18n",
+      "numberInput",
+      "select"
+    ],
+    "permission": [],
+    "popover": [],
+    "router": [
+      "dom",
+      "permission"
+    ],
+    "sessionStorage": [],
+    "storage": [],
+    "store": [
+      "storage"
+    ],
+    "table": [
+      "dom",
+      "permission"
+    ],
+    "tabs": [],
+    "tagInput": [],
+    "dateTimePicker": [
+      "dom"
+    ],
+    "toast": [],
+    "tooltip": [],
+    "upload": [
+      "dom",
+      "http"
+    ],
+    "accordion": [],
+    "carousel": [],
+    "infiniteScroll": [],
+    "crud": [
+      "dom",
+      "i18n"
+    ],
+    "dom": [],
+    "recentActivityFeed": [],
+    "quickActionLauncher": [],
+    "siteLocaleSwitcher": [],
+    "reviewQueuePanel": [],
+    "assetFolderTree": [],
+    "taskInbox": [],
+    "notificationCenterPanel": [],
+    "workspaceSwitcher": [],
+    "dataFilterPresetBar": [],
+    "roleMemberAssigner": [],
+    "contentOutlinePanel": [],
+    "mediaLibraryPanel": [],
+    "revisionCompare": [],
+    "publishScheduler": [],
+    "kanbanBoard": [],
+    "approvalFlow": [],
+    "commentThread": [],
+    "navigationBuilder": [],
+    "dashboardStats": [],
+    "auditTimeline": [],
+    "permissionMatrix": [],
+    "collectionFieldDesigner": [],
+    "recordMetaPanel": [],
+    "batchActions": [],
+    "queryToolbar": [],
+    "filterBuilder": [],
+    "watermark": [],
+    "export": [],
+    "print": [],
+    "iframeBridge": [],
+    "favicon": [],
+    "video": [],
+    "audio": [],
+    "tree": [],
+    "schemaForm": [],
+    "mediaPicker": [],
+    "relationPicker": [],
+    "numberInput": [
+      "dom",
+      "i18n"
+    ]
+  }
+}

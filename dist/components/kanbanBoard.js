@@ -20,7 +20,14 @@
         }
     };
     function nextId() { runtime.seed += 1; return 'jq-kanban-board-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
     function normalizeCard(card, index) {
         return Object.assign({ id: String(card?.id || ('card-' + Date.now() + '-' + index)), title: 'Task', meta: '', description: '' }, clone(card || {}));
@@ -183,7 +190,7 @@
     JquanUIComponents.kanbanBoardApi = kanbanBoardApi;
     JquanUIComponents.kanbanBoard = {
         name: 'jquanui-kanban-board',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBehaviors({

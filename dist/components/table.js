@@ -71,8 +71,32 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
+        do { runtime.seed += 1; } while (runtime.instances.has(`jq-table-${runtime.seed}`));
         return `jq-table-${runtime.seed}`;
+    }
+
+    function isLive(record) { return !!record && !record.destroyed && runtime.instances.get(record.id) === record; }
+    function resolveRecord(target) {
+        if (!target) return null;
+        if (target.element && target.state) return isLive(target) ? target : null;
+        if (typeof target === 'string') {
+            if (runtime.instances.has(target)) return runtime.instances.get(target);
+            const element = resolveElement(target), record = element?.id ? runtime.instances.get(element.id) : null;
+            return record?.element === element ? record : null;
+        }
+        if (target instanceof HTMLElement) { const record = runtime.instances.get(target.id); return record?.element === target ? record : null; }
+        return null;
+    }
+    function cancelTask(record) {
+        const task = record.task; record.task = null; record.revision += 1;
+        task?.controller.abort(); return task;
+    }
+    function destroyRecord(record) {
+        if (!isLive(record)) return false;
+        record.destroyed = true; cancelTask(record); runtime.instances.delete(record.id);
+        const paginationNode = record.element.querySelector('[data-role="pagination"]');
+        if (paginationNode && JquanUIComponents.paginationApi) JquanUIComponents.paginationApi.get(paginationNode)?.destroy();
+        record.element.onclick = null; record.element.innerHTML = ''; return true;
     }
 
     function mergeClasses() {
@@ -86,7 +110,11 @@
     }
 
     function resolveElement(target) {
-        if (typeof target === 'string') return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+        if (typeof target === 'string') {
+            const dom = JquanUIComponents.domApi;
+            const element = typeof dom?.query === 'function' ? dom.query(target) : document.querySelector(target);
+            return element || document.getElementById(target.replace(/^#/, ''));
+        }
         return target instanceof HTMLElement ? target : null;
     }
 
@@ -344,11 +372,19 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
     }
 
     async function loadRemote(record, reason = 'remote') {
-        if (!record.options.remote?.enabled || typeof record.options.remote.load !== 'function') return null;
+        if (!isLive(record) || !record.options.remote?.enabled || typeof record.options.remote.load !== 'function') return null;
+        cancelTask(record); const task = { controller: new AbortController() }; record.task = task;
         record.options.loading = true;
         render(record);
         const payload = buildRemotePayload(record, reason);
-        const result = await Promise.resolve(record.options.remote.load(payload, createHandle(record.id)));
+        let result;
+        try {
+            result = await Promise.resolve(record.options.remote.load(payload, createHandle(record), task.controller.signal));
+        } catch (error) {
+            if (!isLive(record) || record.task !== task || task.controller.signal.aborted) return null;
+            record.options.loading = false; record.task = null; render(record); throw error;
+        }
+        if (!isLive(record) || record.task !== task || task.controller.signal.aborted) return null;
         if (Array.isArray(result)) {
             record.options.data = result;
             record.state.remoteTotal = result.length;
@@ -359,8 +395,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
             record.options.data = [];
             record.state.remoteTotal = 0;
         }
-        record.options.loading = false;
-        render(record);
+        record.options.loading = false; record.task = null; render(record);
         return result;
     }
 
@@ -514,6 +549,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         if (!element) throw new Error('[JquanUI table] Container not found.');
         const id = element.id || nextId();
         element.id = id;
+        const previous = runtime.instances.get(id); if (previous) destroyRecord(previous);
         const options = normalizeOptions(inputOptions);
         const record = {
             id,
@@ -526,7 +562,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
                 selection: new Set(),
                 hiddenColumns: new Set(options.columns.filter(column => column.hidden).map(column => column.key)),
                 remoteTotal: Array.isArray(options.data) ? options.data.length : 0
-            }
+            }, destroyed: false, revision: 0, task: null, handle: null
         };
         runtime.instances.set(id, record);
         if (options.remote?.enabled) {
@@ -534,14 +570,16 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         } else {
             render(record);
         }
-        return createHandle(id);
+        if (!isLive(record)) return null;
+        return createHandle(record);
     }
 
     function update(target, patch = {}, reason = 'update') {
-        const id = typeof target === 'string' ? target : target.id;
-        const record = runtime.instances.get(id);
+        const record = resolveRecord(target);
         if (!record) return null;
+        cancelTask(record);
         record.options = normalizeOptions(Object.assign({}, record.options, patch));
+        if (!Object.prototype.hasOwnProperty.call(patch, 'loading')) record.options.loading = false;
         if (patch.columns) {
             record.state.hiddenColumns = new Set(record.options.columns.filter(column => column.hidden).map(column => column.key));
         }
@@ -549,15 +587,17 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         else if (patch.pagination) record.state.pagination = Object.assign(record.state.pagination || { page: 1, pageSize: 10 }, patch.pagination);
         render(record);
         emitChange(record, reason);
-        return createHandle(id);
+        return createHandle(record);
     }
 
     function createHandle(id) {
-        const record = runtime.instances.get(id);
+        const record = resolveRecord(id);
         if (!record) return null;
-        return {
-            id,
+        if (record.handle) return record.handle;
+        return record.handle = {
+            id: record.id,
             state() {
+                if (!isLive(record)) return null;
                 return {
                     sort: Object.assign({}, record.state.sort),
                     filters: Object.assign({}, record.state.filters),
@@ -567,46 +607,41 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
                 };
             },
             reload(reason = 'reload') {
+                if (!isLive(record)) return Promise.resolve(null);
                 if (record.options.remote?.enabled) {
-                    return loadRemote(record, reason).then(() => this);
+                    return loadRemote(record, reason).then(result => result === null ? null : record.handle);
                 }
                 render(record);
                 return Promise.resolve(this);
             },
             update(patch = {}, reason = 'update') {
-                return update(id, patch, reason);
+                return update(record, patch, reason);
             },
             setLoading(loading = true) {
+                if (!isLive(record)) return null;
                 record.options.loading = !!loading;
                 render(record);
                 return this;
             },
             setFilter(key, value) {
+                if (!isLive(record)) return null;
                 record.state.filters[key] = value;
                 render(record);
                 return this;
             },
             clearSelection() {
+                if (!isLive(record)) return null;
                 record.state.selection.clear();
                 render(record);
                 return this;
             },
             selectedRows() {
+                if (!isLive(record)) return [];
                 const keys = record.state.selection;
                 return record.options.data.filter(row => keys.has(getRowId(row, record.options.rowKey)));
             },
             destroy() {
-                const paginationNode = record.element.querySelector('[data-role="pagination"]');
-                if (paginationNode && JquanUIComponents.paginationApi) {
-                    const existing = JquanUIComponents.paginationApi.get(paginationNode);
-                    if (existing) existing.destroy();
-                }
-                runtime.instances.delete(id);
-                if (record.element) {
-                    record.element.onclick = null;
-                    record.element.innerHTML = '';
-                }
-                return true;
+                return destroyRecord(record);
             }
         };
     }
@@ -616,12 +651,10 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
             return mount(target, options);
         },
         get(target) {
-            const element = resolveElement(target);
-            if (element?.id) return createHandle(element.id);
-            return runtime.instances.get(target) ? createHandle(target) : null;
+            const record = resolveRecord(target); return record ? createHandle(record) : null;
         },
         update(target, patch = {}, reason = 'update') {
-            return update(typeof target === 'string' ? target : target.id, patch, reason);
+            return update(target, patch, reason);
         },
         destroy(target) {
             const handle = this.get(target);
@@ -633,7 +666,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
 
     JquanUIComponents.table = {
         name: 'jquanui-table',
-        version: '2.2.0',
+        version: '2.3.0',
         requires: [],
         install() {}
     };

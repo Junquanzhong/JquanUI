@@ -1,9 +1,7 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
     const defaults = {
-        items: [],
         classes: {
             root: 'grid gap-3',
             item: 'grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm',
@@ -16,142 +14,227 @@
             action: uiPreset.classes.action || 'inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700'
         }
     };
-    function nextId() { runtime.seed += 1; return 'jq-comment-thread-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
+    const marker = 'data-comment-thread-id';
+    const instances = new WeakMap();
+    const views = new WeakMap();
+    const demoReply = { author: 'You', time: 'just now', content: 'Follow-up note from runtime action.' };
+    let seed = 0;
+
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizeComment(item, index) {
-        return Object.assign({ id: String(item?.id || ('comment-' + Date.now() + '-' + index)), author: 'User', time: '', content: '', replies: [] }, clone(item || {}), {
-            replies: Array.isArray(item?.replies) ? item.replies.map(normalizeComment) : []
-        });
-    }
-    function snapshot(instance) { return { id: instance.id, items: clone(instance.items) }; }
-    function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:comment-thread:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
-    function findComment(list, id) {
-        for (let i = 0; i < list.length; i += 1) {
-            const item = list[i];
-            if (item.id === String(id)) return item;
-            const inReply = findComment(item.replies || [], id);
-            if (inReply) return inReply;
-        }
-        return null;
-    }
-    function renderList(items, classes) {
-        const frag = document.createDocumentFragment();
-        items.forEach(function (item) {
-            const card = document.createElement('article');
-            card.className = classes.item;
-            card.setAttribute('data-comment-id', item.id);
-            const head = document.createElement('div');
-            head.className = classes.head;
-            const author = document.createElement('div');
-            author.className = classes.author;
-            author.textContent = item.author;
-            const time = document.createElement('div');
-            time.className = classes.time;
-            time.textContent = item.time || '';
-            head.appendChild(author);
-            head.appendChild(time);
-            const body = document.createElement('div');
-            body.className = classes.body;
-            body.textContent = item.content || '';
-            const actions = document.createElement('div');
-            actions.className = classes.actions;
-            const reply = document.createElement('button');
-            reply.type = 'button';
-            reply.className = classes.action;
-            reply.textContent = 'Reply';
-            reply.setAttribute('jq-comment-reply', '');
-            reply.setAttribute('data-comment-id', item.id);
-            actions.appendChild(reply);
-            card.appendChild(head);
-            card.appendChild(body);
-            card.appendChild(actions);
-            if (item.replies && item.replies.length) {
-                const replies = document.createElement('div');
-                replies.className = classes.replies;
-                replies.appendChild(renderList(item.replies, classes));
-                card.appendChild(replies);
+    function normalize(value, reserved) {
+        const entries = clone(value);
+        function walk(list, visit) {
+            for (const item of list) {
+                visit(item);
+                if (Array.isArray(item?.replies)) walk(item.replies, visit);
             }
-            frag.appendChild(card);
+        }
+        walk(entries, item => {
+            if (item?.id != null && item.id !== '') reserved.add(String(item.id));
         });
-        return frag;
+        let sequence = 0;
+        function format(list) {
+            return list.map(entry => {
+                const item = { author: 'User', time: '', content: '', ...entry };
+                if (item.id == null || item.id === '') {
+                    do { item.id = 'comment-' + sequence++; } while (reserved.has(item.id));
+                    reserved.add(item.id);
+                }
+                item.replies = Array.isArray(item.replies) ? format(item.replies) : [];
+                return item;
+            });
+        }
+        return format(entries);
     }
-    function render(instance) {
-        const classes = instance.options.classes;
-        const root = instance.root;
-        root.className = classes.root;
-        root.innerHTML = '';
-        root.appendChild(renderList(instance.items, classes));
-    }
+
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-comment-thread-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const instance = {
-            id: id,
-            root: root,
-            options: merged,
-            items: Array.isArray(merged.items) ? merged.items.map(normalizeComment) : [],
-            state() { return snapshot(instance); }
-        };
-        const onClick = function (event) {
-            const reply = event.target.closest('[jq-comment-reply]');
-            if (reply && root.contains(reply)) {
-                handle.reply(reply.getAttribute('data-comment-id'), {
-                    author: 'You',
-                    time: 'just now',
-                    content: 'Follow-up note from runtime action.'
-                });
+        if (instances.has(root)) return instances.get(root);
+        const id = root.id || 'jq-comment-thread-' + ++seed;
+        const style = { ...defaults.classes, ...options?.classes };
+        const label = options?.labels?.reply ?? 'Reply';
+        const requestMode = options?.replyMode === 'request';
+        const tokens = new Set(style.root.split(/\s+/).filter(Boolean));
+        const view = views.get(root) || { cards: [], tokens: [] };
+        let controls = new WeakMap();
+        let entries = [], reserved = new Set(), revision = 0;
+        const current = operation => instances.get(root) === handle && revision === operation;
+
+        function element(tag, className, text) {
+            const node = root.ownerDocument.createElement(tag);
+            node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+        function createEntry(item, buttons = controls) {
+            const card = element('article', style.item);
+            card.dataset.commentId = item.id;
+            const head = element('div', style.head);
+            head.append(element('div', style.author, item.author), element('div', style.time, item.time));
+            const actions = element('div', style.actions);
+            const button = element('button', style.action, label);
+            button.type = 'button';
+            button.setAttribute('jq-comment-reply', '');
+            button.dataset.commentId = item.id;
+            actions.append(button);
+            card.append(head, element('div', style.body, item.content), actions);
+            const children = item.replies.map(reply => createEntry(reply, buttons));
+            const entry = { card, item, children, group: null };
+            buttons.set(button, entry);
+            if (children.length) appendCards(entry, children);
+            return entry;
+        }
+        function appendCards(entry, children) {
+            if (!entry.group) {
+                entry.group = element('div', style.replies);
+                entry.card.append(entry.group);
+            }
+            for (const child of children) entry.group.append(child.card);
+        }
+        function find(list, key) {
+            for (const entry of list) {
+                if (String(entry.item.id) === key) return entry;
+                const child = find(entry.children, key);
+                if (child) return child;
+            }
+            return null;
+        }
+        function replace(items, keys, operation) {
+            const buttons = new WeakMap();
+            const next = items.map(item => createEntry(item, buttons));
+            controls = buttons;
+            entries = next;
+            reserved = keys;
+            for (const card of view.cards) {
+                if (card.parentNode === root) card.remove();
+                if (!current(operation)) return;
+            }
+            view.cards = next.map(entry => entry.card);
+            for (const card of view.cards) {
+                root.append(card);
+                if (!current(operation)) return;
+            }
+        }
+        function snapshot() {
+            return { id, items: clone(entries.map(entry => entry.item)) };
+        }
+        function notify(operation, action, commentId) {
+            if (!current(operation)) return null;
+            const detail = { ...snapshot(), action };
+            if (commentId !== undefined) detail.commentId = commentId;
+            root.dispatchEvent(new CustomEvent('jquan:comment-thread:change', { bubbles: true, detail }));
+            return current(operation) ? snapshot() : null;
+        }
+        function addReply(entry, value, operation) {
+            const keys = new Set(reserved);
+            const [item] = normalize([value ?? null], keys);
+            if (!current(operation)) return null;
+            const child = createEntry(item);
+            reserved = keys;
+            entry.children.push(child);
+            entry.item.replies.push(item);
+            appendCards(entry, [child]);
+            return notify(operation, 'reply', String(entry.item.id));
+        }
+        function onClick(event) {
+            const button = event.target.closest?.('[jq-comment-reply]');
+            const entry = controls.get(button);
+            if (!entry || !root.contains(button) || !entry.card.contains(button) || instances.get(root) !== handle) return;
+            if (requestMode) {
+                root.dispatchEvent(new CustomEvent('jquan:comment-thread:reply-request', {
+                    bubbles: true, detail: { id, commentId: String(entry.item.id) }
+                }));
+            } else {
+                addReply(entry, demoReply, ++revision);
+            }
+        }
+        const handle = {
+            id,
+            setItems(value) {
+                if (instances.get(root) !== handle) return null;
+                const operation = ++revision;
+                const keys = new Set();
+                const items = normalize(Array.isArray(value) ? value : [], keys);
+                if (!current(operation)) return null;
+                replace(items, keys, operation);
+                return notify(operation, 'setItems');
+            },
+            appendComment(value) {
+                if (instances.get(root) !== handle) return null;
+                const operation = ++revision;
+                const keys = new Set(reserved);
+                const [item] = normalize([value ?? null], keys);
+                if (!current(operation)) return null;
+                const entry = createEntry(item);
+                reserved = keys;
+                entries.push(entry);
+                view.cards.push(entry.card);
+                root.append(entry.card);
+                return notify(operation, 'appendComment');
+            },
+            reply(value, comment) {
+                if (instances.get(root) !== handle) return null;
+                const operation = ++revision;
+                const key = String(value);
+                if (!current(operation)) return null;
+                const entry = find(entries, key);
+                return entry ? addReply(entry, comment, operation) : snapshot();
+            },
+            state() { return instances.get(root) === handle ? snapshot() : null; },
+            destroy() {
+                if (instances.get(root) !== handle) return false;
+                instances.delete(root);
+                root.removeEventListener('click', onClick);
+                entries = [];
+                reserved.clear();
+                if (root.getAttribute(marker) === id) root.removeAttribute(marker);
+                return true;
             }
         };
-        const handle = {
-            id: id,
-            setItems(items) { instance.items = Array.isArray(items) ? items.map(normalizeComment) : []; render(instance); dispatch(instance, 'change', { action: 'setItems' }); return instance.state(); },
-            appendComment(comment) { instance.items.push(normalizeComment(comment || {}, instance.items.length)); render(instance); dispatch(instance, 'change', { action: 'appendComment' }); return instance.state(); },
-            reply(commentId, comment) {
-                const target = findComment(instance.items, commentId);
-                if (!target) return instance.state();
-                target.replies = target.replies || [];
-                target.replies.push(normalizeComment(comment || {}, target.replies.length));
-                render(instance);
-                dispatch(instance, 'change', { action: 'reply', commentId: String(commentId) });
-                return instance.state();
-            },
-            state() { return instance.state(); },
-            destroy() { root.removeEventListener('click', onClick); root.removeAttribute('data-comment-thread-id'); runtime.instances.delete(id); return true; }
-        };
-        instance.handle = handle;
-        root.setAttribute('data-comment-thread-id', id);
+        const keys = new Set();
+        const items = normalize(Array.isArray(options?.items) ? options.items : [], keys);
+        if (instances.has(root)) return instances.get(root);
+        instances.set(root, handle);
+        views.set(root, view);
+        replace(items, keys, 0);
+        if (instances.get(root) === handle) {
+            const kept = view.tokens.filter(token => tokens.has(token));
+            const removed = view.tokens.filter(token => !tokens.has(token));
+            const added = [...tokens].filter(token => !root.classList.contains(token));
+            view.tokens = [...kept, ...added];
+            root.classList.remove(...removed);
+            if (instances.get(root) === handle) root.classList.add(...added);
+        }
+        if (instances.get(root) !== handle) return null;
+        root.setAttribute(marker, id);
+        if (instances.get(root) !== handle) return null;
         root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
-        render(instance);
         return handle;
     }
-    const commentThreadApi = {
-        mount: mount,
-        destroy(target) {
-            const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-comment-thread-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
-        }
+
+    JquanUIComponents.commentThreadApi = {
+        mount,
+        destroy(target) { return instances.get(resolveTarget(target))?.destroy() || false; }
     };
-    JquanUIComponents.commentThreadApi = commentThreadApi;
     JquanUIComponents.commentThread = {
         name: 'jquanui-comment-thread',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-comment-thread]',
                 setup(node) {
-                    const handle = mount(node);
-                    return function cleanup() { handle?.destroy?.(); };
+                    const handle = node.isConnected ? mount(node) : null;
+                    return () => handle?.destroy();
                 }
             });
         }

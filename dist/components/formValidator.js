@@ -33,6 +33,7 @@
         focusOnError: true,
         stopAtFirstError: false,
         nativeValidation: false,
+        bindSubmit: true,
         errorClass: 'is-invalid',
         successClass: 'is-valid',
         pendingClass: 'is-validating',
@@ -506,8 +507,10 @@
             focusFirstError(instance, results);
         };
 
-        form.addEventListener('submit', submitHandler);
-        cleanup.push(() => form.removeEventListener('submit', submitHandler));
+        if (instance.options.bindSubmit !== false) {
+            form.addEventListener('submit', submitHandler);
+            cleanup.push(() => form.removeEventListener('submit', submitHandler));
+        }
 
         const names = Array.from(new Set(Object.keys(instance.schema)));
         names.forEach(name => {
@@ -557,8 +560,8 @@
             state() {
                 return Object.assign(JSON.parse(JSON.stringify(instance.state)), { destroyed: !isActive(instance) });
             },
-            validate() {
-                return validateAll(instance, 'manual');
+            validate(trigger = 'manual') {
+                return validateAll(instance, trigger);
             },
             validateField(name, trigger = 'manual') {
                 return validateField(instance, name, trigger);
@@ -640,10 +643,10 @@
             const instance = resolveInstance(target);
             return instance ? createHandle(instance.id) : null;
         },
-        validate(target) {
+        validate(target, trigger = 'manual') {
             const instance = resolveInstance(target);
             if (!instance) throw new Error('[JquanUI formValidator] Instance not found.');
-            return validateAll(instance, 'manual');
+            return validateAll(instance, trigger);
         },
         validateField(target, name, trigger = 'manual') {
             const instance = resolveInstance(target);
@@ -669,7 +672,7 @@
 
     JquanUIComponents.formValidator = {
         name: 'jquanui-form-validator',
-        version: '1.1.0',
+        version: '1.2.0',
         requires: [],
         install(api) {
             api.addBehaviors({

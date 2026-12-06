@@ -18,6 +18,10 @@ node dist/cli/jquan-extract.cjs --bundle-templates ./templates --template-bundle
 
 When `--config` is omitted, the extractor looks for `jquan.config.cjs`, `jquan.config.js`, then `jquan.config.json` in the current working directory.
 
+## Component generator
+
+Use the separate `jquan-gen` development package from the JquanUI source root. Its local tarball workflow is documented in `packages/jquan-gen/README.md` and `docs/build-integrations.md`. `jquan-gen component examplePanel --ui` previews the files. Append `--write` to generate and register them.
+
 ## Node API
 
 ```js

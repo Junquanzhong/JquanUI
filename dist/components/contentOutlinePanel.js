@@ -13,7 +13,14 @@
         }
     };
     function nextId() { runtime.seed += 1; return 'jq-content-outline-panel-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
     function normalizeItem(item, index) { return Object.assign({ id: 'outline-' + index, title: 'Heading ' + (index + 1), level: 2, meta: '' }, clone(item || {})); }
     function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:content-outline-panel:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
@@ -97,7 +104,7 @@
     JquanUIComponents.contentOutlinePanelApi = contentOutlinePanelApi;
     JquanUIComponents.contentOutlinePanel = {
         name: 'jquanui-content-outline-panel',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBehaviors({

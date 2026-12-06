@@ -5,37 +5,48 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const core = fs.readFileSync(path.join(root, 'dist/core/JquanUI@Core.js'), 'utf8');
-const full = fs.readFileSync(path.join(root, 'dist/full/JquanUI@full.js'), 'utf8');
-const migrate = fs.readFileSync(path.join(root, 'dist/cli/jquan-migrate.cjs'), 'utf8');
-const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const json = file => JSON.parse(read(file));
+function assert(condition, message) { if (!condition) throw new Error(message); }
 
-function assert(condition, message) {
-  if (!condition) throw new Error(message);
+try {
+  const pkg = json('package.json'), version = pkg.version;
+  assert(typeof version === 'string' && /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version), `Invalid package version: ${version}`);
+  const equal = (actual, field) => assert(actual === version,
+    `${field}: expected package.json ${version}, received ${JSON.stringify(actual)}`);
+  const capture = (source, pattern, field) => {
+    const matches = Array.from(source.matchAll(new RegExp(pattern.source, 'g')));
+    assert(matches.length === 1, `${field}: expected one version marker, received ${matches.length}`);
+    equal(matches[0][1], field);
+  };
+  const engine = /const\s+ENGINE_VERSION\s*=\s*['"]([^'"]+)['"]/;
+  const core = read('dist/core/JquanUI@Core.js');
+  capture(core, engine, 'Core ENGINE_VERSION');
+  capture(read('dist/full/JquanUI@full.js'), engine, 'Full ENGINE_VERSION');
+  // The locked Core build mangles ENGINE_VERSION to the first IIFE constant.
+  capture(read('js/JquanUI@core.min.js'), /^\s*!\s*function\s*\([^)]*\)\s*\{\s*const\s+[$\w]+\s*=\s*['"]([^'"]+)['"]/, 'minified Core version');
+  assert(/const\s+ENGINE_LABEL\s*=\s*'Enterprise Plugin Lifecycle'/.test(core), 'Missing descriptive engine label');
+  assert(/engineVersion:\s*ENGINE_VERSION/.test(core), 'Missing pure engineVersion');
+  assert(/versionLabel:\s*ENGINE_LABEL/.test(core), 'Missing versionLabel');
+  capture(read('dist/cli/jquan-migrate.cjs'), /const\s+VERSION\s*=\s*['"]([^'"]+)['"]/, 'migrate VERSION');
+  const manifest = json('dist/manifest.json');
+  equal(manifest.version, 'manifest.version');
+  assert(manifest.name === pkg.name, 'manifest.name differs from package.json');
+  const summary = read('dist/release-summary.md');
+  const packages = Array.from(summary.matchAll(/^- Package: `([^`]+)`\s*$/gm));
+  assert(packages.length === 1 && packages[0][1] === `${pkg.name}@${version}`, 'release-summary Package differs from package.json');
+  capture(read('content/intro.js'), /<span\b[^>]*\bdata-jquan-runtime-version\b[^>]*>JquanUI Runtime Engine v([^<\s]+) Active<\/span>/, 'intro runtime label');
+  capture(read('README.md'), /\| `JquanUI\.engineVersion` \| string \/ `([^`]+)` \|/, 'README engineVersion');
+  for (const page of ['index.html', 'components.html', 'admin-blocks.html']) {
+    capture(read(page), /<script\b[^>]*\bsrc=["'][^"']*dist\/core\/JquanUI@Core\.js\?v=([^"']+)["'][^>]*\bdata-jquan-core-src\b/, `${page} Core URL`);
+  }
+  assert(read('CHANGELOG.md').includes(`## ${version} - `), `CHANGELOG.md missing section for ${version}`);
+  // Historical runtime exports have their own version; never compare them to current Core.
+  const archive = './dist/core/JquanUI@Core v4.5.js';
+  assert(pkg.exports?.['./core-archive-v4.5']?.browser === archive, 'Missing formal v4.5 archive export');
+  assert(fs.existsSync(path.join(root, archive)), 'Missing formal v4.5 runtime archive');
+  console.log(`[JquanUI] version check ok (${version}; runtime/manifest/summary/docs aligned; archive independent)`);
+} catch (error) {
+  console.error(`[JquanUI] version check failed: ${error.message}`);
+  process.exitCode = 2;
 }
-
-const version = pkg.version;
-assert(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version), `Invalid package version: ${version}`);
-
-const coreMatch = core.match(/const\s+ENGINE_VERSION\s*=\s*['"]([^'"]+)['"]/);
-assert(coreMatch, 'Missing ENGINE_VERSION in dist/core/JquanUI@Core.js');
-assert(coreMatch[1] === version, `Version mismatch: package.json=${version}, ENGINE_VERSION=${coreMatch[1]}`);
-assert(/const\s+ENGINE_LABEL\s*=\s*'Enterprise Plugin Lifecycle'/.test(core), 'Missing descriptive engine label');
-assert(/engineVersion:\s*ENGINE_VERSION/.test(core), 'Missing pure engineVersion');
-assert(/versionLabel:\s*ENGINE_LABEL/.test(core), 'Missing versionLabel');
-
-const fullMatch = full.match(/const\s+ENGINE_VERSION\s*=\s*['"]([^'"]+)['"]/);
-assert(fullMatch, 'Missing ENGINE_VERSION in dist/full/JquanUI@full.js');
-assert(fullMatch[1] === version, `Version mismatch: package.json=${version}, Full ENGINE_VERSION=${fullMatch[1]}`);
-
-const migrateMatch = migrate.match(/const\s+VERSION\s*=\s*['"]([^'"]+)['"]/);
-assert(migrateMatch, 'Missing VERSION in dist/cli/jquan-migrate.cjs');
-assert(migrateMatch[1] === version, `Version mismatch: package.json=${version}, migrate VERSION=${migrateMatch[1]}`);
-
-assert(changelog.includes(`## ${version} - `), `CHANGELOG.md missing section for ${version}`);
-
-const archivePath = path.join(root, 'dist/core/JquanUI@Core v4.5.js');
-assert(fs.existsSync(archivePath), 'Missing formal v4.5 runtime archive');
-
-console.log(`[JquanUI] version check ok (${version})`);

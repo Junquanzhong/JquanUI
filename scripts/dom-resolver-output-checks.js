@@ -1,0 +1,141 @@
+async ({name,api,node,foreign,listeners,check}) => {
+ const test=(value,message)=>check(value,name+' '+message);
+ const clean=()=>[...listeners.values()].every(set=>set.size===0);
+ for(const target of [null,document.createTextNode('x'),'#missing-target'])test(api.mount(target)===null,'missing target');
+ let invalid=false;try{api.mount('[');}catch(error){invalid=error.name==='SyntaxError';}test(invalid,'invalid selector propagates');
+ test(api.mount('consumer-does-not-exist')===null,'no id fallback');
+ if(name==='watermark'){
+  const options={text:'A<&"',subtext:'internal',angle:-22,width:220,height:120,gapX:28,gapY:28,opacity:0.14,fontSize:15,subFontSize:11,zIndex:8};
+  node.innerHTML='<p>Keep content</p>';
+  const originalPosition=node.style.position,events=[],observe=event=>events.push(event.type.split(':').pop());
+  for(const type of ['apply','update','destroy'])EventTarget.prototype.addEventListener.call(node,'jquan:watermark:'+type,observe);
+  const h=api.mount('#'+node.id,options),layer=node.querySelector('[jq-watermark-layer]');
+  test(!!h&&h.element()===node,'mount and element');test(layer?.getAttribute('aria-hidden')==='true','decorative layer');
+  test(layer.style.pointerEvents==='none','nonblocking');test(node.style.position==='relative','position managed');
+  test(layer.style.backgroundSize==='248px 148px','tile dimensions');
+  const image=decodeURIComponent(layer.style.backgroundImage);
+  test(image.includes('A&lt;&amp;&quot;'),'SVG text escaping');test(image.includes('rotate(-22'),'angle');
+  const repeat=api.mount(node);test(repeat.id===h.id&&node.querySelectorAll('[jq-watermark-layer]').length===1,'repeated mount shares instance');
+  test(h.state().text===options.text&&api.getState(node).opacity===0.14,'state');
+  test(api.update(node,{text:'updated',opacity:0.2}).text==='updated','API update');
+  test(h.state().opacity===0.2,'merged update');layer.remove();
+  test(api.refresh('#'+node.id).text==='updated'&&node.contains(layer),'refresh restores removed layer');
+  test(events.join(',')==='apply,apply,update,apply','event ordering');
+  test(api.destroy(h.id)===true,'destroy by runtime id');
+  test(!node.hasAttribute('data-watermark-id')&&!node.hasAttribute('data-watermark-ready'),'markers cleared');
+  test(!node.querySelector('[jq-watermark-layer]')&&node.textContent==='Keep content','content survives');
+  test(node.style.position===originalPosition,'inline position restored');test(events.at(-1)==='destroy','destroy event');
+  test(h.state()===null&&h.update({text:'ignored'})===null,'retired handle before remount');
+  test(api.destroy(node)===false&&api.getState(node)===null,'absent instance');test(clean(),'no owned listeners');
+  for(const type of ['apply','update','destroy'])EventTarget.prototype.removeEventListener.call(node,'jquan:watermark:'+type,observe);
+  node.style.position='absolute';const again=api.mount(node,options);test(!!again,'remount');again.destroy();
+  test(node.style.position==='absolute','existing position preserved');node.style.position=originalPosition;
+  const cross=api.mount(foreign,options);test(!!cross&&cross.element()===foreign,'cross-document');cross.destroy();
+  test(!foreign.querySelector('[jq-watermark-layer]'),'cross-document cleanup');
+ }else if(name==='export'){
+  const rows=[{name:'A,"B"',note:'line\nbreak'},{name:'C',note:null}],columns=[{key:'name',label:'Name'},{key:'note',label:'Note'}];
+  const csv='Name,Note\r\n"A,""B""","line\nbreak"\r\nC,';
+  test(api.serialize(rows,{format:'csv',columns})===csv,'CSV quotes and CRLF');
+  test(api.serialize(rows,{format:'json',pretty:false})===JSON.stringify(rows),'compact JSON');
+  test(api.serialize(rows,{format:'json'}).includes('\n  {'),'pretty JSON');
+  test(api.serialize([{name:'C'}],{format:'txt'})==='name: C','TXT');
+  test(api.serialize([], {format:'csv'})==='','empty CSV');
+  const table=document.createElement('table');table.id='export-probe-table';table.innerHTML='<thead><tr><th>Name</th><th>Qty</th></tr></thead><tbody><tr><td> Tea </td><td> 2 </td></tr></tbody>';document.body.append(table);
+  test(JSON.stringify(api.table('#'+table.id))==='[{"Name":"Tea","Qty":"2"}]','table selector text');
+  test(api.table(node).length===0&&api.table('#missing-table').length===0,'table fallback');
+  node.innerHTML='<button type="button" jq-export-trigger>Export</button>';
+  const blobs=[],links=[],revokes=[],timers=[],events=[];
+  const create=URL.createObjectURL,revoke=URL.revokeObjectURL,click=HTMLAnchorElement.prototype.click,timeout=window.setTimeout;
+  const observe=e=>events.push({type:e.type.split(':').pop(),detail:e.detail});
+  for(const type of ['before','success','error'])EventTarget.prototype.addEventListener.call(node,'jquan:export:'+type,observe);
+  URL.createObjectURL=blob=>{blobs.push(blob);return 'blob:resolver-'+blobs.length;};
+  URL.revokeObjectURL=url=>revokes.push(url);
+  HTMLAnchorElement.prototype.click=function(){links.push({filename:this.download,connected:this.isConnected});};
+  window.setTimeout=(fn,ms,...args)=>ms===1200?(timers.push(fn),0):timeout(fn,ms,...args);
+  try{
+   const h=api.mount('#'+node.id,{source:rows,columns,filename:'audit'});
+   test(!!h&&api.mount(node)===h,'stable repeated mount');test(h.state().filename==='audit','state filename');
+   const result=h.export();test(result.content===csv&&result.rows===2&&result.filename==='audit.csv','export result');
+   test(links[0].connected&&links[0].filename==='audit.csv'&&!document.querySelector('a[download="audit.csv"]'),'anchor lifecycle');
+   const bytes=new Uint8Array(await blobs[0].arrayBuffer());test(bytes[0]===239&&bytes[1]===187&&bytes[2]===191,'download adds UTF8 BOM');
+   test(result.size===blobs[0].size&&!result.content.startsWith('\uFEFF'),'size and pure content');
+   h.export({bom:false});const plain=new Uint8Array(await blobs[1].arrayBuffer());test(plain[0]===78,'BOM disabled');
+   h.refresh({source:'#'+table.id,filename:'table',columns:undefined});
+   node.querySelector('button').click();test(links.at(-1).filename==='table.csv','declarative trigger');
+   test(events.at(-1).detail.rows===1,'trigger resolves table source');
+   const script=document.createElement('script');script.type='application/json';script.id='export-json-probe';script.textContent='{"ok":true}';document.body.append(script);
+   test(h.export({source:'#'+script.id,format:'json',pretty:false}).content==='{"ok":true}','JSON script source');
+   script.textContent='{bad';test(h.export({source:'#'+script.id,format:'json'}).content==='[]','invalid JSON becomes empty');script.remove();
+   test(api.download({data:[{ok:true}],format:'json',pretty:false,filename:'one'}).content==='[{"ok":true}]','standalone download');
+   test(events[0].type==='before'&&events[1].type==='success','events ordered');
+   URL.createObjectURL=()=>{throw Error('download boundary failure');};
+   node.querySelector('button').click();test(events.at(-1).type==='error'&&events.at(-1).detail.message==='download boundary failure','click error event');
+   let threw=false;try{h.export();}catch(e){threw=e.message==='download boundary failure';}test(threw,'direct error propagates');
+   test(api.destroy(node)===true&&clean(),'destroy listener');test(!node.hasAttribute('data-export-id')&&api.destroy(node)===false,'destroy marker and absent');
+   const count=events.length;node.querySelector('button').click();test(events.length===count,'destroyed trigger inert');
+   for(const fn of timers)fn();test(revokes.length===blobs.length,'scheduled URLs revoked after destroy');
+   const again=api.mount(node);test(again&&again!==h,'remount');again.destroy();
+   const cross=api.mount(foreign);test(!!cross,'cross-document');cross.destroy();
+  }finally{
+   URL.createObjectURL=create;URL.revokeObjectURL=revoke;HTMLAnchorElement.prototype.click=click;window.setTimeout=timeout;
+   for(const type of ['before','success','error'])EventTarget.prototype.removeEventListener.call(node,'jquan:export:'+type,observe);
+   table.remove();
+  }
+ }else{
+  test(api.mount(node)===null,'wrapper requires media child');
+  const fixture=root=>{
+   root.innerHTML=`<${name}></${name}><button type="button" jq-${name}-play></button><button type="button" jq-${name}-mute></button><input type="range" min="0" max="100" jq-${name}-progress><input type="range" min="0" max="100" jq-${name}-volume><span jq-${name}-current></span><span jq-${name}-duration></span>`;
+   const media=root.querySelector(name),progress=root.querySelector(`[jq-${name}-progress]`),volume=root.querySelector(`[jq-${name}-volume]`),owned=[];
+   let paused=true,duration=120,loads=0,plays=0,pauses=0;
+   // Real DOM/media elements; only media execution/property boundaries are controlled.
+   Object.defineProperties(media,{paused:{configurable:true,get:()=>paused},duration:{configurable:true,get:()=>duration},currentTime:{configurable:true,writable:true,value:0},volume:{configurable:true,writable:true,value:1},muted:{configurable:true,writable:true,value:false}});
+   media.play=()=>{plays++;paused=false;media.dispatchEvent(new Event('play'));return Promise.resolve();};
+   media.pause=()=>{pauses++;paused=true;media.dispatchEvent(new Event('pause'));};media.load=()=>{loads++;};
+   for(const target of [media,progress,volume]){
+    const active=new Map(),add=target.addEventListener.bind(target),remove=target.removeEventListener.bind(target);
+    target.addEventListener=(type,fn,opts)=>{if(!active.has(type))active.set(type,new Set());active.get(type).add(fn);add(type,fn,opts);};
+    target.removeEventListener=(type,fn,opts)=>{active.get(type)?.delete(fn);remove(type,fn,opts);};owned.push(active);
+   }
+   return {media,progress,volume,owned,get loads(){return loads;},get plays(){return plays;},get pauses(){return pauses;},set duration(value){duration=value;}};
+  };
+  const f=fixture(node),events=[],observe=e=>events.push(e.type.split(':').pop());
+  for(const type of ['play','pause','timeupdate','durationchange','volumechange','ready','ended'])EventTarget.prototype.addEventListener.call(node,`jquan:${name}:`+type,observe);
+  const h=api.mount('#'+node.id,{muted:true,loop:true});test(!!h&&api.mount(node)===h,'stable repeated mount');
+  test(f.media.loop===true&&f.media.autoplay===false&&h.state().muted===true,'options');
+  if(name==='video')test(f.media.playsInline===true,'inline playback option');
+  test(h.state().duration==='120.00'&&h.state().currentTime==='0.00'&&h.state().volume==='1.00','formatted state');
+  test([...f.owned[0].values()].reduce((n,set)=>n+set.size,0)===7,'seven media listeners');
+  test(h.seek(200).currentTime==='120.00'&&h.seek(-2).currentTime==='0.00','seek clamps');
+  h.seek(30);test(node.querySelector(`[jq-${name}-current]`).textContent==='00:30'&&f.progress.value==='25','time controls sync');
+  f.progress.value='50';f.progress.dispatchEvent(new Event('input'));test(h.state().currentTime==='60.00','progress input');
+  test(h.setVolume(2).volume==='1.00'&&h.state().muted===false,'volume clamps and unmutes');
+  test(h.setVolume(-1).volume==='0.00','lower volume clamp');h.mute(true);
+  f.volume.value='40';f.volume.dispatchEvent(new Event('input'));test(h.state().volume==='0.40'&&!h.state().muted,'volume input unmutes');
+  test(h.mute().muted===true&&h.mute(false).muted===false,'mute API');
+  node.querySelector(`[jq-${name}-mute]`).click();test(h.state().muted,'mute control');
+  const promise=h.play();test(promise instanceof Promise,'play Promise');await promise;test(!h.state().paused&&events.at(-1)==='play','play event');
+  test(h.pause()===true&&h.state().paused&&events.at(-1)==='pause','pause');
+  await h.toggle();test(!h.state().paused,'toggle play');test(h.toggle()===true&&h.state().paused,'toggle pause');
+  node.querySelector(`[jq-${name}-play]`).click();test(!h.state().paused,'play control');
+  node.querySelector(`[jq-${name}-play]`).click();test(h.state().paused,'pause control');
+  for(const type of ['timeupdate','volumechange','loadedmetadata','ended'])f.media.dispatchEvent(new Event(type));
+  test(events.slice(-4).join(',')==='timeupdate,volumechange,ready,ended','native event mapping');
+  const before=events.length;f.media.dispatchEvent(new Event('durationchange'));
+  test(events.length===before+(name==='audio'?1:0),'duration event contract');
+  test(h.setSource('/media/sample.'+(name==='video'?'mp4':'mp3')).src.includes('/media/sample.')&&f.loads===1,'source loads');
+  f.duration=Infinity;test(h.state().duration===null&&h.seek(130).currentTime==='130.00','unknown duration');
+  await h.play();const pauses=f.pauses,plays=f.plays,count=events.length,source=f.media.getAttribute('src');
+  test(api.destroy(node)===true&&clean(),'root listener cleaned');
+  test(f.owned.every(map=>[...map.values()].every(set=>set.size===0)),'media and control listeners cleaned');
+  test(!node.hasAttribute(`data-${name}-id`)&&api.destroy(node)===false,'destroy marker and absent');
+  test(f.pauses===pauses&&!f.media.paused&&f.media.getAttribute('src')===source,'destroy preserves native playback and source');
+  f.media.dispatchEvent(new Event('timeupdate'));node.querySelector(`[jq-${name}-play]`).click();
+  f.progress.value='10';f.progress.dispatchEvent(new Event('input'));
+  test(events.length===count&&f.plays===plays&&f.pauses===pauses&&f.media.currentTime===130,'destroyed events inert');
+  const again=api.mount(node);test(again&&again!==h,'remount');again.destroy();
+  const crossFixture=fixture(foreign),cross=api.mount(foreign);test(!!cross,'cross-document');cross.destroy();
+  test(crossFixture.owned.every(map=>[...map.values()].every(set=>set.size===0)),'cross-document cleanup');
+  for(const type of ['play','pause','timeupdate','durationchange','volumechange','ready','ended'])EventTarget.prototype.removeEventListener.call(node,`jquan:${name}:`+type,observe);
+ }
+ test(clean(),'final root listener cleanup');node.remove();
+}

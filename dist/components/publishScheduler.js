@@ -18,7 +18,14 @@
         }
     };
     function nextId() { runtime.seed += 1; return 'jq-publish-scheduler-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
     function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:publish-scheduler:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
     function render(instance) {
         const classes = instance.options.classes;
@@ -152,7 +159,7 @@
     JquanUIComponents.publishSchedulerApi = publishSchedulerApi;
     JquanUIComponents.publishScheduler = {
         name: 'jquanui-publish-scheduler',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBehaviors({

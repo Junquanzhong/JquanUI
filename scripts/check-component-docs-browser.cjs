@@ -6,11 +6,19 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
+const expectedDocIds = Array.from(fs.readFileSync(path.join(root, 'content/components/index.js'), 'utf8')
+  .matchAll(/import\s+doc\d+\s+from\s+'\.\/([^']+)\.js'/g), match => match[1]).sort();
+const expectedUiShowcaseCount = expectedDocIds.filter(id => {
+  const source = fs.readFileSync(path.join(root, 'content/components', id + '.js'), 'utf8');
+  const doc = JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /, '').replace(/;\s*$/, ''));
+  return doc.kind === 'ui';
+}).length;
 const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
 if (!fs.existsSync(edge)) throw new Error('Microsoft Edge is required for the component documentation browser check.');
+assert(expectedDocIds.length > 0 && new Set(expectedDocIds).size === expectedDocIds.length, 'Component documentation index must have unique modules.');
 
 function startServer() {
   const server = http.createServer((request, response) => {
@@ -22,7 +30,7 @@ function startServer() {
       response.end();
       return;
     }
-    const contentType = /\.(?:js|mjs)$/i.test(file) ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8';
+    const contentType = /\.(?:js|mjs)$/i.test(file) ? 'text/javascript; charset=utf-8' : /\.css$/i.test(file) ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8';
     response.writeHead(200, { 'Content-Type': contentType });
     fs.createReadStream(file).pipe(response);
   });
@@ -283,10 +291,10 @@ async function main() {
     await assertSharedCodeBlock('shadow', 'shadow-code');
 
     await command('Page.navigate', { url: `http://127.0.0.1:${port}/components.html?browser-check=${Date.now()}` });
-    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { if (document.querySelectorAll('#component-sidebar .component-nav-item').length === 78 || Date.now() - started > 9000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
+    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { if (document.querySelectorAll('#component-sidebar .component-nav-item').length === ${expectedDocIds.length} || Date.now() - started > 9000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
 
-    const initial = await evaluate(`({ nav: document.querySelectorAll('#component-sidebar .component-nav-item').length, title: document.title })`);
-    assert(initial.nav === 78, `Expected 78 functional component navigation items, received ${initial.nav}.`);
+    const initial = await evaluate(`({ ids: Array.from(document.querySelectorAll('#component-sidebar .component-nav-item'), node => node.getAttribute('data-id')).sort(), title: document.title })`);
+    assert(JSON.stringify(initial.ids) === JSON.stringify(expectedDocIds), `Component navigation differs from documentation index: ${JSON.stringify(initial.ids)}.`);
     assert(initial.title === 'JquanUI Components Docs', 'Component documentation title is incorrect.');
 
     await evaluate(`document.querySelector('#component-sidebar .component-nav-item[data-id="data"]').click()`);
@@ -377,7 +385,7 @@ async function main() {
     assert(await evaluate(`document.querySelector('#block-app')?.children.length === 1`), 'Admin blocks category navigation did not render.');
 
     await evaluate(`document.querySelector('#block-sidebar [data-cat="UI 组件"]')?.click()`);
-    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { const rendered = document.querySelectorAll('#block-app [data-ui-component-card] pre[jq-code-rendered="true"]').length; if (rendered === 42 || Date.now() - started > 8000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
+    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { const rendered = document.querySelectorAll('#block-app [data-ui-component-card] pre[jq-code-rendered="true"]').length; if (rendered === ${expectedUiShowcaseCount} || Date.now() - started > 8000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
     const uiShowcase = await evaluate(`({
       cards: document.querySelectorAll('#block-app [data-ui-component-card]').length,
       codeBlocks: document.querySelectorAll('#block-app [data-ui-component-card] [id^="ui-code-"]').length,
@@ -385,7 +393,7 @@ async function main() {
       fivePartCards: Array.from(document.querySelectorAll('#block-app [data-ui-component-card]')).filter(card => ['说明', '演示', '交互', '实时反馈', '可复制代码'].every(label => card.textContent.includes(label))).length,
       title: document.querySelector('#block-app h1')?.textContent || ''
     })`);
-    assert(uiShowcase.cards === 42 && uiShowcase.codeBlocks === 42 && uiShowcase.copyButtons === 42 && uiShowcase.fivePartCards === 42 && uiShowcase.title === 'UI 组件', `UI component showcase did not render completely: ${JSON.stringify(uiShowcase)}`);
+    assert(expectedUiShowcaseCount > 0 && uiShowcase.cards === expectedUiShowcaseCount && uiShowcase.codeBlocks === expectedUiShowcaseCount && uiShowcase.copyButtons === expectedUiShowcaseCount && uiShowcase.fivePartCards === expectedUiShowcaseCount && uiShowcase.title === 'UI 组件', `UI component showcase did not render completely: ${JSON.stringify(uiShowcase)}`);
     const uiButtonBefore = await evaluate(`(() => { const node = document.querySelector('#block-app [data-ui-interact]'); return { exists: Boolean(node), connected: Boolean(node?.isConnected), disabled: Boolean(node?.disabled), onclick: typeof node?.onclick, html: node?.outerHTML || '' }; })()`);
     await evaluate(`document.querySelector('#block-app [data-ui-interact]')?.click()`);
     const uiFeedback = await evaluate(`document.querySelector('#block-app [data-ui-feedback]')?.textContent || ''`);
@@ -393,7 +401,7 @@ async function main() {
 
     assert(consoleErrors.length === 0, `Component documentation browser console errors: ${consoleErrors.join(' | ')}`);
     socket.close();
-    console.log(`[JquanUI] component documentation browser check ok (${version.Browser || 'Edge'}, 76 modules, admin blocks, mobile 390px)`);
+    console.log(`[JquanUI] component documentation browser check ok (${version.Browser || 'Edge'}, ${expectedDocIds.length} modules, admin blocks, mobile 390px)`);
   } finally {
     server.close();
     browser.kill();

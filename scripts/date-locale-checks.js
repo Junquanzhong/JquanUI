@@ -1,0 +1,55 @@
+async({api,check,expectFix})=>{
+ const flags={},inputs=[],handles=[];let seed=0;
+ const test=(name,v)=>{flags[name]=!!v;check(flags[name]===expectFix,name);};
+ const create=(value='',options={})=>{const input=document.createElement('input');input.id='locale-'+(++seed);input.name='value';input.value=value;document.body.append(input);inputs.push(input);const handle=api.mount(input,options);handles.push(handle);return {input,handle,root:input.nextElementSibling};};
+ const texts=root=>Array.from(root.querySelectorAll('[jq-dtp-weekday]'),n=>n.textContent);
+ const throws=f=>{try{f();return false;}catch(e){return e instanceof RangeError;}};
+ try{
+  const p=create('2026-11-24T09:15',{mode:'datetime',locale:'zh-CN'});
+  test('chineseActions',p.root.querySelector('[data-action=today]').textContent==='今天'&&p.root.querySelector('[data-action=cancel]').textContent==='取消'&&p.root.querySelector('[data-action=apply]').textContent==='确定');
+  const weekdays=Array.from({length:7},(_,i)=>new Intl.DateTimeFormat('zh-CN',{weekday:'short',calendar:'gregory'}).format(new Date(2024,0,1+i)));
+  test('chineseWeekdays',JSON.stringify(texts(p.root))===JSON.stringify(weekdays));
+  test('chineseAria',p.root.querySelector('[jq-dtp-clear]').getAttribute('aria-label')==='清空日期或时间'&&p.root.querySelector('[data-direction=previous]').getAttribute('aria-label')==='上个月'&&p.root.querySelector('[role=listbox]').getAttribute('aria-label')==='小时');
+  const empty=create('',{locale:'zh-CN'});test('localizedPlaceholder',empty.root.querySelector('[jq-dtp-value]').textContent==='选择日期');
+  const time=create('09:15',{mode:'time',locale:'zh-CN'});test('timeHeading',time.root.querySelector('[jq-dtp-heading]').textContent==='选择时间'&&time.root.querySelector('[data-action=today]').textContent==='现在');
+  const custom=create('',{locale:'fr-FR',labels:{apply:'<b>Valider</b>',cancel:'Annuler',date:'Choisir'}});
+  test('customText',custom.root.querySelector('[data-action=apply]').textContent==='<b>Valider</b>'&&!custom.root.querySelector('[data-action=apply] b')&&custom.root.querySelector('[jq-dtp-value]').textContent==='Choisir');
+  test('localeSwitch',typeof p.handle.setLocale==='function');
+  const bad=document.createElement('input');bad.id='bad-locale';document.body.append(bad);inputs.push(bad);
+  const badLocale=throws(()=>api.mount(bad,{locale:'bad_locale'}));test('preMountLocaleValidation',badLocale&&!bad.hidden&&!bad.nextElementSibling?.matches('[jq-dtp-wrap]'));api.get(bad)?.destroy();
+  const badLabels=throws(()=>api.mount(bad,{labels:{apply:7}}));test('preMountLabelsValidation',badLabels&&!bad.hidden&&!bad.nextElementSibling?.matches('[jq-dtp-wrap]'));api.get(bad)?.destroy();
+  const persian=create('2026-11-24',{locale:'fa-IR'});test('gregorianCalendar',persian.root.querySelector('[jq-dtp-heading]').textContent===new Intl.DateTimeFormat('fa-IR',{month:'long',year:'numeric',calendar:'gregory'}).format(new Date(2026,10,24)));
+  test('rootLanguage',p.root.lang==='zh-CN');
+  if(!expectFix)return flags;
+  let events=0,opens=0,closes=0;const live=create('2026-11-24T09:15',{mode:'datetime',locale:'en-us',onChange:()=>events++,onOpen:()=>opens++,onClose:()=>closes++});
+  for(const name of ['input','change','jquan:date-time-picker:change'])live.input.addEventListener(name,()=>events++);
+  live.handle.open();live.root.querySelector('[data-date="2026-11-25"]').click();
+  const before=JSON.stringify(live.handle.state());const focused=document.activeElement.dataset.date;
+  check(live.handle.setLocale('zh-cn')===true,'setLocale succeeds');
+  check(JSON.stringify(live.handle.state())===before&&live.input.value==='2026-11-24T09:15'&&document.activeElement.dataset.date===focused,'locale preserves draft/value/focus');
+  check(live.root.lang==='zh-CN'&&events===0&&opens===1&&closes===0,'canonical locale without notifications');
+  const oldUI=live.root.innerHTML;
+  for(const [locale,labels]of [['bad_locale',undefined],['',undefined],[null,undefined],['en-US',{apply:3}],['en-US',{unknown:'x'}],['en-US',[]],['en-US',{hour:''}],['en-US',null]])check(live.handle.setLocale(locale,labels)===false&&live.root.innerHTML===oldUI&&JSON.stringify(live.handle.state())===before,'atomic invalid locale/labels');
+  check(live.handle.setLocale('en-US',{apply:'Save',hour:'Hours'})&&live.root.querySelector('[data-action=apply]').textContent==='Save','replace label overrides');
+  check(live.handle.setLocale('zh-CN')&&live.root.querySelector('[data-action=apply]').textContent==='Save'&&live.root.querySelector('[data-action=cancel]').textContent==='取消','omitted labels keep overrides');
+  check(live.handle.setLocale('zh-CN',{})&&live.root.querySelector('[data-action=apply]').textContent==='确定','empty labels reset overrides');
+  const clock=time.handle;clock.open();time.root.querySelector('[data-part=minute][data-value="30"]').click();const timeBefore=JSON.stringify(clock.state());
+  check(clock.setLocale('en-US')&&JSON.stringify(clock.state())===timeBefore&&document.activeElement.dataset.part==='minute'&&document.activeElement.dataset.value==='30','time draft/focus preserved');
+  check(time.root.querySelector('[jq-dtp-time-label]').textContent==='Hour','time column text switches');clock.close();
+  const explicit=create('',{locale:'zh-CN',placeholder:'交付窗口'});check(explicit.handle.setLocale('en-US')&&explicit.root.querySelector('[jq-dtp-value]').textContent==='交付窗口','explicit placeholder stays literal');
+  const opts={locale:'en-US',labels:{apply:'Keep'}};const copied=create('',opts);opts.labels.apply='Mutated';check(copied.handle.setLocale('zh-CN')&&copied.root.querySelector('[data-action=apply]').textContent==='Keep','caller labels copied');
+  const label=document.createElement('label');label.htmlFor=live.input.id;label.textContent='Delivery';document.body.append(label);live.handle.setLocale('en-US');label.textContent='预约';live.handle.setLocale('zh-CN');check(live.root.querySelector('[jq-dtp-panel]').getAttribute('aria-label')==='预约','source accessible name refreshes');label.remove();
+  const all=['date','time','datetime','hour','minute','today','now','cancel','apply','clear','previousMonth','nextMonth'];const full=Object.fromEntries(all.map(k=>[k,'<'+k+'>']));
+  const safe=create('',{mode:'time',labels:full});check(!safe.root.querySelector('[jq-dtp-time-label] hour')&&safe.root.querySelector('[jq-dtp-time-label]').textContent==='<hour>'&&safe.root.querySelector('[jq-dtp-heading]').textContent==='<time>','all labels use text/attributes');
+  const same=document.createElement('input');same.id=live.input.id;same.value='2026-11-24';document.body.append(same);inputs.push(same);check(throws(()=>api.mount(same,{locale:'bad_locale'}))&&api.get(live.input)===live.handle&&!same.hidden,'invalid replacement leaves prior owner');
+  live.handle.destroy();const replacement=api.mount(live.input,{mode:'datetime'});handles.push(replacement);check(live.handle.setLocale('zh-CN')===false&&replacement.state()!==null,'retired locale setter isolated');
+  const reentrant=create('09:15',{mode:'time'});reentrant.handle.open();let once=true;reentrant.root.addEventListener('focusin',event=>{if(once&&event.target.matches('[jq-dtp-time-option]')){once=false;reentrant.handle.setValue('11:45',false);}});
+  const reentryResult=reentrant.handle.setLocale('zh-CN');check(reentryResult===false&&reentrant.handle.value()==='11:45','focus reentry stops locale tail: '+JSON.stringify({reentryResult,value:reentrant.handle.value(),once,open:reentrant.handle.state().open,active:document.activeElement.outerHTML.slice(0,160)}));
+  check(!JquanUIComponents.reviewModeApi&&!performance.getEntriesByType('resource').some(r=>/\/(?:i18n|dom|reviewMode)\.js(?:\?|$)/.test(r.name)),'component does not auto-import services');
+  const i18n=await JquanUI.import('i18n',{install:false});await i18n.init({locale:'en-US',persist:false,autoLoad:false});
+  const joined=create('2026-11-24',{locale:i18n.getLocale()});let changes=0;const stop=i18n.on('change',({locale})=>{changes++;joined.handle.setLocale(locale);});
+  await i18n.setLocale('zh-CN');check(joined.root.lang==='zh-CN'&&joined.root.querySelector('[data-action=apply]').textContent==='确定','existing i18n composition');
+  stop();joined.handle.destroy();await i18n.setLocale('en-US');check(changes===1&&joined.handle.state()===null,'composition listener released');
+  return flags;
+ }finally{for(const h of handles)h.destroy();for(const n of inputs){api.get(n)?.destroy();n.remove();}}
+}

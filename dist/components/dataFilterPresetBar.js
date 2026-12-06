@@ -1,110 +1,141 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
-    const defaults = {
-        presets: [],
-        active: '',
-        classes: {
-            root: 'flex flex-wrap gap-2',
-            item: uiPreset.classes.action || 'inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700',
-            itemActive: 'border-primary/20 bg-primary/10 text-primary'
-        }
+    const instances = new WeakMap();
+    let seed = 0;
+    const defaultClasses = {
+        root: 'flex flex-wrap gap-2',
+        item: uiPreset.classes.action || 'inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700',
+        itemActive: 'border-primary/20 bg-primary/10 text-primary'
     };
-    function nextId() { runtime.seed += 1; return 'jq-data-filter-preset-bar-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizePreset(item, index) { return Object.assign({ key: 'preset-' + index, label: 'Preset ' + (index + 1), filters: {} }, clone(item || {})); }
-    function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:data-filter-preset-bar:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
-    function render(instance) {
-        const classes = instance.options.classes;
-        instance.root.className = classes.root;
-        instance.root.innerHTML = '';
-        instance.presets.forEach(function (preset) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = [classes.item, instance.active === preset.key && classes.itemActive].filter(Boolean).join(' ');
-            button.setAttribute('jq-filter-preset-item', '');
-            button.setAttribute('data-key', preset.key);
-            button.textContent = preset.label;
-            instance.root.appendChild(button);
-        });
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
     }
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function normalizePresets(value) {
+        const presets = new Map();
+        if (!Array.isArray(value)) return presets;
+        value.forEach((item, index) => {
+            const preset = { label: 'Preset ' + (index + 1), filters: {}, ...clone(item || {}) };
+            preset.key = String(preset.key ?? '') || 'preset-' + index;
+            if (!presets.has(preset.key)) presets.set(preset.key, preset);
+        });
+        return presets;
+    }
+
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-filter-preset-bar-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const instance = {
-            id,
-            root,
-            options: merged,
-            presets: Array.isArray(merged.presets) ? merged.presets.map(normalizePreset) : [],
-            active: merged.active || '',
-            state() {
-                const current = instance.presets.find(function (item) { return item.key === instance.active; }) || null;
-                return { id, active: instance.active, preset: current, presets: clone(instance.presets) };
+        if (instances.has(root)) return instances.get(root);
+        const marker = 'data-filter-preset-bar-id';
+        const id = root.id || 'jq-data-filter-preset-bar-' + ++seed;
+        const classes = { ...defaultClasses, ...options?.classes };
+        let presets = normalizePresets(options?.presets);
+        const requested = String(options?.active ?? '');
+        if (instances.has(root)) return instances.get(root);
+        let active = presets.has(requested) ? requested : '';
+        let revision = 0;
+        const buttons = new Map();
+        const live = () => instances.get(root) === handle;
+        const syncSelection = () => {
+            for (const [key, button] of buttons) {
+                const selected = key === active;
+                button.className = selected ? classes.item + ' ' + classes.itemActive : classes.item;
+                button.setAttribute('aria-pressed', String(selected));
             }
         };
-        const onClick = function (event) {
-            const button = event.target.closest('[jq-filter-preset-item]');
-            if (!button || !root.contains(button)) return;
-            handle.activate(button.getAttribute('data-key'));
+        const render = () => {
+            for (const button of buttons.values()) button.remove();
+            buttons.clear();
+            for (const preset of presets.values()) {
+                const button = root.ownerDocument.createElement('button');
+                button.type = 'button';
+                button.setAttribute('jq-filter-preset-item', '');
+                button.dataset.key = preset.key;
+                button.textContent = preset.label;
+                buttons.set(preset.key, button);
+                root.appendChild(button);
+            }
+            syncSelection();
+        };
+        const notify = (detail, operation) => {
+            root.dispatchEvent(new CustomEvent('jquan:data-filter-preset-bar:change', {
+                bubbles: true,
+                detail: { ...handle.state(), ...detail }
+            }));
+            return live() && revision === operation ? handle.state() : null;
+        };
+        const onClick = event => {
+            const button = event.target.closest?.('[jq-filter-preset-item]');
+            if (button?.parentNode === root && buttons.get(button.dataset.key) === button) handle.activate(button.dataset.key);
         };
         const handle = {
             id,
             activate(key) {
-                instance.active = String(key || '');
-                render(instance);
-                dispatch(instance, 'change', { action: 'activate', key: instance.active });
-                return instance.state();
+                if (!live()) return null;
+                const operation = revision;
+                const next = String(key ?? '');
+                if (!live() || revision !== operation || (next && !presets.has(next))) return null;
+                active = next;
+                syncSelection();
+                return notify({ action: 'activate', key: active }, ++revision);
             },
-            setPresets(presets) {
-                instance.presets = Array.isArray(presets) ? presets.map(normalizePreset) : [];
-                if (!instance.presets.some(function (item) { return item.key === instance.active; })) instance.active = '';
-                render(instance);
-                dispatch(instance, 'change', { action: 'setPresets' });
-                return instance.state();
+            setPresets(value) {
+                if (!live()) return null;
+                const operation = ++revision;
+                const next = normalizePresets(value);
+                if (!live() || revision !== operation) return null;
+                presets = next;
+                if (!presets.has(active)) active = '';
+                render();
+                return notify({ action: 'setPresets' }, operation);
             },
-            state() { return instance.state(); },
+            state() {
+                if (!live()) return null;
+                const snapshot = clone([...presets.values()]);
+                return { id, active, preset: snapshot.find(item => item.key === active) || null, presets: snapshot };
+            },
             destroy() {
+                if (!live()) return false;
+                instances.delete(root);
                 root.removeEventListener('click', onClick);
-                root.removeAttribute('data-filter-preset-bar-id');
-                runtime.instances.delete(id);
+                if (root.getAttribute(marker) === id) root.removeAttribute(marker);
+                buttons.clear();
                 return true;
             }
         };
-        instance.handle = handle;
-        root.setAttribute('data-filter-preset-bar-id', id);
+        instances.set(root, handle);
         root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
-        render(instance);
+        root.className = classes.root;
+        root.setAttribute(marker, id);
+        root.replaceChildren();
+        if (!live()) return null;
+        render();
         return handle;
     }
     const dataFilterPresetBarApi = {
         mount,
         destroy(target) {
-            const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-filter-preset-bar-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
+            return instances.get(resolveTarget(target))?.destroy() || false;
         }
     };
     JquanUIComponents.dataFilterPresetBarApi = dataFilterPresetBarApi;
     JquanUIComponents.dataFilterPresetBar = {
         name: 'jquanui-data-filter-preset-bar',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-data-filter-preset-bar]',
                 setup(node) {
-                    const handle = mount(node);
-                    return function cleanup() { handle?.destroy?.(); };
+                    // Core can scan a queued addition after its removal.
+                    const handle = node.isConnected ? mount(node) : null;
+                    return () => (handle || instances.get(node))?.destroy();
                 }
             });
         }

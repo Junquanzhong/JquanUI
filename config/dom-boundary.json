@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "publicApi": [
+    "addClass",
+    "after",
+    "append",
+    "attr",
+    "before",
+    "build",
+    "children",
+    "closest",
+    "create",
+    "css",
+    "data",
+    "debounce",
+    "delegate",
+    "empty",
+    "hasClass",
+    "hide",
+    "html",
+    "next",
+    "observeIntersection",
+    "observeMutation",
+    "observeResize",
+    "off",
+    "on",
+    "once",
+    "parent",
+    "prepend",
+    "prev",
+    "query",
+    "queryAll",
+    "ready",
+    "remove",
+    "removeAttr",
+    "removeClass",
+    "resolveElement",
+    "resolveRoot",
+    "resolveTargets",
+    "serializeForm",
+    "show",
+    "text",
+    "throttle",
+    "toggle",
+    "toggleClass",
+    "trigger",
+    "val"
+  ],
+  "components": {
+    "overlayPreset": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "overlayManager": {
+      "reason": "统一焦点、顶层和浮层栈服务需管理 document/window 生命周期。",
+      "maximum": {
+        "addEventListener": 3,
+        "dispatchEvent": 1,
+        "removeEventListener": 3
+      }
+    },
+    "uiPreset": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "template": {
+      "reason": "模板片段、解析与跨文档挂载具有多根及多节点语义，保留原生路径。",
+      "maximum": {
+        "createElement": 3,
+        "createTreeWalker": 1,
+        "getElementById": 8,
+        "querySelector": 2
+      }
+    },
+    "appShell": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 14,
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "button": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "cookie": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "copy": {
+      "reason": "跨文档选择区与剪贴板降级路径需保留所属 document，独立按需。",
+      "maximum": {
+        "createElement": 2,
+        "execCommand": 1,
+        "getElementById": 2
+      }
+    },
+    "reviewMode": {
+      "reason": "客户审查需精确定位业务 document/文本/选择范围并隔离编辑生命周期。",
+      "maximum": {
+        "addEventListener": 2,
+        "createElement": 2,
+        "createTextNode": 2,
+        "createTreeWalker": 1,
+        "querySelector": 1,
+        "querySelectorAll": 2,
+        "removeEventListener": 2
+      }
+    },
+    "codeBlock": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 10,
+        "execCommand": 1,
+        "querySelector": 2,
+        "querySelectorAll": 1
+      }
+    },
+    "dialog": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "querySelector": 3,
+        "querySelectorAll": 2
+      }
+    },
+    "drawer": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "querySelector": 1
+      }
+    },
+    "dropdown": {
+      "reason": "Dropdown1.5内部唯一菜单ID碰撞核对与文档点击监听；局部选择器按所属根隔离，保留非模态菜单原生语义与清理。",
+      "maximum": {
+        "addEventListener": 1,
+        "removeEventListener": 1,
+        "getElementById": 1
+      }
+    },
+    "formValidator": {
+      "reason": "表单 id 回退、异常选择器与字段枚举语义，迁移前逐项验证。",
+      "maximum": {
+        "createElement": 2,
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "http": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "i18n": {
+      "reason": "全文档和作用域增量翻译、属性遍历与观察生命周期，按原语义保留。",
+      "maximum": {}
+    },
+    "localStorage": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "map": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "getElementById": 2,
+        "querySelector": 3
+      }
+    },
+    "mdViewer": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 3,
+        "getElementById": 2,
+        "querySelector": 2
+      }
+    },
+    "modal": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "addEventListener": 1,
+        "createElement": 28,
+        "querySelector": 2,
+        "removeEventListener": 1
+      }
+    },
+    "msg": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 8
+      }
+    },
+    "select": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 20,
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "pagination": {
+      "reason": "保留CSS/裸id解析；新增生成容器ID的getElementById碰撞检查及创建自有分页根，更新/销毁只释放原view/子句柄并保业务兄弟节点。其余document额度保持。",
+      "maximum": {
+        "getElementById": 2,
+        "querySelector": 1,
+        "createElement": 1
+      }
+    },
+    "permission": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "popover": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 2
+      }
+    },
+    "router": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 2,
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "sessionStorage": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "storage": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "store": {
+      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+      "maximum": {}
+    },
+    "table": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "tabs": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 3
+      }
+    },
+    "tagInput": {
+      "reason": "源解析/datalist/唯一ID额度保持；新增一对document reset捕获监听，按source.form即时匹配当前表单（含form属性关联），默认动作后同步，销毁解除；原pointer监听保留。",
+      "maximum": {
+        "addEventListener": 2,
+        "createElement": 13,
+        "getElementById": 3,
+        "querySelector": 1,
+        "removeEventListener": 2
+      }
+    },
+    "dateTimePicker": {
+      "reason": "1.3 非模态键盘日历新增 ARIA 行容器、源标签解析与唯一面板ID核对；这些是内部DOM/可访问性语义，目标解析仍可选复用dom.query。",
+      "maximum": {
+        "addEventListener": 1,
+        "createElement": 30,
+        "getElementById": 3,
+        "querySelector": 1,
+        "removeEventListener": 1
+      }
+    },
+    "toast": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 9
+      }
+    },
+    "tooltip": {
+      "reason": "Tooltip1.3内部共享提示节点创建、唯一辅助描述ID碰撞核对及定位；焦点与定时任务按实例释放，无通用查询服务需求。",
+      "maximum": {
+        "createElement": 2,
+        "getElementById": 1
+      }
+    },
+    "upload": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "accordion": {
+      "reason": "Accordion2.1内部根/触发器/面板生成ID碰撞核对；目标解析与局部结构绑定沿用原生语义，实例按原记录退休。",
+      "maximum": {
+        "querySelector": 2,
+        "getElementById": 1
+      }
+    },
+    "carousel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "addEventListener": 1,
+        "createElement": 15,
+        "querySelector": 3,
+        "removeEventListener": 1
+      }
+    },
+    "infiniteScroll": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "addEventListener": 1,
+        "createElement": 2,
+        "querySelector": 2,
+        "removeEventListener": 1
+      }
+    },
+    "crud": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "getElementById": 1,
+        "querySelector": 1
+      }
+    },
+    "dom": {
+      "reason": "DOM 服务新增严格单目标 resolveElement，保留 nodeType、document 查询与异常契约；原生实现是共享能力来源。",
+      "maximum": {
+        "addEventListener": 1,
+        "createElement": 2,
+        "querySelector": 2
+      }
+    },
+    "recentActivityFeed": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 6,
+        "querySelector": 1
+      }
+    },
+    "quickActionLauncher": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 4,
+        "querySelector": 1
+      }
+    },
+    "siteLocaleSwitcher": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 1
+      }
+    },
+    "reviewQueuePanel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 7,
+        "querySelector": 1
+      }
+    },
+    "assetFolderTree": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 5,
+        "querySelector": 1
+      }
+    },
+    "taskInbox": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 8,
+        "querySelector": 1
+      }
+    },
+    "notificationCenterPanel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 7,
+        "querySelector": 1
+      }
+    },
+    "workspaceSwitcher": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 2,
+        "querySelector": 1
+      }
+    },
+    "dataFilterPresetBar": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 1
+      }
+    },
+    "roleMemberAssigner": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 9,
+        "querySelector": 1
+      }
+    },
+    "contentOutlinePanel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 1
+      }
+    },
+    "mediaLibraryPanel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 10,
+        "querySelector": 1
+      }
+    },
+    "revisionCompare": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "querySelector": 1
+      }
+    },
+    "publishScheduler": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 10,
+        "querySelector": 1
+      }
+    },
+    "kanbanBoard": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 12,
+        "querySelector": 1
+      }
+    },
+    "approvalFlow": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 11,
+        "querySelector": 1
+      }
+    },
+    "commentThread": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createDocumentFragment": 1,
+        "createElement": 8,
+        "querySelector": 1
+      }
+    },
+    "navigationBuilder": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 13,
+        "querySelector": 1
+      }
+    },
+    "dashboardStats": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 5,
+        "querySelector": 1
+      }
+    },
+    "auditTimeline": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 6,
+        "querySelector": 1
+      }
+    },
+    "permissionMatrix": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 22,
+        "querySelector": 1
+      }
+    },
+    "collectionFieldDesigner": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 17,
+        "querySelector": 1
+      }
+    },
+    "recordMetaPanel": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 18,
+        "querySelector": 1
+      }
+    },
+    "batchActions": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 6,
+        "querySelector": 1
+      }
+    },
+    "queryToolbar": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 11,
+        "querySelector": 1
+      }
+    },
+    "filterBuilder": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 13,
+        "querySelector": 1
+      }
+    },
+    "watermark": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 1
+      }
+    },
+    "export": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 2,
+        "querySelector": 1
+      }
+    },
+    "print": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "close": 1,
+        "createElement": 1,
+        "open": 1,
+        "querySelector": 1,
+        "querySelectorAll": 1,
+        "write": 1
+      }
+    },
+    "iframeBridge": {
+      "reason": "跨文档握手与消息生命周期依赖原生 Window/EventTarget，保留独立按需。",
+      "maximum": {
+        "querySelector": 1
+      }
+    },
+    "favicon": {
+      "reason": "浏览器 head/link/canvas 图标管理，保留所属 document 与资源生命周期。",
+      "maximum": {
+        "createElement": 1,
+        "querySelector": 1
+      }
+    },
+    "video": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "exitFullscreen": 1,
+        "exitPictureInPicture": 1,
+        "querySelector": 1
+      }
+    },
+    "audio": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "querySelector": 1
+      }
+    },
+    "tree": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 7,
+        "querySelector": 1
+      }
+    },
+    "schemaForm": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 21,
+        "querySelector": 1
+      }
+    },
+    "mediaPicker": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 25,
+        "querySelector": 1
+      }
+    },
+    "relationPicker": {
+      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
+      "maximum": {
+        "createElement": 16,
+        "querySelector": 1
+      }
+    },
+    "numberInput": {
+      "reason": "保留输入包装/按住任务文档监听与目标解析；新增一次getElementById仅用于生成输入id时避免现有文档id碰撞，先查存活实例；其他document预算保持。",
+      "maximum": {
+        "addEventListener": 2,
+        "createElement": 5,
+        "getElementById": 2,
+        "querySelector": 1,
+        "removeEventListener": 2
+      }
+    }
+  }
+}

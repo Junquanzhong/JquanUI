@@ -1,0 +1,15 @@
+async ({api,check,expectFix}) => {
+ const flags={},test=(name,v)=>{flags[name]=!!v;check(flags[name]===expectFix,name);},delay=ms=>new Promise(r=>setTimeout(r,ms));
+ let seq=0;const nodes=[];const node=(id='upload-life-'+(++seq))=>{const n=document.createElement('div');n.id=id;document.body.append(n);nodes.push(n);return n;};const file=name=>new File(['sample'],name,{type:'text/plain'});const deferred=()=>{let resolve,reject;const promise=new Promise((r,j)=>{resolve=r;reject=j;});return {promise,resolve,reject,signal:null};};
+ try{
+  const n=node(),h=api.mount(n,{autoUpload:false,preview:false});test('stableHandle',api.get(n)===h);check(h.files().length===0,'initial empty queue');h.destroy();check(api.get(n)===null,'destroy removes registry');
+  const r=node('upload-replace'),old=api.mount(r,{autoUpload:false,preview:false}),live=api.mount(r,{autoUpload:false,preview:false});test('replacementRegistry',api.get(r)===live&&old.destroy()===false);live.destroy();
+  const q=node(),queue=api.mount(q,{autoUpload:false,preview:false});await queue.add(file('queue.txt'));const listed=queue.files();check(listed.length===1&&listed[0].file.name==='queue.txt','queue add');check(Array.isArray(queue.files()),'queue snapshot');queue.destroy();
+  const pending=deferred(),events=[];const u=node(),upload=api.mount(u,{autoUpload:false,preview:false,request:(item,record,signal)=>{pending.signal=signal;return pending.promise;},onSuccess:()=>events.push('success'),onError:()=>events.push('error')});await upload.add(file('slow.txt'));const item=upload.files()[0];upload.upload();await delay(0);upload.destroy();test('destroyAbort',pending.signal?.aborted===true);pending.resolve({ok:true});await delay(25);test('destroyStopsCallbacks',events.length===0&&u.textContent==='');
+  const retryNode=node(),retry=api.mount(retryNode,{autoUpload:false,preview:false});await retry.add(file('retry.txt'));const retryId=retry.files()[0].id;retry.retry(retryId);retry.destroy();await delay(900);test('retryCancelled',api.get(retryNode)===null&&retryNode.textContent==='');
+  const errorNode=node(),errors=[];const failing=api.mount(errorNode,{autoUpload:false,preview:false,request:async()=>{throw Error('failure');},onError:()=>errors.push('error')});await failing.add(file('bad.txt'));failing.upload();await delay(25);check(failing.files()[0].status==='error'&&errors.length===1,'current error contract');failing.destroy();
+  const callbackNode=node(),late=api.mount(callbackNode,{autoUpload:false,preview:false,onBeforeAdd:async()=>{await delay(30);return true;}});const adding=late.add(file('late.txt'));late.destroy();test('addCancelled',await adding===null&&callbackNode.textContent==='');
+  const remountNode=node(),one=api.mount(remountNode,{autoUpload:false,preview:false});await one.add(file('one.txt'));const two=api.mount(remountNode,{autoUpload:false,preview:false});test('remountIsolated',one.files().length===0&&two.files().length===0);two.destroy();
+  return flags;
+ }finally{for(const n of nodes){api.get(n)?.destroy();n.remove();}}
+}

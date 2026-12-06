@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const packageVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const readme = read('README.md');
+require('./sync-skill-version.cjs')(root);
 const skill = read('skills/jquanui/SKILL.md');
 const dataGuide = read('skills/jquanui/DATA.md');
 const roadmap = read('ROADMAP.md');
@@ -156,6 +157,13 @@ assert(modernCssDocs.includes('modern-popover') && modernCssDocs.includes('popov
 assert(modernCssDocs.includes('modern-inert-target') && modernCssDocs.includes('inert:pointer-events-none') && modernCssDocs.includes('inert'), 'Modern CSS documentation is missing the inert state demo');
 assert(modernCssDocs.includes('starting:opacity-0') && modernCssDocs.includes('pointer-fine:inline-flex') && modernCssDocs.includes('hover-hover:inline-flex') && modernCssDocs.includes('forced-colors:outline-w-2'), 'Modern CSS documentation is missing native environment state examples');
 assert(architectureDocs.includes('diagnostic-output-host') && architectureDocs.includes('JquanUI.getMetrics()') && architectureDocs.includes('JquanUI.debug(options)') && architectureDocs.includes('JquanUI.diagnose()'), 'Architecture documentation is missing the live runtime diagnostics panel');
+for (const file of ['content/build-toolchain.js', 'docs/build-integrations.md', 'packages/jquan-gen/README.md', 'skills/jquanui/SKILL.md']) {
+  const source = read(file);
+  for (const keyword of ['jquan-gen', '--ui', '--write']) {
+    assert(source.includes(keyword), `${file} missing scaffold guidance for ${keyword}`);
+  }
+}
+assert(readme.includes('docs/build-integrations.md#component-scaffold'), 'README missing the component scaffold guide');
 assert(buildToolchainDocs.includes('jquan-extract') && buildToolchainDocs.includes('vitePlugin') && buildToolchainDocs.includes('postcssPlugin'), 'Build toolchain documentation is missing CLI/Vite/PostCSS examples');
 assert(buildToolchainDocs.includes('renderCriticalCss') && buildToolchainDocs.includes('injectCriticalCss') && buildToolchainDocs.includes('SSR 关键 CSS'), 'Build toolchain documentation is missing SSR critical CSS guidance');
 assert(buildToolchainDocs.includes('jquan-tokens') && buildToolchainDocs.includes('W3C Design Tokens') && buildToolchainDocs.includes('tokens-toggle'), 'Build toolchain documentation is missing Design Tokens bridge guidance');

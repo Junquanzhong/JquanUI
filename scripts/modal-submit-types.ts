@@ -1,0 +1,10 @@
+import type { FormValidatorOptions, FormValidatorApi, FormValidationResult } from '../dist/browser-globals';
+import type { ModalOptions } from '../dist/components/modal';
+const options: FormValidatorOptions={bindSubmit:false,validateOnBlur:false,schema:{value:['required']},onSuccess(context){context.results.valid;return false;}};
+declare const validator:FormValidatorApi;
+const handle=validator.mount('#example',options);
+const pending:Promise<FormValidationResult>=handle.validate('submit');
+validator.validate('#example','submit');
+const modal:ModalOptions={type:'form',form:{validator:options},onSubmit:async context=>{void context.values;return false;}};
+void pending;void modal;
+window.JquanUIComponents?.formValidatorApi.get('#example')?.destroy();

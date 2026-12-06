@@ -240,7 +240,7 @@ async function processBlock(codeEl, config) {
     }
     // F. 代码列 (User Custom: text-gray-300 text-gray)
     const codeContentCol = document.createElement('code');
-    codeContentCol.className = 'py-3 px-4 whitespace-pre font-mono text-sm leading-6 text-gray-300 text-gray';
+    codeContentCol.className = 'bg-transparent py-3 px-4 whitespace-pre font-mono text-sm leading-6 text-gray-300 text-gray';
     if (!config.showLineNumbers) codeContentCol.classList.add('pl-4');
     
     // 首屏先显示纯文本，避免代码块因高亮器加载而延迟出现。

@@ -35,6 +35,9 @@
     }
 
     function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
         if (!target) return null;
         if (typeof target === 'string') return document.querySelector(target);
         return target.nodeType === 1 ? target : null;
@@ -189,6 +192,7 @@
     }
 
     function render(instance) {
+        instance.unbindForm?.();
         const root = instance.root;
         const classes = instance.options.classes;
         const form = document.createElement('form');
@@ -252,7 +256,6 @@
         root.innerHTML = '';
         root.appendChild(form);
         instance.form = form;
-        if (global.JquanUI && typeof global.JquanUI.enhance === 'function') global.JquanUI.enhance(form);
     }
 
     function readValues(instance) {
@@ -290,10 +293,24 @@
     }
 
     function mountValidator(instance) {
-        if (!JquanUIComponents.formValidatorApi) return null;
         if (instance.validatorHandle?.destroy) instance.validatorHandle.destroy();
-        const validatorOptions = ensureValidatorSchema(instance.schema, instance.options.validator);
-        instance.validatorHandle = JquanUIComponents.formValidatorApi.mount(instance.form, validatorOptions);
+        if (JquanUIComponents.formValidatorApi) {
+            const validatorOptions = Object.assign({}, ensureValidatorSchema(instance.schema, instance.options.validator));
+            if (typeof validatorOptions.onSuccess !== 'function') validatorOptions.onSuccess = function () { return false; };
+            const onValidate = validatorOptions.onValidate;
+            const form = instance.form;
+            validatorOptions.onValidate = function (result) {
+                if (typeof onValidate === 'function') onValidate.call(this, result);
+                if (result.trigger !== 'submit' || instance.form !== form || runtime.instances.get(instance.id) !== instance) return;
+                instance.root.dispatchEvent(new CustomEvent('jquan:schema-form:submit', {
+                    bubbles: true,
+                    detail: Object.assign({}, result, { values: readValues(instance) })
+                }));
+            };
+            instance.validatorHandle = JquanUIComponents.formValidatorApi.mount(instance.form, validatorOptions);
+        }
+        if (global.JquanUI && typeof global.JquanUI.enhance === 'function') global.JquanUI.enhance(instance.form);
+        instance.bindForm?.();
         return instance.validatorHandle;
     }
 
@@ -330,19 +347,27 @@
                 detail: instance.state()
             }));
         };
-        const onSubmit = async function (event) {
+        const onSubmit = function (event) {
             event.preventDefault();
             readValues(instance);
-            let result = { valid: true, values: instance.values };
-            if (instance.validatorHandle?.validate) result = await instance.validatorHandle.validate();
+            if (instance.validatorHandle) return;
             root.dispatchEvent(new CustomEvent('jquan:schema-form:submit', {
                 bubbles: true,
-                detail: Object.assign({}, result, { values: instance.values })
+                detail: { valid: true, values: instance.values }
             }));
         };
-        instance.form.addEventListener('input', onInput);
-        instance.form.addEventListener('change', onInput);
-        instance.form.addEventListener('submit', onSubmit);
+        instance.bindForm = function () {
+            const form = instance.form;
+            form.addEventListener('input', onInput);
+            form.addEventListener('change', onInput);
+            form.addEventListener('submit', onSubmit);
+            instance.unbindForm = function () {
+                form.removeEventListener('input', onInput);
+                form.removeEventListener('change', onInput);
+                form.removeEventListener('submit', onSubmit);
+            };
+        };
+        instance.bindForm();
 
         const handle = {
             id: id,
@@ -385,9 +410,7 @@
             },
             destroy() {
                 instance.validatorHandle?.destroy?.();
-                instance.form?.removeEventListener('input', onInput);
-                instance.form?.removeEventListener('change', onInput);
-                instance.form?.removeEventListener('submit', onSubmit);
+                instance.unbindForm?.();
                 root.removeAttribute('data-schema-form-id');
                 runtime.instances.delete(id);
                 return true;
@@ -414,7 +437,7 @@
     JquanUIComponents.schemaFormApi = schemaFormApi;
     JquanUIComponents.schemaForm = {
         name: 'jquanui-schema-form',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: ['jquanui-form-validator'],
         install(api) {
             api.addBehaviors({

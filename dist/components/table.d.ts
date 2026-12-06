@@ -6,11 +6,6 @@ export interface TableState {
   pagination: { page: number; pageSize: number } | null;
   selection: string[];
   hiddenColumns: string[];
-  loading: boolean;
-  error: Error | null;
-  destroyed: boolean;
-  /** Monotonic sequence; also increments when a request is invalidated. */
-  requestId: number;
 }
 
 export interface TableRemotePayload {
@@ -19,9 +14,6 @@ export interface TableRemotePayload {
   sort: TableState['sort'];
   filters: TableState['filters'];
   reason: string;
-  requestId: number;
-  /** null in environments without AbortController. */
-  signal: AbortSignal | null;
 }
 
 /** Existing renderer context; selection and hiddenColumns are Sets. */
@@ -89,7 +81,7 @@ export interface TableOptions<Row extends object = Record<string, unknown>> {
   pagination?: { page?: number; pageSize?: number } | null;
   remote?: {
     enabled: boolean;
-    load: (payload: TableRemotePayload, handle: TableHandle<Row>) => Row[] | { data: Row[]; total?: number } | null | Promise<Row[] | { data: Row[]; total?: number } | null>;
+    load: (payload: TableRemotePayload, handle: TableHandle<Row> | null, signal: AbortSignal) => Row[] | { data: Row[]; total?: number } | null | Promise<Row[] | { data: Row[]; total?: number } | null>;
   } | null;
   toolbar?: { refresh?: boolean; columnToggle?: boolean; selectionInfo?: boolean };
   classes?: Record<string, string>;
@@ -102,7 +94,7 @@ export interface TableOptions<Row extends object = Record<string, unknown>> {
 
 export interface TableHandle<Row extends object = Record<string, unknown>> {
   readonly id: string;
-  state(): TableState;
+  state(): TableState | null;
   /** Rejects current remote errors; returns null after destruction. */
   reload(reason?: string): Promise<TableHandle<Row> | null>;
   update(patch?: Partial<TableOptions<Row>>, reason?: string): TableHandle<Row> | null;

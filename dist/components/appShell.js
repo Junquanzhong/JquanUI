@@ -54,8 +54,19 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
-        return `jq-app-shell-${runtime.seed}`;
+        let id;
+        do { id = `jq-app-shell-${++runtime.seed}`; } while (runtime.instances.has(id));
+        return id;
+    }
+
+    function live(record) {
+        return runtime.instances.get(record.id) === record;
+    }
+
+    function open(record, path) {
+        if (!live(record)) return null;
+        Promise.resolve(record.router?.push(path)).catch(() => {});
+        return live(record) ? record.handle : null;
     }
 
     function mergeClasses() {
@@ -65,7 +76,10 @@
     }
 
     function resolveElement(target) {
-        if (typeof target === 'string') return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+        if (typeof target === 'string') {
+            const query = JquanUIComponents.domApi?.query;
+            return (typeof query === 'function' ? query(target) : document.querySelector(target)) || document.getElementById(target.replace(/^#/, ''));
+        }
         return target instanceof HTMLElement ? target : null;
     }
 
@@ -143,6 +157,24 @@
         return true;
     }
 
+    function closeTab(record, path) {
+        if (!live(record)) return false;
+        const isActive = record.router?.current()?.path === path;
+        if (!removeTab(record, path)) return false;
+        if (isActive) {
+            const fallback = record.tabs[record.tabs.length - 1]?.path || record.options.homePath;
+            renderTabs(record, fallback);
+            const refresh = () => {
+                if (runtime.instances.get(record.id) === record) syncView(record);
+            };
+            // A denied or failed navigation must keep the still-active view represented.
+            Promise.resolve(record.router.replace(fallback)).then(refresh, refresh);
+        } else {
+            syncView(record);
+        }
+        return live(record);
+    }
+
     function shellLayoutClass(record) {
         if (record.options.layout === 'topbar') return record.options.classes.shellTopbar;
         if (record.options.layout === 'mixed') return record.options.classes.shellMixed;
@@ -206,9 +238,9 @@
     }
 
     function syncChildren(container, nextChildren) {
-        const current = Array.from(container.children);
         nextChildren.forEach((child, index) => {
-            if (current[index] !== child) container.insertBefore(child, current[index] || null);
+            const current = container.children[index];
+            if (current !== child) container.insertBefore(child, current || null);
         });
         while (container.children.length > nextChildren.length) {
             container.removeChild(container.lastElementChild);
@@ -226,7 +258,7 @@
 
     function buildMenuNodes(record, items, currentPath, container) {
         const existing = container ? getNodeMap(container, 'data-menu-key') : new Map();
-        return items.filter(checkPermission).map((item, index) => {
+        return items.filter(item => live(record) && checkPermission(item)).map((item, index) => {
             const key = item.path || item.label || `menu-${index}`;
             const wrapper = existing.get(key) || document.createElement('div');
             wrapper.setAttribute('data-menu-key', key);
@@ -365,6 +397,7 @@
     }
 
     function syncView(record) {
+        if (!live(record)) return;
         const current = record.router?.current();
         const currentPath = current?.path || record.options.homePath;
         ensureTab(record, current);
@@ -373,6 +406,7 @@
         record.refs.shell.querySelector('[jq-app-sidebar]').className = mergeClasses(record.options.classes.sidebar, sidebarLayoutClass(record));
         record.refs.title.textContent = record.options.title;
         renderMenu(record, currentPath);
+        if (!live(record)) return;
         renderBreadcrumb(record, currentPath);
         renderTabs(record, currentPath);
         renderHeaderActions(record);
@@ -381,24 +415,19 @@
     function bind(record) {
         if (record.bound) return;
         const onNavigate = event => {
+            if (!live(record) || event.target.closest('[jq-app-shell]') !== record.refs.shell) return;
             const link = event.target.closest('a[data-path], a[data-tab-path]');
             if (!link || !record.refs.shell.contains(link)) return;
             event.preventDefault();
-            record.router?.push(link.getAttribute('data-path') || link.getAttribute('data-tab-path'));
+            open(record, link.getAttribute('data-path') || link.getAttribute('data-tab-path'));
         };
         const onShellClick = event => {
+            if (!live(record) || event.target.closest('[jq-app-shell]') !== record.refs.shell) return;
             const button = event.target.closest('button[data-close-path], button[data-action]');
             if (!button || !record.refs.shell.contains(button)) return;
             if (button.hasAttribute('data-close-path')) {
                 event.preventDefault();
-                const path = button.getAttribute('data-close-path');
-                const isActive = record.router?.current()?.path === path;
-                if (!removeTab(record, path)) return;
-                syncView(record);
-                if (isActive) {
-                    const fallback = record.tabs[record.tabs.length - 1]?.path || record.options.homePath;
-                    record.router?.replace(fallback);
-                }
+                closeTab(record, button.getAttribute('data-close-path'));
                 return;
             }
             const key = button.getAttribute('data-action');
@@ -408,7 +437,7 @@
                     event,
                     button,
                     router: record.router,
-                    shell: createHandle(record.id)
+                    shell: record.handle
                 });
             }
         };
@@ -431,65 +460,87 @@
             refs: null,
             tabs: [{ path: options.homePath, title: 'Home', closable: false }]
         };
-        createScaffold(record);
-        const router = JquanUIComponents.routerApi?.create(Object.assign({}, options.router || {}, {
-            root: record.refs.routerView,
-            afterEach(to, from, handle) {
-                syncView(record);
-                if (typeof options.router?.afterEach === 'function') {
-                    options.router.afterEach(to, from, handle);
-                }
-            }
-        }));
-        record.router = router;
-        bind(record);
-        syncView(record);
+        const matches = item => item.id === id || item.element === element;
+        const previous = Array.from(runtime.instances.values()).filter(matches);
+        for (const owner of previous) {
+            destroyRecord(owner);
+            // A teardown callback may have deliberately installed a newer owner.
+            const latest = Array.from(runtime.instances.values()).find(item => matches(item) && !previous.includes(item));
+            if (latest) return latest.handle;
+        }
         runtime.instances.set(id, record);
-        return createHandle(id);
+        createHandle(id);
+        try {
+            createScaffold(record);
+            const router = JquanUIComponents.routerApi?.create(Object.assign({}, options.router || {}, {
+                root: record.refs.routerView,
+                afterEach(to, from, handle) {
+                    if (!live(record)) return;
+                    syncView(record);
+                    if (live(record) && typeof options.router?.afterEach === 'function') {
+                        options.router.afterEach(to, from, handle);
+                    }
+                }
+            }));
+            if (!live(record)) {
+                const adopted = Array.from(runtime.instances.values()).some(owner => owner.router === router);
+                if (!adopted) router?.destroy?.();
+                return null;
+            }
+            record.router = router;
+            bind(record);
+            syncView(record);
+            return live(record) ? record.handle : null;
+        } catch (error) {
+            try { destroyRecord(record); } catch (_) { /* Preserve the mount failure. */ }
+            throw error;
+        }
     }
 
     function createHandle(id) {
         const record = runtime.instances.get(id);
         if (!record) return null;
-        return {
+        if (record.handle) return record.handle;
+        return record.handle = {
             id,
             router() {
-                return record.router;
+                return live(record) ? record.router : null;
             },
             tabs() {
-                return record.tabs.slice();
+                return live(record) ? record.tabs.map(tab => Object.assign({}, tab)) : [];
             },
             open(path) {
-                record.router?.push(path);
-                return this;
+                return open(record, path);
             },
             closeTab(path) {
-                const currentPath = record.router?.current()?.path;
-                if (!removeTab(record, path)) return false;
-                syncView(record);
-                if (currentPath === path) {
-                    const fallback = record.tabs[record.tabs.length - 1]?.path || record.options.homePath;
-                    record.router?.replace(fallback);
-                }
-                return true;
+                return closeTab(record, path);
             },
             update(patch = {}) {
+                if (!live(record)) return null;
                 record.options = normalizeOptions(Object.assign({}, record.options, patch));
                 if (patch.menu) record.menu = normalizeMenu(patch.menu);
                 syncView(record);
-                return this;
+                return live(record) ? record.handle : null;
             },
             destroy() {
-                record.router?.destroy?.();
-                if (record.bound && record.refs?.shell) {
-                    record.refs.shell.removeEventListener('click', record.bound.onNavigate);
-                    record.refs.shell.removeEventListener('click', record.bound.onShellClick);
-                }
-                runtime.instances.delete(id);
-                if (record.element) record.element.innerHTML = '';
-                return true;
+                return destroyRecord(record);
             }
         };
+    }
+
+    function destroyRecord(record) {
+        if (!live(record)) return false;
+        runtime.instances.delete(record.id);
+        if (record.bound) {
+            record.refs.shell.removeEventListener('click', record.bound.onNavigate);
+            record.refs.shell.removeEventListener('click', record.bound.onShellClick);
+            record.bound = null;
+        }
+        record.refs?.shell.remove();
+        const router = record.router;
+        record.router = null;
+        router?.destroy?.();
+        return true;
     }
 
     const appShellApi = {
@@ -505,7 +556,7 @@
 
     JquanUIComponents.appShell = {
         name: 'jquanui-app-shell',
-        version: '1.3.0',
+        version: '1.4.0',
         requires: [],
         install() {}
     };

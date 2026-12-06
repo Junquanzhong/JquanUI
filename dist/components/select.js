@@ -133,7 +133,8 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   function resolveElement(target) {
     if (typeof target === 'string') {
-      return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+      const query = JquanUIComponents.domApi?.query;
+      return (typeof query === 'function' ? query(target) : document.querySelector(target)) || document.getElementById(target.replace(/^#/, ''));
     }
     return target instanceof HTMLElement ? target : null;
   }
@@ -844,7 +845,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   JquanUIComponents.select = {
     name: 'jquanui-select',
-    version: '1.5.0',
+    version: '1.5.1',
     requires: ['jquanui-overlay-manager'],
     install(api) {
       api.addBehaviors({

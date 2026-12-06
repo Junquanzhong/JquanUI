@@ -1,0 +1,51 @@
+'use strict';
+module.exports=async({evaluate:e,key,expectFix})=>{
+ let assertions=0;const flags={};const check=(value,message)=>{if(!value)throw Error(message);assertions++;};
+ const yes=async(expr,msg)=>check(await e(expr),msg);
+ const test=async(name,expr)=>{flags[name]=!!await e(expr);check(flags[name]===expectFix,name);};
+ await e(`(async()=>{const api=await JquanUI.import('dateTimePicker',{install:false});window.B={api,seed:0,nodes:[],handles:[],create(value,options={}){const input=document.createElement('input');input.id='time-bound-'+(++this.seed);input.name='value';input.value=value;document.body.append(input);const handle=api.mount(input,options),root=input.nextElementSibling;this.nodes.push(input);this.handles.push(handle);return {input,handle,root};},item(part,value){return this.p.root.querySelector('[data-part="'+part+'"][data-value="'+value+'"]');},focused(){return document.activeElement.dataset.part+':'+document.activeElement.dataset.value;}};B.p=B.create('09:15',{mode:'time',min:'09:07',max:'11:52'});B.p.handle.open();})()`);
+ await test('hourDisabled',`B.item('hour',8).disabled&&B.item('hour',12).disabled&&!B.item('hour',9).disabled&&!B.item('hour',11).disabled`);
+ await test('minuteDisabled',`B.item('minute',0).disabled&&B.item('minute',5).disabled&&!B.item('minute',10).disabled`);
+ await test('boundaryMinute',`!!B.item('minute',7)&&!B.item('minute',7).disabled`);
+ await e(`B.p.root.querySelector('[data-part=hour][data-value="8"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+ await test('forcedDisabledIgnored',`B.p.handle.state().draftValue==='09:15'`);
+ await e(`B.p.handle.close();B.p.handle.open();B.item('hour',9).focus()`);await key('Home');
+ await test('hourHomeSkips',`B.focused()==='hour:9'&&B.p.handle.state().draftValue==='09:15'`);
+ await e(`B.p.handle.close();B.p.handle.open();B.item('minute',15).focus()`);await key('Home');
+ await test('minuteHomeSkips',`B.focused()==='minute:7'&&B.p.handle.state().draftValue==='09:07'`);
+ await e(`B.p.handle.destroy();B.p=B.create('2026-01-15T10:15',{mode:'datetime',min:'2026-01-15T10:13',max:'2026-01-16T11:42'});B.p.handle.open()`);
+ await test('datetimeDayBounds',`B.item('hour',9).disabled&&!B.item('hour',10).disabled&&!B.item('hour',23).disabled`);
+ await e(`B.p.handle.destroy();B.p=B.create('09:13',{mode:'time',minuteStep:60,min:'09:13',max:'09:14'});B.p.handle.open()`);
+ await test('narrowWindow',`!!B.item('minute',13)&&!!B.item('minute',14)&&!B.item('minute',13).disabled&&!B.item('minute',14).disabled&&B.item('minute',0).disabled`);
+ await e(`B.p.handle.clear()`);await test('emptyApplyDisabled',`B.p.root.querySelector('[data-action=apply]').disabled`);
+ await e(`B.p.handle.destroy();B.p=B.create('2000-01-01T09:13',{mode:'datetime',min:'2000-01-01T09:13',max:'2000-01-01T09:14'});B.p.handle.open();B.p.root.querySelector('[data-action=today]').click()`);
+ await test('todayClamps',`B.p.handle.state().draftValue==='2000-01-01T09:14'&&B.p.handle.value()==='2000-01-01T09:13'&&!B.p.root.querySelector('[data-action=apply]').disabled`);
+ if(!expectFix){await e(`B.handles.forEach(h=>h.destroy());B.nodes.forEach(n=>n.remove())`);return {assertions,version:await e('JquanUIComponents.dateTimePicker.version'),flags};}
+ await e(`B.p.handle.destroy();B.p=B.create('09:55',{mode:'time',min:'09:07',max:'11:52'});B.p.handle.open()`);
+ await key('End');await yes(`B.focused()==='hour:11'&&B.p.handle.state().draftValue==='11:52'&&B.p.handle.value()==='09:55'`,'hour End clamps inherited minute without commit');
+ await key('ArrowDown');await yes(`B.focused()==='hour:11'`,'hour Down stays at maximum');await key('ArrowRight');await key('End');await yes(`B.focused()==='minute:52'&&B.item('minute',55).disabled`,'minute max endpoint');
+ await key('ArrowDown');await yes(`B.focused()==='minute:52'`,'minute does not wrap');await key('ArrowLeft');await key('Home');await key('ArrowRight');await key('Home');
+ await yes(`B.focused()==='minute:7'&&B.p.handle.state().draftValue==='09:07'&&B.p.root.querySelectorAll('[jq-dtp-time-option][tabindex="0"]').length===2&&!B.p.root.querySelector('[disabled][tabindex="0"]')`,'roving focus only enabled');
+ await key('ArrowUp');await yes(`B.focused()==='minute:7'`,'minute Up stays at minimum');await key('ArrowDown');await yes(`B.focused()==='minute:10'`,'minute Down skips disabled candidates');
+ await e(`B.events=0;for(const event of ['input','change','jquan:date-time-picker:change'])B.p.input.addEventListener(event,()=>B.events++);B.item('minute',0).dispatchEvent(new MouseEvent('click',{bubbles:true}));B.item('hour',8).dispatchEvent(new MouseEvent('click',{bubbles:true}));`);
+ await yes(`B.events===0&&B.p.handle.state().draftValue==='09:10'`,'forced disabled controls do not edit or notify');
+ await e(`B.p.root.querySelector('[data-action=apply]').focus()`);await key('Enter');await yes(`B.p.handle.value()==='09:10'&&!B.p.handle.state().open&&B.events===3&&document.activeElement.matches('[jq-dtp-trigger]')`,'Apply commits once');
+ await e(`B.p.handle.open();B.p.handle.clear()`);await yes(`B.p.handle.state().open&&B.p.handle.state().draftValue===''&&B.p.root.querySelector('[data-action=apply]').disabled`,'clear keeps open with disabled Apply');
+ await e(`B.item('hour',9).focus()`);await key('Home');await yes(`B.p.handle.state().draftValue.startsWith('09:')&&!B.p.root.querySelector('[data-action=apply]').disabled&&B.p.handle.value()===''`,'choose after clear recovers draft');
+ await e(`B.p.handle.destroy();B.p=B.create('09:13',{mode:'time',minuteStep:60,min:'09:13',max:'09:14'});B.p.handle.open()`);await key('ArrowRight');await key('End');
+ await yes(`B.focused()==='minute:14'&&B.p.handle.state().draftValue==='09:14'`,'narrow max reachable');await key('Home');await yes(`B.focused()==='minute:13'`,'narrow min reachable');
+ await e(`B.p.handle.destroy();B.p=B.create('09:13',{mode:'time',min:'09:13',max:'09:13'});B.p.handle.open()`);await key('End');await key('ArrowRight');await key('End');await yes(`B.focused()==='minute:13'&&B.p.root.querySelectorAll('[data-part=hour]:not(:disabled)').length===1&&B.p.root.querySelectorAll('[data-part=minute]:not(:disabled)').length===1`,'exactly one minute window');
+ await e(`B.p.handle.destroy();B.p=B.create('2026-01-15T10:15',{mode:'datetime',min:'2026-01-15T10:13',max:'2026-01-16T11:42'});B.p.handle.open();B.p.root.querySelector('[data-date="2026-01-16"]').click()`);
+ await yes(`!B.item('hour',0).disabled&&!B.item('hour',11).disabled&&B.item('hour',12).disabled`,'day switch recomputes hours');
+ await e(`B.item('hour',11).click()`);await yes(`!B.item('minute',42).disabled&&B.item('minute',45).disabled&&B.p.handle.state().draftValue==='2026-01-16T11:15'`,'day max recomputes minutes');
+ await e(`B.item('minute',42).click();B.p.root.querySelector('[data-date="2026-01-15"]').click()`);await yes(`B.item('hour',9).disabled&&B.p.handle.state().draftValue==='2026-01-15T11:42'`,'day change preserves legal wall time');
+ await e(`B.p.handle.setLocale('zh-CN')`);await yes(`B.item('hour',9).disabled&&B.p.root.querySelector('[data-action=apply]').textContent==='确定'`,'locale preserves disabled state');
+ await e(`B.p.handle.destroy();B.p=B.create('09:07',{mode:'time',minuteStep:5});B.p.handle.open()`);await key('ArrowRight');await yes(`B.focused()==='minute:5'&&B.p.handle.state().draftValue==='09:07'&&!B.item('minute',7)`,'unbounded non-step API values stay exact');await key('End');await yes(`B.focused()==='minute:55'`,'unbounded candidate set unchanged');
+ await e(`B.p.handle.destroy();B.p=B.create('09:15',{mode:'time',min:'09:07',max:'10:12'});B.p.handle.open();B.reentered=false;B.p.root.addEventListener('focusin',event=>{if(!B.reentered&&event.target.matches('[jq-dtp-time-option]')){B.reentered=true;B.p.handle.setValue('10:12',false);}})`);await key('ArrowDown');
+ await yes(`B.p.handle.value()==='10:12'&&B.p.handle.state().draftValue==='10:12'&&B.focused()==='hour:10'`,'focus reentry keeps newer value');
+ if(await e(`Intl.DateTimeFormat().resolvedOptions().timeZone==='America/New_York'`)){
+  await e(`B.p.handle.destroy();B.p=B.create('2026-03-08T01:30',{mode:'datetime'});B.p.handle.open();B.item('hour',1).focus()`);await key('ArrowDown');await yes(`B.item('hour',2).disabled&&B.focused()==='hour:3'&&B.p.handle.state().draftValue==='2026-03-08T03:30'`,'DST skipped hour disabled and skipped');
+ }
+ await e(`B.handles.forEach(h=>h.destroy());B.nodes.forEach(n=>n.remove())`);
+ return {assertions,version:await e('JquanUIComponents.dateTimePicker.version'),flags};
+};

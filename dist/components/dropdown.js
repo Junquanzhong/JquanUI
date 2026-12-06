@@ -2,6 +2,7 @@
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const runtimeState = global.__JquanUIComponentRuntime || (global.__JquanUIComponentRuntime = { uid: 0, dialogOpenCount: 0 });
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
+    const owners = new WeakMap();
 
     const defaultClasses = {
         root: 'jq-dropdown relative inline-block text-left',
@@ -24,18 +25,35 @@
 
     JquanUIComponents.dropdown = {
         name: 'jquanui-dropdown',
-        version: '1.4.0',
+        version: '1.5.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-dropdown]',
                 setup(node) {
+                    if (!node.isConnected) return;
+                    owners.get(node)?.cleanup();
                     const classes = Object.assign({}, defaultClasses, global.JquanUIComponents.dropdownClasses || {});
                     const triggerMode = node.getAttribute('data-dropdown-trigger') || 'click';
-                    const trigger = node.querySelector('[jq-dropdown-trigger]') || (triggerMode === 'contextmenu' ? node : null);
-                    const menu = node.querySelector('[jq-dropdown-menu]');
-                    const items = () => Array.from(node.querySelectorAll('[jq-dropdown-item]:not([disabled])'));
+                    const own = selector => Array.from(node.querySelectorAll(selector)).filter(item => item.closest('[jq-dropdown]') === node);
+                    const trigger = own('[jq-dropdown-trigger]')[0] || (triggerMode === 'contextmenu' ? node : null);
+                    const menu = own('[jq-dropdown-menu]')[0];
+                    const allItems = () => own('[jq-dropdown-item]').filter(item => menu.contains(item));
+                    const enabled = item => !item.matches(':disabled,[disabled],[aria-disabled="true"]') && !item.closest('[hidden],[inert]') && getComputedStyle(item).display !== 'none';
+                    const items = () => allItems().filter(enabled);
                     if (!trigger || !menu) return;
+                    const record = { destroyed: false, revision: 0, cleanup: null };
+                    owners.set(node, record);
+                    const live = () => !record.destroyed && owners.get(node) === record && node.isConnected;
+                    const current = revision => live() && revision === record.revision;
+                    const attributes = new Map(), bases = new Map();
+                    const edit = (element, name, change) => {
+                        if (!attributes.has(element)) attributes.set(element, new Map());
+                        const saved = attributes.get(element);
+                        if (!saved.has(name)) saved.set(name, { before: element.getAttribute(name), after: null });
+                        change(); saved.get(name).after = element.getAttribute(name);
+                    };
+                    const set = (element, name, value) => edit(element, name, () => value === null ? element.removeAttribute(name) : element.setAttribute(name, value));
 
                     const pos = node.getAttribute('data-dropdown-pos') || 'bottom';
                     const align = node.getAttribute('data-dropdown-align') || 'start';
@@ -47,31 +65,34 @@
                         ? classes.menuClosed.replace('-translate-y-1', 'translate-y-1')
                         : classes.menuClosed;
 
-                    node.className = mergeClasses(classes.root, node.className);
-                    if (menu.hasAttribute('hidden')) menu.removeAttribute('hidden');
-                    menu.className = mergeClasses(
+                    set(node, 'class', mergeClasses(classes.root, node.className));
+                    if (menu.hasAttribute('hidden')) set(menu, 'hidden', null);
+                    set(menu, 'class', mergeClasses(
                         classes.menu,
                         triggerMode === 'contextmenu' ? 'fixed origin-top-left' : `${posClasses} ${alignClasses}`,
                         menu.className.replace(/\bhidden\b/g, '')
-                    );
+                    ));
 
-                    if (!node.hasAttribute('data-state')) node.setAttribute('data-state', 'closed');
-                    if (!trigger.hasAttribute('aria-haspopup')) trigger.setAttribute('aria-haspopup', 'menu');
-                    if (!trigger.hasAttribute('type') && trigger.tagName === 'BUTTON') trigger.setAttribute('type', 'button');
-                    if (triggerMode === 'contextmenu' && trigger === node && !trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
-                    menu.setAttribute('role', 'menu');
-                    if (!menu.id) menu.id = nextId('jq-dropdown-menu');
-                    trigger.setAttribute('aria-controls', menu.id);
+                    if (!node.hasAttribute('data-state')) set(node, 'data-state', 'closed');
+                    if (!trigger.hasAttribute('aria-haspopup')) set(trigger, 'aria-haspopup', 'menu');
+                    if (!trigger.hasAttribute('type') && trigger.tagName === 'BUTTON') set(trigger, 'type', 'button');
+                    if (triggerMode === 'contextmenu' && trigger === node && !trigger.hasAttribute('tabindex')) set(trigger, 'tabindex', '0');
+                    set(menu, 'role', 'menu');
+                    if (!menu.id) { let id; do { id = nextId('jq-dropdown-menu'); } while (document.getElementById(id)); set(menu, 'id', id); }
+                    set(trigger, 'aria-controls', menu.id);
 
                     let highlightedIndex = -1;
                     let hoverTimeout = null;
                     let lastContextPoint = null;
+                    const cancelHover = () => { if (hoverTimeout !== null) clearTimeout(hoverTimeout); hoverTimeout = null; };
 
                     const applyState = isOpen => {
                         const addClasses = (isOpen ? classes.menuOpen : menuClosedClasses).split(/\s+/).filter(Boolean);
                         const removeClasses = (isOpen ? menuClosedClasses : classes.menuOpen).split(/\s+/).filter(Boolean);
                         const current = menu.className.split(/\s+/).filter(Boolean);
-                        menu.className = Array.from(new Set(current.filter(name => !removeClasses.includes(name)).concat(addClasses))).join(' ');
+                        set(menu, 'class', Array.from(new Set(current.filter(name => !removeClasses.includes(name)).concat(addClasses))).join(' '));
+                        set(menu, 'aria-hidden', String(!isOpen));
+                        set(menu, 'inert', isOpen ? null : '');
                     };
 
                     const dispatch = (eventName, detail) => {
@@ -87,48 +108,58 @@
                         const padding = 8;
                         const left = Math.max(padding, Math.min(point.x, window.innerWidth - rect.width - padding));
                         const top = Math.max(padding, Math.min(point.y, window.innerHeight - rect.height - padding));
-                        menu.style.left = `${Math.round(left)}px`;
-                        menu.style.top = `${Math.round(top)}px`;
+                        edit(menu, 'style', () => { menu.style.left = `${Math.round(left)}px`; menu.style.top = `${Math.round(top)}px`; });
                     };
 
                     const syncItems = () => {
-                        items().forEach((item, index) => {
-                            if (!item.dataset.baseClass) item.dataset.baseClass = item.className;
-                            item.className = mergeClasses(classes.item, classes.itemFocus, index === highlightedIndex && classes.itemHighlight, item.dataset.baseClass);
-                            item.setAttribute('role', 'menuitem');
-                            item.setAttribute('tabindex', '-1');
-                            item.setAttribute('data-index', String(index));
-                            item.setAttribute('data-highlighted', index === highlightedIndex ? 'true' : 'false');
+                        const list = items();
+                        allItems().forEach(item => {
+                            const index = list.indexOf(item), highlighted = index >= 0 && index === highlightedIndex;
+                            if (!bases.has(item)) bases.set(item, item.className);
+                            set(item, 'class', mergeClasses(classes.item, classes.itemFocus, highlighted && classes.itemHighlight, bases.get(item)));
+                            set(item, 'role', 'menuitem');
+                            if (item.tagName === 'BUTTON' && !item.hasAttribute('type')) set(item, 'type', 'button');
+                            set(item, 'tabindex', '-1');
+                            set(item, 'data-index', String(index));
+                            set(item, 'data-highlighted', String(highlighted));
                         });
                     };
 
                     const close = (restoreFocus = true) => {
-                        if (node.getAttribute('data-state') === 'closed') return;
-                        node.setAttribute('data-state', 'closed');
-                        trigger.setAttribute('aria-expanded', 'false');
+                        if (!live() || node.getAttribute('data-state') === 'closed') return false;
+                        cancelHover(); const revision = ++record.revision;
+                        set(node, 'data-state', 'closed');
+                        set(trigger, 'aria-expanded', 'false');
                         applyState(false);
                         highlightedIndex = -1;
                         syncItems();
-                        dispatch('close');
                         if (triggerMode === 'contextmenu') {
-                            menu.style.left = '';
-                            menu.style.top = '';
+                            edit(menu, 'style', () => { menu.style.left = ''; menu.style.top = ''; });
                         }
-                        if (restoreFocus && triggerMode !== 'hover' && typeof trigger.focus === 'function') trigger.focus();
+                        const beforeFocus = document.activeElement;
+                        dispatch('close');
+                        if (!current(revision)) return false;
+                        if (restoreFocus && document.activeElement === beforeFocus && typeof trigger.focus === 'function') trigger.focus();
+                        return current(revision);
                     };
 
                     const open = detail => {
-                        if (trigger.hasAttribute('disabled') || trigger.getAttribute('aria-disabled') === 'true') return;
-                        if (node.getAttribute('data-state') === 'open' && triggerMode !== 'contextmenu') return;
-                        node.setAttribute('data-state', 'open');
-                        trigger.setAttribute('aria-expanded', 'true');
+                        if (!live() || trigger.matches(':disabled,[disabled],[aria-disabled="true"]')) return false;
+                        cancelHover();
+                        if (node.getAttribute('data-state') === 'open' && triggerMode !== 'contextmenu') return true;
+                        const revision = ++record.revision;
+                        set(node, 'data-state', 'open');
+                        set(trigger, 'aria-expanded', 'true');
                         applyState(true);
                         syncItems();
+                        global.JquanUI?.compile(menu.className, { sync: true });
                         if (triggerMode === 'contextmenu') positionContextMenu(lastContextPoint);
                         dispatch('open', detail);
+                        return current(revision) && node.getAttribute('data-state') === 'open';
                     };
 
                     const highlight = index => {
+                        if (!live() || node.getAttribute('data-state') !== 'open' || trigger.matches(':disabled,[disabled],[aria-disabled="true"]')) return;
                         const list = items();
                         if (list.length === 0) return;
                         highlightedIndex = (index + list.length) % list.length;
@@ -137,17 +168,18 @@
                     };
 
                     syncItems();
-                    trigger.setAttribute('aria-expanded', node.getAttribute('data-state') === 'open' ? 'true' : 'false');
+                    set(trigger, 'aria-expanded', node.getAttribute('data-state') === 'open' ? 'true' : 'false');
                     applyState(node.getAttribute('data-state') === 'open');
 
                     const onTriggerClick = () => {
+                        if (!live() || trigger.matches(':disabled,[disabled],[aria-disabled="true"]')) return;
                         if (triggerMode !== 'click') return;
                         if (node.getAttribute('data-state') === 'open') close(false);
                         else open();
                     };
 
                     const onTriggerContextMenu = event => {
-                        if (triggerMode !== 'contextmenu') return;
+                        if (!live() || triggerMode !== 'contextmenu' || event.target.closest('[jq-dropdown]') !== node || menu.contains(event.target)) return;
                         event.preventDefault();
                         lastContextPoint = {
                             x: event.clientX,
@@ -161,25 +193,28 @@
                     };
 
                     const onDocumentClick = event => {
-                        if (!node.contains(event.target) && node.getAttribute('data-state') === 'open') {
+                        if (live() && !node.contains(event.target) && node.getAttribute('data-state') === 'open') {
                             close(false);
                         }
                     };
 
                     const onMouseEnter = () => {
                         if (triggerMode !== 'hover') return;
-                        if (hoverTimeout) clearTimeout(hoverTimeout);
+                        cancelHover();
                         open();
                     };
 
                     const onMouseLeave = () => {
                         if (triggerMode !== 'hover') return;
+                        cancelHover(); const revision = record.revision;
                         hoverTimeout = setTimeout(() => {
-                            close(false);
+                            hoverTimeout = null;
+                            if (current(revision) && !node.contains(document.activeElement)) close(false);
                         }, 150);
                     };
 
                     const onTriggerKeydown = event => {
+                        if (!live() || event.target !== trigger || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || trigger.matches(':disabled,[disabled],[aria-disabled="true"]')) return;
                         if (triggerMode === 'contextmenu' && (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) {
                             event.preventDefault();
                             const rect = trigger.getBoundingClientRect();
@@ -187,33 +222,34 @@
                                 x: rect.left + Math.min(24, rect.width / 2),
                                 y: rect.top + Math.min(24, rect.height / 2)
                             };
-                            open({
+                            const opened = open({
                                 trigger: 'keyboard',
                                 x: lastContextPoint.x,
                                 y: lastContextPoint.y
                             });
-                            highlight(0);
-                        } else if (event.key === 'ArrowDown') {
+                            if (opened) highlight(0);
+                        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                             event.preventDefault();
-                            if (node.getAttribute('data-state') !== 'open') open();
-                            highlight(0);
+                            if (open()) highlight(event.key === 'ArrowUp' ? -1 : 0);
                         } else if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
                             if (node.getAttribute('data-state') !== 'open') {
-                                open();
-                                highlight(0);
+                                if (open()) highlight(0);
                             } else {
                                 close(false);
                             }
                         } else if (event.key === 'Escape' && node.getAttribute('data-state') === 'open') {
                             event.preventDefault();
+                            event.stopPropagation();
                             close();
                         }
                     };
 
                     const onMenuKeydown = event => {
+                        if (!live() || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('[jq-dropdown]') !== node || node.getAttribute('data-state') !== 'open') return;
                         const list = items();
-                        if (list.length === 0) return;
+                        const focusedIndex = list.indexOf(event.target.closest('[jq-dropdown-item]'));
+                        highlightedIndex = focusedIndex;
                         if (event.key === 'ArrowDown') {
                             event.preventDefault();
                             highlight(highlightedIndex < 0 ? 0 : highlightedIndex + 1);
@@ -228,18 +264,27 @@
                             highlight(list.length - 1);
                         } else if (event.key === 'Escape') {
                             event.preventDefault();
+                            event.stopPropagation();
                             close();
+                        } else if ((event.key === 'Enter' || event.key === ' ') && focusedIndex >= 0) {
+                            event.preventDefault(); list[focusedIndex].click();
                         }
                     };
 
                     const onMenuClick = event => {
                         const item = event.target.closest('[jq-dropdown-item]');
-                        if (!item || !node.contains(item) || item.hasAttribute('disabled')) return;
+                        if (!live() || !item || item.closest('[jq-dropdown]') !== node || !enabled(item) || node.getAttribute('data-state') !== 'open') return;
+                        const revision = record.revision;
                         dispatch('select', {
                             item,
                             action: item.getAttribute('data-action') || item.textContent.trim()
                         });
-                        close(false);
+                        if (current(revision)) close(event.detail === 0);
+                    };
+                    const onFocusOut = event => {
+                        if (node.contains(event.relatedTarget)) return;
+                        const revision = record.revision;
+                        queueMicrotask(() => { if (current(revision) && !node.contains(document.activeElement)) close(false); });
                     };
 
                     trigger.addEventListener('click', onTriggerClick);
@@ -247,25 +292,35 @@
                     trigger.addEventListener('keydown', onTriggerKeydown);
                     menu.addEventListener('keydown', onMenuKeydown);
                     menu.addEventListener('click', onMenuClick);
+                    node.addEventListener('focusout', onFocusOut);
                     if (triggerMode === 'hover') {
                         node.addEventListener('mouseenter', onMouseEnter);
                         node.addEventListener('mouseleave', onMouseLeave);
                     }
                     document.addEventListener('click', onDocumentClick);
 
-                    return () => {
+                    const cleanup = record.cleanup = () => {
+                        if (record.destroyed) return;
+                        record.destroyed = true; record.revision += 1;
+                        if (owners.get(node) === record) owners.delete(node);
                         trigger.removeEventListener('click', onTriggerClick);
                         trigger.removeEventListener('contextmenu', onTriggerContextMenu);
                         trigger.removeEventListener('keydown', onTriggerKeydown);
                         menu.removeEventListener('keydown', onMenuKeydown);
                         menu.removeEventListener('click', onMenuClick);
+                        node.removeEventListener('focusout', onFocusOut);
                         if (triggerMode === 'hover') {
                             node.removeEventListener('mouseenter', onMouseEnter);
                             node.removeEventListener('mouseleave', onMouseLeave);
                         }
                         document.removeEventListener('click', onDocumentClick);
-                        if (hoverTimeout) clearTimeout(hoverTimeout);
+                        cancelHover();
+                        for (const [element, saved] of attributes) for (const [name, values] of saved) {
+                            if (element.getAttribute(name) !== values.after) continue;
+                            if (values.before === null) element.removeAttribute(name); else element.setAttribute(name, values.before);
+                        }
                     };
+                    return cleanup;
                 }
             });
         }

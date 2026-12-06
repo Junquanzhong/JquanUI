@@ -1,7 +1,8 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
+    const instances = new WeakMap();
+    let seed = 0;
     const defaults = {
         items: [],
         active: '',
@@ -13,101 +14,151 @@
             meta: 'text-xs text-slate-500'
         }
     };
-    function nextId() { runtime.seed += 1; return 'jq-workspace-switcher-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizeItem(item, index) { return Object.assign({ id: 'workspace-' + index, title: 'Workspace ' + (index + 1), meta: '' }, clone(item || {})); }
-    function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:workspace-switcher:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
-    function render(instance) {
-        const classes = instance.options.classes;
-        instance.root.className = classes.root;
-        instance.root.innerHTML = '';
-        const list = document.createElement('div');
-        list.className = classes.list;
-        instance.items.forEach(function (item) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = [classes.item, instance.active === item.id && classes.itemActive].filter(Boolean).join(' ');
-            button.setAttribute('jq-workspace-switcher-item', '');
-            button.setAttribute('data-id', item.id);
-            button.innerHTML = '<span class="text-left">' + item.title + '</span><span class="' + classes.meta + '">' + (item.meta || '') + '</span>';
-            list.appendChild(button);
-        });
-        instance.root.appendChild(list);
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
     }
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function normalizeItems(value) {
+        const items = new Map();
+        if (!Array.isArray(value)) return items;
+        value.forEach((item, index) => {
+            const entry = { title: 'Workspace ' + (index + 1), meta: '', ...clone(item || {}) };
+            entry.id = String(entry.id ?? '') || 'workspace-' + index;
+            entry.title = String(entry.title ?? '');
+            entry.meta = String(entry.meta ?? '');
+            if (!items.has(entry.id)) items.set(entry.id, entry);
+        });
+        return items;
+    }
+
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-workspace-switcher-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
+        if (instances.has(root)) return instances.get(root);
+        const id = root.id || 'jq-workspace-switcher-' + ++seed;
         const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const items = Array.isArray(merged.items) ? merged.items.map(normalizeItem) : [];
-        const instance = {
-            id,
-            root,
-            options: merged,
-            items,
-            active: merged.active || items[0]?.id || '',
-            state() { return { id, active: instance.active, current: instance.items.find(function (item) { return item.id === instance.active; }) || null, items: clone(instance.items) }; }
+        const classes = { ...defaults.classes, ...merged.classes };
+        let items = normalizeItems(merged.items);
+        const requested = String(merged.active ?? '');
+        if (instances.has(root)) return instances.get(root);
+        let active = items.has(requested) ? requested : items.keys().next().value ?? '';
+        const marker = 'data-workspace-switcher-id';
+        const originalClass = root.getAttribute('class');
+        const originalMarker = root.getAttribute(marker);
+        const create = (tag, className, text) => {
+            const node = root.ownerDocument.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
         };
-        const onClick = function (event) {
-            const item = event.target.closest('[jq-workspace-switcher-item]');
-            if (!item || !root.contains(item)) return;
-            handle.activate(item.getAttribute('data-id'));
+        const list = create('div', classes.list);
+        const buttons = new Map();
+        let revision = 0;
+        const live = () => instances.get(root) === handle;
+        const syncSelection = () => {
+            for (const [key, button] of buttons) {
+                const current = key === active;
+                button.className = current ? classes.item + ' ' + classes.itemActive : classes.item;
+                if (current) button.setAttribute('aria-current', 'true');
+                else button.removeAttribute('aria-current');
+            }
+        };
+        const render = () => {
+            buttons.clear();
+            for (const item of items.values()) {
+                const button = create('button');
+                button.type = 'button';
+                button.setAttribute('jq-workspace-switcher-item', '');
+                button.dataset.id = item.id;
+                button.append(create('span', 'text-left', item.title), create('span', classes.meta, item.meta));
+                buttons.set(item.id, button);
+            }
+            syncSelection();
+            list.replaceChildren(...buttons.values());
+        };
+        const notify = (detail, operation) => {
+            root.dispatchEvent(new CustomEvent('jquan:workspace-switcher:change', {
+                bubbles: true,
+                detail: { ...handle.state(), ...detail }
+            }));
+            return live() && revision === operation ? handle.state() : null;
+        };
+        const onClick = event => {
+            const button = event.target.closest?.('[jq-workspace-switcher-item]');
+            if (button && list.parentNode === root && button.parentNode === list && buttons.get(button.dataset.id) === button) {
+                handle.activate(button.dataset.id);
+            }
         };
         const handle = {
             id,
             activate(itemId) {
-                instance.active = String(itemId || '');
-                render(instance);
-                dispatch(instance, 'change', { action: 'activate', itemId: instance.active });
-                return instance.state();
+                if (!live()) return null;
+                const operation = revision;
+                const next = String(itemId ?? '');
+                if (!live() || operation !== revision || (next && !items.has(next))) return null;
+                active = next;
+                syncSelection();
+                return notify({ action: 'activate', itemId: next }, ++revision);
             },
             setItems(itemsValue) {
-                instance.items = Array.isArray(itemsValue) ? itemsValue.map(normalizeItem) : [];
-                if (!instance.items.some(function (item) { return item.id === instance.active; })) instance.active = instance.items[0]?.id || '';
-                render(instance);
-                dispatch(instance, 'change', { action: 'setItems' });
-                return instance.state();
+                if (!live()) return null;
+                const operation = ++revision;
+                const next = normalizeItems(itemsValue);
+                if (!live() || operation !== revision) return null;
+                items = next;
+                if (!items.has(active)) active = items.keys().next().value ?? '';
+                render();
+                return notify({ action: 'setItems' }, operation);
             },
-            state() { return instance.state(); },
+            state() {
+                if (!live()) return null;
+                const snapshot = clone([...items.values()]);
+                return { id, active, current: snapshot.find(item => item.id === active) || null, items: snapshot };
+            },
             destroy() {
+                if (!live()) return false;
+                instances.delete(root);
                 root.removeEventListener('click', onClick);
-                root.removeAttribute('data-workspace-switcher-id');
-                runtime.instances.delete(id);
+                for (const [name, owned, original] of [[marker, id, originalMarker], ['class', classes.root, originalClass]]) {
+                    if (root.getAttribute(name) !== owned) continue;
+                    if (original === null) root.removeAttribute(name);
+                    else root.setAttribute(name, original);
+                }
+                list.remove();
                 return true;
             }
         };
-        instance.handle = handle;
-        root.setAttribute('data-workspace-switcher-id', id);
+        render();
+        instances.set(root, handle);
         root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
-        render(instance);
-        return handle;
+        root.className = classes.root;
+        root.setAttribute(marker, id);
+        root.replaceChildren(list);
+        return live() ? handle : null;
     }
     const workspaceSwitcherApi = {
         mount,
         destroy(target) {
-            const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-workspace-switcher-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
+            return instances.get(resolveTarget(target))?.destroy() || false;
         }
     };
     JquanUIComponents.workspaceSwitcherApi = workspaceSwitcherApi;
     JquanUIComponents.workspaceSwitcher = {
         name: 'jquanui-workspace-switcher',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-workspace-switcher]',
                 setup(node) {
-                    const handle = mount(node);
-                    return function cleanup() { handle?.destroy?.(); };
+                    // Core can scan an added node after it has already been removed.
+                    const handle = node.isConnected ? mount(node) : null;
+                    return () => (handle || instances.get(node))?.destroy();
                 }
             });
         }

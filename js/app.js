@@ -5,7 +5,7 @@
  * - [v1.3.1 更新] 全面拥抱 Phosphor Icons，剥离独立 JS/CSS
  */
 class DocApp {
-    static ASSET_VERSION = '4.72.0-1';
+    static ASSET_VERSION = '4.72.0-2';
 
     constructor() {
         // 树形路由表：按分类包裹子组件 (全部采用 Phosphor 图标类名)
@@ -152,7 +152,10 @@ class DocApp {
     }
 
     enhanceRenderedRoot(root) {
-        if (root && window.JquanUI && typeof window.JquanUI.enhance === 'function') {
+        if (!root) return;
+        // The code block's pre owns the background. Leave inline code styles intact.
+        root.querySelectorAll('pre code').forEach(code => code.classList.add('bg-transparent'));
+        if (window.JquanUI && typeof window.JquanUI.enhance === 'function') {
             window.JquanUI.enhance(root);
         }
     }

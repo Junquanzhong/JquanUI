@@ -1,0 +1,16 @@
+{
+  "name": "jquan-gen",
+  "version": "0.1.0",
+  "description": "Generate and register component scaffolds in the JquanUI source checkout.",
+  "bin": {
+    "jquan-gen": "./bin.cjs"
+  },
+  "files": [
+    "bin.cjs",
+    "scaffold-component.cjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

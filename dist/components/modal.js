@@ -888,51 +888,67 @@
             const validatorApi = JquanUIComponents.formValidatorApi;
             const validatorOptions = buildFormValidatorOptions(formOptions);
             if (validatorOptions) {
-                // Modal owns submission; validation must never navigate the document.
-                const onSuccess = validatorOptions.onSuccess;
-                validatorOptions.onSuccess = context => { onSuccess?.(context); return false; };
+                // Modal owns this form's only submit listener.
+                validatorOptions.bindSubmit = false;
                 validatorOptions.nativeValidation = false;
             }
             const validatorHandle = validatorApi && validatorOptions ? validatorApi.mount(formRef, validatorOptions) : null;
             // Prevent the declarative behavior from replacing this configured handle.
             if (validatorHandle) formRef.removeAttribute('data-jq-validate');
             let active = true;
+            let submitting = false;
             const onSubmit = async event => {
                 event.preventDefault();
-                if (instance.isBusy) return;
+                if (instance.isBusy || submitting) return;
                 const current = () => active && runtime.instances.get(instance.id) === instance && instance.formElement === formRef && !instance.isClosing;
-
-                if (validatorHandle) {
-                    const validation = await validatorHandle.validate();
-                    if (!current() || !validation.valid || instance.isBusy) return;
-                }
-                if (!current()) return;
-
-                const payload = validatorHandle && typeof validatorHandle.values === 'function'
-                    ? validatorHandle.values()
-                    : collectFormData(formRef);
-                let result = true;
-
-                if (typeof instance.options.onSubmit === 'function') {
-                    setModalBusy(instance, true, 'Submitting...');
-                    try {
-                        result = instance.options.onSubmit({
-                            event,
-                            form: formRef,
-                            data: payload,
-                            values: payload,
-                            instance: createHandle(instance.id)
-                        });
-                        if (isPromiseLike(result)) result = await result;
-                    } finally {
-                        if (current()) setModalBusy(instance, false);
+                submitting = true;
+                try {
+                    if (validatorHandle) {
+                        const validation = await validatorHandle.validate('submit');
+                        if (!current() || validation.cancelled || instance.isBusy) return;
+                        const context = { form: formRef, values: validation.values, results: validation, instance: validatorHandle };
+                        if (!validation.valid) {
+                            validatorOptions.onError?.(context);
+                            if (!current()) return;
+                            const first = validation.fields.find(field => !field.valid);
+                            const item = first ? formRef.elements.namedItem(first.name) : null;
+                            const field = item instanceof HTMLElement ? item : item?.[0];
+                            if (field instanceof HTMLElement) {
+                                if (validatorOptions.scrollToError !== false) field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                                if (validatorOptions.focusOnError !== false && current()) field.focus({ preventScroll: true });
+                            }
+                            return;
+                        }
+                        validatorOptions.onSuccess?.(context);
                     }
-                }
+                    if (!current() || instance.isBusy) return;
 
-                if (!current()) return;
-                if (result === false) return;
-                if (instance.options.form && instance.options.form.closeOnSubmit === false) return;
-                await requestClose(instance.id, 'submit');
+                    const payload = validatorHandle && typeof validatorHandle.values === 'function'
+                        ? validatorHandle.values()
+                        : collectFormData(formRef);
+                    let result = true;
+
+                    if (typeof instance.options.onSubmit === 'function') {
+                        setModalBusy(instance, true, 'Submitting...');
+                        try {
+                            result = instance.options.onSubmit({
+                                event,
+                                form: formRef,
+                                data: payload,
+                                values: payload,
+                                instance: createHandle(instance.id)
+                            });
+                            if (isPromiseLike(result)) result = await result;
+                        } finally {
+                            if (current()) setModalBusy(instance, false);
+                        }
+                    }
+
+                    if (!current()) return;
+                    if (result === false) return;
+                    if (instance.options.form && instance.options.form.closeOnSubmit === false) return;
+                    await requestClose(instance.id, 'submit');
+                } finally { submitting = false; }
             };
 
             formRef.addEventListener('submit', onSubmit);
@@ -1283,7 +1299,7 @@
 
     JquanUIComponents.modal = {
         name: 'jquanui-modal',
-        version: '2.1.0',
+        version: '2.2.0',
         requires: ['jquanui-overlay-manager'],
         install(api) {
             api.addBehaviors({

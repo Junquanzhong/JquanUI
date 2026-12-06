@@ -244,7 +244,7 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
                 <header class="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-6 py-4"><i class="ph ph-crosshair text-xl text-cyan-600"></i><h2 class="font-bold text-slate-800">Anchor Positioning 与 View Transitions</h2></header>
                 <div class="grid gap-6 p-6 lg:grid-cols-2">
                     <div class="space-y-4">
-                        <p class="text-sm leading-relaxed text-slate-600">锚点定位使用语义类建立参照物和候选区域，不需要为每个浮层重复写定位 CSS；`anchor-scope-none`、`position-try-order-most-width` 与 `position-visibility-no-overflow` 可表达范围、回退优先级和溢出策略。任意值只用于项目确实需要的自定义锚点名或候选规则。</p>
+                        <p class="text-sm leading-relaxed text-slate-600">锚点定位使用语义类建立参照物和候选区域，不需要为每个浮层重复写定位 CSS；<code class="inline-code">anchor-scope-none</code>、<code class="inline-code">position-try-order-most-width</code> 与 <code class="inline-code">position-visibility-no-overflow</code> 可表达范围、回退优先级和溢出策略。任意值只用于项目确实需要的自定义锚点名或候选规则。</p>
                         <div class="relative min-h-32 rounded-lg border border-cyan-200 bg-cyan-50 p-5">
                             <button class="anchor-name-[--demo-anchor] inline-flex rounded-lg bg-cyan-600 px-4 py-2 font-semibold text-white">Anchor</button>
                             <div class="position-fixed position-anchor-[--demo-anchor] position-area-top-span-right rounded-lg border border-cyan-200 bg-white px-3 py-2 text-sm text-cyan-800 shadow-md">Anchored panel</div>

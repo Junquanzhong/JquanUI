@@ -1,3 +1,5 @@
+import type { FormValidatorOptions } from '../browser-globals';
+
 export interface ModalState {
   id: string;
   destroyed: boolean;
@@ -56,7 +58,8 @@ export interface ModalFormField {
 export interface ModalFormOptions {
   schema?: ModalFormField[];
   values?: Record<string, unknown>;
-  validator?: false | Record<string, unknown>;
+  /** Modal owns submit binding; bindSubmit and nativeValidation are forced false. */
+  validator?: false | FormValidatorOptions;
   submitText?: string;
   cancelText?: string;
   showCancel?: boolean;

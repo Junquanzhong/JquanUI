@@ -20,7 +20,14 @@
         }
     };
     function nextId() { runtime.seed += 1; return 'jq-media-library-panel-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
     function normalizeItem(item, index) { return Object.assign({ id: String(item?.id || ('asset-' + index)), title: 'Asset', type: 'image', url: '', size: '', meta: '' }, clone(item || {})); }
     function visibleItems(instance) {
@@ -159,7 +166,7 @@
     JquanUIComponents.mediaLibraryPanelApi = mediaLibraryPanelApi;
     JquanUIComponents.mediaLibraryPanel = {
         name: 'jquanui-media-library-panel',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBehaviors({

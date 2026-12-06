@@ -1,0 +1,52 @@
+export type DomTarget = string | Node | NodeList | HTMLCollection | Array<Node>;
+export type DomRoot = string | Element | DocumentFragment | Document;
+export type DomHandler = (this: EventTarget, event: Event, matched?: Element) => void;
+export interface DomCreateOptions {
+  className?: string; text?: unknown; html?: unknown;
+  attrs?: Record<string, unknown>; style?: Partial<CSSStyleDeclaration>;
+  children?: string | Node | Array<string | Node>;
+}
+export interface DomApi {
+  resolveElement(target: string | null | undefined): Element | null;
+  resolveElement<T extends { readonly nodeType: number }>(target: T): T | null;
+  resolveElement(target: string | Element | null | undefined): Element | null;
+  resolveElement(target: unknown): { readonly nodeType: 1 } | null;
+  query(selector: string, root?: DomRoot): Element | null;
+  queryAll(selector: string, root?: DomRoot): Element[];
+  resolveRoot(root?: DomRoot): Element | DocumentFragment | Document;
+  resolveTargets(target: DomTarget, root?: DomRoot): Node[];
+  create(tagName: string, options?: DomCreateOptions): HTMLElement;
+  build(html: unknown): Element | null;
+  append(target: DomTarget, content: string | Node | Array<string | Node>): Element | DocumentFragment | null;
+  prepend: DomApi['append']; before(target: DomTarget, content: string | Node | Array<string | Node>): Element | null;
+  after: DomApi['before']; remove(target: DomTarget): boolean; empty(target: DomTarget): Node | null;
+  html(target: DomTarget): string; html(target: DomTarget, value: unknown): Element | null;
+  text: DomApi['html']; val(target: DomTarget): unknown; val(target: DomTarget, value: unknown): Element | null;
+  attr(target: DomTarget, name: string): string | null;
+  attr(target: DomTarget, name: string | Record<string, unknown>, value?: unknown): Element | null;
+  removeAttr(target: DomTarget, name: string): Node | null;
+  data(target: DomTarget, name: string): string | undefined | null;
+  data(target: DomTarget, name: string, value: unknown): Element | null;
+  css(target: DomTarget, name: string): string;
+  css(target: DomTarget, name: string | Partial<CSSStyleDeclaration>, value?: unknown): Element | null;
+  addClass<T extends DomTarget>(target: T, className: string): T;
+  removeClass: DomApi['addClass']; toggleClass(target: DomTarget, className: string, force?: boolean): boolean;
+  hasClass(target: DomTarget, className: string): boolean;
+  show<T extends DomTarget>(target: T, displayValue?: string): T;
+  hide: DomApi['show']; toggle(target: DomTarget): boolean;
+  parent(target: DomTarget, selector?: string): Element | null;
+  children(target: DomTarget, selector?: string): Element[];
+  closest(target: DomTarget, selector: string): Element | null;
+  next(target: DomTarget, selector?: string): Element | null; prev: DomApi['next'];
+  on(target: DomTarget, events: string, handler: DomHandler, options?: boolean | AddEventListenerOptions): DomHandler | null;
+  off: DomApi['on']; once: DomApi['on'];
+  delegate(target: DomTarget, selector: string, events: string, handler: DomHandler, options?: boolean | AddEventListenerOptions): DomHandler | null;
+  trigger(target: DomTarget, eventName: string, detail?: unknown): boolean;
+  ready(callback: () => void): void;
+  serializeForm(form: DomTarget): Record<string, FormDataEntryValue | FormDataEntryValue[]>;
+  observeMutation(target: DomTarget, callback: MutationCallback, options?: MutationObserverInit): MutationObserver | null;
+  observeResize(target: DomTarget, callback: ResizeObserverCallback, options?: ResizeObserverOptions): ResizeObserver | null;
+  observeIntersection(target: DomTarget, callback: IntersectionObserverCallback, options?: IntersectionObserverInit): IntersectionObserver | null;
+  debounce<T extends (this: never, ...args: never[]) => unknown>(fn: T, wait: number, immediate?: boolean): (this: ThisParameterType<T>, ...args: Parameters<T>) => void;
+  throttle<T extends (this: never, ...args: never[]) => unknown>(fn: T, wait: number): (this: ThisParameterType<T>, ...args: Parameters<T>) => void;
+}

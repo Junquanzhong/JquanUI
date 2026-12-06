@@ -79,6 +79,8 @@ import doc75 from './data.js';
 import doc76 from './numberInput.js';
 import doc78 from './reviewMode.js';
 
+import doc79 from './dateTimePicker.js';
+
 export default [
   doc0,
   doc1,
@@ -158,5 +160,6 @@ export default [
   doc77,
   doc75,
   doc76,
-  doc78
+  doc78,
+  doc79
 ];

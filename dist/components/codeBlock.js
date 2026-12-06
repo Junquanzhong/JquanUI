@@ -8,8 +8,11 @@
     const runtime = {
         seed: 0,
         corePromise: null,
+        coreAttempt: 0,
         hljs: null,
         languagePromises: new Map(),
+        languageAttempts: new Map(),
+        pending: new WeakMap(),
         instances: new Map(),
         classesCompiled: false
     };
@@ -34,7 +37,7 @@
     };
 
     const defaults = {
-        selector: '[jq-code], pre code[data-jq-code], pre code[class*="language-"], pre code[data-language]',
+        selector: '[jq-code], pre:has(code[data-jq-code]), pre:has(code[class*="language-"]), pre:has(code[data-language])',
         autoDetect: true,
         lineNumbers: true,
         copyButton: true,
@@ -105,7 +108,7 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
+        do { runtime.seed += 1; } while (runtime.instances.has(`jq-code-${runtime.seed}`));
         return `jq-code-${runtime.seed}`;
     }
 
@@ -147,10 +150,10 @@
     async function ensureCore() {
         if (runtime.hljs) return runtime.hljs;
         if (!runtime.corePromise) {
-            runtime.corePromise = import(CORE_URL).then(module => {
+            runtime.corePromise = import(CORE_URL + (runtime.coreAttempt ? `?jq-retry=${runtime.coreAttempt}` : '')).then(module => {
                 runtime.hljs = module.default || module;
                 return runtime.hljs;
-            }).catch(() => null);
+            }).catch(() => { runtime.corePromise = null; runtime.coreAttempt += 1; return null; });
         }
         return runtime.corePromise;
     }
@@ -162,10 +165,11 @@
         if (normalized === 'plaintext') return 'plaintext';
         if (hljs.getLanguage(normalized)) return normalized;
         if (!runtime.languagePromises.has(normalized)) {
-            runtime.languagePromises.set(normalized, import(`${LANGUAGE_BASE_URL}/${normalized}.min.js`).then(module => {
+            const attempt = runtime.languageAttempts.get(normalized) || 0;
+            runtime.languagePromises.set(normalized, import(`${LANGUAGE_BASE_URL}/${normalized}.min.js${attempt ? `?jq-retry=${attempt}` : ''}`).then(module => {
                 hljs.registerLanguage(normalized, module.default);
                 return normalized;
-            }).catch(() => 'plaintext'));
+            }).catch(() => { runtime.languagePromises.delete(normalized); runtime.languageAttempts.set(normalized, attempt + 1); return 'plaintext'; }));
         }
         return runtime.languagePromises.get(normalized);
     }
@@ -210,9 +214,10 @@
     }
 
     function guessLanguage(node) {
-        const fromData = node.getAttribute('data-language') || node.getAttribute('jq-language');
+        const source = node.tagName === 'PRE' ? node.querySelector('code') || node : node;
+        const fromData = node.getAttribute('data-language') || node.getAttribute('jq-language') || source.getAttribute('data-language') || source.getAttribute('jq-language');
         if (fromData) return fromData.toLowerCase();
-        const className = Array.from(node.classList).find(name => name.startsWith('language-') || name.startsWith('lang-'));
+        const className = [...source.classList, ...node.classList].find(name => name.startsWith('language-') || name.startsWith('lang-'));
         if (className) return className.replace(/^language-/, '').replace(/^lang-/, '').toLowerCase();
         return 'plaintext';
     }
@@ -260,6 +265,7 @@
     }
 
     function createShell(node, code, language, renderedHtml, options) {
+        let active = true, timer = null, copy = null, onCopy = null;
         const pre = node.tagName === 'PRE' ? node : node.closest('pre');
         const host = pre || node;
         const shell = document.createElement('div');
@@ -276,19 +282,23 @@
         actions.className = ui.actions;
 
         if (options.copyButton) {
-            const copy = document.createElement('button');
+            copy = document.createElement('button');
             copy.type = 'button';
             copy.setAttribute('jq-code-copy', '');
             copy.setAttribute('aria-label', 'Copy code');
             copy.className = ui.copy;
             copy.innerHTML = copyIcons.idle;
-            copy.addEventListener('click', async () => {
+            onCopy = async () => {
+                if (!active) return;
                 await copyText(code);
+                if (!active) return;
                 copy.innerHTML = copyIcons.success;
-                window.setTimeout(() => {
+                clearTimeout(timer);
+                timer = window.setTimeout(() => {
                     copy.innerHTML = copyIcons.idle;
                 }, 1200);
-            });
+            };
+            copy.addEventListener('click', onCopy);
             actions.appendChild(copy);
         }
 
@@ -327,7 +337,7 @@
         host.className = ui.host;
         host.appendChild(shell);
 
-        return { host, shell, content };
+        return { host, shell, content, cleanup() { active = false; clearTimeout(timer); copy?.removeEventListener('click', onCopy); } };
     }
 
     async function highlightCode(code, language, autoDetect) {
@@ -368,7 +378,17 @@
         };
     }
 
-    async function renderNode(node, userOptions) {
+    function renderNode(node, options) {
+        const host = node?.tagName === 'PRE' ? node : node?.closest?.('pre') || node;
+        if (!host) return Promise.resolve(null);
+        if (runtime.pending.has(host)) return runtime.pending.get(host);
+        const task = renderNodeWork(node, options);
+        runtime.pending.set(host, task);
+        task.finally(() => { if (runtime.pending.get(host) === task) runtime.pending.delete(host); }).catch(() => {});
+        return task;
+    }
+
+    async function renderNodeWork(node, userOptions) {
         if (!node || node.hasAttribute('jq-code-content') || node.closest('[jq-code-rendered="true"] [jq-code-content]')) {
             return null;
         }
@@ -390,7 +410,9 @@
 
         const id = node.id || nextId();
         node.id = id;
-        runtime.instances.set(id, {
+        const previous = runtime.instances.get(id);
+        if (previous) retire(previous);
+        const instance = {
             id,
             source: node,
             host: view.host,
@@ -398,8 +420,11 @@
             content: view.content,
             options,
             code,
-            language: result.language
-        });
+            language: result.language,
+            cleanup: view.cleanup
+        };
+        runtime.instances.set(id, instance);
+        const handle = createHandle(id);
 
         if (typeof options.onRender === 'function') {
             options.onRender({
@@ -410,7 +435,7 @@
             });
         }
 
-        return createHandle(id);
+        return runtime.instances.get(id) === instance ? handle : null;
     }
 
     async function mount(target, options) {
@@ -435,8 +460,13 @@
 
     function destroy(target) {
         const instance = resolveInstance(target);
-        if (!instance) return false;
+        return instance ? retire(instance) : false;
+    }
+
+    function retire(instance) {
+        if (runtime.instances.get(instance.id) !== instance) return false;
         runtime.instances.delete(instance.id);
+        instance.cleanup?.();
         return true;
     }
 
@@ -459,12 +489,14 @@
     }
 
     function createHandle(id) {
+        const owner = runtime.instances.get(id);
+        const live = () => owner && runtime.instances.get(id) === owner;
         return {
             id,
-            refresh(options) { return refresh(id, options); },
-            destroy() { return destroy(id); },
+            refresh(options) { return live() ? refresh(id, options) : Promise.resolve(null); },
+            destroy() { return owner ? retire(owner) : false; },
             state() {
-                const instance = runtime.instances.get(id);
+                const instance = live() ? owner : null;
                 return instance ? {
                     language: instance.language,
                     code: instance.code,
@@ -472,7 +504,7 @@
                 } : null;
             },
             element() {
-                const instance = runtime.instances.get(id);
+                const instance = live() ? owner : null;
                 return instance ? instance.host : null;
             }
         };
@@ -492,7 +524,7 @@
 
     JquanUIComponents.codeBlock = {
         name: 'jquanui-code-block',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
@@ -501,9 +533,14 @@
                     if (node.hasAttribute('jq-code-content')) return null;
                     const host = node.tagName === 'PRE' ? node : node.closest('pre');
                     if (host && host.getAttribute('jq-code-rendered') === 'true') return null;
-                    mount(node);
+                    // Track the persistent pre host, rather than a code child replaced by createShell.
+                    const source = host || node;
+                    if (!source.id && node.id) source.id = node.id;
+                    let active = true, handle = null;
+                    mount(source).then(result => { handle = result; if (!active) handle?.destroy(); }).catch(() => {});
                     return () => {
-                        destroy(node);
+                        active = false;
+                        if (handle) handle.destroy(); else destroy(source);
                     };
                 }
             });

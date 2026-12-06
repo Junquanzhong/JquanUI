@@ -1,7 +1,8 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
+    let seed = 0;
+    const instances = new WeakMap();
     const defaults = {
         items: [],
         active: '',
@@ -14,16 +15,26 @@
             status: uiPreset.classes.badge || 'inline-flex h-6 items-center rounded-full border border-slate-200 bg-white px-2 text-[11px] font-medium text-slate-600'
         }
     };
-    function nextId() { runtime.seed += 1; return 'jq-site-locale-switcher-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizeItem(item, index) {
-        return Object.assign({
-            id: 'locale-' + index,
-            title: 'Locale',
-            meta: '',
-            status: 'draft'
-        }, clone(item || {}));
+    function normalizeItems(value) {
+        const seen = new Set();
+        return (Array.isArray(value) ? value : []).map((item, index) => {
+            const normalized = { title: 'Locale', meta: '', status: 'draft', ...clone(item || {}) };
+            normalized.id = String(normalized.id ?? '') || 'locale-' + index;
+            return normalized;
+        }).filter(item => {
+            if (seen.has(item.id)) return false;
+            seen.add(item.id);
+            return true;
+        });
     }
     function dispatch(instance, eventName, detail) {
         instance.root.dispatchEvent(new CustomEvent('jquan:site-locale-switcher:' + eventName, {
@@ -31,74 +42,109 @@
             detail: Object.assign({}, instance.state(), detail || {})
         }));
     }
+    function syncSelection(instance) {
+        const { classes, active, buttons } = instance;
+        for (const [id, button] of buttons) {
+            const current = id === active;
+            button.className = current ? classes.item + ' ' + classes.itemActive : classes.item;
+            if (current) button.setAttribute('aria-current', 'true');
+            else button.removeAttribute('aria-current');
+        }
+    }
+    function clearButtons(instance) {
+        for (const button of instance.buttons.values()) button.remove();
+        instance.buttons.clear();
+    }
     function render(instance) {
-        const classes = instance.options.classes;
-        instance.root.className = classes.root;
-        instance.root.innerHTML = '';
-        instance.items.forEach(function (item) {
-            const button = document.createElement('button');
+        const { classes, root } = instance;
+        const create = (tag, className, value) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (value != null) node.textContent = String(value);
+            return node;
+        };
+        clearButtons(instance);
+        for (const item of instance.items) {
+            const button = create('button');
             button.type = 'button';
-            button.className = [classes.item, instance.active === item.id && classes.itemActive].filter(Boolean).join(' ');
             button.setAttribute('jq-site-locale-item', '');
             button.setAttribute('data-locale-id', item.id);
-            button.innerHTML =
-                '<span class="min-w-0">' +
-                    '<span class="' + classes.title + '">' + item.title + '</span>' +
-                    '<span class="mt-1 block ' + classes.meta + '">' + item.meta + '</span>' +
-                '</span>' +
-                '<span class="' + classes.status + '">' + item.status + '</span>';
-            instance.root.appendChild(button);
-        });
+            const label = create('span', 'min-w-0');
+            label.append(create('span', classes.title, item.title), create('span', 'mt-1 block ' + classes.meta, item.meta));
+            button.append(label, create('span', classes.status, item.status));
+            instance.buttons.set(item.id, button);
+        }
+        syncSelection(instance);
+        for (const button of instance.buttons.values()) root.appendChild(button);
     }
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-site-locale-switcher-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
+        if (instances.has(root)) return instances.get(root).handle;
+        const id = root.id || 'jq-site-locale-switcher-' + ++seed;
         const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const items = Array.isArray(merged.items) ? merged.items.map(normalizeItem) : [];
+        const classes = Object.assign({}, defaults.classes, merged.classes);
+        const items = normalizeItems(merged.items);
+        const requested = String(merged.active ?? '');
+        if (instances.has(root)) return instances.get(root).handle;
+        const originalClass = root.getAttribute('class');
         const instance = {
-            id,
-            root,
-            options: merged,
-            items,
-            active: String(merged.active || items[0]?.id || ''),
-            state() { return { id: id, active: instance.active, items: clone(instance.items) }; }
+            id, root, classes, items, buttons: new Map(), revision: 0,
+            active: items.some(item => item.id === requested) ? requested : items[0]?.id || '',
+            state() { return { id, active: instance.active, items: clone(instance.items) }; }
+        };
+        const live = () => instances.get(root) === instance;
+        const notify = (detail, revision) => {
+            dispatch(instance, 'change', detail);
+            return live() && instance.revision === revision ? instance.state() : null;
         };
         const onClick = function (event) {
-            const button = event.target.closest('[jq-site-locale-item]');
-            if (!button || !root.contains(button)) return;
-            handle.activate(button.getAttribute('data-locale-id'));
+            const button = event.target.closest?.('[jq-site-locale-item]');
+            const id = button?.getAttribute('data-locale-id');
+            if (button && instance.buttons.get(id) === button) handle.activate(id);
         };
         const handle = {
             id,
             activate(itemId) {
-                instance.active = String(itemId || '');
-                render(instance);
-                dispatch(instance, 'change', { action: 'activate', itemId: instance.active });
-                return instance.state();
+                if (!live()) return null;
+                const revision = instance.revision;
+                const next = String(itemId ?? '');
+                if (!live() || instance.revision !== revision || !instance.buttons.has(next)) return null;
+                instance.active = next;
+                syncSelection(instance);
+                return notify({ action: 'activate', itemId: next }, ++instance.revision);
             },
             setItems(itemsValue) {
-                instance.items = Array.isArray(itemsValue) ? itemsValue.map(normalizeItem) : [];
-                if (!instance.items.some(function (item) { return item.id === instance.active; })) instance.active = instance.items[0]?.id || '';
+                if (!live()) return null;
+                const revision = ++instance.revision;
+                const items = normalizeItems(itemsValue);
+                if (!live() || instance.revision !== revision) return null;
+                instance.items = items;
+                if (!items.some(item => item.id === instance.active)) instance.active = items[0]?.id || '';
                 render(instance);
-                dispatch(instance, 'change', { action: 'setItems' });
-                return instance.state();
+                return notify({ action: 'setItems' }, revision);
             },
-            state() { return instance.state(); },
+            state() { return live() ? instance.state() : null; },
             destroy() {
+                if (!live()) return false;
+                instances.delete(root);
                 root.removeEventListener('click', onClick);
-                root.removeAttribute('data-site-locale-switcher-id');
-                runtime.instances.delete(id);
+                if (root.getAttribute('data-site-locale-switcher-id') === id) root.removeAttribute('data-site-locale-switcher-id');
+                if (root.getAttribute('class') === classes.root) {
+                    if (originalClass === null) root.removeAttribute('class');
+                    else root.setAttribute('class', originalClass);
+                }
+                clearButtons(instance);
                 return true;
             }
         };
         instance.handle = handle;
+        instances.set(root, instance);
         root.setAttribute('data-site-locale-switcher-id', id);
         root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
+        root.className = classes.root;
+        root.replaceChildren();
+        if (!live()) return null;
         render(instance);
         return handle;
     }
@@ -106,16 +152,13 @@
         mount,
         destroy(target) {
             const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-site-locale-switcher-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
+            return instances.get(root)?.handle.destroy() || false;
         }
     };
     JquanUIComponents.siteLocaleSwitcherApi = siteLocaleSwitcherApi;
     JquanUIComponents.siteLocaleSwitcher = {
         name: 'jquanui-site-locale-switcher',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({

@@ -1,11 +1,10 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
+    const instances = new WeakMap();
+    let seed = 0;
     const defaults = {
-        roles: [],
-        members: [],
-        assignments: {},
+        labels: { members: 'Members', assign: 'Assign', remove: 'Remove' },
         classes: {
             root: 'grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)]',
             sidebar: 'grid gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm',
@@ -20,154 +19,193 @@
             action: uiPreset.classes.action || 'inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700'
         }
     };
-    function nextId() { runtime.seed += 1; return 'jq-role-member-assigner-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizeRole(item, index) { return Object.assign({ key: 'role-' + index, label: 'Role ' + (index + 1) }, clone(item || {})); }
-    function normalizeMember(item, index) { return Object.assign({ id: 'member-' + index, name: 'Member ' + (index + 1), meta: '' }, clone(item || {})); }
-    function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:role-member-assigner:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
-    function assignedSet(instance) { return new Set(instance.assignments[instance.activeRole] || []); }
-    function render(instance) {
-        const classes = instance.options.classes;
-        instance.root.className = classes.root;
-        instance.root.innerHTML = '';
-        const sidebar = document.createElement('div');
-        sidebar.className = classes.sidebar;
-        instance.roles.forEach(function (role) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = [classes.role, instance.activeRole === role.key && classes.roleActive].filter(Boolean).join(' ');
-            button.setAttribute('jq-role-member-role', '');
-            button.setAttribute('data-key', role.key);
-            button.textContent = role.label;
-            sidebar.appendChild(button);
-        });
-        const panel = document.createElement('div');
-        panel.className = classes.panel;
-        const title = document.createElement('div');
-        title.className = classes.title;
-        title.textContent = instance.roles.find(function (item) { return item.key === instance.activeRole; })?.label || 'Members';
-        panel.appendChild(title);
-        const grid = document.createElement('div');
-        grid.className = classes.grid;
-        const assigned = assignedSet(instance);
-        instance.members.forEach(function (member) {
-            const card = document.createElement('div');
-            card.className = [classes.member, assigned.has(member.id) && classes.memberActive].filter(Boolean).join(' ');
-            const name = document.createElement('div');
-            name.className = classes.title;
-            name.textContent = member.name;
-            const meta = document.createElement('div');
-            meta.className = classes.meta;
-            meta.textContent = member.meta || '';
-            const action = document.createElement('button');
-            action.type = 'button';
-            action.className = classes.action;
-            action.setAttribute('jq-role-member-toggle', '');
-            action.setAttribute('data-id', member.id);
-            action.textContent = assigned.has(member.id) ? 'Remove' : 'Assign';
-            card.appendChild(name);
-            card.appendChild(meta);
-            card.appendChild(action);
-            grid.appendChild(card);
-        });
-        panel.appendChild(grid);
-        instance.root.appendChild(sidebar);
-        instance.root.appendChild(panel);
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
     }
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function normalizeEntries(value, field, prefix, makeDefaults) {
+        const entries = new Map();
+        if (!Array.isArray(value)) return entries;
+        value.forEach((item, index) => {
+            const entry = { ...makeDefaults(index), ...clone(item || {}) };
+            entry[field] = String(entry[field] ?? '') || prefix + index;
+            if (!entries.has(entry[field])) entries.set(entry[field], entry);
+        });
+        return entries;
+    }
+
+    function normalizeAssignments(value) {
+        const result = new Map();
+        for (const [role, members] of Object.entries(value || {})) {
+            if (!Array.isArray(members)) continue;
+            result.set(role, new Set(members.filter(id => typeof id === 'string' || typeof id === 'number').map(String)));
+        }
+        return result;
+    }
+
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-role-member-assigner-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const roles = Array.isArray(merged.roles) ? merged.roles.map(normalizeRole) : [];
-        const instance = {
-            id,
-            root,
-            options: merged,
-            roles,
-            members: Array.isArray(merged.members) ? merged.members.map(normalizeMember) : [],
-            assignments: clone(merged.assignments || {}),
-            activeRole: roles[0]?.key || '',
-            state() {
-                return { id, activeRole: instance.activeRole, assignments: clone(instance.assignments), roles: clone(instance.roles), members: clone(instance.members) };
+        if (instances.has(root)) return instances.get(root);
+        const marker = 'data-role-member-assigner-id';
+        const id = root.id || 'jq-role-member-assigner-' + ++seed;
+        const classes = { ...defaults.classes, ...options?.classes };
+        const labels = { ...defaults.labels, ...options?.labels };
+        const roles = normalizeEntries(options?.roles, 'key', 'role-', index => ({ label: 'Role ' + (index + 1) }));
+        const members = normalizeEntries(options?.members, 'id', 'member-', index => ({ name: 'Member ' + (index + 1), meta: '' }));
+        let assignments = normalizeAssignments(options?.assignments);
+        if (instances.has(root)) return instances.get(root);
+        let activeRole = roles.keys().next().value ?? '';
+        let revision = 0;
+        const roleButtons = new Map();
+        const memberViews = new Map();
+        const live = () => instances.get(root) === handle;
+
+        function element(tag, className, value) {
+            const node = root.ownerDocument.createElement(tag);
+            if (className) node.className = className;
+            if (value != null) node.textContent = value;
+            return node;
+        }
+
+        function button(className, hook, text) {
+            const control = element('button', className, text);
+            control.type = 'button';
+            control.setAttribute(hook, '');
+            return control;
+        }
+
+        const sidebar = element('div', classes.sidebar);
+        for (const [key, role] of roles) {
+            const control = button(classes.role, 'jq-role-member-role', role.label);
+            control.dataset.key = key;
+            roleButtons.set(key, control);
+            sidebar.appendChild(control);
+        }
+        const panel = element('div', classes.panel);
+        const title = element('div', classes.title);
+        const grid = element('div', classes.grid);
+        for (const [id, member] of members) {
+            const card = element('div', classes.member);
+            const control = button(classes.action, 'jq-role-member-toggle');
+            control.dataset.id = id;
+            if (!activeRole) control.setAttribute('aria-disabled', 'true');
+            card.append(element('div', classes.title, member.name), element('div', classes.meta, member.meta), control);
+            grid.appendChild(card);
+            memberViews.set(id, { card, control });
+        }
+        panel.append(title, grid);
+
+        function refresh() {
+            title.textContent = roles.get(activeRole)?.label || labels.members;
+            for (const [key, control] of roleButtons) {
+                const selected = key === activeRole;
+                control.className = selected ? classes.role + ' ' + classes.roleActive : classes.role;
+                control.setAttribute('aria-pressed', String(selected));
             }
-        };
-        const onClick = function (event) {
-            const role = event.target.closest('[jq-role-member-role]');
-            if (role && root.contains(role)) {
-                handle.setRole(role.getAttribute('data-key'));
-                return;
+            const assigned = assignments.get(activeRole);
+            for (const [id, { card, control }] of memberViews) {
+                const selected = assigned?.has(id);
+                card.className = selected ? classes.member + ' ' + classes.memberActive : classes.member;
+                control.textContent = selected ? labels.remove : labels.assign;
             }
-            const toggle = event.target.closest('[jq-role-member-toggle]');
-            if (toggle && root.contains(toggle)) {
-                handle.toggle(toggle.getAttribute('data-id'));
+        }
+
+        function notify(detail, operation) {
+            root.dispatchEvent(new CustomEvent('jquan:role-member-assigner:change', {
+                bubbles: true,
+                detail: { ...handle.state(), ...detail }
+            }));
+            return live() && revision === operation ? handle.state() : null;
+        }
+
+        const onClick = event => {
+            const control = event.target.closest?.('[jq-role-member-role],[jq-role-member-toggle]');
+            if (!control) return;
+            if (sidebar.parentNode === root && control.parentNode === sidebar && roleButtons.get(control.dataset.key) === control) {
+                handle.setRole(control.dataset.key);
+            } else if (panel.parentNode === root && panel.contains(control) && memberViews.get(control.dataset.id)?.control === control) {
+                handle.toggle(control.dataset.id);
             }
         };
         const handle = {
             id,
-            setRole(key) {
-                instance.activeRole = String(key || '');
-                render(instance);
-                dispatch(instance, 'change', { action: 'setRole', key: instance.activeRole });
-                return instance.state();
+            setRole(value) {
+                if (!live()) return null;
+                const operation = revision;
+                const key = String(value);
+                if (!live() || revision !== operation || !roles.has(key)) return null;
+                if (key === activeRole) return handle.state();
+                activeRole = key;
+                refresh();
+                return notify({ action: 'setRole', key }, ++revision);
             },
-            toggle(memberId) {
-                const key = instance.activeRole;
-                if (!instance.assignments[key]) instance.assignments[key] = [];
-                const set = new Set(instance.assignments[key]);
-                if (set.has(String(memberId))) set.delete(String(memberId));
-                else set.add(String(memberId));
-                instance.assignments[key] = Array.from(set);
-                render(instance);
-                dispatch(instance, 'change', { action: 'toggle', memberId: String(memberId), role: key });
-                return instance.state();
+            toggle(value) {
+                if (!live() || !activeRole) return null;
+                const operation = revision;
+                const memberId = String(value);
+                if (!live() || revision !== operation || !members.has(memberId)) return null;
+                let assigned = assignments.get(activeRole);
+                if (!assigned) assignments.set(activeRole, assigned = new Set());
+                if (!assigned.delete(memberId)) assigned.add(memberId);
+                refresh();
+                return notify({ action: 'toggle', memberId, role: activeRole }, ++revision);
             },
-            setAssignments(assignments) {
-                instance.assignments = clone(assignments || {});
-                render(instance);
-                dispatch(instance, 'change', { action: 'setAssignments' });
-                return instance.state();
+            setAssignments(value) {
+                if (!live()) return null;
+                const operation = ++revision;
+                const next = normalizeAssignments(value);
+                if (!live() || revision !== operation) return null;
+                assignments = next;
+                refresh();
+                return notify({ action: 'setAssignments' }, operation);
             },
-            state() { return instance.state(); },
+            state() {
+                if (!live()) return null;
+                return {
+                    id, activeRole,
+                    assignments: Object.fromEntries(Array.from(assignments, ([role, ids]) => [role, [...ids]])),
+                    roles: clone([...roles.values()]),
+                    members: clone([...members.values()])
+                };
+            },
             destroy() {
+                if (!live()) return false;
+                instances.delete(root);
                 root.removeEventListener('click', onClick);
-                root.removeAttribute('data-role-member-assigner-id');
-                runtime.instances.delete(id);
+                if (root.getAttribute(marker) === id) root.removeAttribute(marker);
                 return true;
             }
         };
-        instance.handle = handle;
-        root.setAttribute('data-role-member-assigner-id', id);
+        refresh();
+        instances.set(root, handle);
+        root.className = classes.root;
+        root.setAttribute(marker, id);
         root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
-        render(instance);
-        return handle;
+        root.replaceChildren(sidebar, panel);
+        return live() ? handle : null;
     }
+
     const roleMemberAssignerApi = {
         mount,
-        destroy(target) {
-            const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-role-member-assigner-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
-        }
+        destroy(target) { return instances.get(resolveTarget(target))?.destroy() || false; }
     };
     JquanUIComponents.roleMemberAssignerApi = roleMemberAssignerApi;
     JquanUIComponents.roleMemberAssigner = {
         name: 'jquanui-role-member-assigner',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-role-member-assigner]',
                 setup(node) {
-                    const handle = mount(node);
-                    return function cleanup() { handle?.destroy?.(); };
+                    const handle = node.isConnected ? mount(node) : null;
+                    return () => (handle || instances.get(node))?.destroy();
                 }
             });
         }

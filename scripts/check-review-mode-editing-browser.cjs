@@ -53,8 +53,8 @@ async function main() {
     assert(pages, 'Browser start timed out'); socket = new WebSocket(pages.find(page => page.type === 'page').webSocketDebuggerUrl);
     await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; }); let sequence = 0;
     socket.onmessage = event => { const message = JSON.parse(event.data), item = pending.get(message.id); if (!item) return; clearTimeout(item.timer); pending.delete(message.id); message.error ? item.reject(Error(JSON.stringify(message.error))) : item.resolve(message.result); };
-    const command = (method, params = {}) => new Promise((resolve, reject) => { const id = ++sequence, timer = setTimeout(() => { pending.delete(id); reject(Error(method + ' timeout')); }, 20000); pending.set(id, { resolve, reject, timer }); socket.send(JSON.stringify({ id, method, params })); });
-    const evaluate = async expression => { try { const result = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails)); return result.result.value; } catch (error) { throw Error(`${error.message} :: ${expression.slice(0, 180)}`); } };
+    const command = (method, params = {}, timeoutMs = 20000) => new Promise((resolve, reject) => { const id = ++sequence, timer = setTimeout(() => { pending.delete(id); reject(Error(method + ' timeout')); }, timeoutMs); pending.set(id, { resolve, reject, timer }); socket.send(JSON.stringify({ id, method, params })); });
+    const evaluate = async (expression, timeoutMs) => { try { const result = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, timeoutMs); assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails)); return result.result.value; } catch (error) { throw Error(`${error.message} :: ${expression.slice(0, 180)}`); } };
     await command('Runtime.enable'); await command('Emulation.setFocusEmulationEnabled', { enabled: true });
     for (const entry of snapshot ? ['core'] : onlyEntry ? [onlyEntry] : Object.keys(entries)) {
       const baseline = snapshot && snapshot !== 'modified';
@@ -165,7 +165,10 @@ async function main() {
         assert.equal(await evaluate(`(()=>{const review=JquanUIComponents.reviewModeApi;review.select('#review-root');return !review.navigate('parent')&&!review.navigate('next-sibling')&&!review.state().canUndo&&review.changes().length===0;})()`),true);
         console.log('MODIFIED reviewMode=0.5.0; navigate=available; root-boundary=passed; history=unchanged');
       } else {
-        const result = await evaluate('runReviewChecks()');
+        // This call runs the entire editing/catalog/component suite. It is a
+        // functional regression, not a 20-second performance assertion; retain
+        // the shorter timeout for individual CDP commands and a bounded suite.
+        const result = await evaluate('runReviewChecks()', 60000);
         const failures = Object.entries(result.results).filter(([, value]) => !value).map(([key]) => key);
         assert.equal(failures.length, 0, JSON.stringify({ failures, details: result.details, errors: result.errors }));
         await evaluate(`window.review = JquanUIComponents.reviewModeApi; review.configure({enabled:true, root:'#review-root',allowURL:false});document.getElementById('entry').focus();review.open();document.getElementById('action').focus()`);

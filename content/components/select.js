@@ -4,7 +4,7 @@ export default {
   "title": "Select",
   "chinese": "下拉单/多选",
   "category": "表单输入",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "file": "dist/components/select.js",
   "api": "JquanUIComponents.selectApi",
   "summary": "基于原生 select 的增强型单选/多选组件，支持搜索、清空、最大选择数、键盘交互和原生表单值同步。",
@@ -128,7 +128,8 @@ export default {
     "close/update/destroy 均取消挂起和排队的搜索；销毁移除 body 面板并恢复原生 select 的显示状态与当前值。远程选中项补入原生 option；同表单的原生提交仍可读取值。",
     "触发器暴露 combobox，面板为 dialog，内部 listbox/option 同步选中与活动项。方向键/Home/End 跳过禁用项，Enter 选中，Escape 由共享栈处理；非搜索模式同样支持键盘。ARIA 自动化断言不代替读屏器人工验收。",
     "Review Mode 0.8 只适配已挂载的原生 select：使用 selectApi.get() 的稳定句柄读取 disabled/searchable/clearable，并通过三个公开 setter 修改；不会自动 import、mount 或调用 update，不重建选项和值。",
-    "Select 1.5 新增 control()；Review Mode 0.9 可点击可见触发按钮/内部文字或聚焦后 Enter，将审查选中映射到原生 select 并在可见按钮显示高亮。两节点均须在审查 root 内，配置记录始终绑定原生节点；navigate 仍按实际 DOM，wrapper 与 body 浮层不映射。"
+    "Select 1.5 新增 control()；Review Mode 0.9 可点击可见触发按钮/内部文字或聚焦后 Enter，将审查选中映射到原生 select 并在可见按钮显示高亮。两节点均须在审查 root 内，配置记录始终绑定原生节点；navigate 仍按实际 DOM，wrapper 与 body 浮层不映射。",
+    "字符串 target 优先调用已加载 DOM 1.3 的 query，方法缺失则使用原生 querySelector，未匹配再按裸 id 查找；非法 CSS（含空串）先抛 SyntaxError。直接节点保留当前 realm HTMLElement 限制。DOM 为 optional，不随本组件自动下载；显式 import dom 后复用，Full 精选清单不扩大。"
   ],
   "kind": "ui",
   "examples": [
@@ -145,6 +146,13 @@ export default {
       "language": "javascript",
       "code": "const select = JquanUIComponents.selectApi.mount('#demo-select', {\n  multiple: true,\n  searchable: true,\n  maxSelections: 3,\n  helperText: '支持搜索与多选',\n  maxSelectionsText: '最多只能选择 3 项'\n});\n\nselect.open();\nselect.select('docs');\nselect.setValue(['docs', 'dashboard']);",
       "preview": false
+    },
+    {
+      "id": "resolver-lifecycle",
+      "title": "按需导入、更新与卸载最小闭环",
+      "language": "html",
+      "preview": false,
+      "code": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<script src=\"./dist/core/JquanUI@Core.js\"></script></head><body>\n<label for=\"choice\">口味</label><select id=\"choice\"><option value=\"milk\">牛奶</option><option value=\"tea\">茶</option></select>\n<script type=\"module\">\nconst select = await JquanUI.import('select', { install: false }); // 自动加载 OverlayManager，DOM 可选\nconst handle = select.mount('#choice', { searchable: true });\nhandle.setValue('tea', false); // 静默同步原生 select\nconsole.log(handle.state().values);\n// 可选：await JquanUI.import('dom'); 后续字符串查找开始复用 query\nwindow.addEventListener('pagehide', () => handle.destroy(), { once: true });\n</script></body></html>"
     },
     {
       "id": "semantic-minimum",
@@ -255,6 +263,18 @@ export default {
         ]
       ],
       "returns": "存活实例修改对应选项并派发原生 select 上的 jquan:select:update，返回 true；类型错误或已销毁返回 false。保留原生 option 与选中值；setSearchable 只切换搜索入口，不清空既有搜索或取消程序化搜索。"
+    },
+    "target": {
+      "signature": "mount(target, options) / get(target) / destroy(target)",
+      "options": [
+        [
+          "target",
+          "string | HTMLElement",
+          "必填",
+          "CSS 选择器/裸 id；mount 仅支持当前 realm 原生 select。get 支持源元素、包装节点、后代及本实例句柄。"
+        ]
+      ],
+      "returns": "mount/get 返回稳定句柄；缺失或非 select 挂载抛错。get 缺失 null，destroy 缺失 false。"
     }
   }
 };

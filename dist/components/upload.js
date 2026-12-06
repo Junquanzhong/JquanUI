@@ -40,8 +40,43 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
+        do { runtime.seed += 1; } while (runtime.instances.has(`jq-upload-${runtime.seed}`));
         return `jq-upload-${runtime.seed}`;
+    }
+
+    function isLive(record) {
+        return !!record && !record.destroyed && runtime.instances.get(record.id) === record;
+    }
+
+    function resolveRecord(target) {
+        if (!target) return null;
+        if (target.id && target.element && target.files) return isLive(target) ? target : null;
+        if (typeof target === 'string') {
+            if (runtime.instances.has(target)) return runtime.instances.get(target);
+            const element = resolveElement(target);
+            const record = element?.id ? runtime.instances.get(element.id) : null;
+            return record?.element === element ? record : null;
+        }
+        if (target instanceof HTMLElement) {
+            const record = runtime.instances.get(target.id);
+            return record?.element === target ? record : null;
+        }
+        return null;
+    }
+
+    function abortItem(item) {
+        item.controller?.abort();
+        if (item.retryTimer) { clearTimeout(item.retryTimer); item.retryTimer = null; }
+    }
+
+    function destroyRecord(record) {
+        if (!isLive(record)) return false;
+        record.destroyed = true;
+        record.revision += 1;
+        record.files.forEach(item => { abortItem(item); revokePreview(item); });
+        runtime.instances.delete(record.id);
+        if (record.element) record.element.innerHTML = '';
+        return true;
     }
 
     function injectStyles() {
@@ -157,7 +192,11 @@
     }
 
     function resolveElement(target) {
-        if (typeof target === 'string') return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+        if (typeof target === 'string') {
+            const dom = JquanUIComponents.domApi;
+            const element = typeof dom?.query === 'function' ? dom.query(target) : document.querySelector(target);
+            return element || document.getElementById(target.replace(/^#/, ''));
+        }
         return target instanceof HTMLElement ? target : null;
     }
 
@@ -337,17 +376,23 @@
         if (!element) throw new Error('[JquanUI upload] Container not found.');
         const id = element.id || nextId();
         element.id = id;
+        const previous = runtime.instances.get(id);
+        if (previous) destroyRecord(previous);
         const options = normalizeOptions(inputOptions);
         const record = {
             id,
             element,
             options,
             files: [],
-            active: 0
+            active: 0,
+            destroyed: false,
+            revision: 0,
+            retryTimers: new Set(),
+            handle: null
         };
         runtime.instances.set(id, record);
         render(record);
-        return createHandle(id);
+        return createHandle(record);
     }
 
     async function preparePreview(item, options) {
@@ -366,13 +411,14 @@
     }
 
     async function addFiles(target, files) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return null;
         for (const file of files) {
             if (typeof record.options.onBeforeAdd === 'function') {
                 const allowed = await Promise.resolve(record.options.onBeforeAdd(file, record.files.slice()));
                 if (allowed === false) continue;
             }
+            if (!isLive(record)) return null;
             const error = validateFile(record, file);
             const item = createFileRecord(file);
             if (error) {
@@ -385,8 +431,9 @@
         }
         render(record);
         emit(record);
-        if (record.options.autoUpload) flushQueue(record.id);
-        return createHandle(record.id);
+        if (!isLive(record)) return null;
+        if (record.options.autoUpload) flushQueue(record);
+        return createHandle(record);
     }
 
     function buildChunks(item, options) {
@@ -408,12 +455,12 @@
         return chunks;
     }
 
-    async function requestUpload(record, item) {
+    async function requestUpload(record, item, signal) {
         if (record.options.chunked) {
-            return requestChunkedUpload(record, item);
+            return requestChunkedUpload(record, item, signal);
         }
         if (typeof record.options.request === 'function') {
-            return record.options.request(item, record);
+            return record.options.request(item, record, signal);
         }
         const http = JquanUIComponents.httpApi;
         if (http && typeof http.postForm === 'function' && record.options.url) {
@@ -422,7 +469,8 @@
             return http.postForm(record.options.url, data, {
                 method: record.options.method,
                 headers: record.options.headers,
-                credentials: record.options.withCredentials ? 'include' : 'same-origin'
+                credentials: record.options.withCredentials ? 'include' : 'same-origin',
+                signal
             });
         }
         const form = new FormData();
@@ -432,14 +480,15 @@
             method: record.options.method || 'POST',
             body: form,
             headers: record.options.headers,
-            credentials: record.options.withCredentials ? 'include' : 'same-origin'
+            credentials: record.options.withCredentials ? 'include' : 'same-origin',
+            signal
         });
         const data = await response.text();
         if (!response.ok) throw new Error(`Upload failed: ${response.status}`);
         return { data, status: response.status, headers: {} };
     }
 
-    async function requestChunkedUpload(record, item) {
+    async function requestChunkedUpload(record, item, signal) {
         item.chunks = item.chunks.length ? item.chunks : buildChunks(item, record.options);
         const uploader = typeof record.options.chunkRequest === 'function'
             ? record.options.chunkRequest
@@ -447,7 +496,8 @@
         for (let i = 0; i < item.chunks.length; i += 1) {
             const chunk = item.chunks[i];
             if (chunk.uploaded) continue;
-            const response = await uploader(record, item, chunk);
+            if (signal?.aborted) throw new DOMException('Upload aborted', 'AbortError');
+            const response = await uploader(record, item, chunk, signal);
             chunk.uploaded = true;
             item.uploadedChunks += 1;
             item.progress = Math.round((item.uploadedChunks / item.chunks.length) * 100);
@@ -457,7 +507,7 @@
         return item.response;
     }
 
-    async function defaultChunkRequest(record, item, chunk) {
+    async function defaultChunkRequest(record, item, chunk, signal) {
         const http = JquanUIComponents.httpApi;
         const form = new FormData();
         Object.entries(record.options.data || {}).forEach(([key, value]) => form.append(key, value));
@@ -471,14 +521,16 @@
             return http.postForm(record.options.url, payload, {
                 method: record.options.method,
                 headers: record.options.headers,
-                credentials: record.options.withCredentials ? 'include' : 'same-origin'
+                credentials: record.options.withCredentials ? 'include' : 'same-origin',
+                signal
             });
         }
         const response = await fetch(record.options.url, {
             method: record.options.method || 'POST',
             body: form,
             headers: record.options.headers,
-            credentials: record.options.withCredentials ? 'include' : 'same-origin'
+            credentials: record.options.withCredentials ? 'include' : 'same-origin',
+            signal
         });
         const data = await response.text();
         if (!response.ok) throw new Error(`Chunk upload failed: ${response.status}`);
@@ -486,12 +538,16 @@
     }
 
     async function runUpload(record, item) {
+        if (!isLive(record) || !record.files.includes(item)) return null;
+        const controller = new AbortController();
+        item.controller = controller;
         record.active += 1;
         item.status = 'uploading';
         item.progress = Math.max(item.progress, 8);
         render(record);
         try {
-            let response = await requestUpload(record, item);
+            let response = await requestUpload(record, item, controller.signal);
+            if (!isLive(record) || controller.signal.aborted || !record.files.includes(item)) return null;
             if (typeof record.options.transformResponse === 'function') {
                 response = await record.options.transformResponse(response, item, record);
             }
@@ -499,42 +555,47 @@
             item.progress = 100;
             item.response = response;
             item.error = null;
-            if (typeof record.options.onSuccess === 'function') record.options.onSuccess(item, response, record.files.slice());
+            if (isLive(record) && typeof record.options.onSuccess === 'function') record.options.onSuccess(item, response, record.files.slice());
         } catch (error) {
+            if (!isLive(record) || controller.signal.aborted || !record.files.includes(item)) return null;
             item.status = 'error';
             item.error = error;
             item.progress = 0;
             if (typeof record.options.onError === 'function') record.options.onError(item, error, record.files.slice());
         } finally {
             record.active -= 1;
-            render(record);
-            emit(record);
-            flushQueue(record.id);
+            item.controller = null;
+            if (isLive(record)) {
+                render(record);
+                emit(record);
+                flushQueue(record);
+            }
         }
+        return isLive(record) ? createHandle(record) : null;
     }
 
     async function flushQueue(target) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return null;
         const ready = record.files.filter(item => item.status === 'ready');
         while (record.active < record.options.parallel && ready.length) {
             const item = ready.shift();
             runUpload(record, item);
         }
-        return createHandle(record.id);
+        return createHandle(record);
     }
 
     function uploadSingle(target, fileId) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return null;
         const item = record.files.find(file => file.id === fileId);
-        if (!item || item.status !== 'ready') return createHandle(record.id);
+        if (!item || item.status !== 'ready') return createHandle(record);
         runUpload(record, item);
-        return createHandle(record.id);
+        return createHandle(record);
     }
 
     function retryFile(target, fileId) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return null;
         const item = record.files.find(file => file.id === fileId);
         if (!item) return null;
@@ -546,18 +607,20 @@
         item.chunks = [];
         item.uploadedChunks = 0;
         render(record);
-        wait(getRetryDelay(attempt)).then(() => {
+        const revision = record.revision;
+        item.retryTimer = window.setTimeout(() => {
+            item.retryTimer = null;
             const latest = record.files.find(file => file.id === fileId);
-            if (!latest) return;
+            if (!isLive(record) || record.revision !== revision || latest !== item) return;
             latest.status = 'ready';
             render(record);
-            uploadSingle(record.id, fileId);
-        });
-        return createHandle(record.id);
+            uploadSingle(record, fileId);
+        }, getRetryDelay(attempt));
+        return createHandle(record);
     }
 
     function previewFile(target, fileId) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return null;
         const item = record.files.find(file => file.id === fileId);
         if (!item) return null;
@@ -570,11 +633,12 @@
     }
 
     function removeFile(target, fileId) {
-        const record = runtime.instances.get(target);
+        const record = resolveRecord(target);
         if (!record) return false;
         const index = record.files.findIndex(item => item.id === fileId);
         if (index < 0) return false;
         const [removed] = record.files.splice(index, 1);
+        abortItem(removed);
         revokePreview(removed);
         render(record);
         emit(record);
@@ -583,43 +647,50 @@
     }
 
     function createHandle(id) {
-        const record = runtime.instances.get(id);
+        const record = resolveRecord(id);
         if (!record) return null;
-        return {
-            id,
+        if (record.handle) return record.handle;
+        return record.handle = {
+            id: record.id,
             files() {
-                return record.files.slice();
+                return isLive(record) ? record.files.slice() : [];
             },
             add(files) {
-                return addFiles(id, Array.isArray(files) ? files : [files]);
+                return addFiles(record, Array.isArray(files) ? files : [files]);
             },
             upload() {
-                return flushQueue(id);
+                return flushQueue(record);
             },
             retry(fileId) {
-                return retryFile(id, fileId);
+                return retryFile(record, fileId);
             },
             preview(fileId) {
-                return previewFile(id, fileId);
+                return previewFile(record, fileId);
             },
             clear() {
+                if (!isLive(record)) return false;
                 record.files.forEach(revokePreview);
+                record.files.forEach(abortItem);
                 record.files = [];
                 render(record);
                 emit(record);
                 return true;
             },
             remove(fileId) {
-                return removeFile(id, fileId);
+                return removeFile(record, fileId);
             },
             update(patch = {}) {
+                if (!isLive(record)) return null;
                 record.options = normalizeOptions(Object.assign({}, record.options, patch));
                 render(record);
                 return this;
             },
             destroy() {
-                record.files.forEach(revokePreview);
-                runtime.instances.delete(id);
+                if (!isLive(record)) return false;
+                record.destroyed = true;
+                record.revision += 1;
+                record.files.forEach(item => { abortItem(item); revokePreview(item); });
+                runtime.instances.delete(record.id);
                 if (record.element) record.element.innerHTML = '';
                 return true;
             }
@@ -631,9 +702,8 @@
             return mount(target, options);
         },
         get(target) {
-            const element = resolveElement(target);
-            if (element?.id) return createHandle(element.id);
-            return runtime.instances.get(target) ? createHandle(target) : null;
+            const record = resolveRecord(target);
+            return record ? createHandle(record) : null;
         },
         destroy(target) {
             const handle = this.get(target);
@@ -645,13 +715,13 @@
 
     JquanUIComponents.upload = {
         name: 'jquanui-upload',
-        version: '2.0.0',
+        version: '2.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-upload], [data-jq-upload]',
                 setup(node) {
-                    mount(node, {
+                    const handle = mount(node, {
                         url: node.getAttribute('data-upload-url') || '',
                         multiple: node.getAttribute('data-upload-multiple') !== 'false',
                         autoUpload: node.getAttribute('data-upload-auto') !== 'false',
@@ -660,7 +730,7 @@
                         chunked: node.getAttribute('data-upload-chunked') === 'true'
                     });
                     return () => {
-                        if (node.id) uploadApi.destroy(node.id);
+                        handle?.destroy();
                     };
                 }
             });

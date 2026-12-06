@@ -4,11 +4,15 @@
     const runtime = {
         seed: 0,
         parserPromise: null,
+        parserAttempt: 0,
         parser: null,
         purifier: null,
         mermaidPromise: null,
+        mermaidAttempt: 0,
         mermaid: null,
         mathPromise: null,
+        mathAttempt: 0,
+        failedMathScripts: new WeakSet(),
         instances: new Map(),
         stylesInjected: false
     };
@@ -40,7 +44,7 @@
     };
 
     function nextId() {
-        runtime.seed += 1;
+        do { runtime.seed += 1; } while (runtime.instances.has(`jq-md-${runtime.seed}`));
         return `jq-md-${runtime.seed}`;
     }
 
@@ -273,21 +277,26 @@
     }
 
     function resolveElement(target) {
-        if (typeof target === 'string') return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+        if (typeof target === 'string') {
+            const dom = JquanUIComponents.domApi;
+            const element = typeof dom?.query === 'function' ? dom.query(target) : document.querySelector(target);
+            return element || document.getElementById(target.replace(/^#/, ''));
+        }
         return target instanceof HTMLElement ? target : null;
     }
 
     async function ensureParser() {
         if (runtime.parser && runtime.purifier) return runtime;
         if (!runtime.parserPromise) {
+            const retry = runtime.parserAttempt ? `?jq-retry=${runtime.parserAttempt}` : '';
             runtime.parserPromise = Promise.all([
-                import('https://unpkg.com/marked@12.0.2/lib/marked.esm.js'),
-                import('https://unpkg.com/dompurify@3.1.6/dist/purify.es.mjs')
+                import('https://unpkg.com/marked@12.0.2/lib/marked.esm.js' + retry),
+                import('https://unpkg.com/dompurify@3.1.6/dist/purify.es.mjs' + retry)
             ]).then(([markedModule, purifierModule]) => {
                 runtime.parser = markedModule.marked || markedModule.default || markedModule;
                 runtime.purifier = purifierModule.default || purifierModule;
                 return runtime;
-            });
+            }).catch(error => { runtime.parserPromise = null; runtime.parserAttempt += 1; throw error; });
         }
         return runtime.parserPromise;
     }
@@ -295,9 +304,9 @@
     async function ensureMermaid() {
         if (runtime.mermaid) return runtime.mermaid;
         if (!runtime.mermaidPromise) {
-            runtime.mermaidPromise = import('https://unpkg.com/mermaid@10.9.1/dist/mermaid.esm.min.mjs').then(module => {
-                runtime.mermaid = module.default || module;
-                runtime.mermaid.initialize({
+            runtime.mermaidPromise = import('https://unpkg.com/mermaid@10.9.1/dist/mermaid.esm.min.mjs' + (runtime.mermaidAttempt ? `?jq-retry=${runtime.mermaidAttempt}` : '')).then(module => {
+                const mermaid = module.default || module;
+                mermaid.initialize({
                     startOnLoad: false,
                     theme: 'base',
                     securityLevel: 'loose',
@@ -308,16 +317,23 @@
                         lineColor: '#475569'
                     }
                 });
-                return runtime.mermaid;
-            }).catch(() => null);
+                runtime.mermaid = mermaid;
+                return mermaid;
+            }).catch(() => { runtime.mermaidPromise = null; runtime.mermaidAttempt += 1; return null; });
         }
         return runtime.mermaidPromise;
     }
 
     async function ensureMath() {
+        if (runtime.mathPromise) return runtime.mathPromise;
         if (global.MathJax?.typesetPromise) return global.MathJax;
         if (!runtime.mathPromise) {
+            let script, owned = false, cleanup = () => {};
             runtime.mathPromise = new Promise((resolve, reject) => {
+                const ready = () => Promise.resolve(global.MathJax?.startup?.promise).then(() => {
+                    if (typeof global.MathJax?.typesetPromise !== 'function') throw new Error('MathJax did not initialize.');
+                    resolve(global.MathJax);
+                }).catch(reject);
                 if (!global.MathJax) {
                     global.MathJax = {
                         tex: {
@@ -329,22 +345,28 @@
                             typeset: false,
                             ready() {
                                 global.MathJax.startup.defaultReady();
-                                resolve(global.MathJax);
+                                ready();
                             }
                         }
                     };
                 }
-                const existing = Array.from(document.scripts).find(script => script.src && script.src.includes('mathjax'));
-                if (existing && global.MathJax?.typesetPromise) {
-                    resolve(global.MathJax);
-                    return;
+                script = Array.from(document.scripts).find(node => node.src && node.src.includes('mathjax') && !runtime.failedMathScripts.has(node));
+                if (script && global.MathJax?.startup?.promise) { ready(); return; }
+                if (!script) {
+                    script = document.createElement('script'); owned = true;
+                    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js' + (runtime.mathAttempt ? `?jq-retry=${runtime.mathAttempt}` : '');
+                    script.async = true;
                 }
-                const script = document.createElement('script');
-                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
-                script.async = true;
-                script.onerror = () => reject(new Error('MathJax load failed.'));
-                document.head.appendChild(script);
-            }).catch(() => null);
+                const failed = () => { runtime.failedMathScripts.add(script); reject(new Error('MathJax load failed.')); };
+                script.addEventListener('load', ready, { once: true });
+                script.addEventListener('error', failed, { once: true });
+                cleanup = () => { script.removeEventListener('load', ready); script.removeEventListener('error', failed); };
+                if (owned) document.head.appendChild(script);
+            }).catch(() => {
+                if (owned) script?.remove();
+                runtime.mathPromise = null; runtime.mathAttempt += 1;
+                return null;
+            }).finally(() => cleanup());
         }
         return runtime.mathPromise;
     }
@@ -430,22 +452,25 @@
         return { html: sanitized, toc: tocItems };
     }
 
-    async function renderMermaid(container) {
+    async function renderMermaid(container, current) {
         const nodes = Array.from(container.querySelectorAll('.mermaid'));
         if (!nodes.length) return;
         const mermaid = await ensureMermaid();
-        if (!mermaid) return;
+        if (!mermaid || !current()) return;
         try {
             await mermaid.run({ nodes });
         } catch (error) {}
     }
 
-    async function renderMath(container) {
+    async function renderMath(container, current, resources) {
         const math = await ensureMath();
-        if (!math?.typesetPromise) return;
+        if (!math?.typesetPromise || !current()) return;
+        const clear = () => { try { math.typesetClear?.([container]); } catch (error) {} };
+        resources.add(clear);
         try {
             await math.typesetPromise([container]);
         } catch (error) {}
+        if (!current()) clear();
     }
 
     function renderTOC(target, tocItems) {
@@ -460,26 +485,34 @@
         return container;
     }
 
-    async function highlightCode(container) {
+    async function highlightCode(container, current, resources) {
         const api = JquanUIComponents.codeBlockApi;
-        if (!api || typeof api.render !== 'function') return;
+        const mount = typeof api?.mount === 'function' ? api.mount.bind(api) : api?.render?.bind(api);
+        if (!mount) return;
         const nodes = Array.from(container.querySelectorAll('pre code'));
         for (let i = 0; i < nodes.length; i += 1) {
-            await api.render(nodes[i], {
+            if (!current()) return;
+            const target = nodes[i].closest('pre');
+            if (target) target.setAttribute('data-language', nodes[i].getAttribute('data-language') || 'plaintext');
+            const handle = await mount(target || nodes[i], {
                 selector: null,
                 autoDetect: true,
                 lineNumbers: true,
                 copyButton: true,
                 langLabel: true
             });
+            if (handle?.destroy) {
+                if (current()) resources.add(() => handle.destroy());
+                else handle.destroy();
+            }
         }
     }
 
-    async function readSource(options, element) {
+    async function readSource(options, element, signal) {
         if (options.source) return options.source;
         if (options.src) {
             const response = await fetch(options.src, {
-                headers: { Accept: 'text/markdown,text/plain;q=0.9,*/*;q=0.8' }
+                headers: { Accept: 'text/markdown,text/plain;q=0.9,*/*;q=0.8' }, signal
             });
             if (!response.ok) {
                 throw new Error(`[JquanUI mdViewer] Failed to load markdown: ${options.src} (${response.status})`);
@@ -504,112 +537,150 @@
         return '';
     }
 
-    function instanceRecord(id, element, options) {
-        return {
-            id,
-            element,
-            options,
-            observer: null,
-            toc: [],
-            markdown: '',
-            html: ''
-        };
+    function isLive(record) {
+        return !record.destroyed && runtime.instances.get(record.id) === record;
+    }
+
+    function isCurrent(record, task) {
+        return isLive(record) && record.task === task;
+    }
+
+    function cancelTask(record) {
+        const revision = ++record.revision;
+        const task = record.task;
+        record.task = null;
+        record.__rendering = false;
+        if (task) {
+            record.element.classList.remove(task.options.loadingClass);
+            task.cancel();
+            task.controller.abort();
+            releaseResources(task.resources);
+        }
+        return revision;
+    }
+
+    function releaseResources(resources) {
+        if (!resources) return;
+        const cleanups = Array.from(resources); resources.clear();
+        for (const cleanup of cleanups) { try { cleanup(); } catch (error) {} }
+    }
+
+    function observe(record) {
+        if (record.observer) record.observer.disconnect();
+        if (!isLive(record) || record.task || !record.options.autoObserve) return;
+        if (!record.observer) record.observer = new MutationObserver(() => {
+            if (isLive(record) && !record.task) renderRecord(record).catch(() => {});
+        });
+        record.observer.observe(record.element, { childList: true, subtree: true, characterData: true });
+    }
+
+    function destroyRecord(record) {
+        if (!isLive(record)) return false;
+        record.destroyed = true;
+        runtime.instances.delete(record.id);
+        if (record.observer) record.observer.disconnect();
+        cancelTask(record);
+        releaseResources(record.resources);
+        return true;
     }
 
     async function mount(target, inputOptions = {}) {
         injectStyles();
         const element = resolveElement(target);
         if (!element) throw new Error(`[JquanUI mdViewer] Container not found: ${target}`);
-
         const options = normalizeOptions(Object.assign({}, readOptionsFromElement(element), inputOptions));
         const id = element.id || nextId();
         element.id = id;
-
-        if (runtime.instances.has(id)) {
-            destroy(id);
-        }
-
-        const record = instanceRecord(id, element, options);
+        const previous = runtime.instances.get(id);
+        if (previous) destroyRecord(previous);
+        const record = { id, element, options, observer: null, toc: [], markdown: '', html: '',
+            handle: null, destroyed: false, revision: 0, task: null, resources: new Set(), __rendering: false };
         runtime.instances.set(id, record);
-
-        if (options.autoRender) {
-            await render(id);
-        }
-
-        if (options.autoObserve) {
-            record.observer = new MutationObserver(() => {
-                if (record.__rendering) return;
-                render(id).catch(() => {});
-            });
-            record.observer.observe(element, {
-                childList: true,
-                subtree: true,
-                characterData: true
-            });
-        }
-
+        if (options.autoRender) await renderRecord(record);
+        if (!isLive(record)) return null;
+        observe(record);
         return createHandle(record);
     }
 
     async function render(target, override = {}) {
         const record = resolveRecord(target);
         if (!record) throw new Error('[JquanUI mdViewer] Instance not found.');
+        return renderRecord(record, override);
+    }
+
+    async function renderRecord(record, override = {}) {
+        if (!isLive(record)) return null;
+        const revision = cancelTask(record);
+        if (!isLive(record) || record.revision !== revision) return null;
+        if (record.observer) record.observer.disconnect();
         const options = normalizeOptions(Object.assign({}, record.options, override));
         record.options = options;
-        record.__rendering = true;
         const element = record.element;
-
+        const task = { options, controller: new AbortController(), cancel: null, resources: new Set() };
+        const cancelled = new Promise(resolve => { task.cancel = () => resolve(null); });
+        record.task = task;
+        record.__rendering = true;
+        const current = () => isCurrent(record, task);
         element.classList.add(options.loadingClass);
         element.classList.remove(options.errorClass, options.emptyClass);
-
-        try {
-            const markdown = override.source != null ? override.source : await readSource(options, element);
-            record.markdown = markdown || '';
-            const parsed = await parseMarkdown(markdown, options);
-            record.html = parsed.html;
-            record.toc = parsed.toc;
-
-            element.innerHTML = `<div jq-md-content>${parsed.html}</div>`;
-
-            if (!cleanMarkdown(markdown)) {
-                element.classList.add(options.emptyClass);
-            }
-
-            if (options.highlight) await highlightCode(element);
-            if (options.mermaid) await renderMermaid(element);
-            if (options.math) await renderMath(element);
-            if (options.toc && (options.tocSelector || override.tocSelector)) {
-                renderTOC(override.tocSelector || options.tocSelector, parsed.toc);
-            }
-
-            element.classList.remove(options.loadingClass, options.errorClass);
-            element.classList.add(options.renderClass);
-
-            if (typeof options.onRender === 'function') {
-                options.onRender({
-                    id: record.id,
-                    element,
-                    html: record.html,
-                    markdown: record.markdown,
-                    toc: record.toc
+        const work = (async () => {
+            try {
+                const markdown = override.source != null ? override.source : await readSource(options, element, task.controller.signal);
+                if (!current()) return null;
+                const parsed = await parseMarkdown(markdown, options);
+                if (!current()) return null;
+                record.markdown = markdown || '';
+                record.html = parsed.html;
+                record.toc = parsed.toc;
+                releaseResources(record.resources);
+                record.resources = task.resources;
+                // Each task owns its content node; late libraries only retain that subtree.
+                element.innerHTML = `<div jq-md-content>${parsed.html}</div>`;
+                const content = element.firstElementChild;
+                if (!cleanMarkdown(markdown)) element.classList.add(options.emptyClass);
+                if (options.highlight) await highlightCode(content, current, task.resources);
+                if (!current()) return null;
+                if (options.mermaid) await renderMermaid(content, current);
+                if (!current()) return null;
+                if (options.math) await renderMath(content, current, task.resources);
+                if (!current()) return null;
+                if (options.toc && options.tocSelector) renderTOC(options.tocSelector, parsed.toc);
+                element.classList.remove(options.loadingClass, options.errorClass);
+                element.classList.add(options.renderClass);
+                if (typeof options.onRender === 'function') options.onRender({
+                    id: record.id, element, html: record.html, markdown: record.markdown, toc: record.toc
                 });
+                return current() ? createHandle(record) : null;
+            } catch (error) {
+                if (!current()) return null;
+                element.classList.remove(options.loadingClass);
+                element.classList.add(options.errorClass);
+                if (typeof options.onError === 'function') options.onError(error);
+                if (current()) throw error;
+                return null;
+            } finally {
+                if (current()) {
+                    record.task = null;
+                    record.__rendering = false;
+                    observe(record);
+                }
             }
-            return createHandle(record);
-        } catch (error) {
-            element.classList.remove(options.loadingClass);
-            element.classList.add(options.errorClass);
-            if (typeof options.onError === 'function') options.onError(error);
-            throw error;
-        } finally {
-            record.__rendering = false;
-        }
+        })();
+        return Promise.race([work, cancelled]);
+    }
+
+    function updateRecord(record, patch) {
+        if (!isLive(record)) return null;
+        const revision = cancelTask(record);
+        if (!isLive(record) || record.revision !== revision) return null;
+        record.options = normalizeOptions(Object.assign({}, record.options, patch));
+        observe(record);
+        return createHandle(record);
     }
 
     function update(target, patch = {}) {
         const record = resolveRecord(target);
-        if (!record) return null;
-        record.options = normalizeOptions(Object.assign({}, record.options, patch));
-        return createHandle(record);
+        return record ? updateRecord(record, patch) : null;
     }
 
     function resolveRecord(target) {
@@ -617,50 +688,33 @@
         if (typeof target === 'string') {
             if (runtime.instances.has(target)) return runtime.instances.get(target);
             const element = resolveElement(target);
-            if (element?.id && runtime.instances.has(element.id)) return runtime.instances.get(element.id);
-            return null;
+            const record = element?.id ? runtime.instances.get(element.id) : null;
+            return record?.element === element ? record : null;
         }
-        if (target instanceof HTMLElement && target.id && runtime.instances.has(target.id)) {
-            return runtime.instances.get(target.id);
+        if (target instanceof HTMLElement) {
+            const record = runtime.instances.get(target.id);
+            return record?.element === target ? record : null;
         }
         return null;
     }
 
     function destroy(target) {
         const record = resolveRecord(target);
-        if (!record) return false;
-        if (record.observer) record.observer.disconnect();
-        runtime.instances.delete(record.id);
-        return true;
+        return record ? destroyRecord(record) : false;
     }
 
     function createHandle(record) {
-        return {
+        if (record.handle) return record.handle;
+        return record.handle = {
             id: record.id,
-            element() {
-                return record.element;
-            },
-            options() {
-                return Object.assign({}, record.options);
-            },
-            html() {
-                return record.html;
-            },
-            markdown() {
-                return record.markdown;
-            },
-            toc() {
-                return record.toc.slice();
-            },
-            render(override = {}) {
-                return render(record.id, override);
-            },
-            update(patch = {}) {
-                return update(record.id, patch);
-            },
-            destroy() {
-                return destroy(record.id);
-            }
+            element() { return isLive(record) ? record.element : null; },
+            options() { return isLive(record) ? Object.assign({}, record.options) : null; },
+            html() { return isLive(record) ? record.html : ''; },
+            markdown() { return isLive(record) ? record.markdown : ''; },
+            toc() { return isLive(record) ? record.toc.slice() : []; },
+            render(override = {}) { return renderRecord(record, override); },
+            update(patch = {}) { return updateRecord(record, patch); },
+            destroy() { return destroyRecord(record); }
         };
     }
 
@@ -705,16 +759,16 @@
 
     JquanUIComponents.mdViewer = {
         name: 'jquanui-md-viewer',
-        version: '1.0.0',
+        version: '1.2.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-md], [data-jq-md]',
                 setup(node) {
-                    mount(node).catch(() => {});
-                    return () => {
-                        if (node.id) destroy(node.id);
-                    };
+                    const mounting = mount(node);
+                    const record = resolveRecord(node);
+                    mounting.catch(() => {});
+                    return () => { if (record) destroyRecord(record); };
                 }
             });
         }

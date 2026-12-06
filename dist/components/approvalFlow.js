@@ -1,9 +1,7 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
-    const runtime = { seed: 0, instances: new Map() };
     const defaults = {
-        steps: [],
         classes: {
             root: 'grid gap-4',
             surface: 'grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm',
@@ -21,152 +19,187 @@
             action: uiPreset.classes.action || 'inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700'
         }
     };
-    function nextId() { runtime.seed += 1; return 'jq-approval-flow-' + runtime.seed; }
-    function resolveTarget(target) { if (!target) return null; if (typeof target === 'string') return document.querySelector(target); return target.nodeType === 1 ? target : null; }
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalizeStep(step, index) {
-        return Object.assign({ id: String(step?.id || ('step-' + index)), title: 'Step ' + (index + 1), actor: '', time: '', description: '', status: index === 0 ? 'current' : 'pending' }, clone(step || {}));
+    function resolveTarget(target) {
+        const resolve = JquanUIComponents.domApi?.resolveElement;
+        if (typeof resolve === 'function') return resolve(target);
+        // Compatibility for existing manual script entries and older DOM versions.
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
     }
-    function snapshot(instance) { return { id: instance.id, steps: clone(instance.steps) }; }
-    function dispatch(instance, eventName, detail) { instance.root.dispatchEvent(new CustomEvent('jquan:approval-flow:' + eventName, { bubbles: true, detail: Object.assign({}, instance.state(), detail || {}) })); }
     function badgeClass(classes, status) {
         if (status === 'completed') return classes.badgeDone;
         if (status === 'current') return classes.badgeWarn;
         if (status === 'rejected') return classes.badgeDanger;
         return classes.badge;
     }
-    function render(instance) {
-        const classes = instance.options.classes;
-        const root = instance.root;
-        root.className = classes.root;
-        root.innerHTML = '';
-        const surface = document.createElement('section');
-        surface.className = classes.surface;
-        const list = document.createElement('div');
-        list.className = classes.list;
-        instance.steps.forEach(function (step) {
-            const item = document.createElement('article');
-            item.className = classes.step;
-            item.setAttribute('data-step-id', step.id);
-            const head = document.createElement('div');
-            head.className = classes.head;
-            const title = document.createElement('div');
-            title.className = classes.title;
-            title.textContent = step.title;
-            const badge = document.createElement('div');
-            badge.className = badgeClass(classes, step.status);
-            badge.textContent = step.status;
-            head.appendChild(title);
-            head.appendChild(badge);
-            const meta = document.createElement('div');
-            meta.className = classes.meta;
-            meta.textContent = [step.actor, step.time].filter(Boolean).join(' · ');
-            const desc = document.createElement('div');
-            desc.className = classes.desc;
-            desc.textContent = step.description || '';
-            const actions = document.createElement('div');
-            actions.className = classes.actions;
-            const approve = document.createElement('button');
-            approve.type = 'button';
-            approve.className = classes.action;
-            approve.textContent = 'Approve';
-            approve.setAttribute('jq-approval-approve', '');
-            approve.setAttribute('data-step-id', step.id);
-            const reject = document.createElement('button');
-            reject.type = 'button';
-            reject.className = classes.action;
-            reject.textContent = 'Reject';
-            reject.setAttribute('jq-approval-reject', '');
-            reject.setAttribute('data-step-id', step.id);
-            actions.appendChild(approve);
-            actions.appendChild(reject);
-            item.appendChild(head);
-            item.appendChild(meta);
-            item.appendChild(desc);
-            item.appendChild(actions);
-            list.appendChild(item);
+    const instances = new WeakMap();
+    const surfaces = new WeakMap();
+    const marker = 'data-approval-flow-id';
+    let seed = 0;
+
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function normalize(value) {
+        if (!Array.isArray(value)) return [];
+        const steps = Array.from(value, (step, index) => ({
+            title: 'Step ' + (index + 1), actor: '', time: '', description: '',
+            status: index === 0 ? 'current' : 'pending', ...clone(step || {})
+        }));
+        const reserved = new Set(steps.map(step => String(step.id ?? '')));
+        steps.forEach((step, index) => {
+            if (step.id != null && step.id !== '') return;
+            do { step.id = 'step-' + index++; } while (reserved.has(step.id));
+            reserved.add(step.id);
         });
-        surface.appendChild(list);
-        root.appendChild(surface);
+        return steps;
     }
-    function stepIndex(instance, stepId) { return instance.steps.findIndex(function (step) { return step.id === String(stepId); }); }
+
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
-        const existingId = root.getAttribute('data-approval-flow-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        merged.classes = Object.assign({}, defaults.classes, options?.classes || {});
-        const instance = {
-            id: id,
-            root: root,
-            options: merged,
-            steps: Array.isArray(merged.steps) ? merged.steps.map(normalizeStep) : [],
-            state() { return snapshot(instance); }
-        };
-        const onClick = function (event) {
-            const approve = event.target.closest('[jq-approval-approve]');
-            if (approve && root.contains(approve)) {
-                handle.approve(approve.getAttribute('data-step-id'));
-                return;
-            }
-            const reject = event.target.closest('[jq-approval-reject]');
-            if (reject && root.contains(reject)) {
-                handle.reject(reject.getAttribute('data-step-id'));
-            }
-        };
-        const handle = {
-            id: id,
-            setSteps(steps) { instance.steps = Array.isArray(steps) ? steps.map(normalizeStep) : []; render(instance); dispatch(instance, 'change', { action: 'setSteps' }); return instance.state(); },
-            approve(stepId) {
-                const index = stepIndex(instance, stepId);
-                if (index < 0) return instance.state();
-                instance.steps[index].status = 'completed';
-                if (instance.steps[index + 1] && instance.steps[index + 1].status === 'pending') instance.steps[index + 1].status = 'current';
-                render(instance);
-                dispatch(instance, 'change', { action: 'approve', stepId: String(stepId) });
-                return instance.state();
-            },
-            reject(stepId) {
-                const index = stepIndex(instance, stepId);
-                if (index < 0) return instance.state();
-                instance.steps[index].status = 'rejected';
-                render(instance);
-                dispatch(instance, 'change', { action: 'reject', stepId: String(stepId) });
-                return instance.state();
-            },
-            state() { return instance.state(); },
-            destroy() { root.removeEventListener('click', onClick); root.removeAttribute('data-approval-flow-id'); runtime.instances.delete(id); return true; }
-        };
-        instance.handle = handle;
-        root.setAttribute('data-approval-flow-id', id);
-        root.addEventListener('click', onClick);
-        runtime.instances.set(id, instance);
-        render(instance);
-        return handle;
-    }
-    const approvalFlowApi = {
-        mount: mount,
-        destroy(target) {
-            const root = resolveTarget(target);
-            if (!root) return false;
-            const id = root.getAttribute('data-approval-flow-id');
-            const instance = id ? runtime.instances.get(id) : null;
-            return instance ? instance.handle.destroy() : false;
+        if (instances.has(root)) return instances.get(root);
+        const id = root.id || 'jq-approval-flow-' + ++seed;
+        const classes = { ...defaults.classes, ...options?.classes };
+        const labels = { approve: 'Approve', reject: 'Reject', ...options?.labels };
+        const statusLabels = { ...labels.status };
+        const initial = normalize(options?.steps);
+        if (instances.has(root)) return instances.get(root);
+        let rows = [], controls = new WeakMap(), revision = 0;
+        const live = () => instances.get(root) === handle;
+        const current = operation => live() && revision === operation;
+        const snapshot = () => ({ id, steps: clone(rows.map(row => row.step)) });
+
+        function element(tag, className, text) {
+            const node = root.ownerDocument.createElement(tag);
+            node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
         }
+        const surface = element('section', classes.surface);
+        const list = element('div', classes.list);
+        surface.append(list);
+
+        function updateStatus(row) {
+            const status = row.step.status;
+            row.badge.className = badgeClass(classes, status);
+            row.badge.textContent = Object.hasOwn(statusLabels, status) ? statusLabels[status] : status;
+            if (status === 'current') row.card.setAttribute('aria-current', 'step');
+            else row.card.removeAttribute('aria-current');
+        }
+        function createRow(step, buttons) {
+            const card = element('article', classes.step);
+            card.dataset.stepId = step.id;
+            const head = element('div', classes.head);
+            const badge = element('div', classes.badge);
+            head.append(element('div', classes.title, step.title), badge);
+            const actions = element('div', classes.actions);
+            for (const action of ['approve', 'reject']) {
+                const button = element('button', classes.action, labels[action]);
+                button.type = 'button';
+                button.setAttribute('jq-approval-' + action, '');
+                button.dataset.stepId = step.id;
+                buttons.set(button, { card, action, id: step.id });
+                actions.append(button);
+            }
+            card.append(head, element('div', classes.meta, [step.actor, step.time].filter(Boolean).join(' · ')),
+                element('div', classes.desc, step.description), actions);
+            const row = { step, card, badge };
+            updateStatus(row);
+            return row;
+        }
+        function replace(steps) {
+            const buttons = new WeakMap();
+            rows = steps.map(step => createRow(step, buttons));
+            controls = buttons;
+            list.replaceChildren(...rows.map(row => row.card));
+        }
+        function notify(operation, action, stepId) {
+            if (!current(operation)) return null;
+            const detail = { ...snapshot(), action };
+            if (stepId !== undefined) detail.stepId = stepId;
+            root.dispatchEvent(new CustomEvent('jquan:approval-flow:change', { bubbles: true, detail }));
+            return current(operation) ? snapshot() : null;
+        }
+        function decide(action, value) {
+            if (!live()) return null;
+            const operation = ++revision;
+            const key = String(value);
+            if (!current(operation)) return null;
+            const index = rows.findIndex(row => String(row.step.id) === key);
+            if (index < 0) return snapshot();
+            const row = rows[index];
+            row.step.status = action === 'approve' ? 'completed' : 'rejected';
+            updateStatus(row);
+            const next = rows[index + 1];
+            if (action === 'approve' && next?.step.status === 'pending') {
+                next.step.status = 'current';
+                updateStatus(next);
+            }
+            return notify(operation, action, key);
+        }
+        function onClick(event) {
+            const button = event.target.closest?.('button');
+            const control = controls.get(button);
+            if (control && surface.parentNode === root && control.card.parentNode === list && control.card.contains(button)) {
+                decide(control.action, control.id);
+            }
+        }
+        const handle = {
+            id,
+            setSteps(value) {
+                if (!live()) return null;
+                const operation = ++revision;
+                const steps = normalize(value);
+                if (!current(operation)) return null;
+                replace(steps);
+                return notify(operation, 'setSteps');
+            },
+            approve(value) { return decide('approve', value); },
+            reject(value) { return decide('reject', value); },
+            state() { return live() ? snapshot() : null; },
+            destroy() {
+                if (!live()) return false;
+                instances.delete(root);
+                root.removeEventListener('click', onClick);
+                rows = [];
+                controls = new WeakMap();
+                if (root.getAttribute(marker) === id) root.removeAttribute(marker);
+                return true;
+            }
+        };
+
+        const previous = surfaces.get(root);
+        const tokens = new Set(classes.root.match(/[^\t\n\f\r ]+/g) || []);
+        const added = [...tokens].filter(token => !root.classList.contains(token));
+        const retained = (previous?.tokens || []).filter(token => tokens.has(token));
+        replace(initial);
+        instances.set(root, handle);
+        surfaces.set(root, { surface, tokens: [...retained, ...added] });
+        if (previous?.surface.parentNode === root) previous.surface.remove();
+        if (live()) root.classList.remove(...(previous?.tokens || []).filter(token => !tokens.has(token)));
+        if (live()) root.classList.add(...added);
+        if (live()) root.setAttribute(marker, id);
+        if (live()) {
+            root.addEventListener('click', onClick);
+            root.append(surface);
+        }
+        return live() ? handle : null;
+    }
+
+    JquanUIComponents.approvalFlowApi = {
+        mount,
+        destroy(target) { return instances.get(resolveTarget(target))?.destroy() || false; }
     };
-    JquanUIComponents.approvalFlowApi = approvalFlowApi;
     JquanUIComponents.approvalFlow = {
         name: 'jquanui-approval-flow',
-        version: '1.0.0',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[jq-approval-flow]',
                 setup(node) {
-                    const handle = mount(node);
-                    return function cleanup() { handle?.destroy?.(); };
+                    const handle = node.isConnected ? mount(node) : null;
+                    return () => handle?.destroy();
                 }
             });
         }

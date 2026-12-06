@@ -10,6 +10,9 @@ const value = name => process.argv.includes(name) ? process.argv[process.argv.in
 const sourceRoot = path.resolve(value('--root') || root);
 const legacy = process.argv.includes('--legacy');
 const probe = process.argv.includes('--probe');
+const probeFile = value('--probe-script');
+assert(!probeFile || probe, '--probe-script requires --probe');
+const probeScript = probeFile ? fs.readFileSync(path.resolve(probeFile), 'utf8') : null;
 const pkg = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package.json')));
 const entries = { core: 'dist/core/JquanUI@Core.js', min: 'js/JquanUI@core.min.js', full: 'dist/full/JquanUI@full.js' };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -83,6 +86,10 @@ async function main() {
       assert.equal(result.versionLabel, legacy ? null : 'Enterprise Plugin Lifecycle');
       for (const field of ['debug', 'metrics', 'ready']) assert.equal(result[field], pkg.version);
       assert.equal(result.grid, 'grid'); assert.equal(result.checkClasses, 'function'); assert.equal(result.review, false);
+      if (probeScript) {
+        assert.equal(await evaluate(probeScript), true, 'Browser probe must return true');
+        console.log('[JquanUI] browser probe ok (' + entry + ')');
+      }
       console.log(`${legacy ? 'LEGACY' : 'CURRENT'} ${entry} ${JSON.stringify(result)}`);
     }
     if (!probe) {

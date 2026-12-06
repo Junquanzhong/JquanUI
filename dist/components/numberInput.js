@@ -39,13 +39,21 @@
   };
 
   function nextId() {
-    runtime.seed += 1;
-    return `jq-number-input-${runtime.seed}`;
+    let id;
+    do { id = `jq-number-input-${++runtime.seed}`; } while (runtime.instances.has(id) || document.getElementById(id));
+    return id;
   }
+
+  function live(record) { return runtime.instances.get(record.id) === record; }
+  function bySource(source) { return Array.from(runtime.instances.values()).find(record => record.source === source); }
+  function blocked(record) { return record.options.disabled || record.options.readonly || record.source.disabled || record.source.readOnly; }
 
   function resolveElement(target) {
     if (!target) return null;
-    if (typeof target === 'string') return document.querySelector(target) || document.getElementById(target.replace(/^#/, ''));
+    if (typeof target === 'string') {
+      const query = JquanUIComponents.domApi?.query;
+      return (typeof query === 'function' ? query(target) : document.querySelector(target)) || document.getElementById(target.replace(/^#/, ''));
+    }
     return target instanceof HTMLElement ? target : null;
   }
 
@@ -161,39 +169,53 @@
   }
 
   function canStep(record, delta) {
-    if (record.options.disabled || record.options.readonly) return false;
+    if (blocked(record)) return false;
     const value = currentValue(record);
     if (delta < 0 && record.options.min != null && value <= record.options.min) return false;
     if (delta > 0 && record.options.max != null && value >= record.options.max) return false;
     return true;
   }
 
-  function dispatch(record, reason) {
-    record.source.dispatchEvent(new Event('input', { bubbles: true }));
+  function dispatch(record, reason, emitInput = true, revision = record.revision) {
+    const value = record.source.value;
+    const current = () => live(record) && record.revision === revision && record.source.value === value;
+    if (!current()) return false;
+    if (emitInput) {
+      const emitting = record.emittingInput;
+      record.emittingInput = true;
+      try { record.source.dispatchEvent(new Event('input', { bubbles: true })); }
+      finally { record.emittingInput = emitting; }
+    }
+    if (!current()) return false;
     record.source.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!current()) return false;
     record.source.dispatchEvent(new CustomEvent('jquan:number-input:change', {
       bubbles: true,
-      detail: { value: record.source.value, number: readNumber(record.source.value), reason, instance: createHandle(record.id) }
+      detail: { value, number: readNumber(value), reason, instance: record.handle }
     }));
-    if (typeof record.options.onChange === 'function') record.options.onChange(readNumber(record.source.value), createHandle(record.id), reason);
+    if (!current()) return false;
+    if (typeof record.options.onChange === 'function') record.options.onChange(readNumber(value), record.handle, reason);
+    return current();
   }
 
   function setValue(record, value, reason, emit) {
+    if (!live(record)) return null;
+    const revision = ++record.revision;
     const next = clamp(value, record.options);
     record.source.value = formatNumber(next, record);
     render(record);
-    if (emit !== false) dispatch(record, reason || 'setValue');
-    return createHandle(record.id);
+    if (emit !== false && !dispatch(record, reason || 'setValue', true, revision)) return null;
+    return live(record) && record.revision === revision ? record.handle : null;
   }
 
   function step(record, amount, reason) {
-    if (!runtime.instances.has(record.id)) return null;
-    if (record.options.disabled || record.options.readonly) return null;
+    if (!live(record) || blocked(record)) return null;
     const base = currentValue(record);
     return setValue(record, base + amount, reason || 'step', true);
   }
 
   function render(record) {
+    if (!live(record)) return;
     record.root.dataset.disabled = String(record.source.disabled || record.options.disabled);
     record.root.dataset.readonly = String(record.source.readOnly || record.options.readonly);
     record.decrement.disabled = !canStep(record, -record.options.step);
@@ -216,46 +238,68 @@
   }
 
   function startRepeat(record, amount, reason) {
-    step(record, amount, reason);
-    if (!runtime.instances.has(record.id)) return;
+    record.stopRepeat?.();
+    if (!live(record) || !canStep(record, amount)) return;
     let speed = 260;
     let timer = null;
+    let stopped = false;
+    const current = () => !stopped && runtime.instances.get(record.id) === record;
     const repeat = () => {
-      if (!runtime.instances.has(record.id)) return;
-      step(record, amount, reason);
+      timer = null;
+      if (!current()) return;
+      if (!canStep(record, amount)) { stop(); return; }
+      if (!step(record, amount, reason)) { stop(); return; }
       speed = Math.max(55, speed * 0.78);
-      timer = global.setTimeout(repeat, speed);
+      if (current()) timer = global.setTimeout(repeat, speed);
     };
-    timer = global.setTimeout(repeat, 420);
     const stop = () => {
+      if (stopped) return;
+      stopped = true;
       global.clearTimeout(timer);
       document.removeEventListener('pointerup', stop, true);
       document.removeEventListener('pointercancel', stop, true);
+      if (record.stopRepeat === stop) record.stopRepeat = null;
     };
+    record.stopRepeat = stop;
     document.addEventListener('pointerup', stop, true);
     document.addEventListener('pointercancel', stop, true);
+    if (!step(record, amount, reason)) { stop(); return; }
+    if (current()) timer = global.setTimeout(repeat, 420);
   }
 
   function mount(target, inputOptions = {}) {
     injectStyles();
     const source = resolveElement(target);
     if (!source || !(source instanceof HTMLInputElement)) throw new Error('[JquanUI numberInput] Only input elements are supported.');
-    const existing = Array.from(runtime.instances.values()).find(record => record.source === source);
-    if (existing) return createHandle(existing.id);
+    const existing = bySource(source);
+    if (existing) return existing.handle;
+    if (!source.parentNode) throw new Error('[JquanUI numberInput] Input must have a parent node.');
 
     const options = normalizeOptions(source, inputOptions);
     const id = source.id || nextId();
+    const previous = runtime.instances.get(id);
+    const decreaseLabel = getLabel(options, 'decrease', 'Decrease value');
+    const increaseLabel = getLabel(options, 'increase', 'Increase value');
+    const labeled = bySource(source);
+    if (labeled) return labeled.handle;
+    if (runtime.instances.get(id) !== previous) return null;
+    if (previous) destroyRecord(previous);
+    if (source.ownerDocument.activeElement === source) source.blur();
+    const winner = bySource(source);
+    if (winner) return winner.handle;
+    if (runtime.instances.has(id)) return null;
+    if (!source.parentNode) throw new Error('[JquanUI numberInput] Input must have a parent node.');
+    const originalAttributes = Object.fromEntries(['jq-number-input-field', 'data-jq-number-input-source', 'data-jq-number-input-mounted'].map(name => [name, source.getAttribute(name)]));
     source.id = id;
     source.type = 'number';
     const originalParent = source.parentNode;
-    const originalNext = source.nextSibling;
     const originalClass = source.className;
     const root = document.createElement('span');
     root.setAttribute('jq-number-input-wrap', '');
     root.className = options.classes.root;
     root.dataset.jqNumberInputRoot = 'true';
-    const decrement = createButton(options.classes.decrement, '-', getLabel(options, 'decrease', 'Decrease value'));
-    const increment = createButton(options.classes.increment, '+', getLabel(options, 'increase', 'Increase value'));
+    const decrement = createButton(options.classes.decrement, '-', decreaseLabel);
+    const increment = createButton(options.classes.increment, '+', increaseLabel);
     source.className = mergeClasses(originalClass, options.classes.input);
     source.setAttribute('jq-number-input-field', '');
     source.setAttribute('data-jq-number-input-source', 'true');
@@ -285,22 +329,25 @@
       root.insertAdjacentElement('afterend', quickRoot);
     }
 
-    const record = { id, source, root, decrement, increment, quickRoot, options, originalParent, originalNext, originalClass, cleanup: null };
+    const record = { id, source, root, decrement, increment, quickRoot, options, originalClass, originalAttributes, appliedClass: source.className, cleanup: null, revision: 0, handle: null };
 
     const onPointerDown = event => {
+      if (!live(record)) return;
       const button = event.target.closest('[jq-number-input-button]');
       if (!button || button.disabled) return;
       event.preventDefault();
-      const amount = button === increment ? options.step : -options.step;
+      const amount = button === increment ? record.options.step : -record.options.step;
       startRepeat(record, amount, button === increment ? 'increment' : 'decrement');
     };
     const onQuickClick = event => {
+      if (!live(record)) return;
       const button = event.target.closest('[jq-number-input-quick-button]');
       if (!button || button.disabled) return;
       step(record, Number(button.dataset.amount) || 0, 'quickStep');
     };
     const onKeyDown = event => {
-      if (options.disabled || options.readonly) return;
+      const options = record.options;
+      if (!live(record) || blocked(record)) return;
       if (event.key === 'ArrowUp') { event.preventDefault(); step(record, event.shiftKey ? options.largeStep : options.step, 'keyboard'); }
       if (event.key === 'ArrowDown') { event.preventDefault(); step(record, event.shiftKey ? -options.largeStep : -options.step, 'keyboard'); }
       if (event.key === 'PageUp') { event.preventDefault(); step(record, options.largeStep, 'keyboardLarge'); }
@@ -309,13 +356,18 @@
       if (event.key === 'End' && options.max != null) { event.preventDefault(); setValue(record, options.max, 'keyboardMax', true); }
     };
     const onBlur = () => {
+      if (!live(record)) return;
       const value = readNumber(source.value);
       if (value == null && source.value !== '') return;
       setValue(record, value, 'blur', true);
     };
     const onInput = () => {
+      if (!live(record)) return;
       render(record);
-      if (options.commitOnInput) dispatch(record, 'input');
+      if (!record.emittingInput) {
+        const revision = ++record.revision;
+        if (record.options.commitOnInput) dispatch(record, 'input', false, revision);
+      }
     };
 
     root.addEventListener('pointerdown', onPointerDown);
@@ -324,6 +376,7 @@
     source.addEventListener('input', onInput);
     if (quickRoot) quickRoot.addEventListener('click', onQuickClick);
     record.cleanup = () => {
+      record.stopRepeat?.();
       root.removeEventListener('pointerdown', onPointerDown);
       source.removeEventListener('keydown', onKeyDown);
       source.removeEventListener('blur', onBlur);
@@ -332,6 +385,7 @@
     };
 
     runtime.instances.set(id, record);
+    createHandle(id);
     render(record);
     return createHandle(id);
   }
@@ -345,11 +399,13 @@
   function createHandle(id) {
     const record = runtime.instances.get(id);
     if (!record) return null;
-    return {
+    if (record.handle) return record.handle;
+    return record.handle = {
       id,
-      value() { return record.source.value; },
-      number() { return readNumber(record.source.value); },
+      value() { return live(record) ? record.source.value : null; },
+      number() { return live(record) ? readNumber(record.source.value) : null; },
       state() {
+        if (!live(record)) return null;
         return {
           value: record.source.value,
           number: readNumber(record.source.value),
@@ -361,28 +417,44 @@
           readonly: record.source.readOnly || record.options.readonly
         };
       },
-      setValue(value, emit = true) { return setValue(record, Number(value), 'setValue', emit); },
-      step(amount = record.options.step) { return step(record, Number(amount) || record.options.step, 'apiStep'); },
+      setValue(value, emit = true) { return live(record) ? setValue(record, Number(value), 'setValue', emit) : null; },
+      step(amount = record.options.step) { return live(record) ? step(record, Number(amount) || record.options.step, 'apiStep') : null; },
       update(patch = {}) {
+        if (!live(record)) return null;
+        ++record.revision;
+        record.stopRepeat?.();
         record.options = Object.assign({}, record.options, patch || {}, { classes: Object.assign({}, record.options.classes, patch.classes || {}) });
         render(record);
-        return this;
+        return record.handle;
       },
       destroy() {
-        if (!runtime.instances.has(id)) return false;
-        record.cleanup();
-        record.source.className = record.originalClass;
-        record.source.removeAttribute('jq-number-input-field');
-        record.source.removeAttribute('data-jq-number-input-source');
-        delete record.source.dataset.jqNumberInputMounted;
-        if (record.originalNext && record.originalNext.parentNode === record.originalParent) record.originalParent.insertBefore(record.source, record.originalNext);
-        else record.originalParent.appendChild(record.source);
-        record.root.remove();
-        if (record.quickRoot) record.quickRoot.remove();
-        runtime.instances.delete(id);
-        return true;
+        return destroyRecord(record);
       }
     };
+  }
+
+  function destroyRecord(record) {
+    if (!live(record)) return false;
+    runtime.instances.delete(record.id);
+    ++record.revision;
+    record.cleanup();
+    const { source, root, quickRoot } = record;
+    if (source.className === record.appliedClass) source.className = record.originalClass;
+    Object.entries(record.originalAttributes).forEach(([name, value]) => {
+      if (source.getAttribute(name) !== (name === 'jq-number-input-field' ? '' : 'true')) return;
+      if (value === null) source.removeAttribute(name);
+      else source.setAttribute(name, value);
+    });
+    if (root.contains(source) && source.ownerDocument.activeElement === source) source.blur();
+    const owner = bySource(source);
+    const nodes = source.parentNode === root ? [source] : owner && root.contains(owner.root) ? [owner.root, owner.quickRoot].filter(node => node && root.contains(node)) : [];
+    for (const node of nodes) {
+      if (root.parentNode) root.parentNode.insertBefore(node, root);
+      else node.remove();
+    }
+    root.remove();
+    quickRoot?.remove();
+    return true;
   }
 
   const numberInputApi = {
@@ -401,12 +473,13 @@
 
   JquanUIComponents.numberInput = {
     name: 'jquanui-number-input',
-    version: '1.0.0',
+    version: '1.1.0',
     requires: [],
     install(api) {
       api.addBehaviors({
         selector: 'input[jq-number-input], input[data-jq-number-input]',
         setup(node) {
+          if (!node.isConnected) return;
           const handle = mount(node);
           return () => handle && handle.destroy();
         }

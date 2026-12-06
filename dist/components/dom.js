@@ -56,6 +56,13 @@
         return Array.from(resolveRoot(root).querySelectorAll(selector));
     }
 
+    // Strict single-target semantics shared by legacy component resolvers.
+    function resolveElement(target) {
+        if (!target) return null;
+        if (typeof target === 'string') return document.querySelector(target);
+        return target.nodeType === 1 ? target : null;
+    }
+
     function create(tagName, options = {}) {
         const element = document.createElement(tagName);
         const {
@@ -464,6 +471,7 @@
     }
 
     const domApi = {
+        resolveElement,
         query,
         queryAll,
         resolveRoot,
@@ -511,7 +519,7 @@
 
     const domComponent = Object.assign({}, domApi, {
         name: 'jquanui-dom',
-        version: '1.2.0',
+        version: '1.3.0',
         requires: [],
         install() {
             if (!global.JquanDOM) global.JquanDOM = domApi;

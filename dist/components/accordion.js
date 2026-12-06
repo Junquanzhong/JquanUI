@@ -16,8 +16,17 @@
     };
 
     function nextId(prefix) {
-        runtime.seed += 1;
-        return `${prefix}-${runtime.seed}`;
+        let id;
+        do { runtime.seed += 1; id = `${prefix}-${runtime.seed}`; } while (runtime.instances.has(id) || document.getElementById(id));
+        return id;
+    }
+
+    function live(instance) {
+        return !!instance && !instance.destroyed && runtime.instances.get(instance.id) === instance;
+    }
+
+    function disabled(item) {
+        return item.item.getAttribute('data-disabled') === 'true' || item.trigger.matches(':disabled,[disabled],[aria-disabled="true"]');
     }
 
     function normalizeOptions(input) {
@@ -59,28 +68,28 @@
             return found ? resolveInstance(found) : null;
         }
         for (const instance of runtime.instances.values()) {
-            if (instance.root === target || instance.root.contains(target)) return instance;
+            if (instance.root === target) return instance;
         }
-        return null;
+        const root = target.closest?.('[jq-accordion]');
+        return Array.from(runtime.instances.values()).find(instance => instance.root === root) || null;
     }
 
-    function createHandle(id) {
-        return {
-            id,
-            open(target) { return openItem(id, target); },
-            close(target) { return closeItem(id, target); },
-            toggle(target) { return toggleItem(id, target); },
-            openAll() { return openAll(id); },
-            closeAll() { return closeAll(id); },
-            update(options) { return updateInstance(id, options); },
-            destroy() { return destroyInstance(id); },
+    function createHandle(instance) {
+        if (instance.handle) return instance.handle;
+        return instance.handle = {
+            id: instance.id,
+            open(target) { return openItem(instance, target); },
+            close(target) { return closeItem(instance, target); },
+            toggle(target) { return toggleItem(instance, target); },
+            openAll() { return openAll(instance); },
+            closeAll() { return closeAll(instance); },
+            update(options) { return updateInstance(instance, options); },
+            destroy() { return destroyInstance(instance); },
             state() {
-                const instance = runtime.instances.get(id);
-                return instance ? getState(instance) : null;
+                return live(instance) ? getState(instance) : null;
             },
             element() {
-                const instance = runtime.instances.get(id);
-                return instance ? instance.root : null;
+                return live(instance) ? instance.root : null;
             }
         };
     }
@@ -127,6 +136,7 @@
         item.trigger.setAttribute('data-state', expanded ? 'open' : 'closed');
         item.item.setAttribute('data-state', expanded ? 'open' : 'closed');
         item.panel.setAttribute('data-state', expanded ? 'open' : 'closed');
+        item.panel.inert = !expanded;
     }
 
     function animateOpen(instance, item) {
@@ -143,7 +153,7 @@
     }
 
     function applyExpanded(instance, item, expanded, emit) {
-        if (item.disabled) return false;
+        if (!live(instance) || (expanded && disabled(item))) return false;
         const isOpen = item.trigger.getAttribute('aria-expanded') === 'true';
         if (isOpen === expanded) return true;
 
@@ -151,29 +161,31 @@
         if (expanded) animateOpen(instance, item);
         else animateClose(instance, item);
 
-        if (emit !== false) emitChange(instance);
-        return true;
+        return emit === false ? true : emitChange(instance);
     }
 
     function emitChange(instance) {
+        const revision = instance.revision;
         const state = getState(instance);
         if (typeof instance.options.onChange === 'function') {
-            instance.options.onChange(state, createHandle(instance.id));
+            instance.options.onChange(state, createHandle(instance));
         }
+        if (!live(instance) || instance.revision !== revision) return false;
         instance.root.dispatchEvent(new CustomEvent('jquan:accordion:change', {
             bubbles: true,
             detail: {
                 state,
-                instance: createHandle(instance.id)
+                instance: createHandle(instance)
             }
         }));
+        return live(instance) && instance.revision === revision;
     }
 
-    function openItem(id, target) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return false;
+    function openItem(instance, target) {
+        if (!live(instance)) return false;
         const item = resolveItem(instance, target);
-        if (!item) return false;
+        if (!item || disabled(item)) return false;
+        instance.revision += 1;
 
         if (!instance.options.multiple) {
             instance.items.forEach(entry => {
@@ -184,59 +196,58 @@
         return applyExpanded(instance, item, true, true);
     }
 
-    function closeItem(id, target) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return false;
+    function closeItem(instance, target) {
+        if (!live(instance)) return false;
         const item = resolveItem(instance, target);
-        if (!item) return false;
+        if (!item || disabled(item)) return false;
 
         const openItems = instance.items.filter(entry => entry.trigger.getAttribute('aria-expanded') === 'true');
         if (!instance.options.collapsible && openItems.length <= 1 && openItems.includes(item)) {
             return false;
         }
 
+        instance.revision += 1;
         return applyExpanded(instance, item, false, true);
     }
 
-    function toggleItem(id, target) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return false;
+    function toggleItem(instance, target) {
+        if (!live(instance)) return false;
         const item = resolveItem(instance, target);
         if (!item) return false;
         const expanded = item.trigger.getAttribute('aria-expanded') === 'true';
-        return expanded ? closeItem(id, target) : openItem(id, target);
+        return expanded ? closeItem(instance, target) : openItem(instance, target);
     }
 
-    function openAll(id) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return false;
+    function openAll(instance) {
+        if (!live(instance)) return false;
+        const first = instance.items.findIndex(item => !disabled(item));
+        if (first < 0) return false;
         if (!instance.options.multiple) {
-            if (instance.items[0]) return openItem(id, 0);
-            return false;
+            return openItem(instance, first);
         }
+        instance.revision += 1;
         instance.items.forEach(item => applyExpanded(instance, item, true, false));
-        emitChange(instance);
-        return true;
+        return emitChange(instance);
     }
 
-    function closeAll(id) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return false;
+    function closeAll(instance) {
+        if (!live(instance)) return false;
         if (!instance.options.collapsible) return false;
+        instance.revision += 1;
         instance.items.forEach(item => applyExpanded(instance, item, false, false));
-        emitChange(instance);
-        return true;
+        return emitChange(instance);
     }
 
     function setupStructure(instance) {
         const root = instance.root;
-        const itemNodes = Array.from(root.querySelectorAll('[jq-accordion-item]'));
+        const itemNodes = Array.from(root.querySelectorAll('[jq-accordion-item]')).filter(node => node.closest('[jq-accordion]') === root);
+        instance.items = [];
         if (itemNodes.length === 0) return false;
 
         const items = itemNodes.map((itemNode, index) => {
             const trigger = itemNode.querySelector('[jq-accordion-trigger]');
             const panel = itemNode.querySelector('[jq-accordion-panel]');
-            if (!trigger || !panel) return null;
+            if (!trigger || !panel || trigger.closest('[jq-accordion-item]') !== itemNode || panel.closest('[jq-accordion-item]') !== itemNode) return null;
 
             if (!trigger.id) trigger.id = nextId('jq-accordion-trigger');
             if (!panel.id) panel.id = nextId('jq-accordion-panel');
@@ -245,14 +256,15 @@
             }
 
             trigger.setAttribute('role', 'button');
+            if (trigger.tagName !== 'BUTTON' && !trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
             trigger.setAttribute('aria-controls', panel.id);
             trigger.dataset.index = String(index);
 
             panel.setAttribute('role', 'region');
             panel.setAttribute('aria-labelledby', trigger.id);
 
-            const disabled = itemNode.getAttribute('data-disabled') === 'true' || trigger.disabled;
-            if (disabled) {
+            const isDisabled = disabled({ item: itemNode, trigger });
+            if (isDisabled) {
                 trigger.disabled = true;
                 itemNode.setAttribute('data-disabled', 'true');
             }
@@ -262,11 +274,12 @@
                 item: itemNode,
                 trigger,
                 panel,
-                disabled
+                disabled: isDisabled
             };
         }).filter(Boolean);
 
         if (items.length === 0) return false;
+        items.forEach((item, index) => { item.index = index; item.trigger.dataset.index = String(index); });
         instance.items = items;
         return true;
     }
@@ -283,7 +296,7 @@
                 item.item.getAttribute('data-open') === 'true' ||
                 item.trigger.getAttribute('aria-expanded') === 'true';
 
-            const expanded = shouldOpen && (instance.options.multiple || !openedAny);
+            const expanded = !disabled(item) && shouldOpen && (instance.options.multiple || !openedAny);
             syncAria(item, expanded);
             item.panel.removeAttribute('hidden');
             item.panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
@@ -291,11 +304,10 @@
             if (expanded) openedAny = true;
         });
 
-        if (!openedAny && instance.items[0]) {
-            syncAria(instance.items[0], true);
-            instance.items[0].panel.removeAttribute('hidden');
-            instance.items[0].panel.setAttribute('aria-hidden', 'false');
-            instance.items[0].panel.classList.remove('hidden');
+        const first = instance.items.find(item => !disabled(item));
+        if (!openedAny && first) {
+            syncAria(first, true);
+            animateOpen(instance, first);
         }
     }
 
@@ -303,11 +315,11 @@
         const cleanups = [];
 
         const onClick = event => {
+            if (!live(instance)) return;
             const trigger = event.target.closest('[jq-accordion-trigger]');
-            if (!trigger || !instance.root.contains(trigger)) return;
-            const index = Number(trigger.dataset.index);
-            if (!Number.isFinite(index)) return;
-            toggleItem(instance.id, index);
+            const index = instance.items.findIndex(item => item.trigger === trigger);
+            if (index < 0) return;
+            toggleItem(instance, index);
         };
 
         instance.root.addEventListener('click', onClick);
@@ -315,26 +327,28 @@
 
         if (instance.options.keyboard) {
             const onKeyDown = event => {
+                if (!live(instance) || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
                 const trigger = event.target.closest('[jq-accordion-trigger]');
                 if (!trigger || !instance.root.contains(trigger)) return;
-                const currentIndex = instance.items.findIndex(item => item.trigger === trigger);
+                const enabled = instance.items.filter(item => !disabled(item));
+                const currentIndex = enabled.findIndex(item => item.trigger === trigger);
                 if (currentIndex === -1) return;
 
                 let nextIndex = currentIndex;
-                if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % instance.items.length;
-                else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + instance.items.length) % instance.items.length;
+                if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % enabled.length;
+                else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + enabled.length) % enabled.length;
                 else if (event.key === 'Home') nextIndex = 0;
-                else if (event.key === 'End') nextIndex = instance.items.length - 1;
+                else if (event.key === 'End') nextIndex = enabled.length - 1;
                 else if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    toggleItem(instance.id, currentIndex);
+                    toggleItem(instance, enabled[currentIndex].index);
                     return;
                 } else {
                     return;
                 }
 
                 event.preventDefault();
-                instance.items[nextIndex].trigger.focus();
+                enabled[nextIndex].trigger.focus();
             };
 
             instance.root.addEventListener('keydown', onKeyDown);
@@ -345,46 +359,47 @@
     }
 
     function mount(root, options) {
-        const existing = resolveInstance(root);
-        if (existing) return createHandle(existing.id);
+        if (!(root instanceof HTMLElement)) return null;
+        const existing = Array.from(runtime.instances.values()).find(instance => instance.root === root);
+        if (existing) return createHandle(existing);
 
         const instance = {
             id: root.id || nextId('jq-accordion'),
             root,
             options: normalizeOptions(Object.assign({}, parseNodeOptions(root), options || {})),
             items: [],
-            cleanup: null
+            cleanup: null, handle: null, destroyed: false, revision: 0
         };
-
+        if (!setupStructure(instance)) {
+            return null;
+        }
+        const previous = runtime.instances.get(instance.id);
+        if (previous) destroyInstance(previous);
         root.id = instance.id;
         runtime.instances.set(instance.id, instance);
 
-        if (!setupStructure(instance)) {
-            runtime.instances.delete(instance.id);
-            return null;
-        }
-
         applyInitialState(instance);
         bindEvents(instance);
-        return createHandle(instance.id);
+        return createHandle(instance);
     }
 
-    function updateInstance(id, options) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return null;
+    function updateInstance(instance, options) {
+        if (!live(instance)) return null;
+        instance.revision += 1;
         if (instance.cleanup) instance.cleanup();
         instance.options = normalizeOptions(Object.assign({}, instance.options, options || {}));
-        setupStructure(instance);
+        if (!setupStructure(instance)) { destroyInstance(instance); return null; }
         applyInitialState(instance);
         bindEvents(instance);
-        return createHandle(id);
+        return createHandle(instance);
     }
 
     function destroyInstance(target) {
-        const instance = typeof target === 'string' ? runtime.instances.get(target) : resolveInstance(target);
-        if (!instance) return false;
-        if (instance.cleanup) instance.cleanup();
+        const instance = target?.root ? target : typeof target === 'string' ? runtime.instances.get(target) : resolveInstance(target);
+        if (!live(instance)) return false;
+        instance.destroyed = true; instance.revision += 1;
         runtime.instances.delete(instance.id);
+        if (instance.cleanup) instance.cleanup();
         return true;
     }
 
@@ -398,27 +413,27 @@
         },
         open(target, item) {
             const instance = resolveInstance(target);
-            return instance ? openItem(instance.id, item) : false;
+            return instance ? openItem(instance, item) : false;
         },
         close(target, item) {
             const instance = resolveInstance(target);
-            return instance ? closeItem(instance.id, item) : false;
+            return instance ? closeItem(instance, item) : false;
         },
         toggle(target, item) {
             const instance = resolveInstance(target);
-            return instance ? toggleItem(instance.id, item) : false;
+            return instance ? toggleItem(instance, item) : false;
         },
         openAll(target) {
             const instance = resolveInstance(target);
-            return instance ? openAll(instance.id) : false;
+            return instance ? openAll(instance) : false;
         },
         closeAll(target) {
             const instance = resolveInstance(target);
-            return instance ? closeAll(instance.id) : false;
+            return instance ? closeAll(instance) : false;
         },
         update(target, options) {
             const instance = resolveInstance(target);
-            return instance ? updateInstance(instance.id, options) : null;
+            return instance ? updateInstance(instance, options) : null;
         },
         destroy(target) {
             return destroyInstance(target);
@@ -433,7 +448,7 @@
 
     JquanUIComponents.accordion = {
         name: 'jquanui-accordion',
-        version: '2.0.0',
+        version: '2.1.0',
         requires: [],
         install(api) {
             api.addComponents([
@@ -513,6 +528,7 @@
             api.addBehaviors({
                 selector: '[jq-accordion]',
                 setup(node) {
+                    if (!node.isConnected) return;
                     const handle = mount(node);
                     return () => {
                         if (handle) handle.destroy();

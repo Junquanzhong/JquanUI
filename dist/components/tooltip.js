@@ -5,7 +5,8 @@
     const runtime = {
         tooltip: null,
         arrow: null,
-        active: null
+        active: null,
+        owners: new Map(), frame: null, timer: null, revision: 0, seed: 0
     };
 
     const defaultClasses = {
@@ -19,11 +20,16 @@
     }
 
     function ensureTooltip() {
-        if (runtime.tooltip && document.body.contains(runtime.tooltip)) return runtime;
+        if (runtime.tooltip?.isConnected && runtime.arrow?.isConnected) return runtime;
+        if (runtime.active) describe(runtime.active, false);
+        runtime.tooltip?.remove(); runtime.arrow?.remove();
         runtime.tooltip = document.createElement('div');
         runtime.arrow = document.createElement('div');
         runtime.tooltip.className = defaultClasses.tooltip;
         runtime.arrow.className = defaultClasses.arrow;
+        do { runtime.seed += 1; runtime.tooltip.id = 'jq-tooltip-' + runtime.seed; } while (document.getElementById(runtime.tooltip.id));
+        runtime.tooltip.setAttribute('role', 'tooltip');
+        runtime.arrow.setAttribute('aria-hidden', 'true');
         document.body.appendChild(runtime.tooltip);
         document.body.appendChild(runtime.arrow);
         return runtime;
@@ -41,21 +47,54 @@
         return null;
     }
 
-    function showTooltip(node) {
+    function cancelTasks() {
+        runtime.revision += 1;
+        if (runtime.frame !== null) cancelAnimationFrame(runtime.frame);
+        if (runtime.timer !== null) clearTimeout(runtime.timer);
+        runtime.frame = runtime.timer = null;
+    }
+
+    function describe(record, add) {
+        const id = runtime.tooltip?.id;
+        if (!id) return;
+        const tokens = (record.node.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+        if (add) {
+            if (!tokens.includes(id)) { tokens.push(id); record.described = id; }
+        } else if (record.described) {
+            const index = tokens.indexOf(record.described);
+            if (index >= 0) tokens.splice(index, 1);
+            record.described = null;
+        } else return;
+        if (tokens.length) record.node.setAttribute('aria-describedby', tokens.join(' '));
+        else record.node.removeAttribute('aria-describedby');
+    }
+
+    function showTooltip(record) {
+        const node = record.node;
+        if (record.destroyed || record.dismissed || !node.isConnected) return;
         const text = node.getAttribute('data-tips');
-        if (!text) return;
+        if (!text) { hideTooltip(record, true); return; }
+        cancelTasks();
+        if (runtime.active && runtime.active !== record) describe(runtime.active, false);
         const ui = ensureTooltip();
-        runtime.active = node;
+        runtime.active = record;
+        describe(record, true);
+        const revision = runtime.revision;
         ui.tooltip.textContent = text;
-        ui.tooltip.className = mergeClasses(defaultClasses.tooltip, defaultClasses.tooltipOpen);
-        ui.arrow.className = mergeClasses(defaultClasses.arrow, defaultClasses.tooltipOpen);
+        ui.tooltip.className = mergeClasses(defaultClasses.tooltip.replace(/\bhidden\b/g, ''), defaultClasses.tooltipOpen);
+        ui.arrow.className = mergeClasses(defaultClasses.arrow.replace(/\bhidden\b/g, ''), defaultClasses.tooltipOpen);
         ui.tooltip.hidden = false;
         ui.arrow.hidden = false;
         ui.tooltip.style.textAlign = node.getAttribute('data-tips-align') || '';
         const width = getWidth(node);
         ui.tooltip.style.width = width ? `${width}px` : '';
+        // Compile the small dynamic surface before measuring its first visible layout.
+        global.JquanUI?.compile(ui.tooltip.className + ' ' + ui.arrow.className, { sync: true });
 
-        requestAnimationFrame(() => {
+        runtime.frame = requestAnimationFrame(() => {
+            if (runtime.revision !== revision || runtime.active !== record || record.destroyed) return;
+            runtime.frame = null;
+            if (!node.isConnected) { hideTooltip(record, true); return; }
             const placement = getPlacement(node);
             const rect = node.getBoundingClientRect();
             const tooltipRect = ui.tooltip.getBoundingClientRect();
@@ -101,47 +140,78 @@
         });
     }
 
-    function hideTooltip(node) {
-        if (runtime.active !== node) return;
+    function hideTooltip(record, immediate = false) {
+        if (runtime.active !== record) return;
+        cancelTasks();
+        describe(record, false);
         runtime.tooltip.style.opacity = '0';
         runtime.arrow.style.opacity = '0';
-        window.setTimeout(() => {
-            if (runtime.active !== node) return;
+        const revision = runtime.revision;
+        const finish = () => {
+            if (runtime.revision !== revision || runtime.active !== record) return;
+            runtime.timer = null;
             runtime.tooltip.className = defaultClasses.tooltip;
             runtime.arrow.className = defaultClasses.arrow;
             runtime.tooltip.hidden = true;
             runtime.arrow.hidden = true;
             runtime.active = null;
-        }, 180);
+        };
+        if (immediate) finish(); else runtime.timer = window.setTimeout(finish, 180);
     }
 
     JquanUIComponents.tooltip = {
         name: 'jquanui-tooltip-lite',
-        version: '1.2.0',
+        version: '1.3.0',
         requires: [],
         install(api) {
             api.addBehaviors({
                 selector: '[data-tips]',
                 setup(node) {
+                    if (!node.isConnected) return;
+                    runtime.owners.get(node)?.cleanup();
+                    const record = { node, destroyed: false, hovered: false, focused: false, dismissed: false, described: null };
+                    const originalTabindex = node.getAttribute('tabindex');
                     const isNaturallyFocusable = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(node.tagName);
                     if (!isNaturallyFocusable && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
-                    if (!node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')) {
-                        const text = node.getAttribute('data-tips');
-                        if (text) node.setAttribute('aria-label', text);
-                    }
-                    const onEnter = () => showTooltip(node);
-                    const onLeave = () => hideTooltip(node);
-                    node.addEventListener('mouseenter', onEnter);
-                    node.addEventListener('focus', onEnter);
-                    node.addEventListener('mouseleave', onLeave);
-                    node.addEventListener('blur', onLeave);
-                    return () => {
-                        node.removeEventListener('mouseenter', onEnter);
-                        node.removeEventListener('focus', onEnter);
-                        node.removeEventListener('mouseleave', onLeave);
-                        node.removeEventListener('blur', onLeave);
-                        hideTooltip(node);
+                    const sync = () => {
+                        if (!record.hovered && !record.focused) { record.dismissed = false; hideTooltip(record); }
+                        else showTooltip(record);
                     };
+                    const onEnter = () => { record.hovered = true; sync(); };
+                    const onFocus = () => { record.focused = true; sync(); };
+                    const onLeave = () => { record.hovered = false; sync(); };
+                    const onBlur = () => { record.focused = false; sync(); };
+                    const onKeydown = event => {
+                        if (event.key === 'Escape' && runtime.active === record && !event.defaultPrevented && !event.isComposing) {
+                            event.preventDefault(); event.stopPropagation();
+                            record.dismissed = true; hideTooltip(record, true);
+                        }
+                    };
+                    node.addEventListener('mouseenter', onEnter);
+                    node.addEventListener('focus', onFocus);
+                    node.addEventListener('mouseleave', onLeave);
+                    node.addEventListener('blur', onBlur);
+                    node.addEventListener('keydown', onKeydown);
+                    const cleanup = record.cleanup = () => {
+                        if (record.destroyed) return;
+                        record.destroyed = true;
+                        if (runtime.owners.get(node) === record) runtime.owners.delete(node);
+                        node.removeEventListener('mouseenter', onEnter);
+                        node.removeEventListener('focus', onFocus);
+                        node.removeEventListener('mouseleave', onLeave);
+                        node.removeEventListener('blur', onBlur);
+                        node.removeEventListener('keydown', onKeydown);
+                        hideTooltip(record, true);
+                        describe(record, false);
+                        if (!isNaturallyFocusable && originalTabindex === null && node.getAttribute('tabindex') === '0') node.removeAttribute('tabindex');
+                        if (!runtime.owners.size) {
+                            cancelTasks();
+                            runtime.tooltip?.remove(); runtime.arrow?.remove();
+                            runtime.tooltip = runtime.arrow = runtime.active = null;
+                        }
+                    };
+                    runtime.owners.set(node, record);
+                    return cleanup;
                 }
             });
         }
