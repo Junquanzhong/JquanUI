@@ -40,7 +40,7 @@ export default {
     "loading(true,to,from) 仅在通过守卫后开始，成功/异常/取消/销毁均对应一次 false；false 使用本请求原始 to/from。取消时 false 回调异常被隔离；正常阶段的回调异常可使导航 reject。afterEach 仅在有效提交并结束 loading 后执行。beforeEach 和路由 redirect 共用当前任务，最多32轮，循环抛 RangeError。",
     "create 仍立即返回句柄并在后台开始首次导航，无初始 ready Promise；初次错误被捕获。需要完成/错误时 await push/replace。导航仍先写 URL 再执行守卫，拒绝不回滚 URL。程序化 hash push 的配套 hashchange 不重复渲染；外部 hashchange/popstate 仍可导航，监听入口捕获非法 URI。",
     "keepAlive key 优先 route.name，其次 fullPath（含 query）；cacheLimit 转为有限整数，最少1，非有限值回退12。clearCache(path) 取消匹配待建缓存任务，无参数取消当前任务并清空全部缓存。移除缓存前退休条目；current 仍表示最后提交记录，直到后续导航/销毁。无 notFound 时渲染自建404视图并提交 route:null 的当前记录。Permission 未加载时不判断权限。",
-    "1.2.1：create正常登记新记录后，若初始beforeEach/loading/组件函数同步重入并替换同id，外层create仍返回其原记录句柄（已退休），不再按id拿到后来的新句柄。旧handle.current()为null、destroy()为false，因此AppShell的晚返回资源清理不误销毁新Router；查询最新实例用get(id)。原先旧owner的destroy回调创建新实例时，该teardown分支仍优先返回新实例句柄，不采纳外层配置。固定Router id的AppShell初始化重入由check:app-shell-lifecycle覆盖；其他导航/资源契约不变。"
+    "1.2.1：create正常登记新记录后，若初始beforeEach/loading/组件函数同步重入并替换同id，外层create仍返回其原记录句柄（已退休），不再按id拿到后来的新句柄。旧handle.current()为null、destroy()为false，因此宿主的晚返回资源清理不误销毁新Router；查询最新实例用get(id)。原先旧owner的destroy回调创建新实例时，该teardown分支仍优先返回新实例句柄，不采纳外层配置。其他导航/资源契约不变。"
   ],
   "kind": "service",
   "examples": [

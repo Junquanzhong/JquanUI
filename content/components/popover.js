@@ -4,7 +4,7 @@ export default {
   "title": "Popover",
   "chinese": "浮层卡片",
   "category": "基础交互",
-  "version": "1.6.0",
+  "version": "1.7.1",
   "file": "dist/components/popover.js",
   "api": "JquanUIComponents.popoverApi",
   "summary": "比 tooltip 信息密度更高，可放表单、快捷操作、说明块。",
@@ -30,7 +30,7 @@ export default {
     ],
     [
       "`data-popover-pos` / `data-popover-offset` / `data-popover-padding`",
-      "默认位置、偏移距离与视口安全边距"
+      "首选方向 top / right / bottom / left，默认 bottom。offset 默认 10px，padding 默认 8px，负边距按 0 处理。"
     ],
     [
       "`data-popover-autofocus` / `data-popover-zindex`",
@@ -74,11 +74,14 @@ export default {
     ]
   ],
   "notes": [
+    "默认面板过渡在 prefers-reduced-motion: reduce 时关闭。运行时切换系统偏好即生效，开关状态与焦点行为保持一致。",
     "比 dropdown 更适合承载自定义内容。",
     "semantic 浮层预设的面板与箭头共用 surface/border 角色，避免暗色面板配白色箭头；options.classes.arrow 可覆盖。",
     "Popover 依赖 OverlayManager，共享 Dialog/Modal/Drawer/Select 的顶层 Escape、Tab、外部点击、焦点返回与层级；Popover 不锁滚动。多个 Popover 可独立入栈，打开一个不会隐式关闭另一个。",
     "click 默认自动聚焦并限制焦点，hover 默认不移动或限制焦点。closeOnOutside 使用共享 click 事件；内部触发器不算外部。关闭事件与 onClose(reason) 带 programmatic/escape/outside/detached/destroy 原因。",
-    "destroy 清理监听和待执行的定位/焦点帧；owner 移除会关闭共享层。原有定位仍使用 fixed 测量，未提供 portal；祖先 transform/overflow 可能影响位置。",
+    "打开时按首选方向定位。空间不足时尝试对侧，两侧都不足时取可用空间较大的一侧，再限制位置。面板的 data-popover-placement 记录实际方向，滚动和尺寸变化时会更新。",
+    "打开期间跟踪滚动、视口缩放与触发器和面板的尺寸变化。关闭或销毁时清除监听及待执行的定位帧，移除 owner 会关闭共享层。",
+    "面板采用 fixed 定位。请为尺寸超过视口的内容设置最大尺寸和内部滚动。祖先 transform 或 overflow 可以影响固定定位与裁切。",
     "1.6 增加 getHandle(target)：使用与现有 API 相同的 target 解析（句柄、根/触发器/面板/内部节点、id 或选择器），返回已有实例的同一个句柄；未匹配、已销毁或非法选择器返回 null，不安装组件、不修改 DOM。要精确识别根，继续核对 handle.element() === root。Review Mode 0.13.1 通过此接口绑定原实例，再用 open/close/getState(handle) 编辑；销毁或同节点重挂后旧审查记录为 conflict。"
   ],
   "kind": "ui",

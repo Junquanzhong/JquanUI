@@ -14,7 +14,11 @@ E1 当前切片，日期 2026-11-18；Core 4.72.0、Review Mode 0.18.1。
 
 例如 Drawer → Modal → OverlayManager 是加载关系；Review → Copy 自动加载，而 Review → Carousel/Popover/Select/Tabs 只表示对业务已挂载实例的适配。Table 自动加载 Pagination/uiPreset，Permission 由业务根据需求加载。普通 script 标签的手动安装顺序仍由页面负责；Full/Components 包含文件不等于安装全部插件。
 
-当前有79组件、87条load边、25条optional边。累计40消费者接入DOM：35条operational，NumberInput/Select/Pagination/Router/AppShell五条optional；requires及原生回退保持。第十批Router/AppShell复用query，不自动下载DOM，Full清单保持。AppShell的Router/Permission仍可选，路由壳层应先显式加载Router。原最大解析组已接完，其他原组余5个；SchemaForm仍需先安装FormValidator。名单/证据见DOM边界及生成矩阵；load/requires无环，聚合闭包完整，函数运行时读取不要求聚合源码顺序。Review仅按需，Data独立。
+当前有82组件、87条load边、42条optional边。累计40消费者接入DOM：35条operational，NumberInput/Select/Pagination/Router/AppShell五条optional；requires及原生回退保持。第十批Router/AppShell复用query，不自动下载DOM，Full清单保持。AppShell的Router/Permission仍可选，路由壳层应先显式加载Router。原最大解析组已接完，其他原组余5个；SchemaForm仍需先安装FormValidator。名单/证据见DOM边界及生成矩阵；load/requires无环，聚合闭包完整，函数运行时读取不要求聚合源码顺序。filePreview 只在预览 Markdown 时请求 mdViewer。Review、mdBlocks、videoBg、filePreview 仅按需，Data 独立。videoBg 可复用已加载的 domApi，单独导入不下载播放器。
+
+## 调用时导入
+
+例如 mdViewer.mountToc 首次调用时导入 contentOutlinePanel。只使用 tocSelector 时不会发起此请求。mdViewer 1.4 仅在 blocks 为 true 时导入 mdBlocks。config/component-dependencies.json 的 lazyImports 按消费者列出这些 optional 目标。检查器逐项对照源码中显式 import 的静态目标，未登记、重复、已删除或已加入 load 的目标均会报错。静态检查只确认目标，何时加载由浏览器回归验证。
 
 ## 白名单与生成
 
@@ -36,6 +40,20 @@ npm run build:component-deps
 | build-component-import.cjs [--check] | 与矩阵共用 scripts/lib/component-deps.cjs | 无参数沿用生成 Core 内 importer 的旧行为；--check 只读。保留原有组件与依赖顺序 |
 
 工具仅依赖 Node、本地项目文件和锁定 Acorn 8.19.0 开发依赖；不运行浏览器、不安装业务组件，无需要销毁的句柄。生成矩阵应先核对 runtime 目录；若目录确需变更，先按现有构建流程生成并验证 Core/min/Full，再生成矩阵。不要用旧源码覆盖当前产物。E1 初次交付保留运行时字节；后续 B1 按消费者新增 operational 关系并重新生成三入口目录与聚合包，Core 引擎本身保持不变。
+
+
+<a id="component-reuse"></a>
+## 组件复用登记
+
+在源码根目录完成 `npm ci` 后，运行 `node scripts/check-component-reuse.cjs`。快检自动执行同一项检查。通过时退出 `0`，登记与源码不一致时退出 `1`。`--write` 更新 [登记报告](../component-reuse.md)，`--target` 同时检查 80% 的覆盖目标。
+
+首批选择 CRUD、Table、Pagination、SchemaForm、FilterBuilder、QueryToolbar、MediaPicker 和 RelationPicker。每个消费者的每种控件职责计一次，重复行和实例共用一条登记。覆盖率为已复用项除以已复用项与候选项之和。
+
+- 已复用项同时校验 E1 的直接依赖边、组件 API 引用与挂载或打开调用。可选增强在加载提供方时计为复用，登记保留原生回退。
+- 候选项已有可评估的框架组件。登记注明接入前要核对的值、事件或生命周期。
+- 原生控件满足当前需求时独立登记理由。布局、按钮和组件自身业务视图沿用语义 HTML，DOM、HTTP、FormValidator 等服务协作在 E1 矩阵追踪。
+
+修改 `config/component-reuse.json` 时还要核对调用条件和控件职责。检查使用 Acorn token 匹配登记的源码片段并生成行号，运行时行为由各组件回归验证。当前覆盖率仅适用于登记的八个组件。新增审计范围时同步补齐各组件候选项。工具只读取本地文件，`--write` 仅更新登记报告。
 
 ## 检查范围与限制
 

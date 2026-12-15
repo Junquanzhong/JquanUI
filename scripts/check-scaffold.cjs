@@ -18,9 +18,9 @@ function run(file, ...args) {
     assert.equal(result.status, 0, result.stderr || result.stdout);
     return result.stdout;
 }
-const scripts = ['build-component-import.cjs','build-component-bundles.cjs','update-manifest.cjs','check-manifest.cjs',
+const scripts = ['check-file-preview.cjs','check-video-bg.cjs','check-md-blocks.cjs','check-component-contract.cjs','build-component-import.cjs','build-component-bundles.cjs','update-manifest.cjs','check-manifest.cjs',
     'check-component-documentation.cjs','check-package.cjs','check-core-distribution.cjs','check-dom-boundary.cjs','check-component-deps.cjs','lib'];
-for (const file of ['dist','skills','content/components','config/component-dependencies.json','config/dom-boundary.json','src/runtime/component-import.js','js/components-docs.js','README.md',
+for (const file of ['dist','skills','content/components','config/component-contract.json','config/component-dependencies.json','config/dom-boundary.json','src/runtime/component-import.js','js/components-docs.js','README.md',
     'CHANGELOG.md','LICENSE','package.json', ...scripts.map(file => 'scripts/' + file)]) copy(file);
 const skill = path.join(fixture, 'skills/jquanui/SKILL.md');
 const originalSkill = fs.readFileSync(skill, 'utf8');
@@ -101,7 +101,7 @@ function verifyTemplate(name, templateFlags, files) {
 
 const name = 'scaffoldExampleService';
 const files = scaffold(fixture, name);
-assert.equal(files.length, 8);
+assert.equal(files.length, 10);
 assert(!fs.existsSync(path.join(fixture, files[0])));
 assert.throws(() => scaffold(fixture, '../invalid', true), /lower camel/);
 verifyTemplate(name, [], files);
@@ -109,7 +109,7 @@ run('scripts/check-scaffold-example-service.cjs');
 
 const ui = 'scaffoldExamplePanel';
 const uiFiles = scaffold(fixture, ui, false, 'ui');
-assert.equal(uiFiles.length, 8);
+assert.equal(uiFiles.length, 10);
 assert(!fs.existsSync(path.join(fixture, uiFiles[0])));
 verifyTemplate(ui, ['--ui'], uiFiles);
 run('scripts/build-component-import.cjs');
@@ -127,6 +127,35 @@ run('scripts/update-manifest.cjs');
 run('scripts/check-manifest.cjs');
 run('scripts/check-component-documentation.cjs');
 run('scripts/check-package.cjs');
+const priorEnforced = JSON.parse(fs.readFileSync(path.join(root, 'dist/components/components.manifest.json'))).components.length
+    - JSON.parse(fs.readFileSync(path.join(root, 'config/component-contract.json'))).legacy.length;
+assert.match(run('scripts/check-component-contract.cjs'), new RegExp('[(]' + (priorEnforced + 2) + ' enforced'));
+fs.writeFileSync(path.join(fixture, 'consumer.mts'), [
+    "import 'jquanui/core';",
+    "import type { ScaffoldExamplePanelApi } from 'jquanui/components/scaffoldExamplePanel';",
+    "import type { ScaffoldExampleServiceApi } from 'jquanui/components/scaffoldExampleService';",
+    "const panel: ScaffoldExamplePanelApi = await JquanUI.import('scaffoldExamplePanel');",
+    "panel.mount(document.body)?.destroy();",
+    "const service: ScaffoldExampleServiceApi = await JquanUI.import('scaffoldExampleService.js');",
+    "service.isReady();"
+].join('\n'));
+run(require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--module', 'NodeNext', 'consumer.mts');
+for (const relative of [...uiFiles.slice(0, 5), uiFiles.at(-1)]) {
+    const file = path.join(fixture, relative);
+    const original = fs.readFileSync(file);
+    try {
+        if (relative.endsWith('components.manifest.json')) {
+            fs.writeFileSync(file, original.toString().replace('"scaffoldExamplePanel.js",', ''));
+            assert.throws(() => run('scripts/check-component-contract.cjs'), /missing component manifest entry/);
+        } else if (relative.endsWith('/index.js')) {
+            fs.writeFileSync(file, original.toString().replace("'./scaffoldExamplePanel.js'", "'./removed.js'"));
+            assert.throws(() => run('scripts/check-component-contract.cjs'), /documentation index entry/);
+        } else {
+            fs.unlinkSync(file);
+            assert.throws(() => run('scripts/check-component-contract.cjs'), /missing/);
+        }
+    } finally { fs.writeFileSync(file, original); }
+}
 assert(fs.readFileSync(path.join(fixture, 'dist/components/JquanUI@components.js'), 'utf8').includes('scaffoldExampleServiceApi'));
 assert(fs.readFileSync(path.join(fixture, 'dist/components/JquanUI@components.js'), 'utf8').includes('scaffoldExamplePanelApi'));
 console.log('[JquanUI] jquan-gen ' + version + ' npm check ok (offline pack/install, help, cwd, preview, service/UI write, collisions)');

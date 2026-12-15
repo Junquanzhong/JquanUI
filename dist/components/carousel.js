@@ -11,6 +11,10 @@
         direction: 'horizontal',
         autoplay: true,
         interval: 4000,
+        videoAdvance: 'end',
+        videoTimeout: 10000,
+        videoAutoplayDelay: 0,
+        videoResetOnLeave: false,
         speed: 420,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         pauseOnHover: true,
@@ -50,6 +54,9 @@
         merged.visibleCount = Math.max(1, toNumber(merged.visibleCount, 1));
         merged.slidesPerScroll = Math.max(1, toNumber(merged.slidesPerScroll, 1));
         merged.interval = Math.max(1200, toNumber(merged.interval, 4000));
+        merged.videoAdvance = merged.videoAdvance === 'interval' ? 'interval' : 'end';
+        merged.videoTimeout = Math.max(1000, toNumber(merged.videoTimeout, 10000));
+        merged.videoAutoplayDelay = Math.max(0, toNumber(merged.videoAutoplayDelay, 0));
         merged.speed = Math.max(0, toNumber(merged.speed, 420));
         merged.startIndex = Math.max(0, toNumber(merged.startIndex, 0));
         merged.gap = Math.max(0, toNumber(merged.gap, 0));
@@ -72,7 +79,7 @@
             goTo(index, animate) { return live() ? goTo(id, index, animate) : false; },
             goToPage(page, animate) { return live() ? goToPage(id, page, animate) : false; },
             play() { return live() ? play(id) : false; },
-            pause() { return live() ? pause(id) : false; },
+            pause() { return live() ? pause(id, true) : false; },
             setInterval(interval) { return live() ? setIntervalMs(id, interval) : false; },
             setAutoplay(autoplay) { return live() ? setAutoplay(id, autoplay) : false; },
             setIndicators(indicators) { return live() ? setControl(id, 'indicators', indicators) : false; },
@@ -91,7 +98,8 @@
     function getPublicState(instance) {
         const currentIndex = instance.state.selectedIndex ?? getRealIndex(instance);
         const pageCount = Math.max(1, Math.ceil(instance.realCount / instance.options.slidesPerScroll));
-        const progressPercent = instance.options.autoplay
+        const video = instance.media?.video;
+        const progressPercent = video && !instance.timer && video.duration > 0 ? video.currentTime / video.duration : instance.options.autoplay
             ? Math.max(0, Math.min(1, 1 - ((instance.state.remainingMs || instance.options.interval) / instance.options.interval)))
             : 0;
         return {
@@ -99,7 +107,10 @@
             currentPage: Math.floor(currentIndex / instance.options.slidesPerScroll),
             pageCount,
             total: instance.realCount,
-            isPlaying: !!instance.timer,
+            isPlaying: !!(instance.timer || instance.media),
+            hasVideo: instance.hasVideo,
+            videoIndex: instance.videos.has(getRealIndex(instance)) ? getRealIndex(instance) : -1,
+            infiniteEffective: instance.hasClones || instance.wrap,
             isDragging: instance.state.dragging,
             visibleCount: instance.options.visibleCount,
             interval: instance.options.interval,
@@ -145,6 +156,10 @@
         return normalizeOptions({
             direction: node.getAttribute('data-carousel-direction') || defaults.direction,
             autoplay: node.getAttribute('data-carousel-autoplay') !== 'false',
+            videoAdvance: node.getAttribute('data-carousel-video-advance'),
+            videoTimeout: node.getAttribute('data-carousel-video-timeout'),
+            videoAutoplayDelay: node.getAttribute('data-carousel-video-delay'),
+            videoResetOnLeave: node.getAttribute('data-carousel-video-reset') === 'true',
             interval: node.getAttribute('data-carousel-interval'),
             speed: node.getAttribute('data-carousel-speed'),
             easing: node.getAttribute('data-carousel-easing') || defaults.easing,
@@ -201,7 +216,12 @@
         }
 
         const visibleCount = instance.options.visibleCount;
-        const shouldClone = instance.options.infinite && instance.realCount > visibleCount;
+        instance.videos = new Map();
+        instance.sources = items.map(item => item.dataset.carouselVideoSrc?.trim());
+        const declared = instance.sources.some(Boolean);
+        instance.hasVideo = declared && visibleCount === 1;
+        instance.wrap = instance.hasVideo && instance.options.infinite && instance.realCount > 1;
+        const shouldClone = !declared && instance.options.infinite && instance.realCount > visibleCount;
 
         const createSlide = (source, realIndex, isClone) => {
             const slide = document.createElement('div');
@@ -211,6 +231,17 @@
             if (isClone) {
                 slide.setAttribute('aria-hidden', 'true');
                 slide.setAttribute('data-carousel-clone', 'true');
+            }
+            if (instance.sources[realIndex]) {
+                const video = document.createElement('video');
+                video.className = 'jq-carousel-video';
+                video.muted = video.defaultMuted = video.playsInline = true;
+                video.preload = 'none';
+                video.tabIndex = -1;
+                video.setAttribute('aria-hidden', 'true');
+                if (source.dataset.carouselVideoPoster) video.poster = source.dataset.carouselVideoPoster;
+                slide.appendChild(video);
+                if (instance.hasVideo) instance.videos.set(realIndex, video);
             }
             slide.appendChild(source.cloneNode(true));
             return slide;
@@ -241,6 +272,7 @@
         instance.hasClones = shouldClone;
         instance.cloneOffset = shouldClone ? visibleCount : 0;
         instance.state.current = instance.cloneOffset + Math.min(instance.options.startIndex, Math.max(0, instance.realCount - 1));
+        if (instance.hasVideo) instance.state.selectedIndex = instance.state.current;
         instance.state.dragOffset = 0;
 
         if (instance.options.arrows) createArrows(instance);
@@ -374,10 +406,10 @@
         const wrapRect = wrap.getBoundingClientRect();
         const buttonRect = activeButton.getBoundingClientRect();
         const delta = (buttonRect.left + (buttonRect.width / 2)) - (wrapRect.left + (wrapRect.width / 2));
-        if (Math.abs(delta) < 2) return;
+        if (Math.abs(delta) < 2 && !instance.motion?.matches) return;
         wrap.scrollTo({
             left: wrap.scrollLeft + delta,
-            behavior: 'smooth'
+            behavior: instance.motion?.matches ? 'instant' : 'smooth'
         });
     }
 
@@ -416,6 +448,10 @@
     }
 
     function renderPosition(instance, animate, dragOffset) {
+        if (instance.motion?.matches) {
+            animate = false;
+            if (instance.hasClones && !dragOffset) instance.state.current = instance.cloneOffset + getRealIndex(instance);
+        }
         const horizontal = instance.options.direction === 'horizontal';
         const offset = -(instance.state.current * instance.metrics.stepSize) + (dragOffset || 0);
         instance.track.style.transition = animate ? `transform ${instance.options.speed}ms ${instance.options.easing}` : 'none';
@@ -439,14 +475,21 @@
 
     function syncUi(instance) {
         const realIndex = getRealIndex(instance);
+        if (instance.hasVideo && instance.options.videoResetOnLeave && instance.previousIndex !== realIndex) {
+            const old = instance.videos.get(instance.previousIndex);
+            if (old?.currentTime) old.currentTime = 0;
+        }
+        instance.previousIndex = realIndex;
         const selectedIndex = instance.state.selectedIndex ?? realIndex;
         instance.root.setAttribute('data-carousel-index', String(selectedIndex));
 
         instance.slides.forEach((slide, idx) => {
+            const visible = idx >= instance.state.current && idx < instance.state.current + instance.options.visibleCount;
             const active = instance.options.syncTarget && !instance.options.infinite && instance.options.visibleCount >= instance.realCount
                 ? Number(slide.getAttribute('data-carousel-real-index')) === selectedIndex
-                : (idx >= instance.state.current && idx < instance.state.current + instance.options.visibleCount);
-            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+                : visible;
+            slide.toggleAttribute('inert', !visible);
+            slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
             slide.setAttribute('data-carousel-active', active ? 'true' : 'false');
         });
 
@@ -470,7 +513,7 @@
             centerActiveThumb(instance, activeThumb);
         }
 
-        if (instance.prevButton && instance.nextButton && !instance.options.infinite) {
+        if (instance.prevButton && instance.nextButton && !instance.hasClones && !instance.wrap) {
             const maxIndex = Math.max(0, instance.realCount - instance.options.visibleCount);
             const atStart = instance.state.current <= 0;
             const atEnd = instance.state.current >= maxIndex;
@@ -562,6 +605,85 @@
         return true;
     }
 
+    function stopMedia(instance) {
+        const session = instance.media;
+        if (!session) return;
+        instance.media = null;
+        session.controller.abort();
+        clearTimeout(session.delay);
+        clearTimeout(session.watch);
+        session.video.pause();
+    }
+
+    function startMedia(instance, video) {
+        const { options, id } = instance;
+        const session = instance.media = { video, controller: new AbortController() };
+        const { signal } = session.controller;
+        const index = getRealIndex(instance);
+        const src = instance.sources[index];
+        const notify = action => emit(instance, 'media', { type: 'video', action, index, src });
+        const wait = options.videoAdvance === 'end';
+        if (wait) {
+            instance.root.setAttribute('data-carousel-playing', 'true');
+            resetProgress(instance);
+        } else scheduleNextTick(instance, instance.state.remainingMs);
+        function fail(action) {
+            if (signal.aborted) return;
+            stopMedia(instance);
+            video.removeAttribute('src');
+            video.load();
+            if (wait) scheduleNextTick(instance, options.interval);
+            notify(action);
+        }
+        function watch() {
+            clearTimeout(session.watch);
+            session.watch = setTimeout(() => fail('timeout'), options.videoTimeout);
+        }
+        video.addEventListener('error', () => fail('error'), { signal });
+        video.addEventListener('timeupdate', () => {
+            if (video.ended || video.paused) return;
+            if (session.time !== video.currentTime) {
+                session.time = video.currentTime;
+                watch();
+            }
+            if (wait && video.duration > 0 && instance.progressBar) {
+                instance.progressBar.style.transform = 'scaleX(' + video.currentTime / video.duration + ')';
+            }
+        }, { signal });
+        video.addEventListener('ended', () => {
+            notify('end');
+            if (signal.aborted) return;
+            stopMedia(instance);
+            if (wait) advance(instance);
+        }, { signal });
+        session.delay = setTimeout(async () => {
+            watch();
+            try {
+                if (!video.hasAttribute('src')) video.src = src;
+                if (video.ended) video.currentTime = 0;
+                await video.play();
+            } catch {
+                fail('blocked');
+                return;
+            }
+            if (!signal.aborted) notify('play');
+        }, options.videoAutoplayDelay);
+    }
+
+    function advance(instance) {
+        const generation = instance.generation;
+        instance.state.remainingMs = instance.options.interval;
+        instance.state.autoplayTick = true;
+        const moved = moveNext(instance.id);
+        instance.state.autoplayTick = false;
+        if (instance.destroyed || runtime.instances.get(instance.id) !== instance || generation !== instance.generation) return;
+        if (instance.hasVideo && !moved) {
+            instance.root.setAttribute('data-carousel-playing', 'false');
+            return;
+        }
+        if (instance.options.autoplay && !instance.manualPause) play(instance.id);
+    }
+
     function scheduleNextTick(instance, delay) {
         clearTimer(instance);
         instance.state.playStartedAt = performance.now();
@@ -570,19 +692,22 @@
         instance.timer = window.setTimeout(() => {
             if (instance.destroyed || runtime.instances.get(instance.id) !== instance || generation !== instance.generation) return;
             instance.timer = null;
-            instance.state.remainingMs = instance.options.interval;
-            instance.state.autoplayTick = true;
-            moveNext(instance.id);
-            instance.state.autoplayTick = false;
-            if (instance.destroyed || runtime.instances.get(instance.id) !== instance || generation !== instance.generation) return;
-            if (instance.options.autoplay) play(instance.id);
+            stopMedia(instance);
+            advance(instance);
         }, delay);
         instance.root.setAttribute('data-carousel-playing', 'true');
         syncProgress(instance, true);
     }
 
     function restartAutoplay(instance) {
-        if (!instance || instance.destroyed || runtime.instances.get(instance.id) !== instance || !instance.options.autoplay || !instance.timer || instance.state.autoplayTick) return;
+        if (!instance || instance.destroyed || runtime.instances.get(instance.id) !== instance || !instance.options.autoplay || !(instance.timer || instance.media) || instance.state.autoplayTick) return;
+        if (instance.hasVideo) {
+            stopMedia(instance);
+            clearTimer(instance);
+            instance.state.remainingMs = instance.options.interval;
+            play(instance.id);
+            return;
+        }
         scheduleNextTick(instance, instance.options.interval);
     }
 
@@ -635,7 +760,7 @@
 
         const maxIndex = Math.max(0, instance.realCount - instance.options.visibleCount);
         const next = Math.min(instance.state.current + instance.options.slidesPerScroll, maxIndex);
-        if (next === instance.state.current) return false;
+        if (next === instance.state.current) return instance.wrap && goTo(id, 0, false);
         instance.state.current = next;
         instance.state.selectedIndex = getRealIndex(instance);
         renderPosition(instance, true);
@@ -662,7 +787,7 @@
         }
 
         const prev = Math.max(instance.state.current - instance.options.slidesPerScroll, 0);
-        if (prev === instance.state.current) return false;
+        if (prev === instance.state.current) return instance.wrap && goTo(id, instance.realCount - 1, false);
         instance.state.current = prev;
         instance.state.selectedIndex = getRealIndex(instance);
         renderPosition(instance, true);
@@ -675,16 +800,22 @@
 
     function play(id) {
         const instance = runtime.instances.get(id);
-        if (!instance || !instance.options.autoplay || instance.timer) return false;
-        scheduleNextTick(instance, Math.max(1, instance.state.remainingMs || instance.options.interval));
+        if (!instance || !instance.options.autoplay || instance.timer || instance.media || instance.motion?.matches) return false;
+        instance.manualPause = false;
+        if (instance.hasVideo && document.hidden) return false;
+        const video = instance.videos.get(getRealIndex(instance));
+        if (video) startMedia(instance, video);
+        else scheduleNextTick(instance, Math.max(1, instance.state.remainingMs || instance.options.interval));
         emit(instance, 'play', { interval: instance.options.interval });
         return true;
     }
 
-    function pause(id) {
+    function pause(id, manual = false) {
         const instance = runtime.instances.get(id);
-        if (!instance || !instance.timer) return false;
-        const elapsed = Math.max(0, performance.now() - (instance.state.playStartedAt || performance.now()));
+        if (manual && instance?.hasVideo) instance.manualPause = true;
+        if (!instance || !(instance.timer || instance.media)) return false;
+        stopMedia(instance);
+        const elapsed = instance.timer ? Math.max(0, performance.now() - (instance.state.playStartedAt || performance.now())) : 0;
         instance.state.remainingMs = Math.max(0, (instance.state.remainingMs || instance.options.interval) - elapsed);
         clearTimer(instance);
         instance.root.setAttribute('data-carousel-playing', 'false');
@@ -697,7 +828,7 @@
         const instance = runtime.instances.get(id);
         if (!instance) return false;
         const nextInterval = Math.max(1200, toNumber(interval, instance.options.interval));
-        const wasPlaying = !!instance.timer;
+        const wasPlaying = !!(instance.timer || instance.media);
         pause(id);
         if (instance.destroyed || runtime.instances.get(id) !== instance) return false;
         instance.options.interval = nextInterval;
@@ -742,7 +873,7 @@
         const instance = runtime.instances.get(id);
         if (!instance) return null;
 
-        const wasPlaying = !!instance.timer;
+        const wasPlaying = !!(instance.timer || instance.media);
         pause(id);
         if (instance.destroyed || runtime.instances.get(id) !== instance) return null;
         instance.options = normalizeOptions(Object.assign({}, instance.options, next || {}));
@@ -764,6 +895,7 @@
 
     function destroyStructure(instance, restoreHtml) {
         instance.generation += 1;
+        instance.manualPause = false;
         if (instance.progressFrame) {
             cancelAnimationFrame(instance.progressFrame);
             instance.progressFrame = null;
@@ -777,6 +909,12 @@
             instance.resizeObserver = null;
         }
         pause(instance.id);
+        instance.videos?.forEach(video => {
+            if (video.hasAttribute('src')) {
+                video.removeAttribute('src');
+                video.load();
+            }
+        });
         if (instance.indicatorWrap && !instance.root.contains(instance.indicatorWrap)) instance.indicatorWrap.remove();
         if (instance.thumbWrap && !instance.root.contains(instance.thumbWrap)) instance.thumbWrap.remove();
         for (const key of ['indicators', 'indicatorWrap', 'thumbs', 'thumbWrap', 'prevButton', 'nextButton', 'progressBar', 'progressWrap']) instance[key] = null;
@@ -802,6 +940,15 @@
         const root = instance.root;
         const track = instance.track;
         const horizontal = instance.options.direction === 'horizontal';
+
+        const onMotionChange = () => {
+            if (!instance.motion.matches) return;
+            renderPosition(instance, false);
+            syncUi(instance);
+            pause(instance.id);
+        };
+        instance.motion?.addEventListener('change', onMotionChange);
+        cleanups.push(() => instance.motion?.removeEventListener('change', onMotionChange));
 
         const onTransitionEnd = () => {
             if (!instance.state.animating) return;
@@ -889,9 +1036,9 @@
         }
 
         if (instance.options.pauseOnHover) {
-            const onEnter = () => pause(instance.id);
+            const onEnter = () => { if (!instance.media) pause(instance.id); };
             const onLeave = () => {
-                if (instance.options.autoplay) play(instance.id);
+                if (instance.options.autoplay && !instance.manualPause) play(instance.id);
             };
             root.addEventListener('mouseenter', onEnter);
             root.addEventListener('mouseleave', onLeave);
@@ -899,10 +1046,10 @@
             cleanups.push(() => root.removeEventListener('mouseleave', onLeave));
         }
 
-        if (instance.options.pauseOnVisibilityHidden) {
+        if (instance.options.pauseOnVisibilityHidden || instance.hasVideo) {
             const onVisibility = () => {
                 if (document.hidden) pause(instance.id);
-                else if (instance.options.autoplay) play(instance.id);
+                else if (instance.options.autoplay && !instance.manualPause) play(instance.id);
             };
             document.addEventListener('visibilitychange', onVisibility);
             cleanups.push(() => document.removeEventListener('visibilitychange', onVisibility));
@@ -936,10 +1083,12 @@
                 if (!pointer.axisLocked) {
                     if (horizontal && Math.abs(diffY) > Math.abs(diffX)) {
                         pointer.active = false;
+                        if (instance.hasVideo && !instance.manualPause) play(instance.id);
                         return;
                     }
                     if (!horizontal && Math.abs(diffX) > Math.abs(diffY)) {
                         pointer.active = false;
+                        if (instance.hasVideo && !instance.manualPause) play(instance.id);
                         return;
                     }
                     pointer.axisLocked = true;
@@ -959,7 +1108,7 @@
                 } else {
                     renderPosition(instance, true);
                 }
-                if (instance.options.autoplay) play(instance.id);
+                if (instance.options.autoplay && !instance.manualPause) play(instance.id);
             };
 
             track.addEventListener('pointerdown', onPointerDown);
@@ -1015,6 +1164,7 @@
             cloneOffset: 0,
             timer: null,
             resizeObserver: null,
+            motion: global.matchMedia?.('(prefers-reduced-motion: reduce)'),
             cleanup: null,
             destroyed: false,
             generation: 0,
@@ -1055,7 +1205,7 @@
                 goTo(instance.id, getRealIndex(linked), false, true);
             }
         }
-        if (instance.options.autoplay) play(instance.id);
+        if (instance.options.autoplay && !instance.manualPause) play(instance.id);
         emitChange(instance);
         return runtime.instances.get(instance.id) === instance && !instance.destroyed ? instance.handle : null;
     }
@@ -1094,7 +1244,7 @@
         },
         pause(target) {
             const instance = resolveInstance(target);
-            return instance ? pause(instance.id) : false;
+            return instance ? pause(instance.id, true) : false;
         },
         setInterval(target, interval) {
             const instance = resolveInstance(target);
@@ -1129,7 +1279,7 @@
 
     JquanUIComponents.carousel = {
         name: 'jquanui-carousel',
-        version: '1.8.0',
+        version: '1.10.0',
         requires: [],
         install(api) {
             api.addBase(`
@@ -1162,10 +1312,12 @@
   flex:0 0 auto;
   overflow:hidden;
 }
+[jq-carousel-slide]:has(> .jq-carousel-video){isolation:isolate;}
+.jq-carousel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;}
 [jq-carousel][data-carousel-sync-target] [jq-carousel-slide]{
   cursor:pointer;
 }
-[jq-carousel-arrow]{
+.jq-carousel-arrow{
   position:absolute;
   top:50%;
   transform:translateY(-50%);

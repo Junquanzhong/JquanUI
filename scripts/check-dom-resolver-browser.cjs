@@ -5,20 +5,18 @@ const { spawn } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const option = key => process.argv.includes(key) ? process.argv[process.argv.indexOf(key) + 1] : null;
 const batches={
- workflow:['taskInbox','notificationCenterPanel','workspaceSwitcher','dataFilterPresetBar','roleMemberAssigner'],
- content:['contentOutlinePanel','mediaLibraryPanel','revisionCompare','publishScheduler','kanbanBoard'],
- collaboration:['approvalFlow','commentThread','navigationBuilder','dashboardStats','auditTimeline'],
- admin:['permissionMatrix','collectionFieldDesigner','recordMetaPanel','batchActions','queryToolbar'],
- selection:['filterBuilder','tree','schemaForm','mediaPicker','relationPicker'],
+ workflow:['notificationCenterPanel',],
+ content:['contentOutlinePanel',],
+ selection:['tree','schemaForm',],
  output:['watermark','export','video','audio'],
  input:['tagInput','numberInput'],
  controls:['select','pagination'],
- shell:['router','appShell'],
+ shell:['router',],
  remaining:['mdViewer','table','upload','crud','dateTimePicker']
 };
 const batch=option('--batch');assert(!batch||Object.hasOwn(batches,batch),'Unknown resolver batch');
 const specialized=!!batch,evidence=path.join(root,batch?`verification/dom-resolver-${batch}-${batch==='remaining'?'2026-11-19':'2026-11-18'}`:'verification/dom-resolver-2026-11-18');
-const consumers=batch?batches[batch]:['recentActivityFeed','quickActionLauncher','siteLocaleSwitcher','reviewQueuePanel','assetFolderTree'];
+const consumers=batch?batches[batch]:['quickActionLauncher','siteLocaleSwitcher','assetFolderTree'];
 const batchChecks=batch?fs.readFileSync(path.join(root,`scripts/dom-resolver-${batch}-checks.js`),'utf8').trim().replace(/;$/,''):null;
 const serviceMethod=['input','controls','shell','remaining'].includes(batch)?'query':'resolveElement';
 const snapshot = option('--snapshot'); assert(!snapshot || ['baseline','rollback-copy'].includes(snapshot));
@@ -97,13 +95,17 @@ async function main() {
       check(handle.state().items.length===1,name+' state');handle.setItems([{id:'two',title:'Two',label:'Two'}]);check(handle.state().items[0].id==='two',name+' update');
       check(api.destroy(node)===true,name+' destroy');check([...listeners.values()].every(set=>set.size===0),name+' listeners cleaned');check(api.destroy(node)===false,name+' missing instance');
       const again=api.mount(node);check(again&&again!==handle,name+' remount');again.destroy();
-      const cross=api.mount(foreign);check(!!cross,name+' cross-document');cross.destroy();node.remove();
+      check(api.destroy(node)===false,name+' remount removed');
+      check([...listeners.values()].every(set=>set.size===0),name+' remount listener cleanup');
+      const cross=api.mount(foreign);check(!!cross,name+' cross-document');
+      check(api.mount(foreign)===cross,name+' cross-document reuse');
+      cross.destroy();check(api.destroy(foreign)===false,name+' foreign removed');node.remove();
      }
      frame.remove();
      if(original)dom[${JSON.stringify(serviceMethod)}]=original;
      return {assertions,api:typeof original,autoDom,sharedCalls,review:!!window.JquanUIComponents?.reviewMode,...(${batch==='selection'}?{schemaLifecycle:window.schemaResolverProbe}:{}),...(${batch==='input'}?{numberInputLifecycle:window.numberInputResolverProbe}:{}),...(${batch==='controls'}?{paginationLifecycle:window.paginationResolverProbe}:{}),...(${batch==='shell'}?{shellRouting:window.shellResolverProbe}:{})};
     })()`);
-    assert.equal(result.review,false);assert(result.assertions>=65);
+    assert.equal(result.review,false);assert(result.assertions >= (batch==='workflow'?20:batch==='content'?28:!batch?51:65),batch+' '+result.assertions);
     if(!snapshot){
      const optional=['controls','shell','remaining'].includes(batch),aggregate=entry==='components';
      assert.equal(result.autoDom,optional?aggregate||mode==='older-dom':mode==='import'||mode==='older-dom');
@@ -120,21 +122,21 @@ async function main() {
    await command('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/examples/dom-resolver.html`});
    const until=async expression=>{for(let i=0;i<150;i++){if(await evaluate(expression))return;await delay(50);}throw Error('Example timeout: '+expression);};
    await until('!window.previousResolverPage && document.readyState==="complete" && window.JquanUI?.isReady()');
-   assert(await evaluate('!window.JquanUIComponents?.recentActivityFeedApi && !performance.getEntriesByType("resource").some(r=>r.name.includes("/dist/components/"))'),'No eager component requests');
+   assert(await evaluate('!window.JquanUIComponents?.quickActionLauncherApi && !performance.getEntriesByType("resource").some(r=>r.name.includes("/dist/components/"))'),'No eager component requests');
    await evaluate(`window.exampleImport=JquanUI.import; JquanUI.import=(...args)=>new Promise((resolve,reject)=>{window.releaseExample=()=>exampleImport(...args).then(resolve,reject);}); document.getElementById('load').click(); document.getElementById('destroy').click();`);
    await evaluate('window.releaseExample()');
-   await until('!!window.JquanUIComponents?.recentActivityFeedApi');
+   await until('!!window.JquanUIComponents?.quickActionLauncherApi');
    assert(await evaluate('document.getElementById("status").textContent==="已销毁" && !document.getElementById("feed").hasChildNodes()'),'Cancelled load does not mount');
    await evaluate('JquanUI.import=window.exampleImport; document.getElementById("load").click()');
    await until('document.getElementById("status").textContent==="加载完成"');
    assert(await evaluate('document.getElementById("feed").textContent.includes("共享解析已接入")'),'Example loaded');
    await evaluate('document.getElementById("destroy").click()');
-   assert(await evaluate('document.getElementById("status").textContent==="已销毁" && !document.getElementById("feed").hasAttribute("data-recent-activity-feed-id")'),'Example destroy');
+   assert(await evaluate('document.getElementById("status").textContent==="已销毁" && !document.getElementById("feed").hasAttribute("data-quick-action-launcher-id")'),'Example destroy');
    await evaluate('document.getElementById("load").click()');
    await until('document.getElementById("status").textContent==="加载完成"');
    assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'Example fits viewport');
    await evaluate('dispatchEvent(new Event("pagehide"))');
-   assert(await evaluate('document.getElementById("status").textContent==="已销毁" && !document.getElementById("feed").hasAttribute("data-recent-activity-feed-id")'),'Example pagehide cleanup');
+   assert(await evaluate('document.getElementById("status").textContent==="已销毁" && !document.getElementById("feed").hasAttribute("data-quick-action-launcher-id")'),'Example pagehide cleanup');
    console.log(`MODIFIED example/${width} {"lazy":true,"cancel":true,"destroy":true,"reload":true,"pagehide":true,"fits":true}`);
   }
  } finally {for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}

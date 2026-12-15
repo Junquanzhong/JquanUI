@@ -10,7 +10,14 @@ if (!browserPath) throw new Error('Set JQUAN_BROWSER to Chromium.');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const entries = { core: '/dist/core/JquanUI@Core.js', min: '/js/JquanUI@core.min.js', full: '/dist/full/JquanUI@full.js' };
 const baseline = process.argv.includes('--baseline');
-const docSource = fs.readFileSync(path.join(root, 'content/components/uiPreset.js'), 'utf8');
+const snapshot = process.argv.includes('--color-snapshot') ? process.argv[process.argv.indexOf('--color-snapshot')+1] : null;
+assert(!snapshot || ['baseline','rollback-copy'].includes(snapshot));
+const checkTabColors=require('./tab-color-checks.cjs');
+const checkTabsMotion = require('./tabs-motion-checks.cjs');
+const checkCarouselMotion = require('./carousel-motion-checks.cjs');
+const checkOverlayMotion = require('./overlay-motion-checks.cjs');
+const snapshotRoot = 'verification/tabs-button-colors-2026-12-08';
+const docSource = fs.readFileSync(path.join(root, 'content/components/table.js'), 'utf8');
 const doc = require('vm').runInNewContext('(' + docSource.replace(/^\/\/[^\n]*\nexport default /, '').replace(/;\s*$/, '') + ')');
 const probes = '<div id="scope"><div id="local" class="bg-surface text-text border border-border">局部主题</div></div><div id="alpha" class="bg-surface/90">透明度</div><div id="legacy" class="bg-white/90 text-slate-700">旧类</div><button id="accent" class="bg-accent">品牌色</button>';
 const template = baseline ? fs.readFileSync(path.join(root, 'scripts/semantic-theme-browser-fixture.html'), 'utf8') : doc.examples.find(example => example.id === 'semantic-minimum').code
@@ -28,7 +35,9 @@ async function main() {
             response.setHeader('Content-Type', 'text/html; charset=utf-8');
             response.end(template.replace('<!-- CORE_ENTRY -->', `<script src="${entries[entry]}"></script>`)); return;
         }
-        const file = path.resolve(root, decodeURIComponent(url.pathname).slice(1));
+        let resource = decodeURIComponent(url.pathname).slice(1);
+if (snapshot && ['dist/components/tabs.js', 'dist/components/button.js'].includes(resource)) resource = path.join(snapshotRoot, snapshot, resource);
+const file = path.resolve(root, resource);
         const relative = path.relative(root, file);
         if (relative.startsWith('..') || path.isAbsolute(relative) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { response.writeHead(404); response.end(); return; }
         response.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' : 'text/plain');
@@ -50,8 +59,8 @@ async function main() {
         const evaluate = async expression => { const result = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails)); return result.result.value; };
         await command('Runtime.enable');
         await command('Emulation.setFocusEmulationEnabled', { enabled: true });
-        for (const entry of Object.keys(entries)) {
-          for (const mode of ['legacy', 'semantic']) {
+        for (const entry of snapshot ? ['core'] : Object.keys(entries)) {
+          for (const mode of snapshot ? ['semantic'] : ['legacy', 'semantic']) {
             const query = `?entry=${entry}&mode=${mode}`;
             await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
             await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${query}` });
@@ -64,6 +73,20 @@ async function main() {
             const result = await evaluate('themeReady');
             assert(result.ok, `${entry}/${mode}: ${result.error}`);
             const semantic = mode === 'semantic' && !baseline;
+            if (!baseline) {
+              const flags=await checkTabColors({command,evaluate,semantic});
+              console.log('[JquanUI] tab colors ' + (snapshot || entry+'/'+mode) + ' ' + JSON.stringify(flags));
+              if (snapshot) { assert.equal(flags.themeRoles,false); assert.equal(flags.buttonFocus,false); continue; }
+              assert(Object.values(flags).every(Boolean), 'Tabs/Button color regression: ' + JSON.stringify(flags));
+            }
+            if (!baseline && mode === 'legacy') {
+              const motion = await checkTabsMotion({ command, evaluate });
+              console.log('[JquanUI] tabs motion ' + entry + ' ' + JSON.stringify(motion));
+              const carouselMotion = await checkCarouselMotion({ command, evaluate });
+              console.log('[JquanUI] carousel motion ' + entry + ' ' + JSON.stringify(carouselMotion));
+              const overlayMotion = await checkOverlayMotion({ command, evaluate });
+              console.log('[JquanUI] overlay motion ' + entry + ' ' + JSON.stringify(overlayMotion));
+            }
             const sample = async () => { await delay(250); return evaluate(`(() => {
               const css = selector => getComputedStyle(document.querySelector(selector));
               return { bg: css('.jq-table-scroll').backgroundColor, text: css('.jq-table').color,
@@ -79,11 +102,11 @@ async function main() {
             assert.equal(light.head, 'rgb(248, 250, 252)');
             await evaluate(`window.preservedTable = document.querySelector('.jq-table'); window.preservedButton = document.querySelector('#table [data-action=refresh]'); preservedButton.focus(); document.documentElement.className = 'dark'`);
             let dark = await sample();
-            assert.equal(dark.bg, semantic ? 'rgb(15, 23, 42)' : light.bg, JSON.stringify(await evaluate(`({mode: JquanUIComponents.uiPreset.mode, config: JQUAN_CONFIG.componentPresets, cls: document.querySelector('.jq-table-scroll').className})`)));
+            assert.equal(dark.bg, semantic ? 'rgb(15, 23, 42)' : light.bg, JSON.stringify(await evaluate(`({mode: JQUAN_CONFIG.componentPresets?.ui, config: JQUAN_CONFIG.componentPresets, cls: document.querySelector('.jq-table-scroll').className})`)));
             assert.equal(dark.text, semantic ? 'rgb(241, 245, 249)' : light.text);
             assert.equal(dark.cell, semantic ? 'rgb(241, 245, 249)' : light.cell);
             assert.equal(dark.head, semantic ? 'rgb(30, 41, 59)' : light.head);
-            assert.equal(dark.button, semantic ? 'rgb(15, 23, 42)' : light.button, JSON.stringify(await evaluate(`({cls: document.querySelector('#table [data-action=refresh]').className, mode: JquanUIComponents.uiPreset.mode, parent: document.querySelector('.jq-table-toolbar').outerHTML})`)));
+            assert.equal(dark.button, semantic ? 'rgb(15, 23, 42)' : light.button, JSON.stringify(await evaluate(`({cls: document.querySelector('#table [data-action=refresh]').className, mode: JQUAN_CONFIG.componentPresets?.ui, parent: document.querySelector('.jq-table-toolbar').outerHTML})`)));
             assert.equal(dark.border, semantic ? 'rgb(51, 65, 85)' : light.border);
             if (semantic) {
               const states = await evaluate(`(async () => {
@@ -125,6 +148,7 @@ async function main() {
             console.log(`[JquanUI] semantic theme ${entry}/${mode} ok (${baseline ? 'baseline: opt-in inactive' : 'light/dark/system/local, theme reset, DOM/focus, alpha, legacy compatibility'})`);
           }
         }
+        if (snapshot) return;
         console.log(`[JquanUI] semantic theme browser ${process.argv.includes('--baseline') ? 'baseline' : 'check'} ok (6 scenarios; Core, minified, Full)`);
 
     } finally { for (const item of pending.values()) clearTimeout(item.timer); socket?.close(); browser.kill(); server.close(); }

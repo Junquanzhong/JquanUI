@@ -16,19 +16,19 @@ const categoryOverrides = {
   popover: '基础交互', tooltip: '基础交互', quickActionLauncher: '基础交互',
   select: '表单输入', formValidator: '表单输入', tagInput: '表单输入', schemaForm: '表单输入', upload: '表单输入',
   modal: '反馈与浮层', drawer: '反馈与浮层', dialog: '反馈与浮层', toast: '反馈与浮层', msg: '反馈与浮层', notificationCenterPanel: '反馈与浮层',
-  pagination: '数据展示', table: '数据展示', tree: '数据展示', dashboardStats: '数据展示', auditTimeline: '数据展示',
-  kanbanBoard: '数据展示', taskInbox: '数据展示', recentActivityFeed: '数据展示',
-  appShell: '页面结构', navigationBuilder: '页面结构', workspaceSwitcher: '页面结构', contentOutlinePanel: '页面结构', assetFolderTree: '页面结构',
-  carousel: '内容与媒体', infiniteScroll: '内容与媒体', video: '内容与媒体', audio: '内容与媒体', mediaPicker: '内容与媒体',
-  mediaLibraryPanel: '内容与媒体', commentThread: '内容与媒体', revisionCompare: '内容与媒体', map: '内容与媒体', watermark: '内容与媒体',
-  data: '数据与状态', store: '数据与状态', crud: '数据与状态', filterBuilder: '数据与状态', queryToolbar: '数据与状态',
-  batchActions: '数据与状态', recordMetaPanel: '数据与状态', collectionFieldDesigner: '数据与状态', permissionMatrix: '数据与状态',
-  dataFilterPresetBar: '数据与状态', roleMemberAssigner: '数据与状态', reviewQueuePanel: '数据与状态', approvalFlow: '数据与状态',
-  publishScheduler: '数据与状态', relationPicker: '数据与状态',
+  pagination: '数据展示', table: '数据展示', tree: '数据展示', 
+  
+  contentOutlinePanel: '页面结构', assetFolderTree: '页面结构',
+  carousel: '内容与媒体', infiniteScroll: '内容与媒体', video: '内容与媒体', audio: '内容与媒体', 
+  map: '内容与媒体', watermark: '内容与媒体',
+  data: '数据与状态', crud: '数据与状态', 
+  
+  
+  
   router: '网络与集成', http: '网络与集成', i18n: '网络与集成', iframeBridge: '网络与集成', siteLocaleSwitcher: '网络与集成',
   permission: '浏览器工具', storage: '浏览器工具', localStorage: '浏览器工具', sessionStorage: '浏览器工具', cookie: '浏览器工具',
   copy: '浏览器工具', codeBlock: '浏览器工具', mdViewer: '浏览器工具', template: '浏览器工具', favicon: '浏览器工具', dom: '浏览器工具', export: '浏览器工具', print: '浏览器工具',
-  uiPreset: '设计预设', overlayPreset: '设计预设'
+  
 };
 
 function assert(condition, message) {

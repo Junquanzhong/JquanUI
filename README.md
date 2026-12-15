@@ -1,12 +1,26 @@
 # JquanUI
 
-Runtime atomic CSS and build-time extraction for static sites, Vite, PostCSS and SSR.
+Atomic CSS runtime and build-time extraction.
+
+## 4.73.0 migration
+
+**升级前检查依赖**。4.73.0 移除了 27 个组件入口。请先替换对应的 import、脚本路径和组件调用。静态布局可从 UI 展示页复制 HTML，数据和事件由业务页面接入。暂未迁移的项目请运行 `npm install --save-exact jquanui@4.72.0`，避免版本范围自动升级。 [完整迁移清单](CHANGELOG.md#4730---2026-12-15)
 
 ## Install
 
 ```bash
 npm install jquanui
 ```
+
+For source builds, run `npm ci` and `npm pack` in the checkout, then install the generated tarball.
+
+## Minified browser builds
+
+Load Core alone for on-demand imports, Core followed by Components for the larger bundle, or Full by itself. Browser subpaths are `jquanui/core.min`, `jquanui/components.min` and `jquanui/full.min`.
+
+- `https://unpkg.com/jquanui@4.73.0/dist/core/JquanUI@Core.min.js`
+- `https://unpkg.com/jquanui@4.73.0/dist/components/JquanUI@components.min.js`
+- `https://unpkg.com/jquanui@4.73.0/dist/full/JquanUI@full.min.js`
 
 ## Runtime
 
@@ -17,17 +31,17 @@ npm install jquanui
 </script>
 ```
 
-See [runtime deployment](docs/runtime-guide.md#runtime-deployment) for `componentLoader.baseURL` and browser bundles.
+[Browser deployment and componentLoader.baseURL](docs/runtime-guide.md#runtime-deployment)
 
 | Property | Type / current value |
 | --- | --- |
-| `JquanUI.engineVersion` | string / `4.72.0` |
+| `JquanUI.engineVersion` | string / `4.73.0` |
 
 ## Browser component importer
 
 Use `JquanUI.import(name, { install: false })` for explicit mounting. See [import options and examples](docs/build-integrations.md#browser-component-importer) and [component docs](components.html).
 
-Review Mode 0.18.1 uses `JquanUI.import('reviewMode')` and remains `onDemandOnly`. See [setup and plan examples](docs/build-integrations.md#review-mode-plan-and-example-pages).
+Review Mode 0.18.1 uses `JquanUI.import('reviewMode')` and remains `onDemandOnly`. [Examples](docs/build-integrations.md#review-mode-plan-and-example-pages).
 
 ## Runtime variants
 

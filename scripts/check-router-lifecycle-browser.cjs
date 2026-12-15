@@ -28,7 +28,7 @@ async function main(){
   for(const entry of snapshot?['core']:Object.keys(entries)){
    await evaluate('window.previousRouterPage=true');await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/fixture?entry='+entry});
    let ready;for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousRouterPage&&window.fixtureReady&&window.JquanUI?.isReady()');if(!ready)await delay(50);}assert(ready,'Fixture ready');
-   const result=await evaluate('(async()=>{let assertions=0;const check=(value,message)=>{if(!value)throw Error(message);assertions++;};const [api,shellApi]=await JquanUI.import(["router","appShell"],{install:false});const flags=await ('+probe+')({api,shellApi,check,expectFix:'+!snapshot+'});return {assertions,version:JquanUIComponents.router.version,flags};})()');
+   const result=await evaluate('(async()=>{let assertions=0;const check=(value,message)=>{if(!value)throw Error(message);assertions++;};const api=await JquanUI.import("router",{install:false});const flags=await ('+probe+')({api,check,expectFix:'+!snapshot+'});return {assertions,version:JquanUIComponents.router.version,flags};})()');
    assert(result.assertions>=25);console.log(label+' '+entry+' '+JSON.stringify(result));
   }
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}

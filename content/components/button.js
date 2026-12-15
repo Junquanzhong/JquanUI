@@ -4,7 +4,7 @@ export default {
   "title": "Button",
   "chinese": "按钮",
   "category": "基础交互",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "file": "dist/components/button.js",
   "api": null,
   "summary": "声明式按钮样式插件，自动处理默认 type、disabled/loading 状态和 variant/size 约定。",
@@ -31,6 +31,7 @@ export default {
   ],
   "methods": [],
   "notes": [
+    "系统强制配色时，ghost 按钮显示 ButtonText 边框，键盘焦点使用系统色描边。disabled 和 aria-disabled=\"true\" 使用 GrayText 与虚线边框，与普通按钮区分。",
     "适合统一项目中按钮基线风格，不负责业务事件本身。"
   ],
   "kind": "ui",

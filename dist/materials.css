@@ -1,0 +1,96 @@
+/* Optional shared component surfaces. */
+@property --jq-material-tint {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+
+:is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+    --_jq-material-base: #f1f5f9;
+    --_jq-material-ink: #172033;
+    color-scheme: light;
+    background-color: var(--jq-material-surface, var(--color-surface-css, var(--_jq-material-base)));
+    color: var(--jq-material-text, var(--color-text-css, var(--_jq-material-ink)));
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) :is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+        --_jq-material-base: #172033;
+        --_jq-material-ink: #f1f5f9;
+        color-scheme: dark;
+    }
+}
+.dark :is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+    --_jq-material-base: #172033;
+    --_jq-material-ink: #f1f5f9;
+    color-scheme: dark;
+}
+
+:is(.jq-material[data-jq-material="holographic"], [data-jq-material="holographic"] .jq-material) {
+    --_jq-tint-light: #9273ef;
+    --_jq-tint-dark: #ac88ff;
+    --_jq-companion: #39bfa3;
+    --_jq-material-image: linear-gradient(120deg, var(--_jq-material-soft), var(--_jq-material-alt), transparent 75%, var(--_jq-material-soft));
+}
+
+:is(.jq-material[data-jq-material="soft-metal"], [data-jq-material="soft-metal"] .jq-material) {
+    --_jq-tint-light: #97a7b5;
+    --_jq-tint-dark: #b7c8d8;
+    --_jq-material-image: linear-gradient(166deg, var(--_jq-material-mid), transparent 45%, var(--_jq-material-soft));
+}
+
+:is(.jq-material[data-jq-material="brushed-metal"], [data-jq-material="brushed-metal"] .jq-material) {
+    --_jq-tint-light: #ac8760;
+    --_jq-tint-dark: #c99e70;
+    --_jq-material-image:
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--_jq-material-soft) 2px 3px),
+        linear-gradient(120deg, var(--_jq-material-mid), transparent 70%);
+}
+
+:is(.jq-material[data-jq-material="thermochromic"], [data-jq-material="thermochromic"] .jq-material) {
+    --_jq-tint-light: #dd7447;
+    --_jq-tint-dark: #f08e64;
+    --_jq-companion: #eabad2;
+    --_jq-material-image: linear-gradient(112deg, var(--_jq-material-mid), var(--_jq-material-alt) 55%, transparent);
+}
+
+:is(.jq-material[data-jq-material="light-reactive"], [data-jq-material="light-reactive"] .jq-material) {
+    --_jq-tint-light: #439ac7;
+    --_jq-tint-dark: #69b6e5;
+    --_jq-material-image: radial-gradient(ellipse at 22% 0%, var(--_jq-material-mid), transparent 75%);
+}
+
+:is(.jq-material[data-jq-material="flocked"], [data-jq-material="flocked"] .jq-material) {
+    --_jq-tint-light: #997999;
+    --_jq-tint-dark: #c091b5;
+    --_jq-material-image:
+        radial-gradient(circle, var(--_jq-material-mid) 0.5px, transparent 1px) 0 0 / 4px 4px,
+        linear-gradient(132deg, var(--_jq-material-soft), transparent 72%);
+}
+
+@supports (color: light-dark(white, black)) and (color: color-mix(in srgb, black, white)) {
+    :is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+        --jq-material-tint: var(--jq-material-tone, light-dark(var(--_jq-tint-light, transparent), var(--_jq-tint-dark, transparent)));
+        --_jq-material-soft: color-mix(in srgb, var(--jq-material-tint) 12%, transparent);
+        --_jq-material-mid: color-mix(in srgb, var(--jq-material-tint) 26%, transparent);
+        --_jq-material-alt: color-mix(in srgb, var(--_jq-companion, var(--jq-material-tint)) 20%, transparent);
+        background: var(--_jq-material-image, none) var(--jq-material-surface, var(--color-surface-css, var(--_jq-material-base)));
+        transition: --jq-material-tint var(--jq-material-duration, 200ms) ease, background-color 150ms ease;
+    }
+}
+
+:is([data-jq-material-effects="off"] .jq-material, .jq-material[data-jq-material-effects="off"]) {
+    background-image: none;
+}
+@media (forced-colors: active) {
+    :is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+        background-image: none;
+        transition: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.jq-material[data-jq-material], [data-jq-material] .jq-material) {
+        transition: none;
+    }
+}
+

@@ -77,7 +77,7 @@ export default {
     "options：autoplay/muted/loop 默认 false，挂载时写入原生媒体属性；根本身是媒体节点不匹配，需包装根及媒体后代。控件必须在 mount 前存在，替换控件请销毁后重挂。",
     "根冒泡 jquan:audio:play/pause/timeupdate/volumechange/ready/ended/durationchange，detail 为当前 state；loadedmetadata 映射 ready。",
     "支持原生媒体和控件，不提供解码器、流媒体引擎或业务授权；play 受浏览器自动播放策略限制。destroy 不暂停、不清空 src，不恢复旧属性；业务离开页面时先 pause 再 destroy，旧句柄停用后不要再调用。",
-    "与 mediaPicker/列表/Data 组合时由调用方选择资源、独立管理每个播放器；布局使用原子类。"
+    "与 媒体列表/列表/Data 组合时由调用方选择资源、独立管理每个播放器；布局使用原子类。"
   ],
   "kind": "ui",
   "examples": [

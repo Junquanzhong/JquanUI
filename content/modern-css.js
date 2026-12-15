@@ -10,6 +10,20 @@ export default class ModernCssDoc {
                 <li class="font-medium text-slate-800">现代 CSS 与迁移</li>
             </ul>
 
+            <section class="mb-8 rounded-xl border border-slate-200 bg-white p-6" id="browser-capabilities">
+                <h2 class="text-lg font-bold text-slate-800">浏览器能力与偏好</h2>
+                <p class="mt-2 text-sm text-slate-600">加载 Core 后读取 <code class="inline-code">JquanUI.capabilities</code>。十个字段均为布尔值。前八项按浏览器语法或原生 API 探测，首次读取后缓存。减弱动效和强制配色每次读取时查询当前偏好。</p>
+                <p class="mt-2 text-sm text-slate-600">支持字段包括 containerQueries、anchorPosition、viewTransitions、property、popover、dialog、inert、lightDark。property 探测 CSSPropertyRule，兼容写法见下方类型令牌。需要监听偏好变化时可订阅原生 matchMedia 的 change 事件，并在卸载时取消订阅。</p>
+                <pre><code class="language-javascript bg-transparent">if (JquanUI.capabilities.popover) {
+  document.querySelector('#modern-popover').showPopover();
+}
+console.log(JquanUI.capabilities.reducedMotion, JquanUI.capabilities.forcedColors);</code></pre>
+            </section>
+            <section class="mb-8 rounded-xl border border-slate-200 bg-white p-6">
+                <h2 class="text-lg font-bold text-slate-800">类型令牌与 @property</h2>
+                <p class="mt-2 text-sm text-slate-600">用 jquan-tokens properties 将主题颜色、圆角、间距和字号导出为可继承的 CSS 属性。引入生成的 tokens.css 后，可用 <code class="inline-code">bg-[var(--jq-token-color-accent,#3070a0)]</code> 读取颜色。浏览器忽略注册时，仍可使用同文件的普通变量。</p>
+                <pre><code class="language-bash bg-transparent">jquan-tokens properties --input ./jquan.config.json --output ./tokens.css</code></pre>
+            </section>
             <div class="mb-8 max-w-4xl">
                 <h1 class="mb-2 text-3xl font-bold tracking-tight text-slate-800">现代 CSS 与迁移</h1>
                 <p class="leading-relaxed text-slate-600">把浏览器近年的能力收进原子类：状态由原生属性驱动，安全区和语言由环境自动适配，主题令牌负责统一颜色，存量 CSS 则先审计再迁移。</p>
@@ -246,11 +260,12 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
                     <div class="space-y-4">
                         <p class="text-sm leading-relaxed text-slate-600">锚点定位使用语义类建立参照物和候选区域，不需要为每个浮层重复写定位 CSS；<code class="inline-code">anchor-scope-none</code>、<code class="inline-code">position-try-order-most-width</code> 与 <code class="inline-code">position-visibility-no-overflow</code> 可表达范围、回退优先级和溢出策略。任意值只用于项目确实需要的自定义锚点名或候选规则。</p>
                         <div class="relative min-h-32 rounded-lg border border-cyan-200 bg-cyan-50 p-5">
-                            <button class="anchor-name-[--demo-anchor] inline-flex rounded-lg bg-cyan-600 px-4 py-2 font-semibold text-white">Anchor</button>
-                            <div class="position-fixed position-anchor-[--demo-anchor] position-area-top-span-right rounded-lg border border-cyan-200 bg-white px-3 py-2 text-sm text-cyan-800 shadow-md">Anchored panel</div>
+                            <button id="modern-anchor-trigger" type="button" class="supports-anchor-position:anchor-name-[--demo-anchor] inline-flex rounded-lg bg-cyan-600 px-4 py-2 font-semibold text-white">Anchor</button>
+                            <div id="modern-anchor-panel" class="relative mt-2 supports-anchor-position:fixed supports-anchor-position:mt-0 supports-anchor-position:position-anchor-[--demo-anchor] supports-anchor-position:position-area-[top] rounded-lg border border-cyan-200 bg-white px-3 py-2 text-sm text-cyan-800 shadow-md">Anchored panel</div>
                         </div>
-                        <pre><code class="language-html">&lt;button class="anchor-name-[--tooltip]"&gt;Anchor&lt;/button&gt;
-&lt;div class="position-fixed position-anchor-[--tooltip] position-area-top"&gt;
+                        <p class="text-sm leading-relaxed text-slate-600">面板默认按文档流显示。浏览器同时支持 anchor-name 和 position-area 时，<code class="inline-code">supports-anchor-position:</code> 启用锚点定位。<code class="inline-code">supports-container-queries:</code> 检查 container-type，<code class="inline-code">supports-light-dark:</code> 检查 light-dark()。三者都生成 CSS @supports，支持运行时和构建提取。</p>
+                        <pre><code class="language-html bg-transparent">&lt;button class="supports-anchor-position:anchor-name-[--tooltip]"&gt;Anchor&lt;/button&gt;
+&lt;div class="relative supports-anchor-position:fixed supports-anchor-position:position-anchor-[--tooltip] supports-anchor-position:position-area-[top]"&gt;
   Tooltip
 &lt;/div&gt;</code></pre>
                     </div>
@@ -265,6 +280,34 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
 
 &lt;html class="view-transition-types-[--route]"&gt;</code></pre>
                     </div>
+                </div>
+            </section>
+            <section id="prose-typography" class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <header class="border-b border-slate-200 bg-slate-50 px-6 py-4"><h2 class="font-bold text-slate-800">Prose 文章排版</h2></header>
+                <div class="space-y-3 p-6 text-sm leading-relaxed text-slate-600">
+                    <p>为文章、说明页和编辑器预览单独加载 <code class="inline-code">dist/prose.css</code>，再给语义容器加 <code class="inline-code">jq-prose</code>。CSS 自动设置标题、段落、列表、引用与代码，代码块可在容器内滚动。npm 项目可在样式入口引入 <code class="inline-code">jquanui/prose.css</code>。</p>
+                    <pre><code class="language-html bg-transparent">&lt;link rel="stylesheet" href="./dist/prose.css"&gt;
+&lt;article class="jq-prose" lang="zh-CN"&gt;
+  &lt;h1&gt;阅读札记&lt;/h1&gt;
+  &lt;p&gt;在 Reading Room 阅读15分钟。&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+                    <p>中文容器在浏览器支持时应用标点挤压和中西文间距。段落与列表用 <code class="inline-code">text-wrap: pretty</code> 优化断行，断行仍受字体与列宽影响。短摘录可加 <code class="inline-code">jq-prose-vertical</code> 切换竖排。</p>
+                    <p>默认跟随系统亮暗，根节点可用 <code class="inline-code">.dark</code> 和 <code class="inline-code">.light</code> 选择主题。配合 Core 时读取 surface、text、text-muted、surface-muted、accent 语义令牌，外层也可覆盖 <code class="inline-code">--jq-prose-surface</code>、<code class="inline-code">--jq-prose-text</code>、<code class="inline-code">--jq-prose-muted</code>、<code class="inline-code">--jq-prose-code</code>、<code class="inline-code">--jq-prose-link</code>。</p>
+                    <p><a class="text-primary underline" href="./examples/prose.html">亮色样例</a> · <a class="text-primary underline" href="./examples/prose.html?theme=dark">暗色样例</a>。开发时可运行 <code class="inline-code">npm run check:prose-typography</code>。</p>
+                </div>
+            </section>
+            <section id="material-tokens" class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <header class="border-b border-slate-200 bg-slate-50 px-6 py-4"><h2 class="font-bold text-slate-800">材质令牌</h2></header>
+                <div class="space-y-3 p-6 text-sm leading-relaxed text-slate-600">
+                    <p>按需引入 <code class="inline-code">jquanui/materials.css</code>，或用下方 link 引入。<code class="inline-code">data-jq-material</code> 可放在材质表面或共用容器上，<code class="inline-code">jq-material</code> 标记具体表面。给同一容器下的 Button 和 Tabs 面板加此类即可共享令牌。</p>
+                    <pre><code class="language-html bg-transparent">&lt;link rel="stylesheet" href="./dist/materials.css"&gt;
+&lt;button type="button" jq-button class="jq-material" data-jq-material="brushed-metal"&gt;
+  拉丝表面
+&lt;/button&gt;</code></pre>
+                    <p>六个预设为 <code class="inline-code">holographic</code>（镭射）、<code class="inline-code">soft-metal</code>（软金属）、<code class="inline-code">brushed-metal</code>（拉丝）、<code class="inline-code">thermochromic</code>（温变）、<code class="inline-code">light-reactive</code>（光变）和 <code class="inline-code">flocked</code>（植绒）。按并列容器设置预设。亮暗配色跟随系统或页面根节点的 .light/.dark。</p>
+                    <p><code class="inline-code">--jq-material-tone</code> 设置色调，<code class="inline-code">--jq-material-duration</code> 设置色调过渡时间，默认为 200ms。<code class="inline-code">--jq-material-surface</code> 和 <code class="inline-code">--jq-material-text</code> 可覆盖底色和文字，默认读取 Core 的 surface 和 text 语义令牌。切换预设时渐变形状即时更新。在支持 @property 的浏览器中，色调可插值。</p>
+                    <p>材质样式仅依赖 CSS。<code class="inline-code">data-jq-material-effects="off"</code> 切换到实色。缺少 light-dark() 或 color-mix()、启用强制配色时也会显示实色。启用减弱动效时停用过渡。温变和光变通过更新色调模拟。移除 <code class="inline-code">jq-material</code> 即可退出，组件本身的挂载和销毁方式不变。</p>
+                    <p><a class="text-primary underline" href="./examples/materials.html">亮色样例</a> · <a class="text-primary underline" href="./examples/materials.html?theme=dark">暗色样例</a>。浏览器回归可运行 <code class="inline-code">npm run check:material-tokens</code>。</p>
                 </div>
             </section>
         </div>`;
@@ -284,6 +327,7 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
         const popover = container.querySelector('#modern-popover');
         const inertTarget = container.querySelector('#modern-inert-target');
         const nativeStatus = container.querySelector('#modern-native-status');
+        const capabilities = window.JquanUI.capabilities;
         const actions = container.querySelectorAll('[data-modern-action]');
         if (!details || !languageCopy || !validityInput || !preview || !summary || !badge || !liveCode) return;
 
@@ -324,7 +368,7 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
                     validityInput.dispatchEvent(new Event('input', { bubbles: true }));
                     break;
                 case 'dialog-open':
-                    if (dialog && typeof dialog.showModal === 'function') {
+                    if (dialog && capabilities.dialog) {
                         dialog.showModal();
                         setNativeStatus('Dialog 已打开', 'active');
                     } else {
@@ -335,8 +379,11 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
                     if (dialog && dialog.open) dialog.close();
                     setNativeStatus('Dialog 已关闭');
                     break;
+                case 'popover-open':
+                    if (!capabilities.popover) setNativeStatus('当前浏览器的 Popover 支持未启用');
+                    break;
                 case 'inert':
-                    if (inertTarget) {
+                    if (inertTarget && capabilities.inert) {
                         inertTarget.toggleAttribute('inert');
                         setNativeStatus(inertTarget.hasAttribute('inert') ? 'inert 已启用' : 'inert 已关闭', inertTarget.hasAttribute('inert') ? 'active' : 'neutral');
                     }
@@ -361,7 +408,10 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
             ['cascadeLayers', '启用固定层叠层顺序'],
             ['text-fluid-display', '流体字号令牌'],
             ['jquan-migrate', '存量 CSS 迁移审计工具'],
-            ['position-area / view-transition', '锚点定位与页面过渡']
+            ['position-area / view-transition', '锚点定位与页面过渡'],
+            ['@property / jquan-tokens properties', '可插值的类型令牌与普通变量回退'],
+            ['JquanUI.capabilities', '浏览器静态能力与当前系统偏好'],
+            ['supports-anchor-position / supports-container-queries / supports-light-dark', '渐进增强与普通原子类降级']
         ];
         return items.filter(([name, desc]) => `${name} ${desc}`.toLowerCase().includes(keyword.toLowerCase())).map(([title, desc]) => ({ title, desc, actionValue: 'modern-css' }));
     }

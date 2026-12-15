@@ -16,6 +16,7 @@ export interface TabsOptions {
   interval?: number;
   pauseOnHover?: boolean;
   loop?: boolean;
+  /** Completion delay in milliseconds. Reduced-motion preference commits immediately. */
   duration?: number;
   classes?: TabsClassOptions;
   onChange?: ((index: number, panel: HTMLElement, handle: TabsHandle) => void) | null;

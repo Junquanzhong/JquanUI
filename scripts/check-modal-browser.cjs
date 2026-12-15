@@ -24,7 +24,7 @@ async function main() {
             const entry = url.searchParams.get('entry');
             if (!entries[entry]) { response.writeHead(400); response.end(); return; }
             response.setHeader('Content-Type', 'text/html; charset=utf-8');
-            const probeScripts = probeFile ? `<script>window.modalProbe=true;</script><script src="/dist/components/overlayPreset.js"></script><script src="/verification/modal-overlay/${probeFile}"></script>` : '';
+            const probeScripts = probeFile ? `<script>window.modalProbe=true;</script><script src="/verification/modal-overlay/${probeFile}"></script>` : '';
             response.end(template.replace('<!-- CORE_ENTRY -->', `<script src="${entries[entry]}"></script>`).replace('<!-- PROBE_SCRIPTS -->', probeScripts)); return;
         }
         const file = path.resolve(root, decodeURIComponent(url.pathname).slice(1));

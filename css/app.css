@@ -1,5 +1,4 @@
-/* Documentation shell only. Keep legacy assets at their original relative URLs. */
-@import url('JquanUIex@3.0.css') layer(legacy);
+/* Documentation shell. CSS Extras is opt-in. */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; border: 2px solid #ffffff; }
@@ -37,4 +36,43 @@ code { font-family: 'Fira Code', monospace; font-size: 0.875rem; color: #334155;
 }
 .is-open-parent .chevron-icon {
     transform: rotate(180deg);
+}
+
+/* CSS documentation owns the complete code surface, including offline rendering. */
+#app-container pre {
+    position: relative;
+    margin: 1rem 0;
+    border: 1px solid #dbe3ef;
+    border-radius: .875rem;
+    overflow: auto;
+    color: #27364d;
+    background: #f6f8fc;
+    box-shadow: 0 1px 2px rgb(15 23 42 / .04);
+    tab-size: 4;
+}
+#app-container pre code {
+    display: block;
+    font: 14px/1.7 ui-monospace, Consolas, monospace;
+    color: #27364d;
+    white-space: pre;
+    background-color: transparent;
+    padding: 1rem 3.25rem 1rem 1.125rem;
+}
+#app-container pre button {
+    color: #475569;
+    border: 1px solid #dbe3ef;
+    background: white;
+}
+#app-container pre button:hover { color: #4338ca; border-color: #a5b4fc; }
+#app-container pre .hljs-comment, #app-container pre .hljs-quote { color: #64748b; font-style: italic; }
+#app-container pre :is(.hljs-name,.hljs-keyword,.hljs-selector-tag,.hljs-doctag) { color: #9333a4; }
+#app-container pre :is(.hljs-attr,.hljs-attribute,.hljs-title,.hljs-selector-class,.hljs-built_in) { color: #1d4ed8; }
+#app-container pre :is(.hljs-string,.hljs-regexp,.hljs-addition) { color: #047857; }
+#app-container pre :is(.hljs-number,.hljs-literal,.hljs-variable,.hljs-symbol) { color: #b45309; }
+#app-container :not(pre) > code:not(pre code) {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: .125rem .375rem;
+    border-radius: .3rem;
+    overflow-wrap: anywhere;
 }

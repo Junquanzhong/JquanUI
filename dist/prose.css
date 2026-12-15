@@ -1,0 +1,87 @@
+/* JquanUI opt-in article typography */
+.jq-prose {
+    --_surface: #fff;
+    --_text: #1e293b;
+    --_muted: #475569;
+    --_code: #f1f5f9;
+    --_accent: #1d4ed8;
+    box-sizing: border-box;
+    max-inline-size: 65ch;
+    min-inline-size: 0;
+    line-height: 1.75;
+    color: var(--jq-prose-text, var(--color-text-css, var(--_text)));
+    background: var(--jq-prose-surface, var(--color-surface-css, var(--_surface)));
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.dark .jq-prose,
+.jq-prose.dark {
+    --_surface: #0f172a;
+    --_text: #e2e8f0;
+    --_muted: #cbd5e1;
+    --_code: #1e293b;
+    --_accent: #93c5fd;
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) .jq-prose {
+        --_surface: #0f172a;
+        --_text: #e2e8f0;
+        --_muted: #cbd5e1;
+        --_code: #1e293b;
+        --_accent: #93c5fd;
+        color-scheme: dark;
+    }
+}
+.jq-prose :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.4em 0.45em;
+    line-height: 1.2;
+    font-weight: 700;
+    text-wrap: balance;
+}
+.jq-prose :where(h1) { font-size: 2em; }
+.jq-prose :where(h2) { font-size: 1.5em; }
+.jq-prose :where(h3) { font-size: 1.2em; }
+.jq-prose :where(p, ul, ol, pre, blockquote) { margin-block: 0.85em; }
+.jq-prose :where(ul, ol) { padding-inline-start: 1.5em; }
+.jq-prose :where(ul) { list-style: disc outside; }
+.jq-prose :where(ol) { list-style: decimal outside; }
+.jq-prose :where(li + li) { margin-block-start: 0.35em; }
+.jq-prose :where(p, li) { text-wrap: pretty; }
+.jq-prose > :where(:first-child) { margin-block-start: 0; }
+.jq-prose > :where(:last-child) { margin-block-end: 0; }
+.jq-prose :where(strong, b) { font-weight: 700; }
+.jq-prose :where(blockquote) {
+    margin-inline: 0;
+    padding-inline-start: 1em;
+    border-inline-start: 0.2em solid currentColor;
+    color: var(--jq-prose-muted, var(--color-text-muted-css, var(--_muted)));
+}
+.jq-prose :where(a) {
+    color: var(--jq-prose-link, var(--color-accent-css, var(--_accent)));
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.jq-prose :where(pre, :not(pre) > code) {
+    background: var(--jq-prose-code, var(--color-surface-muted-css, var(--_code)));
+    border-radius: 0.3em;
+}
+.jq-prose :where(code) { font: 0.9em ui-monospace, Consolas, monospace; }
+.jq-prose :where(:not(pre) > code) { padding: 0.12em 0.3em; }
+.jq-prose :where(pre) {
+    max-inline-size: 100%;
+    padding: 0.8em;
+    overflow: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+.jq-prose:lang(zh) {
+    text-spacing-trim: normal;
+    text-autospace: ideograph-alpha ideograph-numeric;
+}
+.jq-prose-vertical {
+    writing-mode: vertical-rl;
+    max-inline-size: min(24rem, 85vh);
+}
+.jq-prose-vertical :where(pre, code) { writing-mode: horizontal-tb; }
+

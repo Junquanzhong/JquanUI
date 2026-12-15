@@ -21,7 +21,7 @@ npm exec --yes --offline --package=./jquan-gen-0.1.0.tgz -- jquan-gen component 
 | `--write` | 创建骨架并更新登记文件，默认只预览路径。 |
 | `--help` / `--version` | 显示帮助或生成器版本，可以在任意目录运行。 |
 
-成功时打印文件路径并退出 0。用法错误、重名或源码布局不兼容时退出 2。`--write` 更新组件源码、类型、组件文档、索引、manifest、依赖和 DOM 策略以及测试。生成目标由当前目录决定，需要完整的 JquanUI 源码仓库。
+成功时打印文件路径并退出 0。用法错误、重名或源码布局不兼容时退出 2。`--write` 更新组件源码、独立 `.d.ts`、组件文档、索引、manifest、npm exports、运行时导入类型、依赖和 DOM 策略以及测试。生成目标由当前目录决定，需要完整的 JquanUI 源码仓库。
 
 ## 写入后
 
@@ -38,5 +38,6 @@ npm run build:dom-boundary
 npm run manifest
 npm run check:docs
 npm run check:component-docs
+npm run check:component-contract
 npm run check:scaffold
 ```

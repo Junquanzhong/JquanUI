@@ -13,6 +13,13 @@
 - 新功能必须有回归测试、文档示例和版本记录。
 - 新增组件、功能、公开 API、配置项、变体或原子类必须有配套文档；已有能力扩展必须更新原文档，并通过 `npm run check:docs` 文档闸门。
 
+## 交付与采用（2026-12-07）
+
+- P0 本地交付使用 tarball，验收 CJS、ESM、Edge 和严格 TypeScript。公开 npm 发布需要发布账号。CI 先跑快检、Edge 分片和 dist 对账，发布任务执行 verify 并上传 tarball。
+- P1 已补齐 20 个高频组件的独立类型入口、按需导入签名与安装包类型检查。其余存量组件按实际 API 分批补齐，逐步收缩旧组件例外清单。
+- 按领域整理回归目录前，统一 CDP 的端口、超时和重试，验证分片失败能定位到具体检查。B6 文案 lint 从运行时默认文案及 `labels` 覆盖契约入手。
+- 交付门槛通过后优先推进 F1 Table 窗口化、B2 浮层定位、C1 语义色和 C4 强制配色。组件候选为日期区间、Calendar、Stepper、SegmentedControl。编辑器、图表和图片裁剪按独立包评估。
+
 ## 4.72.0 本轮完成
 
 - 补齐 Anchor Positioning：`anchor-scope-*`、`position-area-*`、`position-try-*`、`position-try-order-*`、`position-visibility-*`，常用区域与回退策略优先提供语义类。
@@ -85,6 +92,9 @@
 JquanUI 的后续开发先完善已有组件和高频生态能力，再扩展低频 Core 特性。`template`、`iframeBridge`、`favicon`、Data、UI Preset 等组件既是产品能力，也是文档站和回归测试的真实使用样板。
 
 #### 1. 组件能力优先
+
+- 新组件必须由 `check:component-contract` 核对源码、独立 `.d.ts`、导入签名、文档模块及索引、组件清单和回归入口。存量组件按实际 API 分批补齐。
+- 交付优先验证本地 tarball、严格 TypeScript、GitHub Actions 和 dist 一致性。后续优先补高频组件类型，再推进 F1 Table 窗口化、B2 浮层定位、C1 语义色和 C4 强制配色。B6 文案检测与浏览器测试目录重整单独验收。
 
 - 新需求先检查现有组件是否可以直接调用；能力不足时优先迭代原组件并保持旧 API 兼容。
 - 模板、父子页通信、Favicon、Data 和基础 UI 组件作为第一批重点，先补齐真实开发中高频的生命周期、错误处理、销毁、组合调用和浏览器边界。

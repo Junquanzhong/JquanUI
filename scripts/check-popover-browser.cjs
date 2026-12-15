@@ -6,7 +6,7 @@ const browserPath=process.env.JQUAN_BROWSER||['C:/Program Files (x86)/Microsoft/
 assert(browserPath,'Set JQUAN_BROWSER to Chromium.');
 const snapshot=process.argv.includes('--snapshot')?process.argv[process.argv.indexOf('--snapshot')+1]:null;
 const snapshotRoot=process.argv.includes('--snapshot-root')?process.argv[process.argv.indexOf('--snapshot-root')+1]:'verification/popover-lifecycle';
-if(!['verification/popover-lifecycle','verification/parallel-integration'].includes(snapshotRoot))throw Error('Invalid snapshot root');
+if(!['verification/popover-lifecycle','verification/parallel-integration','verification/popover-placement-2026-12-08'].includes(snapshotRoot))throw Error('Invalid snapshot root');
 if(snapshot&&!['baseline','modified','rollback-copy'].includes(snapshot))throw Error('Invalid snapshot');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'/dist/core/JquanUI@Core.js',min:'/js/JquanUI@core.min.js',full:'/dist/full/JquanUI@full.js',components:'/dist/core/JquanUI@Core.js'};
@@ -42,11 +42,19 @@ async function main(){
     for(const entry of snapshot?['core']:Object.keys(entries)){
       const query=`?entry=${entry}`;await command('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/${query}`});
       let ready=false;for(let i=0;i<100&&!ready;i++){ready=await evaluate(`location.search===${JSON.stringify(query)}&&typeof popoverReady!=='undefined'`);if(!ready)await delay(100);}assert(ready,'Fixture timed out');await evaluate('popoverReady');
+      if (snapshotRoot === 'verification/popover-placement-2026-12-08') {
+        const flags = await evaluate('checkPopoverPlacement(false)');
+        assert.equal(flags.panelFlip, false);
+        console.log('[JquanUI] Popover placement snapshot ' + snapshot + ' ' + JSON.stringify(flags));
+        continue;
+      }
       if(snapshot){
         const output=await evaluate('popoverProbe()');
         assert.equal(output,snapshot==='modified'?'stable=true; stack=1':'stable=false; stack=0');console.log(output);continue;
       }
       const result=await evaluate('runPopoverChecks()');
+      const placement = await evaluate('checkPopoverPlacement(true)');
+      console.log('[JquanUI] Popover placement ' + entry + ' ' + JSON.stringify(placement));
       await evaluate('preparePopoverKeyboard()');
       await evaluate("document.getElementById('last').focus()");
       await key('Tab');

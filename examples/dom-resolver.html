@@ -4,8 +4,8 @@
 <script src="../dist/core/JquanUI@Core.js"></script></head>
 <body class="bg-slate-50 text-slate-900">
 <main class="mx-auto grid max-w-2xl gap-6 p-6">
-  <header class="grid gap-2"><h1 class="text-2xl font-bold">按需加载最近动态</h1><p class="text-sm text-slate-600">点击加载后，创建一条动态；销毁后可以重新加载。</p></header>
-  <div class="flex gap-3"><button id="load" type="button" class="rounded-lg bg-primary px-4 py-2 text-white">加载动态</button><button id="destroy" type="button" class="rounded-lg border border-slate-300 px-4 py-2">销毁</button></div>
+  <header class="grid gap-2"><h1 class="text-2xl font-bold">按需加载快捷操作</h1><p class="text-sm text-slate-600">点击加载后，创建一条操作；销毁后可以重新加载。</p></header>
+  <div class="flex gap-3"><button id="load" type="button" class="rounded-lg bg-primary px-4 py-2 text-white">加载操作</button><button id="destroy" type="button" class="rounded-lg border border-slate-300 px-4 py-2">销毁</button></div>
   <p id="status" role="status" class="text-sm text-slate-600">尚未加载</p><section id="feed"></section>
 </main>
 <script type="module">
@@ -14,11 +14,11 @@ const status = document.getElementById('status');
 document.getElementById('load').addEventListener('click', async () => {
   const current = ++generation;
   try {
-    const feed = await JquanUI.import('recentActivityFeed');
+    const feed = await JquanUI.import('quickActionLauncher');
     if (current !== generation) return;
     handle?.destroy();
     const root = JquanUIComponents.domApi.resolveElement('#feed');
-    handle = feed.mount(root, { items: [{ title: '共享解析已接入', body: '组件已就绪，可以继续更新动态。' }] });
+    handle = feed.mount(root, { items: [{ title: '共享解析已接入', description: '组件已就绪，可以继续更新操作。' }] });
     status.textContent = '加载完成';
   } catch (error) { if (current === generation) status.textContent = '加载失败：' + error.message; }
 });

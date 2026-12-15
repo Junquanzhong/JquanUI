@@ -40,7 +40,7 @@ async function main(){
    let ready=false;for(let i=0;i<120&&!ready;i++){ready=await evaluate('!window.previousTokenPage&&typeof tokenReady!=="undefined"');if(!ready)await delay(30)}assert(ready);await evaluate('tokenReady');
    if(probe){
     const result=await evaluate(`(()=>{const has=(field,token)=>review.utilities().find(x=>x.field===field)?.options.some(x=>x.token===token)||false;const found={version:JquanUIComponents.reviewMode.version,font:has('font-size','text-reviewtitle'),radius:has('border-radius','rounded-reviewcard'),shadow:has('box-shadow','shadow-reviewsoft'),fluid:has('font-size','text-fluid-reviewdisplay')};review.configure({enabled:true,root:'#preview'});review.open();review.select('#title');found.directEdit=review.setUtility('font-size','text-reviewtitle');found.undo=review.undo();review.destroy();return found})()`);
-    assert.deepEqual(result,{version:old?'0.13.1':snapshot?'0.14.0':'0.18.1',font:!old,radius:!old,shadow:!old,fluid:!old,directEdit:true,undo:true});
+    assert.deepEqual(result,{version:old?'0.13.1':snapshot?'0.14.0':'0.22.0',font:!old,radius:!old,shadow:!old,fluid:!old,directEdit:true,undo:true});
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else{
     const result=await evaluate(fs.readFileSync(path.join(root,'scripts/review-mode-theme-token-checks.js'),'utf8'));
@@ -58,6 +58,7 @@ async function main(){
     const result=await evaluate(`(async()=>{const api=JquanUIComponents.reviewModeApi;api.select('#project-title');const select=document.querySelector('[data-review-edit="utility:font-size"]');select.value='text-heading';select.dispatchEvent(new Event('change',{bubbles:true}));await JquanUI.compile('text-heading');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {font:getComputedStyle(document.getElementById('project-title')).fontSize,options:Array.from(select.options).some(x=>x.value==='text-fluid-display'),overflow:document.documentElement.scrollWidth>innerWidth}})()`);
     assert.deepEqual(result,{font:'34px',options:true,overflow:false});
    }
+   fs.mkdirSync(fixture, {recursive:true});
    fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
    await evaluate('JquanUIComponents.reviewModeApi.destroy()');console.log('[JquanUI] theme token example ok (on-demand, real dropdown, 1280/390px)');
   }

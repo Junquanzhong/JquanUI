@@ -39,11 +39,44 @@ async function main(){
    let ready=false;for(let i=0;i<120&&!ready;i++){ready=await evaluate('!window.previousTokenPage&&typeof tokenReady!=="undefined"');if(!ready)await delay(30)}assert(ready);await evaluate('tokenReady');
    if(probe){
     const result=await evaluate(`(()=>{const has=(field,token)=>review.utilities().find(x=>x.field===field)?.options.some(x=>x.token===token)||false;const found={version:JquanUIComponents.reviewMode.version,fields:review.utilities().length,family:has('font-family','font-brand'),decoration:has('text-decoration-line','underline'),whiteSpace:has('white-space','whitespace-pre-wrap')};review.configure({enabled:true,root:'#preview'});review.open();review.select('#title');found.fontEdit=review.setUtility('font-family','font-brand');if(found.fontEdit)review.undo();review.select('#truncated');review.setUtility('overflow','overflow-auto');found.truncateRetained=document.getElementById('truncated').classList.contains('truncate');review.destroy();return found})()`);
-    assert.deepEqual(result,{version:old?'0.14.0':'0.18.1',fields:old?32:35,family:!old,decoration:!old,whiteSpace:!old,fontEdit:!old,truncateRetained:!old});
+    assert.deepEqual(result,{version:old?'0.14.0':'0.22.0',fields:old?32:35,family:!old,decoration:!old,whiteSpace:!old,fontEdit:!old,truncateRetained:!old});
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else{
     const result=await evaluate(fs.readFileSync(path.join(root,'scripts/review-mode-typography-checks.js'),'utf8'));
     console.log('MODIFIED '+entry+' '+JSON.stringify(result));
+    if(entry==='core' && !snapshot){
+     for(const width of [1280,390]){
+      await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      await evaluate(`(()=>{
+        review.configure({enabled:true,root:'#preview'});review.open();
+        const title=document.getElementById('title');
+        title.innerHTML='前段<strong>保留</strong>后段';
+      })()`);
+      await delay(100);
+      const point=await evaluate(`(()=>{const range=document.createRange();range.selectNodeContents(document.getElementById('title').lastChild);const r=range.getBoundingClientRect();return {x:r.left+4,y:r.top+r.height/2}})()`);
+      const doubleClick=async()=>{
+       for(const clickCount of [1,2])for(const type of ['mousePressed','mouseReleased']){
+        await command('Input.dispatchMouseEvent',{...point,type,button:'left',clickCount});
+       }
+       await delay(100);
+       assert.equal(await evaluate('document.querySelector("[data-review-inline] textarea")?.value'),'后段');
+       assert.equal(await evaluate('document.activeElement.matches("[data-review-inline] textarea")'),true);
+       assert.equal(await evaluate('document.querySelector("[data-review-inline]").getBoundingClientRect().right <= innerWidth'),true);
+      };
+      await doubleClick();
+      await command('Input.insertText',{text:'取消'});
+      for(const type of ['keyDown','keyUp'])await command('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      await delay(100);
+      assert.equal(await evaluate('review.state().active && !document.querySelector("[data-review-inline]") && !review.changes().length'),true);
+      await doubleClick();
+      await command('Input.insertText',{text:'已确认'});
+      await evaluate('document.querySelector("[data-review-confirm]").click()');
+      assert.equal(await evaluate('document.getElementById("title").innerHTML'),'前段<strong>保留</strong>已确认');
+      assert.equal(await evaluate('review.undo() && document.getElementById("title").lastChild.data==="后段"'),true);
+      await evaluate('review.destroy()');
+      console.log('[JquanUI] native double-click, Escape, text fragment and undo ok at '+width);
+     }
+    }
    }
   }
   if(!probe&&!snapshot){
@@ -56,7 +89,17 @@ async function main(){
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     const result=await evaluate(`(async()=>{const api=JquanUIComponents.reviewModeApi;api.select('#sample-title');const select=document.querySelector('[data-review-edit="utility:font-family"]');select.value='font-brand';select.dispatchEvent(new Event('change',{bubbles:true}));await JquanUI.compile('font-brand');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {font:getComputedStyle(document.getElementById('sample-title')).fontFamily,options:Array.from(select.options).some(x=>x.value==='font-reading'),overflow:document.documentElement.scrollWidth>innerWidth}})()`);
     assert.deepEqual(result,{font:'Georgia, serif',options:true,overflow:false});
+    await evaluate('document.querySelector("[type=range]").focus()');
+    await command('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+    await command('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+    assert.equal(await evaluate('document.getElementById("sample-title").classList.contains("text-3xl")'),true);
+    assert.equal(await evaluate('JquanUIComponents.reviewModeApi.undo()'),true);
+    assert.equal(await evaluate('Array.from(document.querySelectorAll("[data-review-group]")).every(group=>{group.open=true;return group.scrollWidth<=group.clientWidth+1})'),true);
+    assert.equal(await evaluate('document.querySelector("[data-jq-review-ui] aside").scrollWidth<=document.querySelector("[data-jq-review-ui] aside").clientWidth+1'),true);
+
    }
+   fs.mkdirSync(fixture, {recursive:true});
+   await evaluate('document.querySelector("[type=range]").scrollIntoView({block:"start"})');
    fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
    await evaluate('JquanUIComponents.reviewModeApi.destroy()');console.log('[JquanUI] typography example ok (on-demand, real dropdown, 1280/390px)');
   }

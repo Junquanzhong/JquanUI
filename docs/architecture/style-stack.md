@@ -1,58 +1,92 @@
-# 当前样式栈与遗留 CSS 边界
+# 文档样式与 CSS Extras
 
-日期：2026-11-17。关联 A4 遗留 CSS 裁决；Core 4.72.0、Review Mode 0.18.1。
+[样式登记](../../config/docs-style-stack.json) 统一管理 index.html、components.html、admin-blocks.html 和 ex.html。四个入口依次加载 assets/phosphor/regular/style.css、css/app.css 和当前 Core。共享 CSS 只处理滚动条、代码块和导航过渡。
 
-## 当前加载链路
+只有 [CSS Extras](../../ex.html) 在 Core 前显式引入额外样式。业务页面需要文字特效或加载环时，按实际路径选用以下代码。
 
-机器可读登记为 `config/docs-style-stack.json`。正式文档入口 `index.html`、`components.html`、`admin-blocks.html` 按以下顺序加载样式与引擎：
-
-| 顺序 | 文件 | 用途 |
-|---|---|---|
-| 1 | `assets/phosphor/regular/style.css` | 文档站图标字体 |
-| 2 | `css/app.css` | 文档壳滚动条、路由/弹窗过渡、代码块与侧栏交互 |
-| 2.1 | `JquanUIex@3.0.css`（相对 app.css，实际为 `css/JquanUIex@3.0.css`） | 字体注册、旧展示类与遗留全局规则，导入到 legacy 层 |
-| 3 | `dist/core/JquanUI@Core.js` | 当前原子 CSS、主题、组件注册与按需导入 |
-| 4 | 页面所需组件 | 各页面按当前入口加载，不从遗留 CSS 推断组件已安装 |
-
-`css/app.css` 的完整导入列表为一项：
-
-```css
-@import url('JquanUIex@3.0.css') layer(legacy);
+```html
+<style>@import url("css/JquanUIex@3.0.css") layer(extras);</style>
+<span class="text-chromatic">Spectrum</span>
 ```
 
-图标 CSS 不依赖旧引擎。`qa-smoke.html` 与 `qa-regression-4.html` 保持只使用当前 Core 的独立 QA 场景，不加载上述文档壳与 legacy 样式。
+保持字体相对路径，保留旧文件中已有的全局规则。普通未分层规则可覆盖普通分层规则，带 !important 的声明需要单独核对。使用 Tooltip 时由组件接管 data-tips。仅使用原子类或 JS 组件的页面无需引入 EX。
 
-## A4 裁决与兼容边界
+运行 npm run check:styles 检查四个入口、测试异常导入、验证代码块透明背景和桌面端及移动端样式。examples/dom-resolver.html 和 examples/file-preview.html 作为独立示例，检查它们没有加载文档样式。需要截图时将 JQUAN_STYLE_SHOTS 指向输出目录。
 
-旧文件仍被三个正式入口间接加载，字体与旧展示规则仍有用途，因此保留现路径，用 `layer(legacy)` 明确标记用途。没有移动 CSS/字体资源，`url(../fonts/...)` 等相对路径继续按旧 CSS 的地址解析；原文件字节不变，避免通过移目录破坏本地字体和静态展示。
+## EX 分组与迁移
 
-普通 legacy 声明位于该命名层。默认 Core 的普通未分层规则优先于普通 legacy 规则；启用 `cascadeLayers:true` 时，legacy 首先建立，Core 的 reset/theme/components/utilities 层随后建立，因此 Core 的普通原子类可覆盖同字段的普通旧类。修复前旧文件未分层，主题 font-mono 在启用 Core 分层时会被旧字体类覆盖；本轮浏览器夹具已复现该问题。
+[主题预览](../../ex.html#theme) 提供 22 个标准主题和 18 个中式主题。给容器添加一个主题类，例如 `theme-red`。主色来自 `red-500`，次要色与强调色分别取 `indigo-500` 和 `amber-500`。切换时替换容器上的主题类，子元素继承三个 RGB 变量 `--primary`、`--secondary`、`--accent`。主题示例使用 `solid-primary`、`solid-secondary`、`solid-accent` 同时设置前景与背景。主题页可预览和复制 12 个语义类。主色使用 `bg-primary`、`text-primary`、`border-primary`、`solid-primary`，后缀也可选 `secondary` 或 `accent`。边框宽度使用 Core 的 `border-2`。若修改色值，请复核对应的 `--on-*` 前景色。
 
-这不是对整个旧文件的自动迁移。既有 `!important` 声明仍有效，分层的重要声明遵循 CSS 的反向层顺序，不能承诺任意普通原子类覆盖它们。app.css 的文档壳规则仍未分层；不要把它作为业务页面的通用样式库。若后续删除遗留规则或改其 important，须逐项定位消费者并做行为/视觉核验。
-
-文档站需要支持 cascade layers 和带 layer 的 CSS import 的现代浏览器；旧浏览器可能忽略这一导入，不额外重复加载未分层旧样式。独立旧页面直接引用旧 CSS 的历史方式没有被本轮移除。业务项目使用当前 Core 或构建提取 CSS，并按需加载组件，不复制文档站 app.css。
-
-本轮引用范围为三个正式文档入口、公共样式和现有可读样例。根目录 `.jquan-home.html` 引用的是外部 `/app/template/css/app.css`，不归为这里的相对 `css/app.css`。相邻项目与部分 OneDrive 超时文件未完成内容审计，不声称已清理所有外部消费者。npm 包由 dist/skills 等发布白名单组成，未加入这些文档 CSS。
-
-## 检查与最小用法
-
-```sh
-npm run check:styles
-npm run check:visual
-npm run check:docs
-npm run check:component-docs:browser
+```html
+<section class="theme-red">
+  <button class="solid-primary">保存</button>
+  <span class="solid-secondary">草稿</span>
+  <span class="solid-accent">新建</span>
+</section>
 ```
 
-`check:styles` 先检查登记的三入口 stylesheet 顺序、app.css 的完整导入列表与 legacy 层、两个纯 Core QA 页面，再运行真实 Chromium 回归。依赖 Node、本地文件与 Chromium（默认查找 Edge；可通过 `JQUAN_BROWSER` 指定），成功退出 0，失败退出非零；只读检查，无持久化配置，浏览器与服务在结束后关闭。参数无需传入；脚本的 snapshot 参数仅用于本轮基线/隔离回退证据。
+中式色阶已从当前 Core 和 Full 迁入 EX。原有页面使用这些类时需要保留 EX 样式表。每组包括 50、100 到 900 共十档。背景页的 500 档提供短别名，例如 `placergold` 和 `bg-placergold` 都等价于 `bg-placergold-500`。需要同时设置文字颜色时使用 `solid-placergold-500`。直接使用完整静态类名。Core 的提取器不会自动生成这些扩展类，也不会自动处理扩展类的变体或斜杠透明度。
 
-浏览器验证默认/分层 Core 的项目字体覆盖、旧字体声明/13 条 font-face 保留、侧栏 display，以及三个文档入口在 1280px/390px 的真实加载与横向溢出。字体断言验证 CSS 注册/计算样式，不承诺所有字体二进制下载成功；截图用于人工核对。静态链路与故障注入检查接入完整 check，独立浏览器项仍由上述命令显式执行。
+| 用途 | 示例 |
+|---|---|
+| 背景 | `bg-placergold-500` |
+| 文本 | `text-jadegreen-700` |
+| 实心块 | `solid-skyazure-500` |
+| 边框 | `border-2 border-coralorange-400` |
+| 环 | `ring-2 ring-royalblue-500` |
 
-既有组件文档浏览器检查继续验证交互与移动布局；导航项按 content/components/index.js 的全部模块 ID 对账，避免组件增加后固定数量过时。两个浏览器测试服务均以 text/css 提供 CSS，确保浏览器真实应用样式。
+边框和环的宽度由 Core 设置，EX 对边框色和环色变量使用重要声明以覆盖基础重置。避免在同一元素叠加其他边框或环颜色类。
 
-复用提示词：
+### 效果与字体
 
-```text
-修改 JquanUI 文档样式时先读 config/docs-style-stack.json 和本页。保留 legacy 层与相对字体路径，业务页面只加载当前 Core；不要用旧 CSS 类证明当前组件存在。同步样式登记、开发者文档和项目 skill，执行 check:styles、check:visual、check:docs，并核对三个入口的桌面/移动端实际渲染。
+[字体](../../ex.html#fonts) 独立列出 20 个字体类。旧版 `text-monoton`、`text-iceland`、`text-pacifico`、`text-pressstart`、`text-audiowide`、`text-vampiroone`、`text-fredokaone`、`text-dawning`、`text-sniglet` 继续使用原类名。它们使用拉丁字形，中文会回退到系统字体。后三款使用 Fontsource 5.3.1 的 Latin 400 WOFF2，许可随字体保存在对应子目录。部署时保留与 css 同级的 fonts 目录。项目未附带阿里妈妈数黑体，`font-ali-bold` 优先使用本机字体，随后回退到 MiSans SemiBold 和系统无衬线体。[文字特效](../../ex.html#type) 仅展示文字效果。
+
+[经典渐变 V1.3](../../ex.html#classic) 提供 11 组配色和对应的发光效果。保留基础类 `bg-gradient`，在同一元素上追加 `glowing` 启用光晕。请给外侧阴影留出空间。Core 的方向渐变仍在 CSS 文档。[按钮](../../ex.html#buttons) 同样需要基础类 `btn`，可叠加颜色、描边和尺寸。
+
+```html
+<div class="bg-gradient bg-seasalt glowing h-24 rounded-xl"></div>
+<button type="button" class="btn btn-indigo btn-outline btn-sm">保存</button>
+<div class="theme-indigo relative isolate h-40 overflow-hidden">
+  <div class="deco-morninglight absolute inset-0 z-0 overflow-hidden rounded-[inherit] pointer-events-none w-full h-full"></div>
+</div>
+<div class="loader-whirlwind" role="status" aria-label="正在加载"></div>
 ```
 
-基线、修改、隔离回退与哈希记录见 [VERIFICATION.txt](../../verification/legacy-style-stack-2026-11-17/VERIFICATION.txt)。A4 当前完成的是使用裁决、层隔离与入口闸门；旧展示规则的逐条迁移不计为本轮已完成。
+[动态背景](../../ex.html#motion) 和[装饰器](../../ex.html#deco) 可展开复制完整结构。`bg-vortexfade` 需要有高度的容器，内含 shadows、drive 两组列表，每组十个 li。`bg-clouds` 由黄、青、品红三层 SVG 径向渐变移动、旋转叠加。复制多个实例时请同步修改渐变 id 和 `url(#…)` 引用，保证每个 id 唯一。`bg-abstract-spin bg-primary` 使用四条 SVG 路径，分别绕左上、右下两个中心旋转。复制时请保留 SVG 和父容器的高度。上述两种背景、涡流和旋风加载器遵循减少动态效果偏好。云渐变使用远程图片并提供 CSS 回退。
+
+### 代码和 Tips
+
+[代码块](../../ex.html#code) 与 Tips 各有独立示例，行内代码用 `<span class="code">JquanUI.import()</span>`。其他样式索引仅在出现未归类的独立类时显示，省略兼容旧组件的内部类、状态和动画子元素。代码块使用 `data-ex-code` 指定亮色配色。EX 的 main 容器使用 `theme-indigo`。替换为 `theme-red` 等主题类可以局部换色，无需给 `:root` 写颜色。容器右上角的光晕读取 `--primary-hue-500`，未配置时采用 `99 102 241`。原始 HTML 可放入 `script[type="text/plain"]`，由 `data-code-source` 指定来源，尖括号可直接书写。含脚本结束标签的动态源码请用 `textContent` 写入。组件挂载后会替换 pre 的 class，保留该属性。静态页面仍可使用 `pre.ex-code.code-block`。文档按需引入 codeBlock，负责行号、复制与语法高亮。外部高亮资源不可用时显示纯文本。切换内容前调用 `handle?.destroy()`，再移除旧节点。
+
+```html
+<script type="text/plain" id="sample-source"><button>保存</button></script>
+<pre data-ex-code data-language="html" data-code-source="#sample-source"></pre>
+<script type="module">
+  const api = await JquanUI.import('codeBlock', { install: false });
+  const handle = await api.mount(document.querySelector('pre[data-ex-code]'));
+</script>
+```
+
+[Tips](../../ex.html#tips) 通过悬停或聚焦显示，位置可选 top、bottom、left、right。纯 CSS 提示无需销毁。Tooltip 挂载后由组件接管。
+
+```html
+<button type="button" data-tips="保存当前草稿" data-tips-pos="bottom">保存</button>
+```
+
+### 静态 UI 迁移
+
+[UI 展示页](../../admin-blocks.html) 的「基础样式」提供可直接复制的 HTML 和 Core 原子类。旧页面依赖以下 EX 选择器时，请替换对应结构。分页链接需按业务路由赋值，只读星级仅显示分数。无需加载 EX、注册组件或销毁实例。
+
+| 原 EX 样式 | UI 示例 |
+|---|---|
+| `.breadcrumb` 及其变体 | [面包屑](../../admin-blocks.html#breadcrumb) |
+| `.pages`、`.pages-1` | [数字分页和紧凑分页](../../admin-blocks.html#pages) |
+| `.tags` | [标签组](../../admin-blocks.html#tags) |
+| 全局表格样式和 `.striped` | [条纹表格](../../admin-blocks.html#stripedTable) |
+| `.rater-stars` 等旧样式 | [只读星级](../../admin-blocks.html#starRating) |
+| `.card`、`.card-front`、`.card-back`、`.hover-3d-flip` | [基础卡片和双面翻转](../../admin-blocks.html#card) |
+| `.imghover` | [图片条纹遮罩](../../admin-blocks.html#imghover) |
+
+卡片和遮罩示例使用本地图片 `examples/video-bg-lake.webp`，复制时按需替换图片及链接。悬停或用 Tab 聚焦可预览，系统开启减少动态效果时直接切换状态。原 `.card-decoration` 的定位和裁切改用上文的装饰器原子类。
+
+EX 已移除旧选项卡、轮播图和图片滚动样式。需要交互时使用组件文档中的对应组件。旧 `mt--0.5` 改用 `-mt-0.5`。状态用 Core 变体，例如 `hover:text-green-500` 和 `group-hover:opacity-100`。对 EX 专属颜色或复合渐变可使用叠层加透明度变化，Core 不会自动为这些类生成悬停规则。

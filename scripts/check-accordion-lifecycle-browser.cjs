@@ -6,6 +6,7 @@ const index=process.argv.indexOf('--snapshot'),snapshot=index<0?null:process.arg
 const label=snapshot==='baseline'?'BASELINE':snapshot?'ROLLBACK':'MODIFIED',delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'dist/core/JquanUI@Core.js',min:'js/JquanUI@core.min.js',full:'dist/full/JquanUI@full.js',components:'dist/core/JquanUI@Core.js'};
 const probe=require('./accordion-lifecycle-checks.cjs');
+const checkDisclosureMotion = require('./disclosure-motion-checks.cjs');
 async function main(){
  const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
@@ -53,8 +54,12 @@ async function main(){
    await command('Page.bringToFront');
    const result=await probe({evaluate,key,pointer,expectFix:!snapshot});
    assert(result.assertions>=9);results.push(result);console.log(label+' '+entry+' '+JSON.stringify(result));
+   if (!snapshot) {
+    const motion = await checkDisclosureMotion({ command, evaluate });
+    console.log('[JquanUI] disclosure motion ' + entry + ' ' + JSON.stringify(motion));
+   }
   }
-  assert(results.every(r=>r.version===(snapshot?'2.0.0':'2.1.0')&&Object.keys(r.flags).length===10&&Object.values(r.flags).every(v=>v===!snapshot)));
+  assert(results.every(r=>r.version===(snapshot?'2.0.0':'2.1.1')&&Object.keys(r.flags).length===10&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'10')+'/10; Accordion='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

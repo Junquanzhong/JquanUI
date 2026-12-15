@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,'..'),evidence=path.join(root,'verification/mo
 const index=process.argv.indexOf('--snapshot'),snapshot=index<0?null:process.argv[index+1];assert(!snapshot||['baseline','rollback-copy'].includes(snapshot));
 const label=snapshot==='baseline'?'BASELINE':snapshot?'ROLLBACK':'MODIFIED',delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'dist/core/JquanUI@Core.js',min:'js/JquanUI@core.min.js',full:'dist/full/JquanUI@full.js',components:'dist/core/JquanUI@Core.js'};
+const checkFormErrorMotion = require('./form-error-motion-checks.cjs');
 const probe=fs.readFileSync(path.join(root,'scripts/modal-submit-checks.js'),'utf8').trim().replace(/;$/,'');
 async function main(){
  const server=http.createServer((req,res)=>{
@@ -45,6 +46,16 @@ async function main(){
    let ready;for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousRouterPage&&window.fixtureReady&&window.JquanUI?.isReady()');if(!ready)await delay(50);}assert(ready,'Fixture ready');
    const result=await evaluate('(async()=>{let assertions=0;const check=(value,message)=>{if(!value)throw Error(message);assertions++;};const validator=await JquanUI.import("formValidator",{install:false});const api=await JquanUI.import("modal",{install:false});const flags=await ('+probe+')({api,validator,check,expectFix:'+!snapshot+'});return {assertions,version:JquanUIComponents.modal.version,validatorVersion:JquanUIComponents.formValidator.version,flags};})()');
    assert(result.assertions>=6);console.log(label+' '+entry+' '+JSON.stringify(result));
+   if (!snapshot) {
+    const motion = await checkFormErrorMotion({ command, evaluate });
+    for (const [name, row] of Object.entries(motion)) {
+     const reduced = !['normal', 'restored'].includes(name);
+     const scroll = name === 'noScroll' ? [] : [reduced ? 'instant' : 'smooth'];
+     const focus = name === 'noFocus' ? [] : [true];
+     assert.deepEqual(row, { preference: reduced, standalone: { scroll, focus }, modal: { scroll, focus } }, entry + ' ' + name);
+    }
+    console.log('[JquanUI] form error motion ' + entry + ' ok (normal, reduced, noScroll, noFocus, restored)');
+   }
   }
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

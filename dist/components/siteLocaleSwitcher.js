@@ -1,6 +1,5 @@
 (function (global) {
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
     let seed = 0;
     const instances = new WeakMap();
     const defaults = {
@@ -12,7 +11,7 @@
             itemActive: 'border-primary/20 bg-primary/10',
             title: 'text-sm font-semibold text-slate-800',
             meta: 'text-xs text-slate-500',
-            status: uiPreset.classes.badge || 'inline-flex h-6 items-center rounded-full border border-slate-200 bg-white px-2 text-[11px] font-medium text-slate-600'
+            status: "inline-flex h-6 items-center rounded-full border border-slate-200 bg-white px-2 text-[11px] font-medium text-slate-600"
         }
     };
     function resolveTarget(target) {

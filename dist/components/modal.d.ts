@@ -110,6 +110,7 @@ export interface ModalHandle {
   readonly id: string;
   state(): ModalState;
   /** Resolves when closing begins, before the exit animation ends. */
+  /** True means the close was accepted. Reduced motion completes teardown immediately. */
   close(reason?: string): Promise<boolean>;
   destroy(): boolean;
   update(options: ModalOptions): ModalHandle | null;

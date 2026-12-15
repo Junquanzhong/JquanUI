@@ -448,7 +448,7 @@
 
     JquanUIComponents.accordion = {
         name: 'jquanui-accordion',
-        version: '2.1.0',
+        version: '2.1.1',
         requires: [],
         install(api) {
             api.addComponents([
@@ -508,6 +508,10 @@
   opacity:1;
   padding:0 1.125rem 1rem;
   transition:grid-template-rows .22s ease, opacity .22s ease, border-color .22s ease, padding-bottom .22s ease;
+}
+@media (prefers-reduced-motion: reduce){
+  [jq-accordion-trigger]::after,
+  [jq-accordion-panel]{transition:none}
 }
 [jq-accordion-panel] > *{
   min-height:0;

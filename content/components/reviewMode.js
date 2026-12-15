@@ -4,7 +4,7 @@ export default {
   "title": "Review Mode",
   "chinese": "可视化审查模式",
   "category": "浏览器工具",
-  "version": "0.18.1",
+  "version": "0.22.0",
   "file": "dist/components/reviewMode.js",
   "api": "JquanUIComponents.reviewModeApi",
   "summary": "独立按需页面审查：文字、35 个语义字段、元素导航、可见 Select 点选、Carousel/Tabs/Select/Popover 配置、持久化草稿、严格方案预检/应用、去重清单及撤销。",
@@ -88,9 +88,14 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 可从 jquanui/components/reviewMode 导入 ReviewModeApi。JquanUI.import(组件名) 会推断该类型。",
     "reviewMode 是独立按需组件；Core、压缩 Core、Full 和 Components 均不嵌入其实现。JquanUI.import(\"reviewMode\") 才加载运行时，自动安装 Copy；已在 Full/Components 注册的 Copy 会复用。仅配置 JQUAN_CONFIG.reviewMode 或在 URL 加参数，不会使 Core 自动下载组件。",
     "客户用文字片段输入、字号/颜色/字重/对齐/圆角下拉项、属性输入和底部撤销/重做/复制按钮；高级原始信息折叠保留。面板外观复用 Core 原子类，位置/叠层使用测量所需的内联 style。",
-    "只在预览 DOM 实时修改；复制方案供开发者或 AI 在源文件落实。没有页面源码映射、自动源码回写或跨 iframe/ShadowRoot。saveDraft/loadDraft/clearDraft 仅通过浏览器 localStorage 保存和读取最终值方案，不自动写回页面；applyPlan 只作用于当前预览 DOM。",
+    "applyPlan 操作当前预览 DOM，草稿保存在浏览器 localStorage。核对静态 HTML 时，将 exportPlan('json') 保存成 review.json，在源码仓库运行 node scripts/review-source.cjs review.json index.html。可追加该页面的 HTML 文件。成功输出文件、行列和字段前后值，冲突退出 2。字段范围和示例见 docs/build-integrations.md#review-source。",
+    "含组件修改的方案使用 schemaVersion 2。Carousel、Tabs 和 Select 支持显式配置属性定位，例如 component:carousel.progress 对应 data-carousel-progress。内联脚本用 node scripts/review-source.cjs --mount review.json index.html。外部脚本在命令末尾追加该页使用的 .js 或 .mjs 文件，报告给出 mount() 字面量在脚本中的行列。动态表达式需人工核对。",
+    "组件 API 支持相对路径具名导入、多级具名及 export * 转导出。命令中列出挂载文件、中间模块及原始导出模块。若多条路径最终指向不同的同名声明，mount-export-ambiguous 会列出各来源。",
+    "在 Tabs 审查示例中可修改从原生 template 克隆的交付文案、字号、字重、文字色及背景色。源码核对时加 --templates，可与 --mount 一起定位同一方案里的组件配置。模板与页面间的审查键需唯一，报告同时列出模板开始行与字段位置。",
+    "Tabs 示例中“项目介绍”用 insertAdjacentHTML 插入。--templates 也支持 innerHTML 赋值。模板字符串引用同一脚本中先声明的 const 字符串时，报告给出文案常量和 class 属性各自的源码位置。包含运行时表达式的模板需人工核对。",
     "close 保留预览，configure/destroy 恢复仍持有的字段；存在页面外部更新时保留该更新。reset 冲突时不部分还原。结束验收前复制或 saveDraft 方案；刷新页面不会保留本会话，但可用 loadDraft 读取 detached 方案。",
     "结构化内容编辑使用直接 Text 节点，不打平 HTML；内容结构被外部程序替换时标记冲突，不修改替代节点。组件标记仍只读；仅通过下方明确列出的适配器编辑公开配置，不推测内部 state/options。",
     "同一字段改回原值后从 changes/export 中消失，历史仍可撤销；同一字段多次编辑只导出最终值，首次 before 不被中间值覆盖。",
@@ -125,6 +130,9 @@ export default {
     "0.16 新增 Tabs 2.5+ 的 component:tabs.loop:boolean（首尾循环）。通过原稳定句柄 setLoop 编辑，不重建面板，不移动当前页或重启播放；false 时末页停留且自动播放计时继续。旧 Tabs 无 setter/state.loop 时隐藏该项，编辑返回 false，方案预检拒绝。该字段使用 schemaVersion:2，参与首次 before/最终 after 去重、撤销/恢复、草稿及严格 apply；外部 update 和销毁重挂仍按冲突处理。",
     "0.16.1：MutationObserver 或组件 update/open/close 引起的后台刷新，保留当前聚焦且已改动的文字、白名单属性或数值间隔输入及可用的选区/光标；干净输入仍同步页面最新值，属性输入所在折叠区保持展开。仅保护当前输入框，不缓存其他未应用字段；切换元素/视图、应用其他编辑、关闭、configure 或 destroy 以实际页面值重新建立输入。待应用输入不写预览 DOM，不进历史、exportPlan/saveDraft；点击原有应用按钮后才校验并写入。该临时保护不等同于 localStorage 方案草稿，不承诺保留浏览器原生撤销栈或输入法组合会话。",
     "0.17：copyPlan() 自动复制失败时，在审查面板显示只读、完整的方案文本并自动全选，支持 Ctrl/Cmd+C 或长按手动复制；返回编辑可关闭兜底面板。方案快照只在当前导出文本未变化时保留，跟踪字段变化、选择其他元素、关闭或销毁会失效旧文本。0.18.1 修复连续复制的竞态：只有最新有效请求能更新提示与手动面板，新请求立即清理旧面板；早期请求仍返回各自结果。过期会话与请求不更新 UI。示例：先发 A 再发 B，B 成功后 A 失败不再弹出旧面板。回归：npm run check:review-copy-race。成功复制继续使用原状态提示；copyPlan 仍返回 Promise<boolean>，不新增类型或方案字段。",
+    "0.22 项目限制示例：review.configure({enabled:true,root:\"#preview\",editableFields:[\"text\",\"utility:font-size\",\"attribute:title\",\"component:tabs.loop\"],onExport:plan=>console.log(plan.changes.length)})。列表仅收窄原有字段，面板、双击、候选目录、编辑方法和严格回放统一生效。禁止的写入返回 false，回放报告 invalid-field，整份方案不写入。只读检查、原始属性和草稿读取仍可用。仅用于预览交互，服务端仍需验证。",
+    "0.21 选择模式下双击普通文字，打开居中编辑框。Ctrl/Cmd+Enter 或点击应用文字提交，Esc 取消本次输入。仅改命中的直接文本节点，保留嵌套结构。无法定位片段或浏览器缺少原生 dialog 时用面板编辑。表单和可编辑区域不触发快捷编辑。原节点或原文变化时取消提交，避免覆盖页面更新。间距组盒模型显示外边距、边框和内边距的四向计算值。修改清单并列显示原值与最终值，单一颜色与部分字体类附示意样本，样本不模拟业务页层叠。示例见 examples/review-mode-typography.html。",
+    "0.20 可视化调节：打开 examples/review-mode-typography.html，点击打开审查。清空样式搜索，在文字与排版中拖动字号滑块，松开后预览，方向键逐档调整。滑块使用可解析的内置档位，项目字号与流体字号仍用下拉框。文字、背景和边框色分常用色与项目色，点击色块即可预览。间距组的减号和加号调整整体内边距、外边距和子项间距，无基础类时从零起步。方向类、混合值、自动外边距或自定义值请先从下拉框明确选择整体档位，会替换同字段方向类。响应式与状态变体保留，可能覆盖基础类。所有调整沿用 setUtility、撤销、最终值导出和严格应用。",
     "0.18：Carousel 1.8+ 的 component:carousel.indicators 与 component:carousel.progress 可在已挂载根节点上切换。公开 setter 只替换本实例生成的圆点/进度条，保留当前页、内容、句柄和播放计时；旧 Carousel 隐藏字段并拒绝编辑。字段参与 schemaVersion:2 的去重、撤销、草稿、strict apply 与实例冲突检查；示例为 examples/review-mode-carousel-controls.html。"
   ],
   "kind": "service",
@@ -278,6 +286,18 @@ export default {
           "HTMLElement|string",
           "document.body",
           "同文档已连接普通 HTML 根；无效时原会话不变"
+        ],
+        [
+          "editableFields",
+          "readonly string[]",
+          "全部支持字段",
+          "text 允许直接文字片段，其他值用完整字段名。空数组只读。未知字段或无效回调使 configure 返回 false，保留原会话。"
+        ],
+        [
+          "onExport",
+          "(plan: ReviewPlan) => void",
+          "未设置",
+          "最新有效 copyPlan 自动复制成功后收到独立快照。回调异常不影响复制结果。手动复制、过期请求、exportPlan 与保存草稿不触发。destroy 释放配置。"
         ],
         [
           "allowURL",

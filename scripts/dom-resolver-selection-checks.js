@@ -1,17 +1,14 @@
 (async function checkSelection({name,api,node,foreign,listeners,check,expectLifecycleFix}) {
  const options={
-  filterBuilder:{fields:[{key:'title',label:'Title',operators:['contains','equals']},{key:'count',label:'Count',type:'number',operators:['gt','equals']}],rules:[{id:'one',field:'title',operator:'contains',value:'news'}]},
   tree:{data:[{key:'root',label:'Root',children:[{key:'one',label:'First'},{key:'two',label:'Second'}]}]},
   schemaForm:{schema:[{name:'title',label:'Title',required:true},{name:'count',type:'number'},{name:'active',type:'switch'},{name:'tags',type:'checkbox-group',options:['a','b']}],values:{title:'Initial',count:0,active:true,tags:['a']}},
-  mediaPicker:{items:[{id:'one',title:'Alpha',type:'image'},{id:'two',title:'Beta',type:'file'}],multiple:true},
-  relationPicker:{items:[{id:'one',title:'Alpha'},{id:'two',title:'Beta'}],multiple:true}
  }[name];
- const prefix={filterBuilder:'filter-builder',tree:'tree',schemaForm:'schema-form',mediaPicker:'media-picker',relationPicker:'relation-picker'}[name];
+ const prefix={tree:'tree',schemaForm:'schema-form'}[name];
  const types=['change','select','search','filter','view','open','close','expand','check','update','submit'],events=[];
  const capture=event=>{if(event.target===node)events.push({type:event.type.split(':').at(-1),detail:event.detail});};
  const last=()=>events.at(-1),click=selector=>{const el=node.querySelector(selector);check(!!el,name+' control '+selector);el.click();};
  const input=(selector,value,type='input',checked)=>{const el=node.querySelector(selector);check(!!el,name+' input '+selector);if(checked===undefined)el.value=value;else el.checked=checked;el.dispatchEvent(new Event(type,{bubbles:true}));};
- const checkListeners=()=>{check((listeners.get('click')?.size||0)===(name==='schemaForm'?0:1),name+' click listener count');check((listeners.get('input')?.size||0)===(['filterBuilder','mediaPicker','relationPicker'].includes(name)?1:0),name+' input listener count');check((listeners.get('change')?.size||0)===(name==='tree'?1:0),name+' change listener count');};
+ const checkListeners=()=>{check((listeners.get('click')?.size||0)===(name==='schemaForm'?0:1),name+' click listener count');check((listeners.get('input')?.size||0)===0,name+' input listener count');check((listeners.get('change')?.size||0)===(name==='tree'?1:0),name+' change listener count');};
  for(const target of [null,undefined,false,0,'',document,document.createTextNode('x'),document.createDocumentFragment()])check(api.mount(target)===null,name+' non-target');
  check(api.mount('#missing-target')===null,name+' missing');check(api.mount(node.id)===null,name+' no id fallback');
  let threw=false;try{api.mount('[');}catch(error){threw=error.name==='SyntaxError';}check(threw,name+' invalid selector');
@@ -20,18 +17,7 @@
  try {
   const handle=api.mount('#'+node.id,options);check(!!handle,name+' mount');check(api.mount(node)===handle,name+' repeated mount');
   check(handle.state().id===node.id,name+' id');checkListeners();
-  if(name==='filterBuilder') {
-   check(handle.payload().logic==='AND'&&handle.state().queryPreview==="title LIKE '%news%'",'filter initial preview');
-   click('[jq-filter-builder-logic="OR"]');check(handle.state().logic==='OR'&&last().detail.action==='logic','filter logic');
-   input('[jq-filter-builder-field][data-rule-id="one"]','count');check(handle.rules()[0].value===0&&handle.rules()[0].operator==='gt','filter field resets value/operator');
-   input('[jq-filter-builder-operator][data-rule-id="one"]','equals');input('[jq-filter-builder-value][data-rule-id="one"]','0');
-   check(handle.payload().rules[0].value==='0'&&last().detail.action==='value','filter input string zero');
-   click('[jq-filter-builder-add]');check(handle.rules().length===2&&last().detail.action==='appendRule','filter append');
-   click('[jq-filter-builder-remove][data-rule-id="one"]');check(handle.rules().length===1&&last().detail.ruleId==='one','filter remove');
-   handle.setLogic('invalid');check(handle.state().logic==='AND','filter logic fallback');handle.setRules([{id:'api',field:'count',operator:'gt',value:3}]);check(handle.payload().rules[0].value===3,'filter API numeric');
-   const rules=handle.rules();rules[0].value=99;check(handle.rules()[0].value===3,'filter detached rules');
-   handle.clear();check(handle.rules().length===0&&node.textContent.includes('No rules'),'filter clear');handle.setRules([]);check(handle.rules().length===1,'filter empty set creates default rule');
-  } else if(name==='tree') {
+  if(name==='tree') {
    check(handle.state().total===3&&!node.querySelector('[jq-tree-label][data-key="one"]'),'tree collapsed');
    click('[jq-tree-toggle][data-key="root"]');check(handle.state().expandedKeys.includes('root')&&last().type==='expand','tree expand');
    click('[jq-tree-label][data-key="one"]');check(handle.state().selectedKey==='one'&&last().type==='select','tree select');
@@ -67,22 +53,6 @@
    check((nativeSubmits===0)===expectLifecycleFix,'schema event-only submission');
    window.schemaResolverProbe={rebound,detachedSilent,submitted,requiredValidated,nativeSubmits,validator:true};
    const state=handle.state();state.values.title='mutated';check(handle.getValue('title')==='Valid','schema reads current DOM');
-  } else {
-   const media=name==='mediaPicker',selector=media?'jq-media-picker':'jq-relation-picker';
-   click('['+selector+'-item][data-id="one"]');click('['+selector+'-item][data-id="two"]');check(handle.values().length===2&&last().type==='select','picker multi select');
-   click('['+selector+'-item][data-id="one"]');check(handle.values().length===1&&handle.value().id==='two','picker toggles');
-   input('['+selector+'-search]','  ALPHA ');check(handle.state().visible===1&&last().type==='search','picker search');
-   handle.select('one');handle.deselect('two');check(handle.values().length===1&&handle.value().id==='one','picker API selection');
-   handle.select('missing');check(handle.state().selected.includes('missing')&&handle.values().length===1,'picker missing ids preserved');
-   handle.open();check(last().type==='open','picker open event');handle.close();check(last().type==='close','picker close event');
-   const selected=handle.state().selected;selected.length=0;check(handle.state().selected.length===2,'picker selected array snapshot');
-   if(media){
-    input('[jq-media-picker-search]','');click('[jq-media-picker-filter][data-filter="file"]');check(handle.state().visible===1&&last().type==='filter','media filter');
-    click('[jq-media-picker-view][data-view="list"]');check(handle.state().view==='list'&&last().type==='view','media view');
-    handle.setView('invalid');handle.setFilter('all');check(handle.state().view==='grid'&&handle.state().visible===2,'media API filter/view');
-   }
-   handle.setItems([{id:'three',title:'Replacement',type:'file'}]);check(handle.value()===null&&handle.state().selected.includes('one'),'picker replacement keeps ids');
-   handle.clear();check(handle.values().length===0&&handle.state().selected.length===0,'picker clear');
   }
   check(events.length>0,name+' events observed');if(name!=='schemaForm')check(events.every(event=>event.detail.id===node.id),name+' bubbled state id');checkListeners();
   const button=node.querySelector('button'),field=node.querySelector('input'),count=events.length;
@@ -94,9 +64,6 @@
   }
   check(api.destroy(node)===false,name+' missing instance');const again=api.mount(node,options);check(again&&again!==handle,name+' remount');again.destroy();check([...listeners.values()].every(set=>set.size===0),name+' remount cleanup');
   const cross=api.mount(foreign,options);check(!!cross,name+' cross-document');cross.destroy();
-  if(name==='mediaPicker'||name==='relationPicker'){
-   const single=api.mount(node,{items:[{id:'one',title:'One'},{id:'two',title:'Two'}]});single.select('one');single.select('two');check(single.values().length===1&&single.value().id==='two','picker single mode');single.destroy();
-  }
   if(name==='schemaForm'){
    let callbacks=0,nativeSubmits=0,validations=0;
    const validator={schema:{title:['required']},onValidate(){validations++;},onSuccess(){callbacks++;return false;}};

@@ -112,6 +112,13 @@ function scaffold(root, name, write = false, kind = 'service') {
     const manifest = JSON.parse(read(manifestFile));
     const index = read(docsIndex);
     const types = read(typesFile);
+    const componentTypeFile = 'dist/components/' + name + '.d.ts';
+    const pkg = JSON.parse(read('package.json'));
+    const exportPath = './components/' + name;
+    assert(pkg.exports && !Object.hasOwn(pkg.exports, exportPath), 'Name already registered in package exports');
+    const typeName = title + 'Api';
+    pkg.exports[exportPath] = { types: './' + componentTypeFile, browser: './dist/components/' + filename,
+        node: './dist/browser-noop.cjs', default: './dist/components/' + filename };
     const existing = ['dist/components', 'content/components'].flatMap(dir => fs.readdirSync(path.join(root, dir)));
     assert(![...existing, ...manifest.components].some(value => value.toLowerCase() === filename.toLowerCase()), 'Name already registered or file exists');
     assert(!types.includes(title + 'Api') && !index.includes("'./" + filename + "'"), 'Name already used in types or documentation');
@@ -145,12 +152,17 @@ function scaffold(root, name, write = false, kind = 'service') {
         "    components." + name + " = { name: 'jquanui-" + slug + "', version: '0.1.0', requires: [], install() {} };",
         '})(window);', ''
     ].join('\n');
+    const declaration = variant?.types ?? ('export interface ' + typeName + ' { isReady(): boolean; }');
+    const typeImport = 'import type { ' + typeName + ' } from "./components/' + name + '";\n';
+    const typeExport = 'export type { ' + typeName + ' } from "./components/' + name + '";\n';
     const outputs = new Map([
         ['dist/components/' + filename, variant?.source ?? source],
         ['content/components/' + filename, '// JquanUI component documentation: ' + name + '\nexport default ' + JSON.stringify(descriptor, null, 2) + ';\n'],
         [manifestFile, read(manifestFile).replace('"components": [', '"components": [\n    "' + filename + '",')],
         [docsIndex, index.replace('export default [', "import doc" + docNumber + " from './" + filename + "';\n\nexport default [").replace(/(\r?\n)(\];\s*)$/, ',\n  doc' + docNumber + '$1$2')],
-        [typesFile, types.replace(typeAnchor, (variant?.types ?? ("export interface " + title + "Api { isReady(): boolean; }")) + "\n\n" + typeAnchor + "\n  import(name: '" + name + "' | '" + filename + "', options?: ComponentImportOptions): Promise<" + title + "Api>;")]
+        [componentTypeFile, declaration + '\n'],
+        ['package.json', JSON.stringify(pkg, null, 2) + '\n'],
+        [typesFile, typeImport + typeExport + types.replace(typeAnchor, typeAnchor + "\n  import(name: '" + name + "' | '" + filename + "', options?: ComponentImportOptions): Promise<" + title + "Api>;")]
     ]);
     assert(JSON.parse(outputs.get(manifestFile)).components.includes(filename), 'Unsupported manifest formatting');
     outputs.set(policyFile, read(policyFile).replace('"optional": {', '"optional": {\n    "' + name + '": [],'));
@@ -173,7 +185,7 @@ function scaffold(root, name, write = false, kind = 'service') {
     assert(!fs.existsSync(path.join(root, fixture)), 'Check fixture already exists');
 
     if (write) {
-        const updates = [manifestFile, docsIndex, typesFile, policyFile, domFile];
+        const updates = ['package.json', manifestFile, docsIndex, typesFile, policyFile, domFile];
         const original = new Map(updates.map(file => [file, read(file)]));
         const created = [];
         const written = [];

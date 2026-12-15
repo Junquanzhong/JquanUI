@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JquanUI 材质表面</title>
+  <script>document.documentElement.className = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';</script>
+  <link rel="stylesheet" href="../dist/materials.css">
+  <script src="../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <main class="mx-auto max-w-5xl p-6">
+    <h1 class="mb-2 text-3xl font-bold">材质表面</h1>
+    <p class="mb-6 text-sm text-slate-600 dark:text-slate-300">Button 和 Tabs 共用材质令牌。每个卡片的按钮可在材质与实色之间切换。</p>
+    <div id="gallery" class="grid gap-4 lg:grid-cols-2"></div>
+  </main>
+  <script type="module">
+    const presets = [
+      ['holographic', '镭射'], ['soft-metal', '软金属'], ['brushed-metal', '拉丝'],
+      ['thermochromic', '温变'], ['light-reactive', '光变'], ['flocked', '植绒']
+    ];
+    const [button, tabs] = await JquanUI.import(['button', 'tabs']);
+    for (const [material, title] of presets) {
+      const card = document.createElement('section');
+      card.className = 'grid gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700';
+      card.dataset.jqMaterial = material;
+      card.innerHTML = `<div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold">${title}</h2>
+        <button type="button" class="jq-material" jq-button aria-pressed="false">实色</button>
+      </div>
+      <div data-sample-tabs>
+        <div jq-tab-list>
+          <button type="button" jq-tab>概览</button><button type="button" jq-tab>应用</button>
+        </div>
+        <div jq-tab-content>
+          <div class="jq-material rounded-lg p-3" jq-tab-panel>共享材质表面</div>
+          <div class="jq-material rounded-lg p-3" jq-tab-panel>令牌适用于局部容器和单个组件。</div>
+        </div>
+      </div>`;
+      document.getElementById('gallery').appendChild(card);
+      tabs.mount(card.querySelector('[data-sample-tabs]'), {
+        duration: 0,
+        classes: { tabActive: 'text-slate-900 dark:text-slate-100', tabInactive: 'text-slate-600 dark:text-slate-300' }
+      });
+      card.querySelector('[jq-button]').addEventListener('click', event => {
+        const plain = card.dataset.jqMaterialEffects !== 'off';
+        card.dataset.jqMaterialEffects = plain ? 'off' : 'on';
+        event.currentTarget.setAttribute('aria-pressed', String(plain));
+        event.currentTarget.textContent = plain ? '恢复材质' : '实色';
+      });
+    }
+    await JquanUI.enhance(document.getElementById('gallery'));
+    document.documentElement.dataset.materialDemoReady = 'true';
+  </script>
+</body>
+</html>

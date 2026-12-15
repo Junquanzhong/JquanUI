@@ -82,7 +82,7 @@ for (const file of onDemandSet) {
 const bundledFiles = allFiles.filter(file => !onDemandSet.has(file));
 
 const standaloneFiles = fs.readdirSync(componentDir)
-  .filter(file => file.endsWith('.js') && file !== path.basename(aggregatePath) && !/-DESKTOP-[^/]+\.js$/.test(file))
+  .filter(file => file.endsWith('.js') && file !== path.basename(aggregatePath) && file !== 'JquanUI@components.min.js' && !/-DESKTOP-[^/]+\.js$/.test(file))
   .sort();
 const declaredFiles = Array.from(allSet).sort();
 assert(
@@ -100,6 +100,12 @@ async function main() {
 
   writeOrCheck(aggregatePath, aggregate.source, 'Components bundle');
   writeOrCheck(fullPath, fullSource, 'Full bundle');
+
+  for (const [file, source] of [[aggregatePath, aggregate.source], [fullPath, fullSource]]) {
+    const { code } = await minify(source, { format: { comments: /^!/ } });
+    const target = file.slice(0, -3) + '.min.js';
+    writeOrCheck(target, code, path.basename(target));
+  }
 
   if (checkOnly) {
     console.log(`[JquanUI] component bundle check ok (${aggregate.pluginCount} bundled, ${fullComponents.pluginCount} full, ${onDemandSet.size} on-demand)`);

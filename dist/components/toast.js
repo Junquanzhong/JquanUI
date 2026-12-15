@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = (styleOptions?.overlay ?? styleOptions?.ui) === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const overlayPreset = JquanUIComponents.overlayPreset || { classes: {}, tones: {}, icons: {} };
 
     const runtime = {
         config: {
@@ -16,25 +17,25 @@
     };
 
     const defaultClasses = {
-        container: `jq-toast-container ${overlayPreset.classes.stackContainer || 'fixed flex flex-col pointer-events-none'} z-[2147483600]`,
+        container: `jq-toast-container ${"fixed flex flex-col pointer-events-none"} z-[2147483600]`,
         containerStart: 'items-start',
         containerCenter: 'items-center',
         containerEnd: 'items-end',
-        toast: `jq-toast ${overlayPreset.classes.surface || 'pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-xl'} grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 items-start min-w-70 max-w-[min(92vw,420px)] p-3.5 ${overlayPreset.classes.panelRadius || 'rounded-2xl'} opacity-0 transition duration-200`,
-        icon: `${overlayPreset.classes.icon || 'inline-flex items-center justify-center rounded-full text-[11px] font-bold'} w-6 h-6`,
-        body: overlayPreset.classes.body || 'grid gap-1 min-w-0 flex-1',
-        title: overlayPreset.classes.title || 'text-sm font-semibold leading-5 break-words',
-        description: overlayPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words',
-        action: overlayPreset.classes.action || 'mt-1 border-0 bg-transparent p-0 text-left text-[13px] font-semibold text-blue-600 cursor-pointer',
-        close: overlayPreset.classes.close || 'border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer'
+        toast: `jq-toast ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 items-start min-w-70 max-w-[min(92vw,420px)] p-3.5 ${"rounded-2xl"} opacity-0 transition duration-200`,
+        icon: `${"inline-flex items-center justify-center rounded-full text-[11px] font-bold"} w-6 h-6`,
+        body: "grid gap-1 min-w-0 flex-1",
+        title: "text-sm font-semibold leading-5 break-words",
+        description: (semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words"),
+        action: (semanticStyle ? "mt-1 border-0 bg-transparent p-0 text-left text-[13px] font-semibold text-accent cursor-pointer" : "mt-1 border-0 bg-transparent p-0 text-left text-[13px] font-semibold text-blue-600 cursor-pointer"),
+        close: (semanticStyle ? "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-text-muted cursor-pointer" : "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer")
     };
 
     const toneMap = {
-        info: { iconClass: overlayPreset.tones.info || 'bg-blue-100 text-blue-700', icon: overlayPreset.icons.info || 'i' },
-        success: { iconClass: overlayPreset.tones.success || 'bg-green-100 text-green-700', icon: overlayPreset.icons.success || 'ok' },
-        warning: { iconClass: overlayPreset.tones.warning || 'bg-amber-100 text-amber-700', icon: overlayPreset.icons.warning || '!' },
-        error: { iconClass: overlayPreset.tones.error || 'bg-red-100 text-red-700', icon: overlayPreset.icons.error || 'x' },
-        loading: { iconClass: overlayPreset.tones.loading || 'bg-blue-100 text-blue-700', icon: overlayPreset.icons.loading || '...' }
+        info: { iconClass: (semanticStyle ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200" : "bg-blue-100 text-blue-700"), icon: "i" },
+        success: { iconClass: (semanticStyle ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200" : "bg-green-100 text-green-700"), icon: "ok" },
+        warning: { iconClass: (semanticStyle ? "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-200" : "bg-amber-100 text-amber-700"), icon: "!" },
+        error: { iconClass: (semanticStyle ? "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200" : "bg-red-100 text-red-700"), icon: "x" },
+        loading: { iconClass: (semanticStyle ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200" : "bg-blue-100 text-blue-700"), icon: "..." }
     };
 
     function nextId() {

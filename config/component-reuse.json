@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "targetPercent": 80,
+  "consumers": [
+    "crud",
+    "table",
+    "pagination",
+    "schemaForm"
+  ],
+  "slots": [
+    {
+      "consumer": "crud",
+      "slot": "table",
+      "label": "记录表格",
+      "status": "reused",
+      "provider": "table",
+      "evidence": [
+        "const tableApi = JquanUIComponents.tableApi",
+        "tableApi.mount(element, tableOptions)"
+      ],
+      "reason": "CRUD 调用 Table 来显示和更新记录。"
+    },
+    {
+      "consumer": "crud",
+      "slot": "dialog",
+      "label": "新增、编辑与删除对话框",
+      "status": "reused",
+      "provider": "modal",
+      "evidence": [
+        "const modalApi = JquanUIComponents.modalApi",
+        "modalApi.open(Object.assign({}, modalOptions,",
+        "modalApi.open({"
+      ],
+      "reason": "编辑表单和删除确认共用同一个 Modal 能力。"
+    },
+    {
+      "consumer": "table",
+      "slot": "pager",
+      "label": "表格分页",
+      "status": "reused",
+      "provider": "pagination",
+      "evidence": [
+        "JquanUIComponents.paginationApi.mount(paginationNode,",
+        "JquanUIComponents.paginationApi?.get(node)?.destroy()"
+      ],
+      "reason": "启用分页时挂载 Pagination，重绘和销毁时释放句柄。"
+    },
+    {
+      "consumer": "pagination",
+      "slot": "page-size",
+      "label": "每页条数",
+      "status": "reused",
+      "provider": "select",
+      "evidence": [
+        "mountChild(record, view, view.sizer, JquanUIComponents.selectApi,",
+        "api.mount(source, options)",
+        "child.destroy()"
+      ],
+      "reason": "按需增强，未加载 Select 时保留原生选择。"
+    },
+    {
+      "consumer": "pagination",
+      "slot": "jump-to-page",
+      "label": "跳页数字输入",
+      "status": "reused",
+      "provider": "numberInput",
+      "evidence": [
+        "mountChild(record, view, view.jumper, JquanUIComponents.numberInputApi,",
+        "api.mount(source, options)",
+        "child.destroy()"
+      ],
+      "reason": "按需增强，未加载 NumberInput 时保留原生输入。"
+    },
+    {
+      "consumer": "schemaForm",
+      "slot": "select",
+      "label": "表单选项字段",
+      "status": "reused",
+      "provider": "select",
+      "evidence": [
+        "field.enhance === true",
+        "const handle = mountControl(field, source)",
+        "JquanUIComponents.selectApi?.mount(source",
+        "handle.destroy()"
+      ],
+      "reason": "可选增强，提供方未加载时使用原生字段。表单重建或销毁时释放实例。"
+    },
+    {
+      "consumer": "schemaForm",
+      "slot": "number",
+      "label": "表单数字字段",
+      "status": "reused",
+      "provider": "numberInput",
+      "evidence": [
+        "field.enhance === true",
+        "const handle = mountControl(field, source)",
+        "JquanUIComponents.numberInputApi?.mount(source",
+        "handle.destroy()"
+      ],
+      "reason": "可选增强，提供方未加载时使用原生字段。表单重建或销毁时释放实例。"
+    },
+    {
+      "consumer": "schemaForm",
+      "slot": "date",
+      "label": "表单日期字段",
+      "status": "reused",
+      "provider": "dateTimePicker",
+      "evidence": [
+        "field.enhance === true",
+        "const handle = mountControl(field, source)",
+        "JquanUIComponents.dateTimePickerApi?.mount(source",
+        "handle.destroy()"
+      ],
+      "reason": "可选增强，提供方未加载时使用原生字段。表单重建或销毁时释放实例。"
+    },
+    {
+      "consumer": "schemaForm",
+      "slot": "textarea",
+      "label": "表单多行文本",
+      "status": "native",
+      "evidence": [
+        "node = document.createElement('textarea')"
+      ],
+      "reason": "原生多行编辑和表单语义已满足需求。"
+    }
+  ]
+}

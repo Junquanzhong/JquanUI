@@ -136,6 +136,7 @@ window.JQUAN_CONFIG = {
                 </div>
             </div>
 
+            <p class="mb-6 text-sm leading-relaxed text-slate-600">快速换色可以使用 <a class="text-primary underline" href="./ex.html#theme">EX 主题切换器</a>。引入扩展样式后给容器设置 <code>theme-red</code>，主色取 red-500，次要色与强调色随容器一起切换。子元素可用 <code>solid-primary</code>、<code>solid-secondary</code> 和 <code>solid-accent</code>。</p>
             <!-- 模块 2：0ms 动态主题引擎 (The Variables Switcher) -->
             <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden relative isolate">
                 <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
@@ -151,6 +152,11 @@ window.JQUAN_CONFIG = {
                         调用 <code class="text-primary font-mono bg-primary/10 px-1 py-0.5 rounded">JquanUI.setTheme('name')</code>，引擎只替换主题变量样式表，不刷新页面，也不会重新生成已经缓存的原子规则。局部 <code class="inline-code">.dark</code> 仍可独立控制组件范围。
                     </p>
                     
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                        <code class="inline-code">setTheme(name)</code> 返回 undefined。命名主题或生成的变量有变化时，Core 在样式更新后向 document 同步发送
+                        <code class="inline-code">jquan:theme:change</code>，detail 包含 theme 和 previousTheme。
+                        未知主题和重复应用相同变量的主题不会通知。根类及系统色彩偏好的 CSS 切换继续分别由类名和媒体查询处理。
+                    </p>
                     <div class="flex flex-col lg:flex-row gap-8">
                         <!-- 主题选择器 -->
                         <div class="w-full lg:w-1/3 flex flex-col space-y-4">
@@ -201,6 +207,12 @@ window.JQUAN_CONFIG = {
 document.querySelector('#btn').addEventListener('click', () => {
     window.JquanUI.setTheme('cyberpunk');
 });
+
+const themeListener = new AbortController();
+document.addEventListener('jquan:theme:change', ({ detail }) => {
+    console.log(detail.previousTheme + ' → ' + detail.theme);
+}, { signal: themeListener.signal });
+// 视图卸载时执行 themeListener.abort()
                                 </code></pre>
                             </div>
                         </div>
@@ -244,7 +256,7 @@ document.querySelector('#btn').addEventListener('click', () => {
       focus: { light: 'blue-200', dark: 'blue-500' }
   } }
 };</code></pre>
-                <p class="text-sm text-slate-500 mt-4">然后 await JquanUI.import('table') 并 mount。html.light 明确使用浅色，html.dark 使用深色，两类都移除则跟随系统；局部 .dark 可继承覆盖。每个命名主题须提供完整角色，其他组件、分页和 Overlay Preset 的硬编码颜色仍逐步迁移。详见组件 uiPreset 的完整 HTML 和销毁闭环。</p>
+                <p class="text-sm text-slate-500 mt-4">然后 await JquanUI.import('table') 并 mount。html.light 明确使用浅色，html.dark 使用深色，两类都移除则跟随系统；局部 .dark 可继承覆盖。每个命名主题须提供完整角色，表格和浮层的完整用法及销毁示例见 Table 与 Modal 文档。</p>
             </section>
 
             <!-- 模块 3：底层原理揭秘 -->

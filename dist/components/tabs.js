@@ -1,6 +1,9 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
+
+    const semantic = semanticStyle;
 
     const runtime = {
         seed: 0,
@@ -9,16 +12,16 @@
 
     const defaultClasses = {
         root: 'jq-tabs block',
-        list: 'jq-tab-list flex items-center gap-2 overflow-auto border-b border-slate-200',
-        tab: `jq-tab relative ${uiPreset.classes.navItem || 'inline-flex items-center gap-2 min-h-10 px-3 rounded-lg text-slate-600 transition-colors duration-200'} justify-center font-semibold whitespace-nowrap cursor-pointer`,
-        tabActive: 'text-slate-900',
-        tabInactive: 'text-slate-500',
-        tabContent: 'jq-tab-content relative',
+        list: 'jq-tab-list flex items-center gap-2 overflow-auto border-b ' + (semantic ? 'border-border' : 'border-slate-200'),
+        tab: `jq-tab relative ${(semantic ? 'inline-flex items-center gap-2 min-h-10 px-3 rounded-lg  transition-colors duration-200' : 'inline-flex items-center gap-2 min-h-10 px-3 rounded-lg text-slate-600 transition-colors duration-200')} justify-center font-semibold whitespace-nowrap cursor-pointer`,
+        tabActive: semantic ? 'bg-surface-muted text-text' : 'text-slate-900',
+        tabInactive: semantic ? 'text-text-muted' : 'text-slate-500',
+        tabContent: semantic ? 'jq-tab-content relative text-text' : 'jq-tab-content relative',
         panel: 'jq-tab-panel block pt-4',
         panelHidden: 'hidden',
         track: 'jq-tab-track flex w-full',
         panelSlide: 'min-w-full w-full pt-4',
-        focus: uiPreset.classes.focus || 'focus:outline-none focus:ring-2 focus:ring-blue-200'
+        focus: (semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")
     };
 
     const defaults = {
@@ -158,14 +161,14 @@
         }).filter(Boolean);
         if (instance.panels.length === 0) return false;
 
-        if (!instance.baseRootClass) instance.baseRootClass = root.className;
+        instance.baseRootClass ??= root.className;
         root.className = mergeClasses(instance.options.classes.root, instance.baseRootClass);
         root.setAttribute('data-tabs-mode', instance.options.mode);
-        if (!instance.baseListClass) instance.baseListClass = list.className;
+        instance.baseListClass ??= list.className;
         list.className = mergeClasses(instance.options.classes.list, instance.baseListClass);
         list.setAttribute('role', 'tablist');
         list.setAttribute('aria-orientation', 'horizontal');
-        if (!instance.baseContentClass) instance.baseContentClass = content.className;
+        instance.baseContentClass ??= content.className;
         content.className = mergeClasses(instance.options.classes.tabContent, instance.baseContentClass);
 
         if (instance.options.mode === 'slide') {
@@ -176,7 +179,7 @@
                 instance.panels.forEach(panel => track.appendChild(panel));
                 content.appendChild(track);
             }
-            if (!instance.baseTrackClass) instance.baseTrackClass = track.className;
+            instance.baseTrackClass ??= track.className;
             track.className = mergeClasses(instance.options.classes.track, instance.baseTrackClass);
             instance.track = track;
             content.classList.add('overflow-hidden');
@@ -190,7 +193,7 @@
             if (!tab.hasAttribute('role')) tab.setAttribute('role', 'tab');
             if (tab.tagName === 'BUTTON' && !tab.hasAttribute('type')) tab.setAttribute('type', 'button');
             tab.dataset.tabIndex = String(index);
-            if (!tab.dataset.baseClass) tab.dataset.baseClass = tab.className;
+            tab.dataset.baseClass ??= tab.className;
             tab.className = mergeClasses(instance.options.classes.tab, instance.options.classes.focus, tab.dataset.baseClass);
 
             const panel = instance.panels[index];
@@ -199,7 +202,7 @@
                 panel.setAttribute('role', 'tabpanel');
                 panel.setAttribute('aria-labelledby', tab.id);
                 tab.setAttribute('aria-controls', panel.id);
-                if (!panel.dataset.baseClass) panel.dataset.baseClass = panel.className;
+                panel.dataset.baseClass ??= panel.className;
                 panel.className = mergeClasses(instance.options.classes.panel, instance.options.mode === 'slide' && instance.options.classes.panelSlide, panel.dataset.baseClass);
             }
         });
@@ -223,7 +226,7 @@
         const listRect = instance.list.getBoundingClientRect();
         const itemRect = active.getBoundingClientRect();
         const nextLeft = instance.list.scrollLeft + (itemRect.left - listRect.left) - (listRect.width / 2) + (itemRect.width / 2);
-        instance.list.scrollTo({ left: nextLeft, behavior: 'smooth' });
+        instance.list.scrollTo({ left: nextLeft, behavior: instance.motion?.matches ? 'instant' : 'smooth' });
     }
 
     function applyState(instance, index, animate) {
@@ -237,6 +240,9 @@
                 instance.options.classes.tab,
                 instance.options.classes.focus,
                 active ? instance.options.classes.tabActive : instance.options.classes.tabInactive,
+                'motion-reduce:transition-none',
+                active && 'forced-colors:underline',
+                'forced-colors:focus-visible:[outline:2px_solid_CanvasText] forced-colors:focus-visible:[outline-offset:-2px]',
                 tab.dataset.baseClass
             );
         });
@@ -260,7 +266,7 @@
             if (instance.options.mode === 'fade') {
                 panel.classList.toggle('opacity-0', !active);
                 panel.classList.toggle('opacity-100', active);
-                panel.classList.add('transition-opacity', 'duration-300');
+                panel.classList.add('transition-opacity', 'duration-300', 'motion-reduce:transition-none');
             }
         });
 
@@ -292,6 +298,12 @@
         }));
     }
 
+    function clearTransition(instance) {
+        clearTimeout(instance.transition?.timer);
+        instance.transition = null;
+        instance.state.animating = false;
+    }
+
     function activate(id, nextIndex, options) {
         const instance = runtime.instances.get(id);
         if (!instance || instance.destroyed || instance.state.animating) return false;
@@ -302,18 +314,18 @@
         if (instance.options.loop) index = ((index % total) + total) % total;
         else index = Math.max(0, Math.min(index, total - 1));
         if (index === instance.state.currentIndex && !opts.force) return true;
+        const animate = opts.animate !== false && instance.options.duration > 0 && !instance.motion?.matches;
         instance.state.animating = true;
-        applyState(instance, index, opts.animate !== false);
+        applyState(instance, index, animate);
         const generation = instance.generation;
         const finalize = () => {
             if (runtime.instances.get(id) !== instance || instance.destroyed || generation !== instance.generation) return;
-            instance.transitionTimer = null;
-            instance.state.animating = false;
+            clearTransition(instance);
             if (opts.focus) instance.tabs[index].focus();
             emitChange(instance);
         };
-        if (opts.animate !== false && instance.options.duration > 0) {
-            instance.transitionTimer = window.setTimeout(finalize, instance.options.duration);
+        if (animate) {
+            instance.transition = { finalize, timer: global.setTimeout(finalize, instance.options.duration) };
         } else {
             finalize();
         }
@@ -378,6 +390,17 @@
 
     function bindEvents(instance) {
         const cleanups = [];
+        const onMotionChange = () => {
+            if (!instance.motion.matches || instance.destroyed) return;
+            if (instance.track) {
+                instance.track.style.transition = 'none';
+                instance.track.style.transform = 'translate3d(' + (-instance.state.currentIndex * 100) + '%,0,0)';
+            }
+            updateNavScroll(instance, instance.state.currentIndex);
+            instance.transition?.finalize();
+        };
+        instance.motion?.addEventListener?.('change', onMotionChange);
+        cleanups.push(() => instance.motion?.removeEventListener?.('change', onMotionChange));
         const onActivate = event => {
             const tab = event.target.closest('[jq-tab], .tabs-item');
             if (!tab || !instance.root.contains(tab)) return;
@@ -435,6 +458,7 @@
                     return;
                 }
                 if (event.cancelable) event.preventDefault();
+                if (instance.motion?.matches) return;
                 const movePercent = (diffX / Math.max(1, instance.content.offsetWidth)) * 100;
                 instance.track.style.transform = `translate3d(${(-instance.state.currentIndex * 100) + movePercent}%,0,0)`;
             };
@@ -492,7 +516,8 @@
             },
             destroyed: false,
             generation: 0,
-            transitionTimer: null
+            motion: global.matchMedia?.('(prefers-reduced-motion: reduce)'),
+            transition: null
         };
         root.id = instance.id;
         runtime.instances.set(instance.id, instance);
@@ -513,11 +538,7 @@
         if (!instance) return null;
         const currentIndex = instance.state.currentIndex;
         instance.generation += 1;
-        if (instance.transitionTimer) {
-            clearTimeout(instance.transitionTimer);
-            instance.transitionTimer = null;
-        }
-        instance.state.animating = false;
+        clearTransition(instance);
         stopAutoplay(id);
         if (instance.cleanup) instance.cleanup();
         instance.options = normalizeOptions(Object.assign({}, instance.options, nextOptions || {}));
@@ -534,11 +555,7 @@
         if (!instance) return false;
         instance.destroyed = true;
         instance.generation += 1;
-        if (instance.transitionTimer) {
-            clearTimeout(instance.transitionTimer);
-            instance.transitionTimer = null;
-        }
-        instance.state.animating = false;
+        clearTransition(instance);
         stopAutoplay(instance.id);
         if (instance.cleanup) instance.cleanup();
         runtime.instances.delete(instance.id);
@@ -592,7 +609,7 @@
 
     JquanUIComponents.tabs = {
         name: 'jquanui-tabs',
-        version: '2.5.0',
+        version: '2.7.0',
         requires: [],
         install(api) {
             api.addBehaviors({

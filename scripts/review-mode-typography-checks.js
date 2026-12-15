@@ -79,6 +79,145 @@
     api.destroy();
     check(title.classList.contains('font-mono')&&title.classList.contains('no-underline')&&paragraph.className===original.paragraph,'destroy preserves external font / restores owned fields');
     check(api.clearDraft('typography')&&!api.state().enabled&&!document.querySelector('[data-review-edit]'),'draft and session cleanup');
+    title.className = original.title;
+    const edit = key => document.querySelector('[data-review-edit="' + key + '"]');
+    api.configure({enabled:true,root:'#preview'});
+    api.open();
+    api.select(title);
+    const slider = edit('scale:font-size');
+    slider.focus();
+    for (const value of [3,4]) {
+        slider.value = String(value);
+        slider.dispatchEvent(new Event('input'));
+    }
+    check(slider.getAttribute('aria-valuetext').includes('text-xl') && !api.changes().length && title.classList.contains('text-md'),'drag only updates the readout');
+    slider.dispatchEvent(new Event('change'));
+    check(title.classList.contains('text-xl') && document.activeElement === edit('scale:font-size'),'commit and retain keyboard focus');
+    check(api.undo() && title.classList.contains('text-md') && !api.changes().length && api.redo(),'one history entry per drag');
+    slider.value = '0';
+    slider.dispatchEvent(new Event('change'));
+    check(title.classList.contains('text-xl'),'ignore stale range');
+    const extraColor = document.querySelector('[aria-label="文字颜色更多颜色"] button');
+    check(extraColor && !extraColor.closest('details').open && edit('swatch:text-brand').parentElement.querySelectorAll('button').length === 1,'separate configured colors from runtime palette');
+    extraColor.closest('details').open = true;
+    extraColor.click();
+    check(document.querySelector('[aria-label="文字颜色更多颜色"] [aria-pressed="true"]').closest('details').open,'keep active color visible');
+    for (const token of ['text-brand','bg-brand','border-brand']) {
+        const key = 'swatch:' + token;
+        const swatch = edit(key);
+        check(swatch && swatch.parentElement.getAttribute('aria-label').endsWith('项目色'),'discover theme swatch ' + token);
+        swatch.click();
+        check(title.classList.contains(token) && edit(key).getAttribute('aria-pressed') === 'true','apply swatch ' + token);
+    }
+    for (const [field,prefix] of [['padding','p'],['margin','m'],['gap','gap']]) {
+        check(edit('step:'+field+':-1').disabled,'no negative step ' + field);
+        for (const delta of [1,1,-1]) edit('step:'+field+':'+delta).click();
+        check(title.classList.contains(prefix+'-1'),'increment and decrement ' + field);
+    }
+    const visual = JSON.parse(api.exportPlan('json'));
+    check(visual.changes.length === 7 && visual.schemaVersion === 1,'visual controls deduplicate to seven fields');
+    check(api.reset() && title.className === original.title && api.applyPlan(visual).ok,'reset and strict preflight');
+    check(api.applyPlan(visual,{dryRun:false}).applied === 7 && title.classList.contains('gap-1'),'strict replay');
+    api.reset();
+    paragraph.className = 'px-2 py-4 md:p-8 m-auto';
+    api.select(paragraph);
+    check(edit('step:padding:1').disabled && edit('step:margin:1').disabled,'mixed and automatic spacing require an explicit choice');
+    const padding = edit('utility:padding');
+    padding.value = 'p-4';
+    padding.dispatchEvent(new Event('change'));
+    edit('step:padding:1').click();
+    check(paragraph.classList.contains('md:p-8') && paragraph.classList.contains('p-6') && !paragraph.classList.contains('px-2'),'spacing keeps variants');
+    check(api.reset() && paragraph.classList.contains('px-2') && paragraph.classList.contains('py-4'),'restore direction classes');
+    paragraph.className = original.paragraph;
+    const inline = () => document.querySelector('dialog[data-review-inline]');
+    const doubleClick = node => node.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,cancelable:true}));
+    const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const mixed = document.createElement('p');
+    mixed.id = 'inline-sample';
+    const strong = document.createElement('strong');
+    strong.textContent = '保留';
+    mixed.append('正文',strong);
+    document.querySelector('#preview').append(mixed);
+    doubleClick(mixed);
+    check(inline()?.open && inline().querySelector('textarea').value === '正文','edit only direct text');
+    inline().querySelector('textarea').value = '临时文字';
+    check(!api.changes().length && mixed.firstChild.data === '正文','draft does not write to the page');
+    inline().dispatchEvent(new Event('cancel'));
+    check(!inline() && api.state().active && !api.changes().length,'cancel keeps review active');
+    doubleClick(mixed);
+    inline().querySelector('textarea').value = '不覆盖';
+    mixed.firstChild.data = '页面更新';
+    inline().querySelector('[data-review-confirm]').click();
+    check(mixed.firstChild.data === '页面更新' && !api.changes().length,'detect stale first edit');
+    doubleClick(mixed);
+    mixed.firstChild.replaceWith('页面更新');
+    inline().querySelector('textarea').value = '旧节点';
+    inline().querySelector('[data-review-confirm]').click();
+    check(!api.changes().length && mixed.firstChild.data === '页面更新','detect same-value node replacement');
+    for (const text of ['版本一','<b>最终</b>']) {
+        doubleClick(mixed);
+        const input = inline().querySelector('textarea');
+        input.value = text;
+        input.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,ctrlKey:true,key:'Enter'}));
+    }
+    check(mixed.lastChild === strong && mixed.firstChild.data === '<b>最终</b>' && !mixed.querySelector('b'),'literal text preserves structure');
+    check(api.changes().length === 1 && api.changes()[0].before === '页面更新','deduplicate inline edits');
+    check(api.undo() && mixed.firstChild.data === '版本一' && api.redo(),'undo and redo inline');
+    const spacing = document.querySelector('[data-review-group="spacing"]');
+    spacing.open = true;
+    await settle();
+    api.setUtility('padding','p-4');
+    api.setUtility('color','text-brand');
+    await JquanUI.compile(['p-4','text-brand']);
+    await settle();
+    const sides = document.querySelector('[data-review-layer="padding"]');
+    check(sides.children.length === 4 && Array.from(sides.children).every(cell=>cell.textContent.endsWith(getComputedStyle(mixed).paddingTop)),'box shows computed padding '+[sides.textContent,sides.closest('details').open,getComputedStyle(mixed).paddingTop,api.state().selection.label]);
+    const exported = api.exportPlan('json');
+    document.querySelector('[data-review-view="changes"]').click();
+    check(document.querySelectorAll('[data-review-compare]').length === 3 && document.querySelector('[data-review-compare] .bg-brand'),'comparison includes project color');
+    check(document.querySelector('[data-review-change="text:0"]').textContent.includes('<b>最终</b>') && !document.querySelector('[data-review-compare] b'),'comparison renders plain text');
+    check(api.exportPlan('json') === exported && mixed.lastChild === strong,'compare does not change plan or page');
+    check(api.reset() && mixed.firstChild.data === '页面更新' && api.applyPlan(exported,{dryRun:false}).applied === 3,'inline strict replay');
+    doubleClick(mixed);
+    api.destroy();
+    check(!inline() && mixed.firstChild.data === '页面更新' && mixed.lastChild === strong,'destroy during edit restores page and removes popup');
+    const allowed = ['text','attribute:title','utility:font-size'];
+    const sent = [];
+    check(api.configure({enabled:true,root:'#preview',editableFields:allowed,onExport(snapshot){
+        sent.push(snapshot.changes.length);
+        snapshot.changes.length=0;
+    }}),'configure field list');
+    allowed.push('utility:color');
+    api.open();api.select(mixed);
+    check(api.utilities().length===1 && !edit('utility:color') && !edit('attribute:aria-label') && edit('attribute:title'),'field visibility and list isolation');
+    check(!api.setUtility('color','text-brand') && !api.setAttribute('aria-label','x'),'disallowed direct edits');
+    for(const dryRun of [true,false]){
+        const denied=api.applyPlan(exported,{dryRun});
+        check(!denied.ok && denied.applied===0 && denied.issues.filter(x=>x.code==='invalid-field').length===2 && mixed.firstChild.data==='页面更新','mixed plan rejected atomically');
+    }
+    check(api.setText('文字',0) && api.setUtility('font-size','text-lg') && api.setAttribute('title','提示'),'allowed fields');
+    check(!api.configure({editableFields:['attribute:onclick']}) && !api.configure({onExport:1}) && api.changes().length===3,'invalid settings preserve session');
+    const currentPlan=api.exportPlan('json');
+    check(!sent.length && api.reset() && api.applyPlan(currentPlan,{dryRun:false}).applied===3,'permitted replay and passive exports');
+    const copier = JquanUIComponents.copyApi, previousCopy = copier.copyText;
+    try {
+        let finish;
+        copier.copyText=()=>new Promise(resolve=>{finish=resolve});
+        const first=api.copyPlan();
+        copier.copyText=async()=>({ok:true});
+        check(await api.copyPlan('json') && sent.length===1 && sent[0]===3 && api.changes().length===3,'callback gets isolated latest snapshot');
+        finish({ok:true});
+        check(await first && sent.length===1,'stale copy suppressed');
+        copier.copyText=async()=>({ok:false});
+        check(!await api.copyPlan() && sent.length===1,'failed copy not reported');
+    } finally { copier.copyText=previousCopy; }
+    api.configure({enabled:true,root:'#preview',editableFields:[]});
+    api.open();api.select(mixed);doubleClick(mixed);
+    check(!inline() && !edit('text:0') && !edit('search') && !api.setText('x',0) && !api.setUtility('font-size','text-xl') && !api.setAttribute('title','x'),'read-only session');
+    check(!api.applyPlan(currentPlan).ok && api.changes().length===0,'read-only blocks plan');
+    api.destroy();
+    check(api.utilities().length===35,'destroy clears field policy');
+    mixed.remove();
     check(tokenErrors.length===0,'no browser errors: '+JSON.stringify(tokenErrors));
     check(JSON.stringify(JQUAN_CONFIG)===config,'no config mutation after edits');
     return {checks,version:JquanUIComponents.reviewMode.version,fields:catalog.length,added:['font-family','text-decoration-line','white-space'],lifecycle:'dedupe/undo/draft/apply/conflict/destroy',truncate:'cross-field preserved; legacy plan rejected'};

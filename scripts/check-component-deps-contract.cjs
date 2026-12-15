@@ -40,6 +40,8 @@ try {
   mutation('operational cycle', [[policyFile, json(p => { p.operational.dom = ['reviewMode']; p.operational.reviewMode = ['dom']; })]], /dependency cycle/);
   mutation('unknown operational consumer', [[policyFile, json(p => { p.operational.missing = []; })]], /Unknown operational consumer/);
   mutation('unknown operational target', [[policyFile, json(p => { p.operational.dom = ['missing']; })]], /unknown load dependency/);
+  mutation('unapproved lazy import', [[policyFile, json(p => { delete p.lazyImports.mdViewer; })]], /lazy import allowlist drift/);
+  mutation('stale lazy import', [[policyFile, json(p => { p.lazyImports.mdViewer.push('codeBlock'); })]], /lazy import allowlist drift/);
   mutation('stale optional approval', [[policyFile, json(p => { p.optional.dom = ['http']; })]], /optional reference allowlist drift/);
   mutation('missing optional entry', [[policyFile, json(p => { delete p.optional.dom; })]], /exact component set/);
   mutation('Full missing dependency', [[manifestFile, json(m => { m.profiles.full.files = m.profiles.full.files.filter(f => f !== 'overlayManager.js'); })]], /missing load dependency/);
@@ -58,6 +60,7 @@ try {
   write('dist/components/dom.js', originals.get('dist/components/dom.js'));
   // Optional integration remains optional; it does not enlarge a download closure.
   const current = analyze(fixture);
+  assert(!current.catalog.mdViewer.includes('contentOutlinePanel')); controls++;
   assert(!current.catalog.reviewMode.includes('carousel') && !current.catalog.table.includes('permission')); controls++;
   console.log(`[JquanUI] component dependency contract ok (${faults} faults rejected; ${controls} controls; optional integrations stay opt-in)`);
 } finally {

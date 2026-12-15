@@ -4,10 +4,10 @@ export default {
   "title": "MdViewer",
   "chinese": "Markdown 渲染器",
   "category": "浏览器工具",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "file": "dist/components/mdViewer.js",
   "api": "JquanUIComponents.mdViewerApi",
-  "summary": "支持 Markdown 渲染、TOC、Mermaid、代码块联动。",
+  "summary": "1.4 可通过 blocks:true 按需渲染提示、折叠区、步骤和卡片。1.3 支持按需加载交互目录，点击跳转并随滚动高亮。1.2.1 每次解析独立传入渲染选项，保留清洗后的 data-jq-md-heading-anchor 和 data-jq-md-mermaid。单篇重复标题自动避开已占用的数字后缀，目录仍使用 level、text、id。支持 Markdown 渲染、TOC、Mermaid、代码块联动。",
   "install": "JquanUI.use(JquanUIComponents.codeBlock);\nJquanUI.use(JquanUIComponents.mdViewer);",
   "declarative": "<div jq-md id=\"doc-md\" data-md-source=\"#doc-md-source\"></div>\n<script id=\"doc-md-source\" type=\"text/markdown\">\n# 标题\n\n- 列表\n- 代码块\n</script>",
   "imperative": "JquanUIComponents.mdViewerApi.mount('#doc-md', {\n  source: '# 标题\\n\\n- 支持列表\\n- 支持代码块'\n});",
@@ -26,6 +26,7 @@ export default {
     ]
   ],
   "methods": [
+    ["`mountToc(target, handle, options?)`", "为已挂载的阅读器按需导入交互目录。阅读器重新渲染后自动同步，销毁时一并释放。"],
     [
       "`mount(target, options)`",
       "挂载渲染器"
@@ -44,6 +45,7 @@ export default {
     ]
   ],
   "notes": [
+    "交互目录完整示例见 examples/md-viewer-outline.html。静态链接沿用 toc:true 和 tocSelector。交互目录由 mountToc 按需导入 contentOutlinePanel，无需再手动挂载。",
     "如果组件文档后续想支持 md 源文件渲染，这个组件很合适。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",
     "非法或空CSS保留SyntaxError；缺失容器抛组件Error。mount同ID退休旧实例；get对节点核对身份。存活mount/get/render/update复用稳定句柄；退休element/options为null，html/markdown为空串，toc为空数组，render为Promise<null>、update为null、destroy为false。API.render找不到实例仍reject。",
@@ -73,6 +75,16 @@ export default {
       "preview": false
     },
     {
+      "id": "blocks", "title": "Markdown 内容块", "language": "html", "preview": false, "code": "<script src=\"./dist/core/JquanUI@Core.js\"></script>\n<article id=\"guide\"></article>\n<script type=\"module\">\nconst md = await JquanUI.import('mdViewer', {install:false});\nconst source = [\n  '::: warn 出发前', '先查看天气预报。', ':::',\n  '::: steps', '1. 下载地图', '2. 确认路线', ':::',\n  '::: details 装备清单 open', '雨衣和饮用水', ':::',\n  '::: cards cols=2', '::: card 东线', '沿溪走三公里。', ':::',\n  '::: card 西线', '经竹林到山顶。', ':::', ':::'\n].join('\\n');\nconst view = await md.mount('#guide', {source, blocks:true, highlight:false});\naddEventListener('pagehide', () => view?.destroy(), {once:true});\n</script>"
+    },
+    {
+      "id": "interactive-outline",
+      "title": "按需加载交互目录",
+      "language": "html",
+      "preview": false,
+      "code": "<script src=\"./dist/core/JquanUI@Core.js\"></script>\n<nav id=\"outline\" aria-label=\"手册章节\"></nav>\n<div id=\"reader\" class=\"h-40 overflow-auto\" tabindex=\"0\">\n  <article id=\"post\" class=\"p-3 pb-40\"></article>\n</div>\n<script type=\"module\">\nconst md = await JquanUI.import('mdViewer', {install:false});\nconst article = await md.mount('#post', {\n  source: ['# 手册','## 起步','打开页面。','## 预览','选择章节。','## 发布','检查内容。'].join('\\n\\n'),\n  highlight:false\n});\nconst toc = await md.mountToc('#outline', article, {\n  root:document.getElementById('reader'), levels:[2,3], offset:12\n});\naddEventListener('pagehide', () => article.destroy(), {once:true});\n</script>"
+    },
+    {
       "id": "resolver-lifecycle",
       "title": "最小完整示例：延迟解析配置与卸载",
       "language": "html",
@@ -95,6 +107,17 @@ export default {
     }
   ],
   "schema": {
+    "mountToc": {
+      "signature": "await api.mountToc(target, handle, options?)",
+      "options": [
+        ["target", "string | HTMLElement", "必填", "正文外独立空容器，请勿附加自动挂载标记。已被其他实例占用时返回 null。"],
+        ["handle", "MdViewerHandle", "必填", "当前阅读器的有效句柄，每个阅读器管理一个交互目录。"],
+        ["root", "HTMLElement | null", "null", "正文的滚动容器，省略时跟随窗口。"],
+        ["levels", "number[]", "全部", "只显示指定级别，handle.toc() 仍保留全部标题。"],
+        ["offset", "number", "0", "顶部遮挡高度，单位为像素。"]
+      ],
+      "returns": "Promise<OutlineHandle | null>。无效句柄、离线目标或过期请求返回 null。模块加载失败时拒绝，可重试。只用 tocSelector 仍生成静态链接。示例见 examples/md-viewer-outline.html。"
+    },
     "mount": {
       "signature": "api.mount(target, options)",
       "options": [
@@ -127,6 +150,9 @@ export default {
           "boolean / string",
           "false / ''",
           "生成目录，tocSelector 也支持 CSS→裸 id 解析。"
+        ],
+        [
+          "blocks", "boolean", "false", "启用 mdBlocks 1.0。支持 mount、render 和 parse，详细语法见 MdBlocks。"
         ],
         [
           "sanitize",

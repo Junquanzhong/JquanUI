@@ -37,7 +37,7 @@ async function main(){
    let ready=false;for(let i=0;i<120&&!ready;i++){ready=await evaluate('!window.previousTokenPage&&typeof tokenReady!=="undefined"');if(!ready)await delay(30)}assert(ready);await evaluate('tokenReady');
    if(probe){
     const result=await evaluate(`(()=>{const tabs=JquanUIComponents.tabsApi,root=document.getElementById('preview');root.innerHTML='<div id="tabs"><nav jq-tab-list><button jq-tab>A</button><button jq-tab>B</button></nav><div jq-tab-content><section jq-tab-panel>A</section><section jq-tab-panel>B</section></div></div>';const h=tabs.mount('#tabs',{duration:0});review.configure({enabled:true,root});review.open();review.select('#tabs');h.goTo(1,{animate:false});const fields=review.componentOptions().map(x=>x.option),setter=typeof h.setLoop==='function',edited=review.setComponentOption('tabs','loop',false);h.next();const atEnd=h.state().currentIndex;const undo=review.undo(),restored=typeof h.state().loop==='boolean'?h.state().loop:null;const result={review:JquanUIComponents.reviewMode.version,tabs:JquanUIComponents.tabs.version,fields,setter,edited,atEnd,undo,restored};review.destroy();h.destroy();return result})()`);
-    assert.deepEqual(result,old?{review:'0.15.0',tabs:'2.4.0',fields:['autoplay','interval'],setter:false,edited:false,atEnd:0,undo:false,restored:null}:{review:snapshot?'0.16.0':'0.18.1',tabs:'2.5.0',fields:['autoplay','interval','loop'],setter:true,edited:true,atEnd:1,undo:true,restored:true});
+    assert.deepEqual(result,old?{review:'0.15.0',tabs:'2.4.0',fields:['autoplay','interval'],setter:false,edited:false,atEnd:0,undo:false,restored:null}:{review:snapshot?'0.16.0':'0.22.0',tabs:snapshot?'2.5.0':'2.7.0',fields:['autoplay','interval','loop'],setter:true,edited:true,atEnd:1,undo:true,restored:true});
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else{
     const result=await evaluate(fs.readFileSync(path.join(root,'scripts/review-mode-tabs-loop-checks.js'),'utf8'));
@@ -55,11 +55,40 @@ async function main(){
     const result=await evaluate(`(async()=>{const api=JquanUIComponents.reviewModeApi,h=JquanUIComponents.tabsApi.getHandle('#sample-tabs');api.reset();api.select('#sample-tabs');h.goTo(1,{animate:false});const input=document.querySelector('[data-review-edit="component:tabs.loop"]');input.value='false';input.dispatchEvent(new Event('change',{bubbles:true}));h.next();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {loop:h.state().loop,index:h.state().currentIndex,changed:api.changes()[0]?.field,overflow:document.documentElement.scrollWidth>innerWidth}})()`);
     assert.deepEqual(result,{loop:false,index:1,changed:'component:tabs.loop',overflow:false});
    }
+   fs.mkdirSync(fixture, {recursive:true});
+   const edits = await evaluate(`(() => {
+     const review = JquanUIComponents.reviewModeApi;
+     review.select('[data-jq-review-key="delivery-note"]');
+     return [review.setText('周五交付'), review.setUtility('font-size','text-lg'),
+       review.setUtility('color','text-blue-600'), review.setUtility('font-weight','font-bold'),
+       review.setUtility('background-color','bg-slate-50')];
+   })()`);
+   assert.deepEqual(edits, [true,true,true,true,true]);
+   const summaryEdits = await evaluate(`(() => {
+     const review = JquanUIComponents.reviewModeApi;
+     JquanUIComponents.tabsApi.getHandle('#sample-tabs').goTo(0,{animate:false});
+     review.select('[data-jq-review-key="project-summary"]');
+     return [review.setText('本周五交付首页和组件清单。'), review.setUtility('color','text-blue-600')];
+   })()`);
+   assert.deepEqual(summaryEdits, [true,true]);
+   const planPath = path.join(fixture, 'tabs-external-plan.json');
+   fs.writeFileSync(planPath, await evaluate("JquanUIComponents.reviewModeApi.exportPlan('json')"));
+   const diff = require('node:child_process').execFileSync(process.execPath, [
+    'scripts/review-source.cjs', '--mount', '--templates', planPath, 'examples/review-mode-tabs.html', 'examples/review-mode-tabs.js'
+   ], {cwd:root, encoding:'utf8'});
+   assert.match(diff, /review-mode-tabs\.js:\d+:\d+ .*component:tabs\.loop \[mount\(\).loop\]\n- true\n\+ false/);
+   assert.equal(diff.split('[template line ').length - 1, 5);
+   assert.match(diff, /review-mode-tabs\.js:1:22 .*text:0 \[insertAdjacentHTML\]\n- "本周交付首页和组件清单。"\n\+ "本周五交付首页和组件清单。"/);
+   assert.match(diff, /review-mode-tabs\.js:2:\d+ .*utility:color \[insertAdjacentHTML\]/);
+   for (const field of ['text:0','utility:font-size','utility:color','utility:background-color','utility:font-weight']) {
+    assert(diff.includes(field + ' [template line '), field);
+   }
+   console.log(diff.trim());
    fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
    await evaluate('JquanUIComponents.reviewModeApi.destroy()');console.log('[JquanUI] tabs loop example ok (on-demand, dropdown, boundary, 1280/390px)');
   }
  }finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();browser.kill();await new Promise(r=>server.close(r))}
- console.log(probe?(old?(snapshot==='baseline'?'BASELINE':'ROLLBACK')+' entries=4; loopField=absent; nextIndex=0; undo=false; restored=2.4.0/0.15.0':'MODIFIED entries=4; loopField=present; nextIndex=1; undo=true'):'MODIFIED entries=4; checks=67; Tabs=2.5.0; Review=0.18.1; example=1280/390px');
+ console.log(probe?(old?(snapshot==='baseline'?'BASELINE':'ROLLBACK')+' entries=4; loopField=absent; nextIndex=0; undo=false; restored=2.4.0/0.15.0':'MODIFIED entries=4; loopField=present; nextIndex=1; undo=true'):'MODIFIED entries=4; checks=67; example=1280/390px');
  console.log('[JquanUI] review tabs loop ok');
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

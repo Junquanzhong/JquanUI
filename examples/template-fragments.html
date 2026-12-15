@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>周末徒步 · 模板片段示例</title>
+  <script src="../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto max-w-4xl px-5 py-10">
+    <h1 class="mb-6 text-3xl font-bold">周末徒步路线</h1>
+    <div class="grid gap-5 md:grid-cols-2">
+      <jq-fragment src="./trail-card.html"></jq-fragment>
+      <jq-fragment src="./trail-card.html" data-props='{"title":"山脊步道","description":"从东门拾级而上，沿山脊走到日落亭。","distance":5,"minutes":100}'></jq-fragment>
+    </div>
+  </main>
+  <script type="module">
+    await JquanUI.import('template');
+  </script>
+</body>
+</html>

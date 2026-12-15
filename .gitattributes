@@ -1,0 +1,9 @@
+# Keep generated distribution bytes stable across Git checkouts.
+dist/** -text
+js/JquanUI@core.min.js -text
+# Keep published package bytes identical on Windows and Unix.
+skills/** -text
+README.md -text
+CHANGELOG.md -text
+LICENSE -text
+package.json -text

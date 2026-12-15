@@ -2,7 +2,7 @@
     const components = global.JquanUIComponents || (global.JquanUIComponents = {});
     if (components.faviconApi) return;
 
-    const COMPONENT_VERSION = '1.0.0';
+    const COMPONENT_VERSION = '1.1.0';
     const MAX_BADGE_LENGTH = 4;
     const MAX_LABEL_LENGTH = 24;
     const SAFE_HREF = /^(?:https?:|data:image\/(?:png|gif|jpeg|jpg|webp|svg\+xml);|blob:|\/|\.\/|\.\.\/)/i;
@@ -18,6 +18,12 @@
     let activeOwner = null;
     let originalState = null;
     let managedLink = null;
+    let stopLoading = null;
+
+    function stopLoadingAnimation() {
+        stopLoading?.();
+        stopLoading = null;
+    }
 
     function nextId() {
         instanceSeed += 1;
@@ -145,6 +151,7 @@
     }
 
     function ensureLink(owner) {
+        if (activeOwner !== owner) stopLoadingAnimation();
         if (managedLink && managedLink.isConnected !== false) {
             activeOwner = owner;
             return managedLink;
@@ -169,7 +176,6 @@
         let baseType = null;
         let currentHref = null;
         let destroyed = false;
-        let frameTimer = null;
         let watchStop = null;
 
         function assertActive() {
@@ -188,15 +194,14 @@
             return instance;
         }
 
-        function stopFrameTimer() {
-            if (frameTimer != null) global.clearInterval(frameTimer);
-            frameTimer = null;
+        function stopAnimation() {
+            if (activeOwner === owner) stopLoadingAnimation();
         }
 
         const instance = {
             id: owner,
             set(source, options = {}) {
-                stopFrameTimer();
+                stopAnimation();
                 const href = sourceToHref(source);
                 if (!href) throw new TypeError('[JquanUI favicon] source must be a safe href, SVG, or canvas.');
                 baseHref = href;
@@ -204,32 +209,48 @@
                 return apply(href, baseType);
             },
             badge(value, options = {}) {
-                stopFrameTimer();
+                stopAnimation();
                 const href = makeBadgeSvg(value, { ...defaults, ...options, base: options.base || baseHref });
                 if (!href) return instance.clear();
                 return apply(href, 'image/svg+xml');
             },
             status(state, options = {}) {
-                stopFrameTimer();
+                stopAnimation();
                 const config = { ...defaults, ...options };
                 const key = String(state || 'idle').toLowerCase();
                 const render = frame => apply(makeStatusSvg(key, config, frame), 'image/svg+xml');
                 render(0);
                 if (key === 'loading' && config.animate !== false) {
-                    frameTimer = global.setInterval(() => {
-                        if (activeOwner === owner) render((Date.now() / 120) | 0);
-                    }, Math.max(80, Number(config.interval) || 120));
+                    const media = global.matchMedia?.('(prefers-reduced-motion: reduce)');
+                    let timer = null;
+                    const stopTimer = () => {
+                        global.clearInterval(timer);
+                        timer = null;
+                    };
+                    const syncAnimation = () => {
+                        stopTimer();
+                        if (media?.matches) return;
+                        timer = global.setInterval(() => {
+                            if (!media?.matches && activeOwner === owner) render((Date.now() / 120) | 0);
+                        }, Math.max(80, Number(config.interval) || 120));
+                    };
+                    media?.addEventListener?.('change', syncAnimation);
+                    stopLoading = () => {
+                        stopTimer();
+                        media?.removeEventListener?.('change', syncAnimation);
+                    };
+                    syncAnimation();
                 }
                 return instance;
             },
             clear() {
-                stopFrameTimer();
+                stopAnimation();
                 if (baseHref) return apply(baseHref, baseType);
                 restoreLinkIfOwner();
                 return instance;
             },
             restore() {
-                stopFrameTimer();
+                stopAnimation();
                 if (activeOwner === owner) restoreLink();
                 baseHref = null;
                 baseType = null;
@@ -261,7 +282,7 @@
             },
             destroy() {
                 if (destroyed) return;
-                stopFrameTimer();
+                stopAnimation();
                 watchStop?.();
                 if (activeOwner === owner) restoreLink();
                 destroyed = true;

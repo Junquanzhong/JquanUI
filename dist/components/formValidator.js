@@ -425,7 +425,8 @@
         const field = getFieldPrimary(instance.form, first.name);
         if (!field) return;
         if (instance.options.scrollToError) {
-            field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            const reduceMotion = global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+            field.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'smooth' });
         }
         if (instance.options.focusOnError) {
             field.focus({ preventScroll: true });
@@ -672,7 +673,7 @@
 
     JquanUIComponents.formValidator = {
         name: 'jquanui-form-validator',
-        version: '1.2.0',
+        version: '1.3.0',
         requires: [],
         install(api) {
             api.addBehaviors({

@@ -77,7 +77,7 @@ export default {
     "options：autoplay/muted/loop 默认 false、playsInline 默认 true，挂载时写入原生媒体属性；根本身是媒体节点不匹配，需包装根及媒体后代。控件必须在 mount 前存在，替换控件请销毁后重挂。",
     "根冒泡 jquan:video:play/pause/timeupdate/volumechange/ready/ended，detail 为当前 state；loadedmetadata 映射 ready。原生 durationchange 只同步控件，不发自定义事件。",
     "支持原生媒体和控件，不提供解码器、流媒体引擎或业务授权；play 受浏览器自动播放策略限制。destroy 不暂停、不清空 src，不恢复旧属性；业务离开页面时先 pause 再 destroy，旧句柄停用后不要再调用。",
-    "全屏/画中画通过 jq-video-fullscreen / jq-video-pip 按钮调用原生接口，取决于浏览器支持和用户手势。与 mediaPicker/路由组合时显式更新资源及清理；布局使用原子类。"
+    "全屏/画中画通过 jq-video-fullscreen / jq-video-pip 按钮调用原生接口，取决于浏览器支持和用户手势。与 媒体列表/路由组合时显式更新资源及清理；布局使用原子类。"
   ],
   "kind": "ui",
   "examples": [

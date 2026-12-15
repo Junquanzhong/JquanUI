@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
 
     const runtime = {
         seed: 0,
@@ -25,7 +26,7 @@
             checkbox: 'h-4 w-4 rounded border-slate-300',
             label: 'min-w-0 flex-1 truncate text-left',
             children: 'ml-6 grid gap-1 border-l border-slate-200 pl-3',
-            toolbar: `rounded-2xl border border-slate-200 bg-white p-4 shadow-sm ${uiPreset.classes.focus || ''}`
+            toolbar: `rounded-2xl border border-slate-200 bg-white p-4 shadow-sm ${(semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")}`
         }
     };
 

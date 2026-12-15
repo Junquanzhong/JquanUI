@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "exceptions": [
+    {
+      "rule": "fixed-breakpoint",
+      "file": "dist/components/reviewMode.js",
+      "detail": "innerWidth: 640",
+      "count": 1,
+      "reason": "The current overlay is mounted against the preview viewport and this threshold switches toolbar placement."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/dialog.js",
+      "detail": "z-index: 1000",
+      "count": 1,
+      "reason": "Retain the legacy declarative layer used before the managed overlay entry takes over."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/msg.js",
+      "detail": "z-[2147483640]",
+      "count": 1,
+      "reason": "Retain the legacy notification layer above dialog surfaces."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/reviewMode.js",
+      "detail": "z-index: 2147483000",
+      "count": 1,
+      "reason": "The review toolbar and selection outline must remain above inspected page components."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/reviewMode.js",
+      "detail": "z-index: 2147483001",
+      "count": 2,
+      "reason": "The review toolbar and selection outline must remain above inspected page components."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/toast.js",
+      "detail": "z-[2147483600]",
+      "count": 1,
+      "reason": "Retain the legacy notification layer above dialog surfaces."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/tooltip.js",
+      "detail": "z-[2147483000]",
+      "count": 1,
+      "reason": "Retain the fixed tooltip and its arrow layer in existing overlay combinations."
+    },
+    {
+      "rule": "large-z-index",
+      "file": "dist/components/tooltip.js",
+      "detail": "z-[2147483001]",
+      "count": 1,
+      "reason": "Retain the fixed tooltip and its arrow layer in existing overlay combinations."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/accordion.js",
+      "detail": "box-shadow: rgb(15 23 42 / .04)",
+      "count": 1,
+      "reason": "Retain the legacy accordion panel elevation until shared shadow tokens cover it."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: #fff",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: rgb(15 23 42 / .32)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: rgb(255 255 255 / .22)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: rgb(255 255 255 / .46)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: rgb(255 255 255 / .92)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "background: rgb(255 255 255 / 1)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "border-color: rgb(79 70 229 / .7)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "border: rgb(148 163 184 / .28)",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "color: #334155",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/carousel.js",
+      "detail": "color: #fff",
+      "count": 1,
+      "reason": "Preserve control contrast over unpredictable media and the current caption styling."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/copy.js",
+      "detail": "outline: rgb(239 68 68 / .28)",
+      "count": 1,
+      "reason": "Preserve the failure-ring appearance until a semantic error-ring token is wired into feedback."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: #fff",
+      "count": 3,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(247 250 255 / .7)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(247 250 255)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(248 250 252)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(255 255 255 / .98)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(89 107 232 / .06)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(89 107 232 / .07)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(89 107 232 / .08)",
+      "count": 2,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(89 107 232 / .1)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "background: rgb(89 107 232)",
+      "count": 3,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-color: rgb(100 200 255 / .5)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-color: rgb(89 107 232 / .2)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-color: rgb(89 107 232 / .22)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-color: rgb(89 107 232 / .35)",
+      "count": 2,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-color: rgb(89 107 232)",
+      "count": 4,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border-top: rgb(231 234 246)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border: rgb(226 232 240)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border: rgb(231 232 246)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "border: rgb(231 234 246)",
+      "count": 3,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "box-shadow: rgb(68 77 146 / .18)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "box-shadow: rgb(86 103 214 / .18)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "box-shadow: rgb(89 107 232 / .12)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "box-shadow: rgb(89 107 232 / .14)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: #fff",
+      "count": 3,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(100 116 139)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(116 123 168)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(148 163 184)",
+      "count": 2,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(174 181 209)",
+      "count": 2,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(30 41 59)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(48 54 111)",
+      "count": 4,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "color: rgb(89 107 232)",
+      "count": 3,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dateTimePicker.js",
+      "detail": "outline: rgb(89 107 232)",
+      "count": 1,
+      "reason": "Preserve the picker palette across its input, calendar, and time views until all states have token coverage."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dialog.js",
+      "detail": "background: rgb(15 23 42 / .55)",
+      "count": 1,
+      "reason": "Retain the contrast and backdrop opacity of the legacy declarative dialog."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/dialog.js",
+      "detail": "box-shadow: rgb(15 23 42 / .24)",
+      "count": 1,
+      "reason": "Retain the contrast and backdrop opacity of the legacy declarative dialog."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/formValidator.js",
+      "detail": "border-color: rgb(22 163 74 / 1)",
+      "count": 1,
+      "reason": "Keep legacy success, failure, and focus indicators visually distinct during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/formValidator.js",
+      "detail": "border-color: rgb(220 38 38 / 1)",
+      "count": 1,
+      "reason": "Keep legacy success, failure, and focus indicators visually distinct during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/formValidator.js",
+      "detail": "border-color: rgb(37 99 235 / 1)",
+      "count": 1,
+      "reason": "Keep legacy success, failure, and focus indicators visually distinct during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/formValidator.js",
+      "detail": "box-shadow: rgb(220 38 38 / .12)",
+      "count": 1,
+      "reason": "Keep legacy success, failure, and focus indicators visually distinct during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/formValidator.js",
+      "detail": "color: rgb(220 38 38 / 1)",
+      "count": 1,
+      "reason": "Keep legacy success, failure, and focus indicators visually distinct during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/map.js",
+      "detail": "background: rgb(241 245 249 / 1)",
+      "count": 1,
+      "reason": "Keep the unloaded map placeholder legible before the external map provider renders."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "background: rgb(241 245 249 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "background: rgb(248 250 252 / 1)",
+      "count": 2,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "background: rgb(255 255 255 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "border-top: rgb(226 232 240 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "border: rgb(226 232 240 / 1)",
+      "count": 2,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "color: rgb(148 163 184 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "color: rgb(185 28 28 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/mdViewer.js",
+      "detail": "color: rgb(71 85 105 / 1)",
+      "count": 1,
+      "reason": "Preserve the default article and error styles for standalone rendered Markdown."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/numberInput.js",
+      "detail": "box-shadow: rgb(15 23 42 / .04)",
+      "count": 1,
+      "reason": "Preserve the standalone control shadow during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/select.js",
+      "detail": "box-shadow: rgb(15 23 42 / .04)",
+      "count": 1,
+      "reason": "Preserve baseline control shadows and the legacy validation hint during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/select.js",
+      "detail": "box-shadow: rgb(15 23 42 / .12)",
+      "count": 1,
+      "reason": "Preserve baseline control shadows and the legacy validation hint during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/select.js",
+      "detail": "color: #d97706",
+      "count": 1,
+      "reason": "Preserve baseline control shadows and the legacy validation hint during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/tagInput.js",
+      "detail": "box-shadow: rgb(15 23 42 / .04)",
+      "count": 1,
+      "reason": "Preserve the two legacy elevation styles during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/tagInput.js",
+      "detail": "box-shadow: rgb(15 23 42 / .12)",
+      "count": 1,
+      "reason": "Preserve the two legacy elevation styles during token migration."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/template.js",
+      "detail": "color: rgb(185 28 28 / 1)",
+      "count": 1,
+      "reason": "Preserve the established template error marker when the template is loaded on its own."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "background: #fff",
+      "count": 3,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "background: rgb(226 232 240 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "background: rgb(239 246 255 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "background: rgb(241 245 249 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "background: rgb(248 250 252 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "border: rgb(148 163 184 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "border: rgb(203 213 225 / 1)",
+      "count": 2,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "border: rgb(226 232 240 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "color: rgb(100 116 139 / 1)",
+      "count": 2,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "color: rgb(15 23 42 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "literal-color",
+      "file": "dist/components/upload.js",
+      "detail": "color: rgb(71 85 105 / 1)",
+      "count": 1,
+      "reason": "Preserve the legacy upload surface, including drag-over, progress, and file states."
+    },
+    {
+      "rule": "overlay-position",
+      "file": "dist/components/dropdown.js",
+      "detail": "position",
+      "count": 1,
+      "reason": "Retain fit and flip behavior for both anchor and context-menu coordinates pending shared positioning."
+    },
+    {
+      "rule": "overlay-position",
+      "file": "dist/components/popover.js",
+      "detail": "positionPanel",
+      "count": 1,
+      "reason": "Retain preferred placement, arrow alignment and visual viewport clamping pending shared placement."
+    },
+    {
+      "rule": "overlay-position",
+      "file": "dist/components/select.js",
+      "detail": "positionPanel",
+      "count": 1,
+      "reason": "Retain trigger width and viewport clamping pending a shared placement API."
+    },
+    {
+      "rule": "overlay-position",
+      "file": "dist/components/tooltip.js",
+      "detail": "<anonymous>",
+      "count": 1,
+      "reason": "Retain deferred measurement and arrow alignment pending shared placement."
+    }
+  ]
+}

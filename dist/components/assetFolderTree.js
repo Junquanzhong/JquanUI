@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const components = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = components.uiPreset;
     const instances = new WeakMap();
     const marker = 'data-asset-folder-tree-id';
     let seed = 0;
@@ -11,7 +12,7 @@
         button: 'min-w-0 flex-1 break-words text-left text-sm font-medium text-slate-800',
         meta: 'text-xs text-slate-500',
         children: 'grid gap-2 pl-4',
-        toggle: (uiPreset?.classes.controlSm || 'h-8 rounded-lg border border-slate-200 bg-white text-slate-700') + ' w-8 shrink-0 text-sm'
+        toggle: ((semanticStyle ? "h-8 px-2 rounded-md border border-border bg-surface text-text" : "h-8 px-2 rounded-md border border-slate-200 bg-white text-slate-700")) + ' w-8 shrink-0 text-sm'
     };
     function resolveTarget(target) {
         const resolve = components.domApi?.resolveElement;

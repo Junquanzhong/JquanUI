@@ -4,10 +4,10 @@ export default {
   "title": "FormValidator",
   "chinese": "表单校验",
   "category": "表单输入",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "file": "dist/components/formValidator.js",
   "api": "JquanUIComponents.formValidatorApi",
-  "summary": "提供规则注册、字段级校验、整表校验与表单值收集，适合表单弹窗和提交前校验。",
+  "summary": "提供规则注册、字段级校验、整表校验与表单值收集，适合表单弹窗和提交前校验。声明式初始化读取 data-validate-on-blur。直接 mount 请传 validateOnBlur，manual 模式关闭失焦校验。",
   "install": "await JquanUI.import('formValidator');",
   "declarative": "<form jq-form-validate id=\"demo-form\">\n  <input name=\"email\">\n</form>",
   "imperative": "const form = JquanUIComponents.formValidatorApi.mount('#demo-form', {\n  schema: {\n    email: ['required', 'email']\n  }\n});\n\nawait form.validate();\nawait form.validateField('email');",
@@ -52,11 +52,12 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 可从 jquanui/components/formValidator 导入 FormValidatorApi。JquanUI.import(组件名) 会推断该类型。",
     "modal 的 form 模式、crud 的编辑弹窗都会依赖它。",
     "无额外组件依赖。target 使用表单元素、选择器或已挂载业务 id；节点寻址按对象身份，不用旧节点 id 命中新实例。自动增强复用已手动 mount 的配置；需要修改规则用 updateSchema，改其他选项先 destroy 再 mount。",
     "异步规则遵循同字段最新请求优先；reset、updateSchema、destroy、同 id 替换使旧结果失效，旧结果不写 DOM、不发校验回调或继续提交。已发起 Promise 仍自行结算，不会物理取消业务网络请求。被淘汰校验返回 valid:false、cancelled:true。",
     "destroy 后 form()/values() 返回 null，reset()/destroy() 返回 false，updateSchema() 返回 null；state().destroyed 为 true。路由卸载时使用自己保存的 handle.destroy()，避免按旧 id 清理替代节点。",
-    "默认 nativeValidation:false 会拦截 submit；没有 onSuccess 时有效结果会调用 form.submit()。应用自行提交时必须提供 onSuccess，返回 false；Modal form 已由 Modal 管理提交，业务只配置校验规则。默认 validateOnBlur:true、validateOnInput:false、focusOnError/scrollToError:true。",
+    "默认 nativeValidation:false 会拦截 submit；没有 onSuccess 时有效结果会调用 form.submit()。应用自行提交时必须提供 onSuccess，返回 false；Modal form 已由 Modal 管理提交，业务只配置校验规则。默认 validateOnBlur:true、validateOnInput:false、focusOnError/scrollToError:true。提交失败时按当前 prefers-reduced-motion 即时或平滑滚动到首个无效字段。聚焦和滚动可分别关闭。",
     "1.2 新增 bindSubmit:boolean=true。外部宿主配置 false 后，本组件不绑定 submit、不 preventDefault、不执行提交成功/失败通知或原生 form.submit；宿主必须自行拦截 submit。blur/input、手动校验、updateSchema、destroy 保留。该配置只支持命令式挂载，重复 mount 不更新它，切换需销毁重挂。",
     "handle.validate(trigger=\"manual\") 与 api.validate(target,trigger=\"manual\") 可指定规则触发名；submit 会执行所有规则，包括声明了其他 trigger 的规则，保持原 submit 语义。显式 validate 仍返回 Promise<{valid,fields,values,trigger,cancelled?}>，触发 onValidate/onFieldValidate，不执行 onSuccess/onError 或原生提交；宿主负责根据结果继续。Modal2.2 使用 FormValidator1.2 的 bindSubmit:false 和 validate(\"submit\")，两者配套更新。"
   ],

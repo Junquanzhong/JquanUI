@@ -4,14 +4,20 @@ export default {
   "title": "Carousel",
   "chinese": "轮播",
   "category": "内容与媒体",
-  "version": "1.8.0",
+  "version": "1.10.0",
   "file": "dist/components/carousel.js",
   "api": "JquanUIComponents.carouselApi",
-  "summary": "支持方向、圆点指示器、外部分页器、缩略图导航、主从联动轮播、缩略图独立封面源、自动播放进度条、切换时间控制、触控滑动和程序化跳转。 稳定句柄隔离旧实例，update / destroy 清理自动播放进度帧。",
+  "summary": "单页支持视频与图文混排。支持方向、圆点指示器、外部分页器、缩略图导航、主从联动轮播、缩略图独立封面源、自动播放进度条、切换时间控制、触控滑动和程序化跳转。 稳定句柄隔离旧实例，update / destroy 清理自动播放进度帧。箭头使用 .jq-carousel-arrow 定位，离屏页通过 inert 禁止聚焦，多项可见时按实际可见范围处理。",
   "install": "JquanUI.use(JquanUIComponents.carousel);",
   "declarative": "<section jq-carousel id=\"demo-carousel\" class=\"h-48\" aria-label=\"精选内容\"\n  data-carousel-autoplay=\"false\" data-carousel-speed=\"420\">\n  <article jq-carousel-item class=\"flex h-full items-center justify-center bg-blue-100 text-blue-900\">第一张</article>\n  <article jq-carousel-item class=\"flex h-full items-center justify-center bg-amber-100 text-amber-900\">第二张</article>\n</section>",
   "imperative": "// 在 JquanUI.use(carousel) 自动增强之前 mount，首次配置才会生效。\nconst carousel = JquanUIComponents.carouselApi.mount('#demo-carousel', {\n  autoplay: true,\n  interval: 4000,\n  speed: 420,\n  indicators: true,\n  onChange(index, handle) { console.log(index, handle.state()); }\n});\nJquanUI.use(JquanUIComponents.carousel); // 安装组件样式与声明式 behavior\n\ncarousel.goTo(1, false); // 索引从 0 开始；false 表示不使用切换动画\ncarousel.pause();\n// 视图卸载时（移除声明式标记，避免排队的增强再次挂载）：\n// const root = carousel.element();\n// root.removeAttribute('jq-carousel'); root.remove(); carousel.destroy();",
   "attrs": [
+    ["`data-carousel-video-src`","在 jq-carousel-item 上填写视频 URL。单页模式激活后才加载，固定静音、行内播放。"],
+    ["`data-carousel-video-poster`","视频封面 URL，减弱动效、多页展示及加载失败时使用。"],
+    ["`videoAdvance / data-carousel-video-advance`","end（默认）等待视频结束。interval 按原间隔切页。"],
+    ["`videoTimeout / data-carousel-video-timeout`","播放进度停滞的超时毫秒数，默认 10000，最小 1000。失败后回到普通计时。"],
+    ["`videoAutoplayDelay / data-carousel-video-delay`","激活到加载的延迟毫秒数，默认 0。"],
+    ["`videoResetOnLeave / data-carousel-video-reset`","为 true 时切走归零，默认为 false，未结束的视频返回时续播。"],
     [
       "`jq-carousel` / `jq-carousel-item`",
       "轮播根节点与内容项；根节点需有可测量宽高，例如 h-48。"
@@ -64,7 +70,7 @@ export default {
     ],
     [
       "`handle.play() / pause() / setAutoplay(boolean)`",
-      "播放、暂停或修改 autoplay；play() 需要 autoplay 未禁用。"
+      "播放、暂停或修改 autoplay。play() 在 autoplay 已启用、当前未播放且系统允许动效时才启动计时。"
     ],
     [
       "`handle.setInterval(ms)`",
@@ -216,12 +222,16 @@ export default {
     }
   },
   "notes": [
+    "视频背景首版适用于 visibleCount=1。请为轮播指定高度，文案可用 relative z-10。含视频声明的轮播不克隆首尾项，单页 infinite 模式直接跳回首尾。多页只展示海报。",
+    "autoplay=false 或系统减弱动效时不自动加载。主动 pause 后使用 play 恢复，关闭 autoplay 时先 setAutoplay(true)。悬停时正在播放的视频继续。destroy 释放媒体并恢复原始 HTML。",
+    "state() 返回 hasVideo（已启用视频模式）、videoIndex（当前视频索引，图文页为 -1）、infiniteEffective（实际可循环）。isPlaying 包括等待视频结束的时间。",
     "类型从 jquanui/components/carousel 导入 CarouselApi、CarouselOptions、CarouselHandle、CarouselState；JquanUI.import('carousel') 也返回精确 API 类型。next / prev / 自动播放同步 state.currentIndex 与画面。mount / update 回调中若销毁或替换当前实例，原调用返回 null，旧播放任务不会启动替代实例。",
     "依赖当前 Core；carousel 没有其他组件依赖。把以下最小示例保存到项目根目录的 HTML 中即可运行，脚本路径以该目录为准。",
     "纯声明式在内容节点之后加载 Core / carousel 并 use。需要 options 或回调时，先 mount(options)，再 use 安装样式；如果已由 behavior 增强，则用 update(options)。重复 mount 不覆盖已有配置。",
     "Carousel 的内容使用克隆节点构造轨道；图片写 alt，交互项避免重复 id，不要把依赖原 DOM 引用或绑定的业务监听器直接嵌入内容项。",
     "外部缩略图 / 指示器容器挂载时会清空。update 始终从首次挂载保存的原 HTML 重建，不重复采集生成的克隆项；位置按 startIndex 定位。update / destroy 仅移除本实例生成在根节点外的缩略图 / 指示器包装，不移除外部容器或后来加入的其他内容。destroy 恢复首次挂载的原 HTML。动态业务内容不会自动写回原始快照，变更内容前应销毁并重新挂载。已安装声明式 behavior 时，销毁视图先移除 jq-carousel 标记与根节点，再 destroy，避免排队的 Core 增强重新挂载。",
     "装饰和外层布局使用 Core 原子类；只需两三张内容也可直接使用本最小声明式，不需要手写定时器。",
+    "Carousel 1.9 跟随 prefers-reduced-motion。启用时暂停自动轮播和进度动画，手动切换及缩略图定位直接到位。若正在滑动，落在当前目标且不会重复发送 change。关闭该偏好不会立即重启定时器，可调用 play() 恢复。update/destroy 清理旧偏好监听。",
     "Carousel 1.8：setIndicators/setProgress 只替换由本实例拥有的控制节点，保留当前页、内容、句柄和自动播放计时；关闭后外部容器中的其他内容不被恢复。update / destroy 会取消旧进度 requestAnimationFrame；不要自建轮播进度循环。",
     "Carousel 1.7 增加只读 getHandle(target)，适用于 Review Mode 等扩展；不要用 mount() 探测是否已挂载。Review Mode 0.6 仅支持 autoplay/interval，通过原句柄 setter 编辑，不调用会重建内部 DOM 的 update。"
   ],
@@ -241,6 +251,8 @@ export default {
       "code": "// 在 JquanUI.use(carousel) 自动增强之前 mount，首次配置才会生效。\nconst carousel = JquanUIComponents.carouselApi.mount('#demo-carousel', {\n  autoplay: true,\n  interval: 4000,\n  speed: 420,\n  indicators: true,\n  onChange(index, handle) { console.log(index, handle.state()); }\n});\nJquanUI.use(JquanUIComponents.carousel); // 安装组件样式与声明式 behavior\n\ncarousel.goTo(1, false); // 索引从 0 开始；false 表示不使用切换动画\ncarousel.pause();\n// 视图卸载时（移除声明式标记，避免排队的增强再次挂载）：\n// const root = carousel.element();\n// root.removeAttribute('jq-carousel'); root.remove(); carousel.destroy();",
       "preview": false
     },
+    {
+      "id":"video","title":"混排视频和图文，替换为项目的媒体地址","language":"html","preview":false,"code":"<script src=\"./dist/core/JquanUI@Core.js\"></script>\n<section jq-carousel class=\"h-80\" data-carousel-video-advance=\"end\">\n  <div jq-carousel-item class=\"h-full bg-slate-100 p-8\">路线介绍</div>\n  <div jq-carousel-item data-carousel-video-src=\"./trail.mp4\"\n       data-carousel-video-poster=\"./trail.jpg\">\n    <h2 class=\"relative z-10 p-8 text-xl text-white\">沿溪而行</h2>\n  </div>\n</section>\n<script type=\"module\">\n  await JquanUI.import('carousel');\n</script>"},
     {
       "id": "lifecycle",
       "title": "最小运行闭环：声明式，无需自写定时器",
@@ -271,6 +283,7 @@ export default {
     }
   ],
   "events": [
+    ["`jquan:carousel:media`","detail 包含 type=video、action（play、end、error、blocked 或 timeout）、src、index、total、state 和 instance。"],
     [
       "`jquan:carousel:change`",
       "切换时冒泡；detail 包含 index、total、state、instance。onChange(index, handle) 使用相同索引。"

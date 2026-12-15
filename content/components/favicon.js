@@ -4,7 +4,7 @@ export default {
   "title": "Favicon",
   "chinese": "网页图标",
   "category": "浏览器工具",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "file": "dist/components/favicon.js",
   "api": "JquanUIComponents.faviconApi",
   "summary": "统一管理浏览器标签页图标、未读徽标、状态图标、主题切换和原始图标恢复，不依赖外部 Favico 库。",
@@ -40,7 +40,7 @@ export default {
     ],
     [
       "`status(state, options)`",
-      "生成状态图标和 loading 帧"
+      "生成状态图标。loading 默认遵循系统减弱动效偏好，可用 animate: false 固定为静态图标"
     ],
     [
       "`clear / restore`",
@@ -57,6 +57,7 @@ export default {
   ],
   "notes": [
     "组件会复用已有 `link[rel~=\"icon\"]`，没有时才创建一个受管节点。",
+    "loading 跟随 prefers-reduced-motion 的初始值与运行时变化。减弱动效时保留图标并停止帧计时。恢复动效后，仅当前管理图标的 loading 实例重新播放。替换图标、clear、restore 和 destroy 都会清理旧动画。",
     "徽标适合未读数、同步状态和后台任务结果，不替代 Notification、Msg 或 Data。",
     "SVG 输入会拒绝脚本、事件属性、foreignObject 和不安全资源协议。"
   ],

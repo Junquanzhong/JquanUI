@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '4.72.0';
+const VERSION = '4.73.0';
 const DEFAULT_BREAKPOINTS = { sm: '640px', md: '768px', lg: '1024px', xl: '1280px', '2xl': '1536px', '3xl': '1920px', '4xl': '2560px' };
 const COMPLEX_PROPERTIES = /^(?:animation|background-image|backdrop-filter|box-shadow|clip-path|content|filter|mask(?:-image)?|-webkit-mask-image|text-shadow|transform|transition)$/i;
 const COMPLEX_VALUES = /(?:url|(?:repeating-)?(?:linear|radial|conic)-gradient|image-set)\(/i;

@@ -3,8 +3,11 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),evidence=path.join(root,'verification/table-lifecycle-2026-11-19');
 const index=process.argv.indexOf('--snapshot'),snapshot=index<0?null:process.argv[index+1];assert(!snapshot||['baseline','rollback-copy'].includes(snapshot));
+const windowing = process.argv.includes('--windowing');
+const suiteEvidence = windowing ? path.join(root, 'verification/table-windowing-2026-12-07') : evidence;
 const label=snapshot==='baseline'?'BASELINE':snapshot?'ROLLBACK':'MODIFIED',delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'dist/core/JquanUI@Core.js',min:'js/JquanUI@core.min.js',full:'dist/full/JquanUI@full.js',components:'dist/core/JquanUI@Core.js'};
+const windowingProbe = fs.readFileSync(path.join(root, 'scripts/table-windowing-checks.js'), 'utf8').trim();
 const probe=fs.readFileSync(path.join(root,'scripts/table-lifecycle-checks.js'),'utf8').trim().replace(/;$/,'');
 async function main(){
  const server=http.createServer((req,res)=>{
@@ -13,7 +16,7 @@ async function main(){
   if(url.pathname==='/example'){const source=fs.readFileSync(path.join(root,'content/components/table.js'),'utf8');const doc=JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /,'').replace(/;\s*$/,''));res.setHeader('Content-Type','text/html;charset=utf-8');res.end(doc.examples.find(e=>e.id==='stable-lifecycle').code.replace('<head>','<head><base href="/">'));return;}
   if(url.pathname==='/fixture'){const entry=url.searchParams.get('entry');assert(entries[entry]);res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/'+entries[entry]+'"></script>'+(entry==='components'?'<script src="/dist/components/JquanUI@components.js"></script>':'')+'</head><body><script>window.fixtureReady=true;</script></body></html>');return;}
   const relative=decodeURIComponent(url.pathname).slice(1);let file=path.resolve(root,relative);if(path.relative(root,file).startsWith('..')){res.writeHead(404);res.end();return;}
-  if(snapshot&&fs.existsSync(path.join(evidence,snapshot,relative)))file=path.join(evidence,snapshot,relative);
+  if(snapshot&&fs.existsSync(path.join(suiteEvidence,snapshot,relative)))file=path.join(suiteEvidence,snapshot,relative);
   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
   res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':'text/plain');fs.createReadStream(file).pipe(res);
  });
@@ -45,8 +48,17 @@ async function main(){
    await evaluate('window.previousRouterPage=true');await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/fixture?entry='+entry});
    let ready;for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousRouterPage&&window.fixtureReady&&window.JquanUI?.isReady()');if(!ready)await delay(50);}assert(ready,'Fixture ready');
    await command('Fetch.enable',{patterns:[{urlPattern:'https://unpkg.com/marked@*'},{urlPattern:'https://unpkg.com/dompurify@*'}]});
+   if (windowing && snapshot) {
+    const metrics = await evaluate('(async()=>{const check=(value,message)=>{if(!value)throw Error(message)};const api=await JquanUI.import("table",{install:false});return ('+windowingProbe+')({api,check,expectFix:false})})()');
+    console.log(label+' windowing '+entry+' '+JSON.stringify(metrics));
+    continue;
+   }
    const result=await evaluate('(async()=>{let assertions=0;const check=(value,message)=>{if(!value)throw Error(message);assertions++;};const api=await JquanUI.import("table",{install:false});const flags=await ('+probe+')({api,check,expectFix:'+!snapshot+'});return {assertions,version:JquanUIComponents.table.version,flags};})()');
    assert(result.assertions>=10);console.log(label+' '+entry+' '+JSON.stringify(result));
+   if (!snapshot || windowing) {
+    const metrics = await evaluate('(async()=>{const check=(value,message)=>{if(!value)throw Error(message)};const api=await JquanUI.import("table",{install:false});return ('+windowingProbe+')({api,check,expectFix:'+!snapshot+'})})()');
+    console.log(label+' windowing '+entry+' '+JSON.stringify(metrics));
+   }
   }
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

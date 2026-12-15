@@ -62,6 +62,17 @@ export interface TableChangeEvent {
   reason: string;
 }
 
+export interface TableVirtualOptions {
+  /** Viewport height in pixels. Default 360, clamped to 96–4000. */
+  height?: number;
+  /** Fixed row height in pixels. Default 48, clamped to 24–400. */
+  rowHeight?: number;
+  /** Extra rows above and below the viewport. Default 4, clamped to 0–50. */
+  overscan?: number;
+  /** Accessible name of the scroll region. Default Table rows. */
+  label?: string;
+}
+
 export interface TableOptions<Row extends object = Record<string, unknown>> {
   columns?: TableColumn<Row>[];
   data?: Row[];
@@ -78,6 +89,7 @@ export interface TableOptions<Row extends object = Record<string, unknown>> {
   emptyText?: string;
   loadingText?: string;
   errorText?: string;
+  virtual?: boolean | TableVirtualOptions | null;
   pagination?: { page?: number; pageSize?: number } | null;
   remote?: {
     enabled: boolean;

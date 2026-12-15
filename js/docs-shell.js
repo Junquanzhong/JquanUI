@@ -2,11 +2,12 @@
 (function (global) {
     'use strict';
 
-    const VERSION = '4.72.0';
+    const VERSION = '4.73.0';
     const TEMPLATE_PATH = 'docs/templates/';
     const NAV_ITEMS = [
         { key: 'css', href: 'index.html', icon: 'ph-text-aa', label: 'CSS 文档' },
-        { key: 'components', href: 'components.html', icon: 'ph-cubes', label: '组件文档' },
+        { key: 'components', href: 'components.html', icon: 'ph-cube', label: '组件文档' },
+        { key: 'ex', href: 'ex.html', icon: 'ph-sparkle', label: 'EX' },
         { key: 'blocks', href: 'admin-blocks.html', icon: 'ph-layout', label: 'UI 展示页' }
     ];
     let templateSourcesPromise = null;
@@ -28,7 +29,7 @@
     }
 
     function navigationFrame(markup) {
-        return `<div class="flex items-center p-1 bg-slate-100 rounded-xl shrink-0 overflow-x-auto">${markup}</div>`;
+        return `<div class="flex items-center p-1 bg-slate-100 rounded-xl min-w-0 max-w-full overflow-x-auto">${markup}</div>`;
     }
 
     function fallbackNavigation(items) {

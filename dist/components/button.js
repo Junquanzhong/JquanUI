@@ -3,7 +3,7 @@
 
     JquanUIComponents.button = {
         name: 'jquanui-button',
-        version: '1.0.0',
+        version: '1.2.0',
         requires: [],
         install(api) {
             api.addComponents([
@@ -58,6 +58,13 @@
   min-height:2rem;
   padding:.5rem .75rem;
   font-size:.875rem;
+}
+@media (forced-colors: active){
+  [jq-button][data-variant="ghost"]{border-color:ButtonText;}
+  [jq-button]:focus-visible{outline:2px solid ButtonText;outline-offset:2px;}
+  [jq-button][disabled],[jq-button][aria-disabled="true"]{
+    color:GrayText;border-color:GrayText;border-style:dashed;opacity:1;
+  }
 }
 [jq-button][data-size="lg"]{
   min-height:3rem;

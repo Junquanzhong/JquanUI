@@ -52,7 +52,7 @@ assert(/docs = loaded(?:\.filter\(item => item\.kind === 'service'\))?/.test(con
 assert(/if \(item\.id === 'select'\)[\s\S]*if \(item\.id === 'tagInput'\)[\s\S]*if \(item\.id !== 'template'\) return ''/.test(controllerSource), 'Select and tagInput extras must render before template-only extras');
 const demoIds = new Set(Array.from(controllerSource.matchAll(/^\s{12}([A-Za-z0-9]+): `/gm), match => match[1]));
 const mountIds = new Set(Array.from(controllerSource.matchAll(/id === '([^']+)'/g), match => match[1]));
-const genericInitializerIds = new Set(['button', 'uiPreset', 'overlayPreset']);
+const genericInitializerIds = new Set(['button']);
 docs.filter(doc => doc.examples.some(example => example.preview)).forEach(doc => {
   assert(demoIds.has(doc.id), `Preview-enabled documentation has no demo markup: ${doc.id}`);
   assert(mountIds.has(doc.id) || genericInitializerIds.has(doc.id), `Preview-enabled documentation has no demo initializer: ${doc.id}`);

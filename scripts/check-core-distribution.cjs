@@ -13,8 +13,18 @@ const probe = process.argv.includes('--probe');
 const probeFile = value('--probe-script');
 assert(!probeFile || probe, '--probe-script requires --probe');
 const probeScript = probeFile ? fs.readFileSync(path.resolve(probeFile), 'utf8') : null;
+const installed = process.argv.includes('--installed');
+const shotDir = value('--probe-screenshots');
+assert(!shotDir || probeFile, '--probe-screenshots requires a browser probe');
 const pkg = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package.json')));
 const entries = { core: 'dist/core/JquanUI@Core.js', min: 'js/JquanUI@core.min.js', full: 'dist/full/JquanUI@full.js' };
+if (installed) {
+  entries.core = pkg.browser.replace(/^\.\//, '');
+  entries.full = pkg.exports['./full'].browser.replace(/^\.\//, '');
+  entries.min = pkg.exports['./core.min'].browser.slice(2);
+  entries.fullMin = pkg.exports['./full.min'].browser.slice(2);
+  entries.componentsMin = entries.min;
+}
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function main() {
@@ -27,9 +37,11 @@ async function main() {
       let src = '/' + entries[url.searchParams.get('entry') || 'core'];
       if (mode === 'dist-only') src = '/deploy/dist/core/JquanUI@Core.js';
       if (mode === 'bundled') src = '/assets/app.js';
+      const extra = url.searchParams.get('entry') === 'componentsMin'
+        ? '<script src="/' + pkg.exports['./components.min'].browser.slice(2) + '"></script>' : '';
       const config = mode === 'bundled' ? 'window.JQUAN_CONFIG={componentLoader:{baseURL:"/assets/jquan-components/"}};' : '';
       res.setHeader('Content-Type', 'text/html;charset=utf-8');
-      res.end(`<!doctype html><html><head><script>localStorage.clear();window.readyDetail=null;document.addEventListener('jquan:ready',e=>readyDetail=e.detail);${config}</script><script src="${src}"></script></head><body><main class="grid gap-4" id="target">entry check</main></body></html>`);
+      res.end(`<!doctype html><html><head><script>localStorage.clear();window.readyDetail=null;document.addEventListener('jquan:ready',e=>readyDetail=e.detail);${config}</script><script src="${src}"></script>${extra}</head><body><main class="grid gap-4" id="target">entry check</main></body></html>`);
       return;
     }
     let relative = decodeURIComponent(url.pathname).slice(1);
@@ -39,7 +51,8 @@ async function main() {
     if (relative.startsWith('assets/jquan-components/')) relative = 'dist/components/' + relative.slice(24);
     const file = path.resolve(sourceRoot, relative);
     if (!file.startsWith(sourceRoot + path.sep) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
-    res.setHeader('Content-Type', 'text/javascript;charset=utf-8');
+    const types = { '.css': 'text/css', '.html': 'text/html' };
+    res.setHeader('Content-Type', (types[path.extname(file)] || 'text/javascript') + ';charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -86,14 +99,33 @@ async function main() {
       assert.equal(result.versionLabel, legacy ? null : 'Enterprise Plugin Lifecycle');
       for (const field of ['debug', 'metrics', 'ready']) assert.equal(result[field], pkg.version);
       assert.equal(result.grid, 'grid'); assert.equal(result.checkClasses, 'function'); assert.equal(result.review, false);
+      if (installed && (entry === 'componentsMin' || entry === 'fullMin')) {
+        assert.equal(await evaluate("typeof window.JquanUIComponents?.tabsApi?.mount"), 'function', entry);
+      }
+      if (installed && entry === 'min') {
+        assert.equal(await evaluate("JquanUI.import('dom').then(api=>api===JquanUIComponents.domApi)"), true);
+      }
       if (probeScript) {
         assert.equal(await evaluate(probeScript), true, 'Browser probe must return true');
         console.log('[JquanUI] browser probe ok (' + entry + ')');
+        if (shotDir && entry === 'core') {
+          await command('Emulation.setDeviceMetricsOverride', { width: 1300, height: 1200, deviceScaleFactor: 1, mobile: false });
+          const clips = await evaluate("Array.from(document.querySelectorAll('[data-probe-shot]'), node => { const rect = node.getBoundingClientRect(); return { name: node.dataset.probeShot, x: rect.left + scrollX, y: rect.top + scrollY, width: rect.width, height: rect.height, scale: 1 }; })");
+          assert(clips.length, 'No probe screenshot targets');
+          fs.mkdirSync(shotDir, { recursive: true });
+          for (const { name, ...clip } of clips) {
+            assert(/^[a-z0-9-]+$/.test(name), 'Invalid probe screenshot name');
+            await evaluate('window.scrollTo(0,' + clip.y + '); new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
+            const shot = await command('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: true });
+            fs.writeFileSync(path.join(shotDir, name + '.png'), Buffer.from(shot.data, 'base64'));
+          }
+          console.log('[JquanUI] probe screenshots: ' + clips.length);
+        }
       }
       console.log(`${legacy ? 'LEGACY' : 'CURRENT'} ${entry} ${JSON.stringify(result)}`);
     }
     if (!probe) {
-      for (const mode of ['repository', 'dist-only', 'bundled']) {
+      for (const mode of installed ? ['dist-only'] : ['repository', 'dist-only', 'bundled']) {
         await navigate('entry=' + (mode === 'repository' ? 'min' : 'core') + '&mode=' + mode);
         const result = await evaluate(`(async()=>{const dom=await JquanUI.import('dom');return {loaded:dom===JquanUIComponents.domApi,script:Array.from(document.scripts).find(s=>s.src.endsWith('/dom.js'))?.getAttribute('src'),grid:getComputedStyle(document.getElementById('target')).display}})()`);
         assert.equal(result.loaded, true); assert.equal(result.grid, 'grid');
@@ -101,11 +133,13 @@ async function main() {
         assert.equal(new URL(result.script).pathname, expected);
         console.log('IMPORT ' + mode + ' ' + JSON.stringify({ loaded: result.loaded, path: expected, grid: result.grid }));
       }
+      if (!installed) {
       // Exercise actual npm exports in Node: browser subpaths are intentional no-ops.
       const node = spawnSync(process.execPath, ['-e', `const assert=require('node:assert/strict');for(const p of ['jquanui/core','jquanui/full','jquanui/components/dom'])require(p);assert.equal(global.JquanUI,undefined);assert.equal(typeof require('jquanui').extractFromSource,'function');console.log('NODE exports: browser no-op; root extraction available');`], { cwd: root, encoding: 'utf8', windowsHide: true });
       assert.equal(node.status, 0, node.stderr); process.stdout.write(node.stdout);
       const esm = spawnSync(process.execPath, ['--input-type=module', '-e', `import 'jquanui/core';import {extractFromSource} from 'jquanui';if(globalThis.JquanUI!==undefined||typeof extractFromSource!=='function')throw Error('ESM export mismatch');console.log('NODE ESM: browser no-op; root extraction available');`], { cwd: root, encoding: 'utf8', windowsHide: true });
       assert.equal(esm.status, 0, esm.stderr); process.stdout.write(esm.stdout);
+      }
     }
   } finally {
     for (const task of pending.values()) clearTimeout(task.timer);

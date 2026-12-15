@@ -69,6 +69,7 @@ export default {
     "options 文本：text 默认 JquanUI、subtext 默认空；color 默认 #0f172a、fontFamily 默认 Inter, ui-sans-serif, system-ui, sans-serif、fontWeight 默认 600、pointerEvents 默认 none。样式背景由组件生成，业务布局用原子类。",
     "数值 options：width/height 渲染下限 120/72，gapX/gapY 下限 0，fontSize/subFontSize 下限 10/9，opacity 渲染范围 0.02–1，zIndex 下限 1；offsetX/offsetY 与 angle 可为负。options 覆盖 data-watermark-*，缺失数值属性会被 Number(null) 转为 0 再钳制，而非声明的 defaults；推荐显式给出示例中的数值。",
     "根节点冒泡 jquan:watermark:apply/update/destroy，detail 为 state。update 先 apply 再 update，refresh 仅 apply。静态根暂设 relative，已有定位保留；没有自有事件监听。",
+    "SVG 水印中的颜色在生成时确定。若颜色取自命名主题，订阅 document 的 jquan:theme:change，在回调里读取计算色并调用 handle.update({ color })。视图卸载时取消订阅，再销毁句柄。",
     "仅提供可见水印，无防篡改或权限控制。保留原内容；旧句柄按运行时 id 查实例，重挂同 id 后不可用于旧实例隔离。与 print/export/media 组合时分别管理生命周期。"
   ],
   "kind": "ui",
@@ -85,6 +86,13 @@ export default {
       "title": "命令式 / API 用法",
       "language": "javascript",
       "code": "const wm = JquanUIComponents.watermarkApi.mount('#demo-watermark', {\n  text: 'Design Review', opacity: 0.14, angle: -22,\n  width: 220, height: 120, gapX: 28, gapY: 28, fontSize: 15, zIndex: 8\n});\nwm?.update({ text: '已审阅', opacity: 0.2 });",
+      "preview": false
+    },
+    {
+      "id": "theme-notification",
+      "title": "切换命名主题时重绘水印",
+      "language": "html",
+      "code": "<section id=\"report\" class=\"text-accent p-6\">报告预览</section>\n<script>\n  window.JQUAN_CONFIG = { theme: { semantic: { accent: \"#334155\" } },\n    themes: { berry: { semantic: { accent: \"#be185d\" } } } };\n</script>\n<script src=\"./dist/core/JquanUI@Core.js\"></script>\n<script type=\"module\">\n  const watermark = await JquanUI.import(\"watermark\");\n  await JquanUI.compile(\"text-accent\");\n  const report = document.querySelector(\"#report\");\n  const color = () => getComputedStyle(report).color;\n  const handle = watermark.mount(report, { text: \"内部预览\", color: color(),\n    opacity: 0.14, angle: -22, width: 220, height: 120, gapX: 28, gapY: 28 });\n  const listener = new AbortController();\n  document.addEventListener(\"jquan:theme:change\", () => handle.update({ color: color() }),\n    { signal: listener.signal });\n  JquanUI.setTheme(\"berry\");\n  function unmount() { listener.abort(); handle.destroy(); }\n  window.addEventListener(\"pagehide\", unmount, { once: true });\n</script>",
       "preview": false
     },
     {

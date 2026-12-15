@@ -81,4 +81,8 @@ assert(/interface FaviconApi/.test(browserGlobals), 'browser globals missing fav
 assert(/status\(state: 'idle' \| 'loading' \| 'success'/.test(browserGlobals), 'browser globals missing favicon status type');
 assert(/watch\(options: FaviconWatchOptions/.test(browserGlobals), 'browser globals missing favicon watch type');
 
+const { execFileSync } = require('node:child_process');
+execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--module', 'NodeNext',
+  'scripts/fixtures/pack-component-types.mts'], { cwd: root, stdio: 'inherit' });
+console.log('[JquanUI] strict TypeScript check ok (component subpaths and Core imports)');
 console.log('[JquanUI] types surface check ok');

@@ -85,7 +85,7 @@ export default {
   "notes": [
     "目标可以是当前 realm 的选择器、Element、NodeList 或数组；写入方法通常返回目标，查询方法返回节点或数组。静态布局优先原子类；观察器与事件卸载时分别调用 disconnect() 与 off()。",
     "window、AbortSignal、MediaQueryList 等事件保留原生监听；原生 once:true 按每个 EventTarget 生效，与此处集合 once 不同。qs/qsa/frag/cls/raf 不属于当前 API。完整边界、复用候选和检查命令见 docs/architecture/dom-boundary.md。",
-    "DOM 1.3 新增 resolveElement。RecentActivityFeed / QuickActionLauncher / SiteLocaleSwitcher / ReviewQueuePanel / AssetFolderTree 的 import 自动先加载 DOM，手动 script 和旧 DOM 版本保留原解析回退。示例 examples/dom-resolver.html，回归 npm run check:dom-resolver。"
+    "DOM 1.3 新增 resolveElement。QuickActionLauncher / SiteLocaleSwitcher / AssetFolderTree 的 import 自动先加载 DOM，手动 script 和旧 DOM 版本保留原解析回退。示例 examples/dom-resolver.html，回归 npm run check:dom-resolver。"
   ],
   "kind": "service",
   "examples": [

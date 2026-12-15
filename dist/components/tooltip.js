@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = (styleOptions?.overlay ?? styleOptions?.ui) === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const overlayPreset = JquanUIComponents.overlayPreset || { classes: {} };
 
     const runtime = {
         tooltip: null,
@@ -10,14 +11,9 @@
     };
 
     const defaultClasses = {
-        tooltip: `jq-tooltip fixed z-[2147483000] px-3 py-2 rounded-lg bg-slate-950 text-white ${overlayPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words'} shadow-xl opacity-0 pointer-events-none transition duration-200 hidden max-w-[min(280px,calc(100vw-24px))] whitespace-pre-wrap`.replace(/\btext-(?:slate-500|text-muted)\b/g, 'text-white'),
-        tooltipOpen: 'block',
+        tooltip: `jq-tooltip fixed z-[2147483000] px-3 py-2 rounded-lg bg-slate-950 text-white ${(semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words")} shadow-xl opacity-0 pointer-events-none transition duration-200 hidden max-w-[min(280px,calc(100vw-24px))] whitespace-pre-wrap`.replace(/\btext-(?:slate-500|text-muted)\b/g, 'text-white'),
         arrow: 'jq-tooltip-arrow fixed z-[2147483001] w-2.5 h-2.5 bg-slate-950 rotate-45 opacity-0 pointer-events-none transition duration-200 hidden'
     };
-
-    function mergeClasses() {
-        return Array.from(arguments).flatMap(value => String(value || '').split(/\s+/).filter(Boolean)).join(' ');
-    }
 
     function ensureTooltip() {
         if (runtime.tooltip?.isConnected && runtime.arrow?.isConnected) return runtime;
@@ -36,7 +32,7 @@
     }
 
     function getPlacement(node) {
-        return node.getAttribute('data-tips-pos') || (node.classList.contains('tips--bottom') ? 'bottom' : node.classList.contains('tips--left') ? 'left' : node.classList.contains('tips--right') ? 'right' : 'top');
+        return node.getAttribute('data-tips-pos') || ['bottom', 'left', 'right'].find(side => node.classList.contains('tips--' + side)) || 'top';
     }
 
     function getWidth(node) {
@@ -81,14 +77,13 @@
         describe(record, true);
         const revision = runtime.revision;
         ui.tooltip.textContent = text;
-        ui.tooltip.className = mergeClasses(defaultClasses.tooltip.replace(/\bhidden\b/g, ''), defaultClasses.tooltipOpen);
-        ui.arrow.className = mergeClasses(defaultClasses.arrow.replace(/\bhidden\b/g, ''), defaultClasses.tooltipOpen);
+        ui.tooltip.className = defaultClasses.tooltip.replace(/\bhidden\b/g, 'block');
+        ui.arrow.className = defaultClasses.arrow.replace(/\bhidden\b/g, 'block');
         ui.tooltip.hidden = false;
         ui.arrow.hidden = false;
         ui.tooltip.style.textAlign = node.getAttribute('data-tips-align') || '';
         const width = getWidth(node);
         ui.tooltip.style.width = width ? `${width}px` : '';
-        // Compile the small dynamic surface before measuring its first visible layout.
         global.JquanUI?.compile(ui.tooltip.className + ' ' + ui.arrow.className, { sync: true });
 
         runtime.frame = requestAnimationFrame(() => {
@@ -97,45 +92,22 @@
             if (!node.isConnected) { hideTooltip(record, true); return; }
             const placement = getPlacement(node);
             const rect = node.getBoundingClientRect();
-            const tooltipRect = ui.tooltip.getBoundingClientRect();
             const padding = 12;
-            const gap = 12;
-            let top = 0;
-            let left = 0;
+            const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+            const { width, height } = ui.tooltip.getBoundingClientRect();
+            const right = placement === 'right', bottom = placement === 'bottom';
+            const side = right || placement === 'left';
+            let top = side ? y - height / 2 : bottom ? rect.bottom + padding : rect.top - height - padding;
+            let left = side ? right ? rect.right + padding : rect.left - width - padding : x - width / 2;
+            ui.arrow.style.top = (side ? y - 5 : bottom ? top - 6 : top + height - 1) + 'px';
+            ui.arrow.style.left = (side ? right ? left - 6 : left + width - 1 : x - 5) + 'px';
 
-            if (placement === 'bottom') {
-                top = rect.bottom + gap;
-                left = rect.left + rect.width / 2 - tooltipRect.width / 2;
-                ui.arrow.style.top = `${top - 6}px`;
-                ui.arrow.style.left = `${rect.left + rect.width / 2 - 5}px`;
-                ui.arrow.style.transform = 'rotate(225deg)';
-            } else if (placement === 'left') {
-                top = rect.top + rect.height / 2 - tooltipRect.height / 2;
-                left = rect.left - tooltipRect.width - gap;
-                ui.arrow.style.top = `${rect.top + rect.height / 2 - 5}px`;
-                ui.arrow.style.left = `${left + tooltipRect.width - 1}px`;
-                ui.arrow.style.transform = 'rotate(135deg)';
-            } else if (placement === 'right') {
-                top = rect.top + rect.height / 2 - tooltipRect.height / 2;
-                left = rect.right + gap;
-                ui.arrow.style.top = `${rect.top + rect.height / 2 - 5}px`;
-                ui.arrow.style.left = `${left - 6}px`;
-                ui.arrow.style.transform = 'rotate(-45deg)';
-            } else {
-                top = rect.top - tooltipRect.height - gap;
-                left = rect.left + rect.width / 2 - tooltipRect.width / 2;
-                ui.arrow.style.top = `${top + tooltipRect.height - 1}px`;
-                ui.arrow.style.left = `${rect.left + rect.width / 2 - 5}px`;
-                ui.arrow.style.transform = 'rotate(45deg)';
-            }
-
-            top = Math.max(padding, Math.min(top, window.innerHeight - tooltipRect.height - padding));
-            left = Math.max(padding, Math.min(left, window.innerWidth - tooltipRect.width - padding));
+            top = Math.max(padding, Math.min(top, window.innerHeight - height - padding));
+            left = Math.max(padding, Math.min(left, window.innerWidth - width - padding));
 
             ui.tooltip.style.top = `${Math.round(top)}px`;
             ui.tooltip.style.left = `${Math.round(left)}px`;
             ui.tooltip.style.opacity = '1';
-            ui.tooltip.style.transform = 'translateY(0)';
             ui.arrow.style.opacity = '1';
         });
     }
@@ -161,15 +133,18 @@
 
     JquanUIComponents.tooltip = {
         name: 'jquanui-tooltip-lite',
-        version: '1.3.0',
+        version: '1.3.1',
         requires: [],
         install(api) {
+            api.addBase?.('[jq-tooltip-ready][data-tips]:not([data-badge])::after{content:none!important}');
             api.addBehaviors({
                 selector: '[data-tips]',
                 setup(node) {
                     if (!node.isConnected) return;
                     runtime.owners.get(node)?.cleanup();
                     const record = { node, destroyed: false, hovered: false, focused: false, dismissed: false, described: null };
+                    const ownedMarker = !node.hasAttribute('jq-tooltip-ready');
+                    if (ownedMarker) node.setAttribute('jq-tooltip-ready', '');
                     const originalTabindex = node.getAttribute('tabindex');
                     const isNaturallyFocusable = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(node.tagName);
                     if (!isNaturallyFocusable && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
@@ -201,6 +176,7 @@
                         node.removeEventListener('mouseleave', onLeave);
                         node.removeEventListener('blur', onBlur);
                         node.removeEventListener('keydown', onKeydown);
+                        if (ownedMarker) node.removeAttribute('jq-tooltip-ready');
                         hideTooltip(record, true);
                         describe(record, false);
                         if (!isNaturallyFocusable && originalTabindex === null && node.getAttribute('tabindex') === '0') node.removeAttribute('tabindex');

@@ -22,12 +22,6 @@ export default class BorderColorDoc {
         // 数据驱动：标准色阶
         const standardColors = ['slate', 'gray', 'zinc', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         
-        // 数据驱动：扩展中式色阶
-        const chineseColors = [
-            'placergold', 'coralorange', 'cherrypink', 'goldenmarigold', 'tomatored', 'watermelonred', 
-            'mintgreen', 'skyazure', 'jadegreen', 'dodgerblue', 'royalblue', 'peace', 
-            'graphite', 'silvergray', 'midnight', 'mistwhite', 'snowwhite', 'cloudgray'
-        ];
         
         const weights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
@@ -168,18 +162,7 @@ export default class BorderColorDoc {
                 </div>
             </div>
 
-            <!-- 模块 4：中式拓展色阶 -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md bg-slate-50/90">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-yin-yang text-primary text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">拓展：中式边框色阶 (Chinese Border Palette)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8 flex flex-col gap-1">
-                    ${chineseColors.map(color => renderBorderRow(color)).join('')}
-                </div>
-            </div>
+            <p class="mb-8 text-sm text-slate-600">更多配色见 <a class="text-primary underline" href="./ex.html#border">EX 扩展色阶</a>，使用时请单独引入扩展样式表。</p>
 
         </div>
         `;

@@ -1,7 +1,7 @@
 {
   "name": "jquanui",
-  "version": "4.72.0",
-  "generatedAt": "2026-12-06",
+  "version": "4.73.0",
+  "generatedAt": "2026-12-15",
   "entries": {
     "main": "./dist/index.cjs",
     "module": "./dist/index.mjs",
@@ -16,6 +16,8 @@
     "jquan-migrate": "dist/cli/jquan-migrate.cjs"
   },
   "exports": {
+    "./prose.css": "./dist/prose.css",
+    "./materials.css": "./dist/materials.css",
     "./components/reviewMode": {
       "types": "./dist/components/reviewMode.d.ts",
       "browser": "./dist/components/reviewMode.js",
@@ -149,34 +151,144 @@
       "browser": "./dist/components/dom.js",
       "node": "./dist/browser-noop.cjs",
       "default": "./dist/components/dom.js"
+    },
+    "./components/crud": {
+      "types": "./dist/components/crud.d.ts",
+      "browser": "./dist/components/crud.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/crud.js"
+    },
+    "./components/table": {
+      "types": "./dist/components/table.d.ts",
+      "browser": "./dist/components/table.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/table.js"
+    },
+    "./components/i18n": {
+      "types": "./dist/components/i18n.d.ts",
+      "browser": "./dist/components/i18n.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/i18n.js"
+    },
+    "./components/tagInput": {
+      "types": "./dist/components/tagInput.d.ts",
+      "browser": "./dist/components/tagInput.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/tagInput.js"
+    },
+    "./components/dateTimePicker": {
+      "types": "./dist/components/dateTimePicker.d.ts",
+      "browser": "./dist/components/dateTimePicker.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/dateTimePicker.js"
+    },
+    "./components/tree": {
+      "types": "./dist/components/tree.d.ts",
+      "browser": "./dist/components/tree.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/tree.js"
+    },
+    "./components/formValidator": {
+      "types": "./dist/components/formValidator.d.ts",
+      "browser": "./dist/components/formValidator.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/formValidator.js"
+    },
+    "./components/pagination": {
+      "types": "./dist/components/pagination.d.ts",
+      "browser": "./dist/components/pagination.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/pagination.js"
+    },
+    "./components/dropdown": {
+      "types": "./dist/components/dropdown.d.ts",
+      "browser": "./dist/components/dropdown.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/dropdown.js"
+    },
+    "./components/upload": {
+      "types": "./dist/components/upload.d.ts",
+      "browser": "./dist/components/upload.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/upload.js"
+    },
+    "./components/schemaForm": {
+      "types": "./dist/components/schemaForm.d.ts",
+      "browser": "./dist/components/schemaForm.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/schemaForm.js"
+    },
+    "./components/toast": {
+      "types": "./dist/components/toast.d.ts",
+      "browser": "./dist/components/toast.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/toast.js"
+    },
+    "./components/mdBlocks": {
+      "types": "./dist/components/mdBlocks.d.ts",
+      "browser": "./dist/components/mdBlocks.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/mdBlocks.js"
+    },
+    "./components/videoBg": {
+      "types": "./dist/components/videoBg.d.ts",
+      "browser": "./dist/components/videoBg.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/videoBg.js"
+    },
+    "./components/filePreview": {
+      "types": "./dist/components/filePreview.d.ts",
+      "browser": "./dist/components/filePreview.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/filePreview.js"
+    },
+    "./core.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/core/JquanUI@Core.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/core/JquanUI@Core.min.js"
+    },
+    "./components.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/components/JquanUI@components.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/JquanUI@components.min.js"
+    },
+    "./full.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/full/JquanUI@full.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/full/JquanUI@full.min.js"
     }
   },
   "budgets": {
-    "maxFiles": 130,
-    "maxUnpackedBytes": 4456448,
-    "maxProjectedTarballBytes": 798720,
-    "fileCount": 130,
-    "unpackedBytes": 4064541,
-    "projectedTarballBytes": 731617
+    "maxFiles": 143,
+    "maxUnpackedBytes": 5767168,
+    "maxProjectedTarballBytes": 1036288,
+    "fileCount": 124,
+    "unpackedBytes": 5010514,
+    "projectedTarballBytes": 901893
   },
   "hashes": {
-    "package.json": "5478b49acfef3e05a9f5cb5895041ac7a01d308ab71f33eb4100e29f5b80dae1",
-    "README.md": "f43580578da9d870036eaaf9e6089e0f4e0b7ce95d0f5298825e8d4b2891be38",
-    "CHANGELOG.md": "0191930c052439b429b701f09e64c114d63670c1e048a7d319bbf3d7111f74a9",
+    "package.json": "fdb233314e4d18f1c25b8a568153a35242cc462d18d887df76d08f6124dd9274",
+    "README.md": "f3ab5e559d599f772ac48ed6c6563cd0f9d8e21d901a22d0f03da918b77c5244",
+    "CHANGELOG.md": "698af641120e20820a307c186748468e7cf8ff294a5eb29d55e4646d0544c73c",
     "LICENSE": "49e8944d657acacb0fbbc38b4bf2515f1176f06ecb65a3e929cbda9cac11a18c",
     "dist/index.cjs": "08dd203ed5e981af12ad21e574a4f2bf532cdf2e49cae38c2cb825b366087ec3",
+    "dist/prose.css": "d31039a2884eea37d1c5f51cc08865ffc57c0d17175fe5df7d4572ccd3dcd382",
+    "dist/materials.css": "04e1f37e831519523472543143b4c49b5134aa4d3098513b701ffede53a330a3",
     "dist/index.mjs": "699c0710e22aee9045babaf85b9da6c8121838113b58a2e7bfdf554935b64669",
-    "dist/index.d.ts": "48fbe780fe91413ac39cced539f0662a86be2801131df951d7d1937bcda2f7d8",
-    "dist/core/JquanUI@Core.js": "ea916bf9fb851248fc3a55fe389d9584d1cd0e7b9188461a81e1da2114334d9d",
+    "dist/index.d.ts": "21789cc2708a50d6ff3a2f3ded88e4a846a656e03204e26e0e098feb24265b47",
+    "dist/core/JquanUI@Core.js": "73bda872ec53e82b557327891f609306b2eb15d4dd2393064f0f8a311d1a1610",
     "dist/core/JquanUI@Core v4.5.js": "744f72f8edc54f1c3a8f0b9e35158fd7970be77139d05d1d61c6f0bdf1023c1e",
-    "dist/full/JquanUI@full.js": "173f7cbfcf4d89b5a1803c97bda5a1bee924b438335031c69a962a2323d9d587",
-    "dist/components/JquanUI@components.js": "1fd2c7afbbb8ef1fcd3554901d9721dabcf8aa7ad156adc26d7917ce6c144722",
+    "dist/full/JquanUI@full.js": "b0b217b63a526494d8d625508856aec6ea1d14fbaeef9242c4b1fa4e440e0eb4",
+    "dist/components/JquanUI@components.js": "c9b2e0917cf8ecc2cb45c2232868159d2614e285eded93ad796c6536e69d330b",
     "dist/cli/jquan-extract.cjs": "fbb30c7f3b19549bd51f56c7960b76954a8319e6c27ad801e37ee124866e4b49",
     "dist/cli/jquan-vite-plugin.cjs": "fac0559cf0a6b5ec89eb9d6577fa71a067955f4976694d16eed01abe615dbce3",
     "dist/cli/jquan-postcss-plugin.cjs": "e148752bd265da270f2bef152ac4e29002e690c70bf43d2510c289dde662d3a7",
-    "dist/cli/jquan-tokens.cjs": "c3f30beb62414d7dda73fdac5e2dff8ee16a6cb0ede9f5e8b6eb12e9c67f0598",
-    "dist/cli/jquan-migrate.cjs": "d0a1fd712072b1172feb76ffece2beb0aeed0fba4e73913384648528c108d109",
-    "skills/jquanui/SKILL.md": "57781002a176c08f17f42f913f4874a7d29b22fd6e2ae1d93ac3cd32af544011",
+    "dist/cli/jquan-tokens.cjs": "d57986a67f60dd25c40bc01835d0e71e04f073dff0e2c15dc1c0b0e0d6219082",
+    "dist/cli/jquan-migrate.cjs": "ea842e399111bf891e0575fea778b6b39476c8ec78f84e0a22c0c0c1333a6f40",
+    "skills/jquanui/SKILL.md": "d8b89eaa338f5c9ed3c68a1d43c0c158a49488be5d5abbfa0e1c3d1ba2cc7a70",
     "skills/jquanui/agents/openai.yaml": "22a13239e83b08d23b8cb227a483f63375509a09813ea71cf7459d97b3012dfc"
   }
 }

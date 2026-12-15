@@ -1,0 +1,17 @@
+node_modules/
+.tmp/
+.cache/
+coverage/
+verification/
+reports/
+*.log
+*.tgz
+*.tmp
+*.bak
+*-DESKTOP-*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+/config/mcporter.json

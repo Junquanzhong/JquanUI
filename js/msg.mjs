@@ -30,7 +30,7 @@ function createMsgContainer() {
 function createMsgElement(id, type, options) {
     const msgEl = document.createElement('span');
     // 使用你提供的精确的类名
-    msgEl.className = 'px-4 py-2 text-black bg-white rounded-lg shadow-lg fixed top-4 left-1/2 -translate-x-1/2 z-base';
+    msgEl.className = 'px-4 py-2 text-black bg-white rounded-lg shadow-lg fixed top-4 left-1/2 -translate-x-1/2 z-[2147483640]';
     // 恢复鼠标交互
     msgEl.style.pointerEvents = 'auto';
     // 图标路径映射 (请确保路径正确)

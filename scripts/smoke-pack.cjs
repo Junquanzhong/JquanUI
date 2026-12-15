@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 const tmpRoot = path.join(root, '.tmp');
-const cacheDir = path.join(tmpRoot, 'npm-cache');
+const cacheDir = path.join(tmpRoot, 'pack-smoke-cache');
 const consumerDir = path.join(tmpRoot, 'consumer-pack-smoke');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const tarball = path.join(root, `${pkg.name}-${pkg.version}.tgz`);
@@ -44,7 +44,7 @@ cleanup();
 fs.mkdirSync(tmpRoot, { recursive: true });
 
 try {
-  runNpm(['pack', '--cache', cacheDir]);
+  runNpm(['pack', '--ignore-scripts', '--cache', cacheDir]);
   fs.mkdirSync(consumerDir, { recursive: true });
   fs.writeFileSync(path.join(consumerDir, 'package.json'), JSON.stringify({
     name: 'jquanui-pack-smoke',
@@ -55,7 +55,7 @@ try {
   fs.writeFileSync(path.join(consumerDir, 'fixture.css'), '.card { display: flex; padding: 16px; }', 'utf8');
   fs.mkdirSync(path.join(consumerDir, 'templates'), { recursive: true });
   fs.writeFileSync(path.join(consumerDir, 'templates', 'header.html'), '<header>{{ title }}</header>', 'utf8');
-  runNpm(['install', tarball, '--prefix', consumerDir, '--cache', cacheDir]);
+  runNpm(['install', tarball, '--prefix', consumerDir, '--cache', cacheDir, '--offline', '--no-audit', '--no-fund']);
 
   run('node', ['-e', `
     const j = require('jquanui');
@@ -119,6 +119,12 @@ try {
     const fs = require('fs');
     if (!fs.existsSync('node_modules/jquanui/dist/components/iframeBridge.js') || !fs.existsSync('node_modules/jquanui/dist/components/favicon.js')) throw new Error('installed package missing communication or favicon component');
   `], { cwd: consumerDir });
+
+  fs.copyFileSync(path.join(root, 'scripts/fixtures/pack-consumer.mts'), path.join(consumerDir, 'consumer.mts'));
+  fs.copyFileSync(path.join(root, 'scripts/fixtures/pack-component-types.mts'), path.join(consumerDir, 'component-types.mts'));
+  run(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '--strict', '--module', 'NodeNext', 'consumer.mts', 'component-types.mts'], { cwd: consumerDir });
+  console.log('[JquanUI] installed TypeScript consumer ok');
+  run(process.execPath, ['scripts/check-core-distribution.cjs', '--installed', '--root', path.join(consumerDir, 'node_modules/jquanui')]);
 
   const binExt = process.platform === 'win32' ? '.cmd' : '';
   runBin(path.join(consumerDir, 'node_modules', '.bin', `jquan-extract${binExt}`), ['--help'], { cwd: consumerDir });

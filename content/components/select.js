@@ -4,7 +4,7 @@ export default {
   "title": "Select",
   "chinese": "下拉单/多选",
   "category": "表单输入",
-  "version": "1.5.1",
+  "version": "1.6.1",
   "file": "dist/components/select.js",
   "api": "JquanUIComponents.selectApi",
   "summary": "基于原生 select 的增强型单选/多选组件，支持搜索、清空、最大选择数、键盘交互和原生表单值同步。",
@@ -118,6 +118,9 @@ export default {
     ]
   ],
   "notes": [
+    "启用系统减弱动效时，展开箭头直接切换方向。ArrowDown 打开后聚焦搜索框或选项列表，Escape 关闭时焦点返回触发按钮。通过 check:select 验收。",
+    "空间不足时，选项面板优先放在触发器可用空间更大的一侧，较长的选项列表在面板内滚动。打开期间跟踪触发器尺寸、页面滚动和视口变化。关闭或销毁后释放跟踪。",
+    "TypeScript 可从 jquanui/components/select 导入 SelectApi。JquanUI.import(组件名) 会推断该类型。",
     "适合筛选器、配置表单、批量操作条件栏，也适合做“可搜索 + 多选”的后台字段组件。",
     "在 Core 与组件加载前设置 componentPresets.ui='semantic'，并配置 surface、surface-muted、text、text-muted、border、accent、focus 七个 theme.semantic 角色；缺省 legacy 保留原配色。",
     "预设模式在组件脚本首次求值时确定；运行中使用 .dark/.light、系统主题或 JquanUI.setTheme() 更新角色，颜色变化不重建 DOM。需要支持 CSS color-mix() 的浏览器；阴影保持固定。",

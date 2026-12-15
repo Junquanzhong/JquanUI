@@ -1,4 +1,4 @@
-async ({api,shellApi,check,expectFix}) => {
+async ({api,check,expectFix}) => {
  const pause=()=>new Promise(resolve=>setTimeout(resolve,0)),settle=async()=>{await pause();await pause();};
  const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
  const flags={},originalURL=location.href,originalTitle=document.title;let seed=0;
@@ -98,9 +98,9 @@ async ({api,shellApi,check,expectFix}) => {
   }
   {
    const gate=deferred();let calls=0;const root=document.createElement('section');document.body.append(root);
-   const shell=shellApi.mount(root,{router:{mode:'history',routes:[{path:'/slow',component:()=>gate.promise}],afterEach:()=>calls++}});
-   const pending=shell.router().replace('/slow');await settle();shell.destroy();const before=calls;root.textContent='EXTERNAL';gate.resolve('LATE');await pending;
-   flags.shellDisposalIsolated=root.textContent==='EXTERNAL'&&calls===before;root.remove();
+   const router=api.create({root,mode:'history',routes:[{path:'/slow',component:()=>gate.promise}],afterEach:()=>calls++});
+   const pending=router.replace('/slow');await settle();router.destroy();const before=calls;root.textContent='EXTERNAL';gate.resolve('LATE');await pending;
+   flags.pendingDisposalIsolated=root.textContent==='EXTERNAL'&&calls===before;root.remove();
   }
   if(expectFix){
    const {root,h}=create({cacheLimit:-2,routes:[{path:'/a',meta:{keepAlive:true},component:'A'},{path:'/b',meta:{keepAlive:true},component:'B'}]});await h.replace('/a');await h.replace('/b');check(root.querySelectorAll('[data-route-cache-key]').length===1,'invalid cache limit normalized');h.destroy();root.remove();

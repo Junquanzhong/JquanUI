@@ -1,27 +1,16 @@
 'use strict';
 
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { spawn } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 // Group boundaries preserve the order of the full check, including the router
 // lifecycle check between the resolver's remaining and default batches.
 const groups = {
     "component-lifecycle": [
-        ["scripts/check-approval-flow-browser.cjs"],
-        ["scripts/check-comment-thread-browser.cjs"],
-        ["scripts/check-navigation-builder-browser.cjs"],
-        ["scripts/check-dashboard-stats-browser.cjs"],
-        ["scripts/check-audit-timeline-browser.cjs"],
         ["scripts/check-asset-folder-tree-browser.cjs"],
-        ["scripts/check-review-queue-panel-browser.cjs"],
-        ["scripts/check-recent-activity-feed-browser.cjs"],
         ["scripts/check-quick-action-launcher-browser.cjs"],
-        ["scripts/check-role-member-assigner-browser.cjs"],
-        ["scripts/check-task-inbox-browser.cjs"],
         ["scripts/check-notification-center-browser.cjs"],
-        ["scripts/check-filter-preset-bar-browser.cjs"],
-        ["scripts/check-workspace-switcher-browser.cjs"],
         ["scripts/check-copy-lifecycle-browser.cjs"],
         ["scripts/check-site-locale-switcher-browser.cjs"],
         ["scripts/check-pagination-lifecycle-browser.cjs"],
@@ -33,10 +22,10 @@ const groups = {
         ["scripts/check-tag-input-keyboard-browser.cjs"],
         ["scripts/check-tag-input-lifecycle-browser.cjs"],
         ["scripts/check-number-input-lifecycle-browser.cjs"],
-        ["scripts/check-app-shell-lifecycle-browser.cjs"],
         ["scripts/check-tree-lifecycle-browser.cjs"],
         ["scripts/check-accordion-lifecycle-browser.cjs"],
         ["scripts/check-dropdown-lifecycle-browser.cjs"],
+        ["scripts/check-select-browser.cjs"],
         ["scripts/check-tooltip-lifecycle-browser.cjs"],
         ["scripts/check-date-time-bounds-browser.cjs"],
         ["scripts/check-date-locale-browser.cjs"],
@@ -47,7 +36,12 @@ const groups = {
         ["scripts/check-crud-lifecycle-browser.cjs"],
         ["scripts/check-table-lifecycle-browser.cjs"],
         ["scripts/check-upload-lifecycle-browser.cjs"],
+        ["scripts/check-boolean-options-browser.cjs"],
         ["scripts/check-md-viewer-lifecycle-browser.cjs"],
+        ["scripts/check-template-fragment-browser.cjs"],
+        ["scripts/check-carousel-video-browser.cjs"],
+        ["scripts/check-video-bg.cjs"],
+        ["scripts/check-file-preview.cjs"],
         ["scripts/check-date-time-picker-lifecycle-browser.cjs"]
     ],
     "dom-resolver": [
@@ -56,8 +50,6 @@ const groups = {
         ["scripts/check-dom-resolver-browser.cjs"],
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "workflow"],
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "content"],
-        ["scripts/check-dom-resolver-browser.cjs", "--batch", "collaboration"],
-        ["scripts/check-dom-resolver-browser.cjs", "--batch", "admin"],
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "selection"],
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "output"],
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "input"],
@@ -65,10 +57,15 @@ const groups = {
         ["scripts/check-dom-resolver-browser.cjs", "--batch", "shell"]
     ],
     "contracts": [
+        ["scripts/check-review-source.cjs"],
         ["scripts/check-dom-boundary.cjs"],
         ["scripts/check-dom-boundary-contract.cjs"],
         ["scripts/check-component-deps.cjs"],
         ["scripts/check-component-deps-contract.cjs"],
+        ["scripts/check-component-reuse.cjs"],
+        ["scripts/check-component-reuse-contract.cjs"],
+        ["scripts/check-anti-patterns.cjs"],
+        ["scripts/check-anti-patterns-contract.cjs"],
         ["scripts/check-style-stack.cjs"],
         ["scripts/check-style-stack-contract.cjs"],
         ["scripts/check-version.cjs"],
@@ -90,6 +87,11 @@ const groups = {
         ["scripts/check-scaffold.cjs"],
         ["scripts/check-documentation.cjs"],
         ["scripts/check-component-documentation.cjs"],
+        ["scripts/check-component-contract.cjs"],
+        ["scripts/check-md-blocks.cjs"],
+        ["scripts/check-delivery.cjs"],
+        ["scripts/build-component-import.cjs", "--check"],
+        ["scripts/build-core.cjs", "--check"],
         ["scripts/build-component-bundles.cjs", "--check"]
     ],
     "runtime": [
@@ -101,6 +103,14 @@ const groups = {
         ["scripts/check-duplicate-mappings.cjs"],
         ["scripts/check-core-regressions.cjs"],
         ["scripts/check-core-config-tokens.cjs"],
+        ["scripts/check-semantic-theme-browser.cjs"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/theme-notification-probe.js"],
+        ["scripts/check-property-registration.cjs"],
+        ["scripts/check-feature-fallbacks-browser.cjs"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/prose-typography-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/material-tokens-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/schema-form-controls-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/browser-capabilities-probe.js"],
         ["scripts/check-core-compile-contract.cjs"],
         ["scripts/check-core-class-diagnostics.cjs"],
         ["scripts/check-types-surface.cjs"]
@@ -151,28 +161,106 @@ const groups = {
     ]
 };
 
-function main(args) {
-    const list = args[0] === '--list';
-    const selected = list ? args.slice(1) : args;
+function plan(args) {
     const names = Object.keys(groups);
-    if (selected.length > 1 || (selected.length === 1 && !Object.hasOwn(groups, selected[0]))) {
-        console.error('Usage: npm run check -- [--list] [group]');
-        console.error('Groups: ' + names.join(', '));
+    const modes = [...names, 'quick', 'browser'];
+    const seen = new Set();
+    let only, list = false, jobs = 1, shard = [1, 1], retry = false;
+    let positional;
+    for (let index = 0; index < args.length; index++) {
+        const arg = args[index];
+        if (seen.has(arg)) throw new Error('Repeated option: ' + arg);
+        seen.add(arg);
+        if (arg === '--list') list = true;
+        else if (arg === '--retry-browser') retry = true;
+        else if (arg === '--only') {
+            only = args[++index];
+            if (!modes.includes(only)) throw new Error('Unknown check selection: ' + only);
+        } else if (arg === '--jobs') {
+            const value = args[++index];
+            if (!/^[1-9]\d*$/.test(value ?? '') || Number(value) > 32) throw new Error('--jobs expects 1 through 32');
+            jobs = Number(value);
+        } else if (arg === '--shard') {
+            const match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(args[++index] ?? '');
+            if (!match || Number(match[1]) > Number(match[2]) || Number(match[2]) > 128) {
+                throw new Error('--shard expects INDEX/TOTAL (1 <= INDEX <= TOTAL <= 128)');
+            }
+            shard = match.slice(1).map(Number);
+        } else if (names.includes(arg) && !positional) positional = arg;
+        else throw new Error('Unknown argument: ' + arg);
+    }
+    if (positional && only) throw new Error('Use one group or --only');
+    const selection = only || positional;
+    const entries = Object.entries(groups).flatMap(([group, commands]) =>
+        commands.map(command => ({ group, command, browser: /-browser\.cjs$/.test(command[0])
+            || ['scripts/check-core-distribution.cjs', 'scripts/check-property-registration.cjs', 'scripts/check-scaffold.cjs', 'scripts/check-core-config-tokens.cjs',
+                'scripts/check-core-compile-contract.cjs', 'scripts/check-core-class-diagnostics.cjs'].includes(command[0]) })));
+    const quick = new Set([
+        'scripts/check-types-surface.cjs', 'scripts/check-manifest.cjs', 'scripts/check-documentation.cjs',
+        'scripts/check-component-documentation.cjs', 'scripts/check-component-contract.cjs', 'scripts/check-md-blocks.cjs', 'scripts/check-baseline-output.cjs',
+        'scripts/check-anti-patterns.cjs', 'scripts/check-anti-patterns-contract.cjs',
+        'scripts/check-component-reuse.cjs', 'scripts/check-component-reuse-contract.cjs'
+    ]);
+    const selected = entries.filter(entry => !selection || (selection === 'browser' ? entry.browser
+        : selection === 'quick' ? quick.has(entry.command[0]) : selection === entry.group));
+    if (jobs > 1 && selection !== 'quick' && selection !== 'syntax') {
+        throw new Error('--jobs > 1 is available for quick and syntax. Use --shard across isolated workspaces for other checks.');
+    }
+    const [index, total] = shard;
+    return { list, jobs, retry, entries: selected.filter((_, offset) => offset % total === index - 1) };
+}
+
+function run(entry) {
+    return new Promise(resolve => {
+        const child = spawn(process.execPath, entry.command, { cwd: root, stdio: 'inherit', windowsHide: true });
+        child.once('error', error => { console.error(error.message); resolve(1); });
+        child.once('exit', (status, signal) => {
+            if (signal) console.error('Stopped by ' + signal);
+            resolve(status ?? 1);
+        });
+    });
+}
+
+async function main(args) {
+    let options;
+    try {
+        options = plan(args);
+    } catch (error) {
+        console.error(error.message);
+        console.error('Usage: npm run check -- [--list] [group | --only GROUP|quick|browser] [--shard INDEX/TOTAL] [--jobs N] [--retry-browser]');
+        console.error('Groups: ' + Object.keys(groups).join(', '));
         return 2;
     }
 
-    for (const name of selected.length ? selected : names) {
-        const commands = groups[name];
-        console.log('[check] ' + name + ' (' + commands.length + ')');
-        for (const command of commands) {
-            console.log('node ' + command.join(' '));
+    const { entries, list, retry, jobs } = options;
+    let cursor = 0, failure = 0, lastGroup;
+    const counts = new Map();
+    for (const { group } of entries) counts.set(group, (counts.get(group) ?? 0) + 1);
+
+    async function worker() {
+        while (!failure && cursor < entries.length) {
+            const entry = entries[cursor++];
+            if (lastGroup !== entry.group) {
+                lastGroup = entry.group;
+                console.log('[check] ' + entry.group + ' (' + counts.get(entry.group) + ')');
+            }
+            const command = 'node ' + entry.command.join(' ');
+            console.log(command);
             if (list) continue;
-            const result = spawnSync(process.execPath, command, { cwd: root, stdio: 'inherit' });
-            if (result.error || result.signal) console.error(result.error?.message || 'Stopped by ' + result.signal);
-            if (result.status !== 0) return result.status ?? 1;
+            let status = await run(entry);
+            if (status && retry && entry.browser) {
+                console.warn('[check] retry once after exit ' + status + ': ' + command);
+                status = await run(entry);
+            }
+            if (status && !failure) failure = status;
         }
     }
-    return 0;
+
+    await Promise.all(Array.from({ length: jobs }, worker));
+    return failure;
 }
 
-process.exitCode = main(process.argv.slice(2));
+main(process.argv.slice(2)).then(status => { process.exitCode = status; }).catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

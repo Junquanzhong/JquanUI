@@ -31,7 +31,7 @@ export default class IntroDoc {
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full size-2 bg-blue-500"></span>
                     </span>
-                    <span data-jquan-runtime-version class="text-[10px] sm:text-xs font-bold text-blue-600 tracking-wider uppercase whitespace-nowrap">JquanUI Runtime Engine v4.72.0 Active</span>
+                    <span data-jquan-runtime-version class="text-[10px] sm:text-xs font-bold text-blue-600 tracking-wider uppercase whitespace-nowrap">JquanUI Runtime Engine v4.73.0 Active</span>
                 </div>
 
                 <!-- 超级标题 -->
@@ -120,6 +120,16 @@ export default class IntroDoc {
         <section class="p-4 sm:p-6 mb-10 rounded-2xl border border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700">
             <h2 class="text-2xl font-bold mb-4">选择引入方式</h2>
             <p class="mb-4 text-slate-600 dark:text-slate-300">配置先于 Core 执行。同一页面只加载一个 Core；组件通过 JquanUI.import() 按需引入。</p>
+            <h3 class="mb-2 text-xl font-bold">通过 npm 安装</h3>
+            <p class="mb-3 text-sm text-slate-600">4.73.0 移除了 27 个组件入口。请先核对 <a class="text-primary underline" href="CHANGELOG.md">迁移清单</a>，未迁移项目可用 npm install --save-exact jquanui@4.72.0 锁定版本。</p>
+            <p class="mb-3 text-sm text-slate-600">按需导入只需 Core。使用组件合集时先加载 Core，再加载 dist/components/JquanUI@components.min.js。精选包 dist/full/JquanUI@full.min.js 已包含 Core，可单独加载。</p>
+            <pre><code class="language-bash bg-transparent">npm install jquanui@4.73.0</code></pre>
+            <p class="my-3 text-slate-600 dark:text-slate-300">在浏览器构建器的入口文件加载 Core，即可在页面使用原子类。</p>
+            <pre><code class="language-js bg-transparent">import 'jquanui/core';</code></pre>
+            <h3 class="mt-6 mb-2 text-xl font-bold">通过 UNPKG 加载</h3>
+            <p class="mb-3 text-slate-600 dark:text-slate-300">UNPKG 提供 npm 已发布版本的文件。在 HTML 中引入下面的脚本即可试用。</p>
+            <pre><code class="language-html bg-transparent">&lt;script src="https://unpkg.com/jquanui@4.73.0/dist/core/JquanUI@Core.min.js"&gt;&lt;/script&gt;
+&lt;p class="text-lg font-bold text-blue-600"&gt;你好，JquanUI&lt;/p&gt;</code></pre>
             <div class="overflow-x-auto"><table class="w-full text-left text-sm">
                 <thead><tr><th class="p-3">部署形态</th><th class="p-3">入口</th><th class="p-3">组件位置</th></tr></thead>
                 <tbody>
@@ -128,7 +138,7 @@ export default class IntroDoc {
                     <tr><td class="p-3">npm + 浏览器构建器</td><td class="p-3"><code>import 'jquanui/core'</code></td><td class="p-3">将所需组件及依赖复制到公共资源目录，显式配置 componentLoader.baseURL</td></tr>
                 </tbody>
             </table></div>
-            <pre><code class="language-html">&lt;!-- dist-only：保留 dist 这一层目录，通过 HTTP 服务访问 --&gt;
+            <pre><code class="language-html bg-transparent">&lt;!-- dist-only：保留 dist 这一层目录，通过 HTTP 服务访问 --&gt;
 &lt;script src="./dist/core/JquanUI@Core.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   (async () =&gt; {
@@ -137,7 +147,7 @@ export default class IntroDoc {
   })().catch(console.error);
 &lt;/script&gt;</code></pre>
             <p class="my-4 text-slate-600 dark:text-slate-300">构建器不会自动复制 import() 动态请求的组件。静态导入先于模块主体执行：配置放在 HTML 前置脚本，或先赋值再动态 import。</p>
-            <pre><code class="language-js">// 将 node_modules/jquanui/dist/components 中所需组件及依赖复制到 public/assets/jquan-components/
+            <pre><code class="language-js bg-transparent">// 将 node_modules/jquanui/dist/components 中所需组件及依赖复制到 public/assets/jquan-components/
 window.JQUAN_CONFIG = {
   componentLoader: { baseURL: '/assets/jquan-components/' }
 };
@@ -148,12 +158,12 @@ const dom = await window.JquanUI.import('dom');</code></pre>
             <div class="overflow-x-auto"><table class="w-full text-left text-sm">
                 <thead><tr><th class="p-3">无参属性 / 返回类型</th><th class="p-3">当前值</th><th class="p-3">用途</th></tr></thead>
                 <tbody>
-                    <tr><td class="p-3"><code>engineVersion: string</code></td><td class="p-3">4.72.0</td><td class="p-3">纯 semver，用于版本比较</td></tr>
+                    <tr><td class="p-3"><code>engineVersion: string</code></td><td class="p-3">4.73.0</td><td class="p-3">纯 semver，用于版本比较</td></tr>
                     <tr><td class="p-3"><code>versionLabel: string</code></td><td class="p-3">Enterprise Plugin Lifecycle</td><td class="p-3">描述标签</td></tr>
-                    <tr><td class="p-3"><code>version: string</code></td><td class="p-3">4.72.0 (Enterprise Plugin Lifecycle)</td><td class="p-3">兼容原有展示值</td></tr>
+                    <tr><td class="p-3"><code>version: string</code></td><td class="p-3">4.73.0 (Enterprise Plugin Lifecycle)</td><td class="p-3">兼容原有展示值</td></tr>
                 </tbody>
             </table></div>
-            <pre><code class="language-js">console.log(JquanUI.engineVersion, JquanUI.versionLabel);
+            <pre><code class="language-js bg-transparent">console.log(JquanUI.engineVersion, JquanUI.versionLabel);
 console.log(JquanUI.debug().version); // 与 engineVersion 相同的纯版本</code></pre>
             <p class="mt-4 text-slate-600 dark:text-slate-300">getMetrics().version 与 jquan:ready 事件的 detail.version 继续返回纯版本；字段读取无组件依赖、无清理步骤。组件销毁按各自 API 执行，卸载整个运行时使用 JquanUI.destroy()。公开 core-archive-v4.5 保留为历史兼容入口，不是当前 Core。</p>
         </section>

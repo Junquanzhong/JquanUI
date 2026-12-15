@@ -4,7 +4,7 @@
 
 (function () {
 
-    const ENGINE_VERSION = '4.72.0';
+    const ENGINE_VERSION = '4.73.0';
     const ENGINE_LABEL = 'Enterprise Plugin Lifecycle';
     const CACHE_KEY = `jquan_runtime_cache_v${ENGINE_VERSION}`;
     const CACHE_FORMAT = 5;
@@ -159,24 +159,6 @@
         fuchsia: { 50: '253 244 255', 100: '250 232 255', 200: '245 208 254', 300: '240 171 252', 400: '232 121 249', 500: '217 70 239', 600: '192 38 211', 700: '162 28 175', 800: '134 25 143', 900: '112 26 117', 950: '74 4 78' },
         pink: { 50: '253 242 248', 100: '252 231 243', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153', 600: '219 39 119', 700: '190 24 93', 800: '157 23 77', 900: '131 24 67', 950: '80 7 36' },
         rose: { 50: '255 241 242', 100: '255 228 230', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94', 600: '225 29 72', 700: '190 18 60', 800: '159 18 57', 900: '136 19 55', 950: '76 5 25' },
-        placergold: { 50: '254 252 232', 100: '254 249 195', 200: '254 240 138', 300: '253 224 71', 400: '250 204 21', 500: '234 179 8', 600: '202 138 4', 700: '161 98 7', 800: '133 77 14', 900: '113 63 18' },
-        coralorange: { 50: '255 248 242', 100: '255 235 220', 200: '255 213 189', 300: '255 182 147', 400: '255 145 99', 500: '255 127 80', 600: '230 102 58', 700: '191 77 42', 800: '153 59 32', 900: '122 47 26' },
-        cherrypink: { 50: '255 247 249', 100: '255 232 237', 200: '255 207 214', 300: '255 171 186', 400: '255 128 152', 500: '255 107 129', 600: '230 82 105', 700: '191 61 82', 800: '153 47 65', 900: '122 37 52' },
-        goldenmarigold: { 50: '255 251 235', 100: '255 243 199', 200: '255 230 138', 300: '255 211 77', 400: '255 191 36', 500: '255 165 2', 600: '230 138 0', 700: '191 103 0', 800: '153 77 0', 900: '122 61 0' },
-        tomatored: { 50: '255 245 242', 100: '255 228 222', 200: '255 202 191', 300: '255 165 147', 400: '255 120 99', 500: '255 99 72', 600: '230 74 50', 700: '191 55 37', 800: '153 42 29', 900: '122 34 23' },
-        watermelonred: { 50: '255 244 245', 100: '255 227 229', 200: '255 199 203', 300: '255 160 169', 400: '255 113 128', 500: '255 71 87', 600: '230 50 67', 700: '191 37 52', 800: '153 29 41', 900: '122 23 33' },
-        mintgreen: { 50: '240 254 247', 100: '220 252 236', 200: '187 247 215', 300: '134 239 185', 400: '74 222 148', 500: '123 237 159', 600: '34 197 110', 700: '21 155 85', 800: '17 122 67', 900: '14 98 54' },
-        skyazure: { 50: '240 248 255', 100: '224 240 254', 200: '186 222 253', 300: '125 193 252', 400: '56 159 248', 500: '112 161 255', 600: '14 133 233', 700: '3 105 199', 800: '7 89 166', 900: '12 74 138' },
-        jadegreen: { 50: '237 253 243', 100: '216 250 231', 200: '175 244 208', 300: '114 234 172', 400: '46 213 128', 500: '46 213 115', 600: '22 163 94', 700: '18 128 74', 800: '17 101 59', 900: '15 83 48' },
-        dodgerblue: { 50: '239 246 255', 100: '219 234 254', 200: '191 219 254', 300: '147 197 253', 400: '96 165 250', 500: '30 144 255', 600: '25 110 235', 700: '21 88 216', 800: '22 69 175', 900: '22 57 138' },
-        royalblue: { 50: '239 241 254', 100: '224 228 253', 200: '199 206 251', 300: '165 178 249', 400: '129 146 247', 500: '55 66 250', 600: '49 46 229', 700: '43 38 202', 800: '37 33 163', 900: '33 30 129' },
-        peace: { 50: '248 250 252', 100: '241 245 249', 200: '226 232 240', 300: '203 213 225', 400: '168 184 200', 500: '164 176 190', 600: '115 128 145', 700: '82 94 110', 800: '58 67 80', 900: '42 49 58' },
-        graphite: { 50: '249 250 251', 100: '243 244 246', 200: '229 231 235', 300: '209 213 219', 400: '156 163 175', 500: '87 96 111', 600: '75 85 99', 700: '55 65 81', 800: '39 48 60', 900: '28 35 44' },
-        silvergray: { 50: '249 250 251', 100: '243 244 246', 200: '229 231 235', 300: '209 213 219', 400: '156 163 175', 500: '116 125 140', 600: '88 97 112', 700: '64 72 85', 800: '45 51 60', 900: '32 37 44' },
-        midnight: { 50: '248 250 252', 100: '241 245 249', 200: '226 232 240', 300: '203 213 225', 400: '148 163 184', 500: '47 53 66', 600: '30 36 48', 700: '20 24 32', 800: '14 17 23', 900: '9 11 16' },
-        mistwhite: { 50: '255 255 255', 100: '250 251 252', 200: '245 246 248', 300: '235 238 242', 400: '220 225 232', 500: '223 228 234', 600: '190 197 207', 700: '153 161 173', 800: '122 129 139', 900: '98 103 111' },
-        snowwhite: { 50: '255 255 255', 100: '252 253 254', 200: '249 250 252', 300: '243 244 247', 400: '232 234 239', 500: '241 242 246', 600: '209 211 217', 700: '173 176 184', 800: '139 142 149', 900: '111 114 120' },
-        cloudgray: { 50: '255 255 255', 100: '250 251 252', 200: '245 246 248', 300: '235 238 242', 400: '220 225 232', 500: '206 214 224', 600: '173 184 197', 700: '139 150 167', 800: '111 120 134', 900: '89 96 107' }
     };
 
     // ==========================================
@@ -535,6 +517,15 @@
         // 支持 dark 类名模式
         'dark-class': '.dark &'
     };
+    // Match named @supports variants and JS detection.
+    const featureConditions = {
+        'container-queries': '(container-type: inline-size)',
+        'anchor-position': '(anchor-name: --jq-probe) and (position-area: top)',
+        'light-dark': '(color: light-dark(white, black))'
+    };
+    for (const [feature, condition] of Object.entries(featureConditions)) {
+        variants['supports-' + feature] = { atRule: '@supports ' + condition };
+    }
     for (const size of Object.keys(containers)) variants[`@${size}`] = { container: buildContainerQuery(size) };
 
     // ==========================================
@@ -4074,6 +4065,7 @@ img, video { max-width: 100%; height: auto; }
         try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
         initConfig();
         themeStyleEl.textContent = renderThemeStyles();
+        activeThemeName = 'default';
         refreshBaseStyles();
         if (document.documentElement) fullScan();
     }
@@ -4728,15 +4720,20 @@ img, video { max-width: 100%; height: auto; }
         // 🚀 动态切换主题引擎
         setTheme(themeName) {
             const config = window.JquanUI?.config || window.JQUAN_CONFIG || {};
-            const themesDef = config.themes || {};
-            if (themesDef[themeName] && themesDef[themeName].semantic) {
-                // 仅重新生成 CSS 变量，瞬间替换 `<style id="jquan-theme-vars">`
-                themeStyleEl.textContent = renderThemeStyles(themesDef[themeName].semantic);
-                activeThemeName = themeName;
-                if (typeof console !== 'undefined') console.log(`[JquanUI] Theme swapped to: ${themeName} 🎨`);
-            } else if (themeName === 'default') {
-                themeStyleEl.textContent = renderThemeStyles(semanticThemes);
-                activeThemeName = 'default';
+            const semantic = config.themes?.[themeName]?.semantic;
+            if (typeof themeName !== 'string' || (!semantic && themeName !== 'default')) return;
+
+            const previousTheme = activeThemeName;
+            const css = renderThemeStyles(semantic || semanticThemes);
+            const cssChanged = css !== themeStyleEl.textContent;
+            if (!cssChanged && themeName === previousTheme) return;
+
+            if (cssChanged) themeStyleEl.textContent = css;
+            activeThemeName = themeName;
+            if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+                document.dispatchEvent(new CustomEvent('jquan:theme:change', {
+                    detail: { theme: themeName, previousTheme }
+                }));
             }
         },
         // 🚀 动态挂载插件
@@ -4808,6 +4805,30 @@ img, video { max-width: 100%; height: auto; }
         versionLabel: ENGINE_LABEL,
         runtimeConfig: () => ({ colors, spacing, breakpoints, containers }) // 改为函数以支持热获取
     });
+    // Detect syntax and native APIs once on demand. Media preferences are live.
+    function detectCapabilities() {
+        const supports = feature => !!window.CSS?.supports?.(featureConditions[feature]);
+        const matches = query => !!window.matchMedia?.(query)?.matches;
+        const html = window.HTMLElement?.prototype;
+        return Object.freeze({
+            containerQueries: supports('container-queries'),
+            anchorPosition: supports('anchor-position'),
+            viewTransitions: typeof document.startViewTransition === 'function',
+            property: typeof window.CSSPropertyRule === 'function',
+            popover: typeof html?.showPopover === 'function',
+            dialog: typeof window.HTMLDialogElement?.prototype.showModal === 'function',
+            inert: !!html && 'inert' in html,
+            lightDark: supports('light-dark'),
+            get reducedMotion() { return matches('(prefers-reduced-motion: reduce)'); },
+            get forcedColors() { return matches('(forced-colors: active)'); }
+        });
+    }
+    let capabilities;
+    Object.defineProperty(window.JquanUI, 'capabilities', {
+        configurable: true,
+        enumerable: true,
+        get: () => capabilities ??= detectCapabilities()
+    });
     runtimeBooted = true;
 
     // =============================================
@@ -4832,7 +4853,7 @@ img, video { max-width: 100%; height: auto; }
 /*! JquanUI component importer: generated start */
 /*! JquanUI local component importer. Embedded in Core by build-component-import.cjs. */
 (function (global) {
-    const catalog = {"overlayPreset":[],"overlayManager":[],"uiPreset":[],"template":[],"appShell":["uiPreset"],"button":[],"cookie":[],"copy":[],"reviewMode":["copy"],"codeBlock":[],"dialog":["overlayManager"],"drawer":["modal"],"dropdown":["uiPreset"],"formValidator":[],"http":[],"i18n":[],"localStorage":[],"map":[],"mdViewer":[],"modal":["overlayManager","overlayPreset"],"msg":["overlayPreset"],"select":["overlayManager","uiPreset"],"pagination":[],"permission":[],"popover":["overlayManager","overlayPreset"],"router":[],"sessionStorage":[],"storage":["localStorage","sessionStorage","cookie"],"store":[],"table":["pagination","uiPreset"],"tabs":["uiPreset"],"tagInput":["dom"],"dateTimePicker":[],"toast":["overlayPreset"],"tooltip":["overlayPreset"],"upload":[],"accordion":[],"carousel":[],"infiniteScroll":[],"crud":["modal","formValidator","table","http"],"dom":[],"recentActivityFeed":["dom","uiPreset"],"quickActionLauncher":["dom","uiPreset"],"siteLocaleSwitcher":["dom","uiPreset"],"reviewQueuePanel":["dom","uiPreset"],"assetFolderTree":["dom","uiPreset"],"taskInbox":["dom","uiPreset"],"notificationCenterPanel":["dom","uiPreset"],"workspaceSwitcher":["dom","uiPreset"],"dataFilterPresetBar":["dom","uiPreset"],"roleMemberAssigner":["dom","uiPreset"],"contentOutlinePanel":["dom","uiPreset"],"mediaLibraryPanel":["dom","uiPreset"],"revisionCompare":["dom"],"publishScheduler":["dom","uiPreset"],"kanbanBoard":["dom","uiPreset"],"approvalFlow":["dom","uiPreset"],"commentThread":["dom","uiPreset"],"navigationBuilder":["dom","uiPreset"],"dashboardStats":["dom"],"auditTimeline":["dom"],"permissionMatrix":["dom","uiPreset"],"collectionFieldDesigner":["dom","uiPreset"],"recordMetaPanel":["dom","uiPreset"],"batchActions":["dom","uiPreset"],"queryToolbar":["dom","uiPreset"],"filterBuilder":["dom","uiPreset"],"watermark":["dom"],"export":["dom"],"print":[],"iframeBridge":[],"favicon":[],"video":["dom"],"audio":["dom"],"tree":["dom","uiPreset"],"schemaForm":["dom","formValidator","uiPreset"],"mediaPicker":["dom","uiPreset"],"relationPicker":["dom","uiPreset"],"numberInput":[]};
+    const catalog = {"filePreview":[],"videoBg":[],"mdBlocks":[],"overlayManager":[],"template":[],"button":[],"cookie":[],"copy":[],"reviewMode":["copy"],"codeBlock":[],"dialog":["overlayManager"],"drawer":["modal"],"dropdown":[],"formValidator":[],"http":[],"i18n":[],"localStorage":[],"map":[],"mdViewer":[],"modal":["overlayManager"],"msg":[],"select":["overlayManager"],"pagination":[],"permission":[],"popover":["overlayManager"],"router":[],"sessionStorage":[],"storage":["localStorage","sessionStorage","cookie"],"table":["pagination"],"tabs":[],"tagInput":["dom"],"dateTimePicker":[],"toast":[],"tooltip":[],"upload":[],"accordion":[],"carousel":[],"infiniteScroll":[],"crud":["modal","formValidator","table","http"],"dom":[],"quickActionLauncher":["dom"],"siteLocaleSwitcher":["dom"],"assetFolderTree":["dom"],"notificationCenterPanel":["dom"],"contentOutlinePanel":["dom"],"watermark":["dom"],"export":["dom"],"print":[],"iframeBridge":[],"favicon":[],"video":["dom"],"audio":["dom"],"tree":["dom"],"schemaForm":["dom","formValidator"],"numberInput":[]};
     const coreScript = document.currentScript;
     const coreSource = coreScript && coreScript.src;
     const scriptPromises = new Map();

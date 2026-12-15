@@ -31,7 +31,8 @@ export default {
     ]
   ],
   "notes": [
-    "按需 await JquanUI.import('crud', {install:false}) 自动装载 Modal、FormValidator、Table、HTTP 和它们的依赖；DOM/i18n 可选。静态脚本需先加载这些依赖及 OverlayManager/Pagination/uiPreset，再加载 crud.js。Core 只承担 CSS 引擎职责。",
+    "TypeScript 可从 jquanui/components/crud 导入 CrudApi。JquanUI.import(组件名) 会推断该类型。",
+    "按需 await JquanUI.import('crud', {install:false}) 自动装载 Modal、FormValidator、Table、HTTP 和它们的依赖；DOM/i18n 可选。静态脚本需先加载这些依赖及 OverlayManager/Pagination，再加载 crud.js。Core 只承担 CSS 引擎职责。",
     "目标字符串先查 CSS 再按裸 id 查找；只接收当前 realm HTMLElement，非法/空 CSS 抛 SyntaxError，缺失容器抛 Error。显式加载 DOM 后复用 dom.query，否则使用原生回退。",
     "mount/reload 返回 Promise<稳定句柄|null>；初始化/刷新中销毁或被重挂取代时返回 null，当前错误 reject。get 只查询不挂载；同 ID 重挂退休旧实例。旧句柄 table/reload/create/edit/remove 返回 null（异步方法为 Promise<null>），selectedRows 返回 []，destroy 返回 false。remove 在存活实例中返回 Promise，退休后直接返回 null。",
     "request.list(payload,crud,signal)、create(values,crud,signal)、remove(row,crud,signal) 和 update(row,values,crud,signal) 新增尾部 AbortSignal；URL GET/POST/PUT/DELETE 复用 HTTP 并传递 signal。list 返回数组或 {data,total}。后端路径、响应和鉴权仍由业务实现。",

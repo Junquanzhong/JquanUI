@@ -7,7 +7,7 @@ export default {
   "version": "1.0.0",
   "file": "dist/components/permission.js",
   "api": "JquanUIComponents.permissionApi",
-  "summary": "管理 permissions 和 roles，并联动 router / appShell / table 等组件的显示控制。",
+  "summary": "管理 permissions 和 roles，并联动 router / table 等组件的显示控制。",
   "install": "JquanUI.use(JquanUIComponents.permission);",
   "declarative": "<button\n  type=\"button\"\n  data-permission=\"component.write\"\n  data-permission-deny=\"disable\">\n  保存\n</button>\n\n<div data-role-permission=\"admin\">\n  仅管理员可见\n</div>",
   "imperative": "const permissions = JquanUIComponents.permissionApi;\npermissions.setPermissions(['component.read', 'component.write']);\npermissions.setRoles(['admin']);\n\nconst canEdit = permissions.can({\n  permission: 'component.write',\n  role: 'admin'\n});\nconsole.log(canEdit, permissions.state());",

@@ -12,7 +12,7 @@ const entries = { core: '/dist/core/JquanUI@Core.js', min: '/js/JquanUI@core.min
 const probe = process.argv.includes('--probe') ? process.argv[process.argv.indexOf('--probe') + 1] : null;
 const expected = process.argv[process.argv.indexOf('--probe') + 2];
 if (probe && !['baseline', 'modified', 'rollback-copy'].includes(probe)) throw new Error('Invalid probe');
-const doc = require('vm').runInNewContext('(' + fs.readFileSync(path.join(root, 'content/components/overlayPreset.js'), 'utf8').split('export default ')[1].replace(/;\s*$/, '') + ')');
+const doc = require('vm').runInNewContext('(' + fs.readFileSync(path.join(root, 'content/components/modal.js'), 'utf8').split('export default ')[1].replace(/;\s*$/, '') + ')');
 const template = doc.examples.find(example => example.id === 'semantic-minimum').code
   .replace('<script src="./dist/core/JquanUI@Core.js"></script>', '<!-- CORE_ENTRY -->')
   .replace(/<script src="\.\/dist\/components\/[^"]+"><\/script>\n?/g, '')
@@ -26,7 +26,7 @@ async function main() {
             if (!entries[entry]) { response.writeHead(400); response.end(); return; }
             response.setHeader('Content-Type', 'text/html; charset=utf-8');
             const probes = probe ? ['overlayPreset', 'pagination'].map(name => `<script src="/verification/semantic-overlays/${probe}/dist/components/${name}.js"></script>`).join('') : '';
-            const aggregate = entry === 'components' ? '<script src="/dist/components/JquanUI@components.js"></script>' : entry === 'full' ? '' : ['overlayManager','overlayPreset','msg','pagination','toast','popover','tooltip'].filter(name => !probe || !['overlayPreset','pagination'].includes(name)).map(name => `<script src="/dist/components/${name}.js"></script>`).join('');
+            const aggregate = entry === 'components' ? '<script src="/dist/components/JquanUI@components.js"></script>' : entry === 'full' ? '' : ['overlayManager','msg','pagination','toast','popover','tooltip'].filter(name => !probe || !['overlayPreset','pagination'].includes(name)).map(name => `<script src="/dist/components/${name}.js"></script>`).join('');
             response.end(template.replace('<!-- CORE_ENTRY -->', `<script src="${entries[entry]}"></script>${probes}${aggregate}`)); return;
         }
         const file = path.resolve(root, decodeURIComponent(url.pathname).slice(1));

@@ -5,6 +5,10 @@ export interface ReviewModeOptions {
   root?: HTMLElement | string;
   /** Honor ?jqui-review=1 when enabled; defaults to true. */
   allowURL?: boolean;
+  /** Omit for all supported edits. An empty list makes the session read-only. */
+  editableFields?: readonly ('text' | Exclude<ReviewChange['field'], `text:${number}`>)[];
+  /** Detached snapshot after the latest successful copy. Not called by exportPlan or manual fallback. */
+  onExport?: (plan: ReviewPlan) => void;
 }
 
 export type ReviewNavigationDirection = 'parent' | 'first-child' | 'previous-sibling' | 'next-sibling';

@@ -37,7 +37,7 @@ async function main(){
    let ready=false;for(let i=0;i<120&&!ready;i++){ready=await evaluate('!window.previousTokenPage&&typeof tokenReady!=="undefined"');if(!ready)await delay(30)}assert(ready);await evaluate('tokenReady');
    if(probe){
     const result=await evaluate(`(async()=>{const root=document.getElementById('preview');root.innerHTML='<h1 id="title">Original</h1>';review.configure({enabled:true,root});review.open();review.select('#title');const input=document.querySelector('[data-review-edit="text:0"]');input.focus();input.value='Client draft';input.setSelectionRange(2,6,'backward');input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('title').setAttribute('data-live','1');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const next=document.querySelector('[data-review-edit="text:0"]'),result={version:JquanUIComponents.reviewMode.version,draft:next.value==='Client draft',caret:next.selectionStart===2&&next.selectionEnd===6&&next.selectionDirection==='backward',focused:document.activeElement===next,page:document.getElementById('title').textContent,changes:review.changes().length};review.destroy();return result})()`);
-    assert.deepEqual(result,{version:old?'0.16.0':'0.18.1',draft:!old,caret:!old,focused:true,page:'Original',changes:0});
+    assert.deepEqual(result,{version:old?'0.16.0':'0.22.0',draft:!old,caret:!old,focused:true,page:'Original',changes:0});
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else{
     const result=await evaluate(fs.readFileSync(path.join(root,'scripts/review-mode-input-draft-checks.js'),'utf8'));
@@ -62,11 +62,12 @@ async function main(){
     assert.equal(await evaluate('document.getElementById("sample-title").textContent'),'客户正在输入的新标题');
     await evaluate('JquanUIComponents.reviewModeApi.reset()');
    }
+   fs.mkdirSync(fixture, {recursive:true});
    fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
    await evaluate('JquanUIComponents.reviewModeApi.destroy()');console.log('[JquanUI] input draft example ok (on-demand, native typing, passive refresh, apply, 1280/390px)');
   }
  }finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();browser.kill();await new Promise(r=>server.close(r))}
- console.log(probe ? `${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} entries=4; draft=${!old}; caret=${!old}; page=Original; changes=0` : 'MODIFIED entries=4; checks=49; version=0.18.1; example=1280/390px');
+ console.log(probe ? `${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} entries=4; draft=${!old}; caret=${!old}; page=Original; changes=0` : 'MODIFIED entries=4; checks=49; version=0.22.0; example=1280/390px');
  console.log('[JquanUI] review input drafts ok');
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

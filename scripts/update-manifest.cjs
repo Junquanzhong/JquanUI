@@ -8,9 +8,9 @@ const crypto = require('crypto');
 const root = path.resolve(__dirname, '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const manifestPath = path.join(root, 'dist/manifest.json');
-const MAX_UNPACKED_BYTES = 4.25 * 1024 * 1024;
-const MAX_PROJECTED_TARBALL_BYTES = 780 * 1024;
-const MAX_FILE_COUNT = 130;
+const MAX_UNPACKED_BYTES = (4.25 + 1.25) * 1024 * 1024; // includes three minified browser entries
+const MAX_PROJECTED_TARBALL_BYTES = (780 + 232) * 1024;
+const MAX_FILE_COUNT = 143;
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -95,6 +95,8 @@ function createManifest(budgets) {
       'CHANGELOG.md',
       'LICENSE',
       'dist/index.cjs',
+      'dist/prose.css',
+      'dist/materials.css',
       'dist/index.mjs',
       'dist/index.d.ts',
       'dist/core/JquanUI@Core.js',

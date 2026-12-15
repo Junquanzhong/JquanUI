@@ -55,52 +55,23 @@ async ({name,api,node,foreign,check,expectLifecycleFix}) => {
    test(active()===0,'window listener released');test(!node.hasChildNodes(),'destroy releases owned rendered views');
    h=api.create({root:'#'+node.id,mode:'hash',routes:[{path:'/',component:'Hash Home'}]});await h.replace('/');test(node.textContent==='Hash Home'&&location.hash==='#/','hash replacement');h.destroy();
    test(active()===0,'hash listener released');
-   window.shellResolverProbe={dynamicSegment,decodedParameter};
-  }else{
-   for(const target of [null,undefined,document,document.createTextNode('x'),document.createDocumentFragment(),{nodeType:1},foreign,'#missing-root','[','']){
-    let error;try{api.mount(target);}catch(e){error=e;}test(!!error&&((target==='['||target==='')?error.name==='SyntaxError':error.message.includes('Container not found')),'invalid container');
+   for (const mode of ['hash','history']) {
+    for (const root of [node,'#'+node.id]) {
+     const router=api.create({root,mode,routes:[{path:'/board',component:'Board'}]});
+     await router.replace('/board');
+     test(node.textContent==='Board','renders after remount');
+     test(!!api.get(router.id),'registry after remount');
+     test(router.current()?.path==='/board','current route');
+     test(router.resolve('/board').path==='/board','resolve remounted route');
+     test(router.destroy(),'destroy remounted router');
+     test(router.destroy()===false,'idempotent destroy');
+     test(router.current()===null,'destroyed router retired');
+     test(!api.get(router.id),'registry released');
+     test(!node.hasChildNodes(),'DOM released');
+     test(active()===0,'remount listeners released');
+    }
    }
-   let actions=0,denyHome=false,failHome=false;const after=[];
-   const options={id:'resolver-shell',title:'Admin',brand:'<Brand>',layout:'mixed',
-    menu:[{label:'Home',path:'/'},{label:'Group',path:'/group',children:[{label:'About',path:'/about'}]},{label:'Restricted',path:'/secret',permission:'secret'}],
-    headerActions:[{key:'save',label:'Save',onClick:({shell,router,button})=>{test(shell.id==='resolver-shell'&&!!router&&button.textContent==='Save','action payload');actions++;}}],
-    router:{mode:'history',routes:[{path:'/',title:'Home',component:'<p>Home</p>'},{path:'/about',title:'About',component:'<p>About</p>'},{path:'/group',component:'Group'}],beforeEach:to=>{if(to.path==='/'){if(failHome)throw Error('fixture navigation failure');if(denyHome)return false;}return true;},afterEach:to=>after.push(to.path)}};
-   JquanUIComponents.permissionApi={has:key=>key!=='secret'};
-   const h=api.mount(node.id,options);await h.router().replace('/');
-   test(api.get(h.id).id===h.id&&api.get('absent')===null,'get by runtime id');test(node.querySelector('[jq-app-shell]').dataset.layout==='mixed','layout');
-   test(node.querySelector('strong').textContent==='<Brand>'&&!node.querySelector('brand'),'escaped brand');
-   test(!node.querySelector('a[data-path="/secret"]'),'permission menu filter');test(node.querySelector('[data-role="shell-title"]').textContent==='Admin','title');
-   const home=node.querySelector('a[data-path="/"]');
-   test(h.open('/about')===h,'open chain result');await until(()=>h.router().current()?.path==='/about');
-   test(h.tabs().some(tab=>tab.path==='/about'),'tab opened');const breadcrumbReconciled=node.querySelector('[jq-app-breadcrumb]').textContent==='Group/About';test(breadcrumbReconciled===expectLifecycleFix,'breadcrumb reconciliation');
-   test(node.querySelector('a[data-path="/"]')===home,'menu node retained');
-   const snapshot=h.tabs();snapshot.pop();test(h.tabs().length===2,'tab array detached');
-   test(!h.closeTab('/')&&!h.closeTab('/absent'),'protected home and missing');
-   h.closeTab('/about');await pause();await pause();
-   const apiActiveClose=h.router().current().path==='/'&&!h.tabs().some(tab=>tab.path==='/about');
-   test(apiActiveClose===expectLifecycleFix,'active API tab close');
-   await h.router().replace('/');h.closeTab('/about');test(!h.tabs().some(tab=>tab.path==='/about'),'inactive tab close');
-   node.querySelector('a[data-path="/about"]').click();await until(()=>h.router().current()?.path==='/about');
-   test(node.querySelector('[jq-app-tab][data-active="true"]').dataset.tabKey==='/about','native menu navigation');
-   node.querySelector('button[data-close-path="/about"]').click();await pause();await pause();
-   const buttonActiveClose=h.router().current().path==='/'&&!h.tabs().some(tab=>tab.path==='/about');test(buttonActiveClose===expectLifecycleFix,'active button tab close');
-   await h.router().replace('/about');denyHome=true;h.closeTab('/about');await pause();await pause();
-   test(h.router().current().path==='/about'&&h.tabs().some(tab=>tab.path==='/about'),'guard veto retains active tab');denyHome=false;
-   failHome=true;h.closeTab('/about');await pause();await pause();test(h.router().current().path==='/about'&&h.tabs().some(tab=>tab.path==='/about'),'failed navigation restores active tab');failHome=false;
-   h.update({menu:[options.menu[1],options.menu[0]]});const keyedMenuOrder=node.querySelector('[jq-app-menu] > div').dataset.menuKey==='/group';
-   test(keyedMenuOrder===expectLifecycleFix,'keyed menu reorder');test(node.querySelector('a[data-path="/"]')===home,'reorder retains source link');
-   node.querySelector('button[data-action="save"]').click();test(actions===1,'header action');
-   test(h.update({title:'Updated',layout:'topbar',tabs:false})===h,'update chain');test(node.querySelector('[data-role="tabs"]').hidden&&node.querySelector('[jq-app-shell]').dataset.layout==='topbar','update layout and tabs');
-   h.update({tabs:true,menu:[{path:'/',label:'Only Home'}]});test(node.querySelectorAll('[jq-app-menu] a').length===1,'menu replacement');
-   test(after.includes('/about')&&after.includes('/'),'composed router callback');
-   await h.router().replace('/');const routerId=h.router().id,oldButton=node.querySelector('button[data-action="save"]');
-   test(h.destroy()&&!node.hasChildNodes()&&api.get(h.id)===null,'destroy shell');test(JquanUIComponents.routerApi.get(routerId)===null&&active()===0,'router and shell listener cleanup');oldButton.click();test(actions===1,'retired button inert');
-   const again=api.mount('#'+node.id,{title:'Again',router:{mode:'history',routes:[{path:'/',component:'Again'}]}});await again.router().replace('/');test(again.id!==h.id&&node.textContent.includes('Again'),'remount');again.destroy();
-   // Router is optional; a standalone shell still renders its navigation scaffold.
-   const routerApi=JquanUIComponents.routerApi;JquanUIComponents.routerApi=undefined;
-   try{const standalone=api.mount(node,{title:'Standalone'});test(standalone.router()===undefined&&node.textContent.includes('Standalone'),'optional router fallback');standalone.destroy();}finally{JquanUIComponents.routerApi=routerApi;}
-   test(active()===0,'all owned listeners released');
-   Object.assign(window.shellResolverProbe,{apiActiveClose,buttonActiveClose,breadcrumbReconciled,keyedMenuOrder});
+   window.shellResolverProbe={dynamicSegment,decodedParameter};
   }
  }finally{EventTarget.prototype.addEventListener=nativeAdd;EventTarget.prototype.removeEventListener=nativeRemove;JquanUIComponents.permissionApi=permission;document.title=title;history.replaceState({},'',url);}
  node.remove();

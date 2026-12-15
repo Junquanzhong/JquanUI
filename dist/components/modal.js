@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = (styleOptions?.overlay ?? styleOptions?.ui) === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const overlayPreset = JquanUIComponents.overlayPreset || { classes: {} };
 
     const runtime = {
         seed: 0,
@@ -38,9 +39,9 @@
         rootDrawerRight: 'items-stretch justify-end p-0',
         rootDrawerTop: 'items-start justify-center p-0',
         rootDrawerBottom: 'items-end justify-center p-0',
-        backdrop: `jq-modal-backdrop ${overlayPreset.classes.backdrop || 'absolute inset-0 bg-slate-950/60 backdrop-blur-sm'}`,
-        panel: `jq-modal-panel relative flex flex-col max-w-full overflow-hidden ${overlayPreset.classes.surface || 'pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl'} opacity-0 transition duration-200`,
-        panelModal: `${overlayPreset.classes.panelRadiusLg || 'rounded-3xl'} max-h-[92vh]`,
+        backdrop: `jq-modal-backdrop ${"absolute inset-0 bg-slate-950/60 backdrop-blur-sm"}`,
+        panel: `jq-modal-panel relative flex flex-col max-w-full overflow-hidden ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} opacity-0 transition duration-200`,
+        panelModal: `${"rounded-3xl"} max-h-[92vh]`,
         panelDrawer: 'min-h-screen',
         panelDrawerLeft: 'rounded-r-3xl',
         panelDrawerRight: 'rounded-l-3xl',
@@ -49,8 +50,8 @@
         header: 'jq-modal-header grid gap-1 px-5 pt-5',
         headerHidden: 'hidden',
         title: 'jq-modal-title m-0 text-xl font-bold leading-tight',
-        description: `jq-modal-description m-0 ${overlayPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words'}`,
-        close: `jq-modal-close absolute top-3.5 right-3.5 ${overlayPreset.classes.softClose || 'inline-flex items-center justify-center w-9 h-9 rounded-full border-0 bg-slate-900/5 text-slate-700 cursor-pointer'}`,
+        description: `jq-modal-description m-0 ${(semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words")}`,
+        close: `jq-modal-close absolute top-3.5 right-3.5 ${(semanticStyle ? "inline-flex items-center justify-center w-9 h-9 rounded-full border-0 bg-surface-muted text-text cursor-pointer" : "inline-flex items-center justify-center w-9 h-9 rounded-full border-0 bg-slate-900/5 text-slate-700 cursor-pointer")}`,
         body: 'jq-modal-body px-5 py-5 overflow-auto',
         bodyImage: 'jq-modal-body relative flex items-center justify-center min-h-80 p-3 bg-slate-950',
         footer: 'jq-modal-footer flex items-center justify-end gap-3 px-5 pb-5 flex-wrap',
@@ -61,10 +62,10 @@
         checkboxRow: 'inline-flex items-center gap-3',
         input: 'w-full min-h-11 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900',
         checkbox: 'w-4 h-4',
-        help: overlayPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words',
+        help: (semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words"),
         form: 'jq-modal-form grid gap-4',
         imageStage: 'relative flex items-center justify-center w-full h-full overflow-hidden cursor-grab',
-        image: 'jq-modal-image max-w-full max-h-[78vh] object-contain transition-transform duration-150',
+        image: 'jq-modal-image max-w-full max-h-[78vh] object-contain transition-transform duration-150 motion-reduce:transition-none',
         imageCounter: 'absolute left-1/2 bottom-3 -translate-x-1/2 px-2.5 py-1 rounded-full bg-slate-950/60 text-white text-xs',
         imageNav: 'absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-0 bg-slate-950/60 text-white cursor-pointer'
     };
@@ -305,7 +306,7 @@
         const panel = instance.panel;
         const isDrawer = options.surface === 'drawer';
 
-        root.className = getRootClass(options);
+        root.className = mergeClasses(getRootClass(options), 'motion-reduce:transition-none');
         root.setAttribute('data-modal-type', options.type);
         root.setAttribute('data-modal-surface', options.surface);
         root.dataset.modalSurface = options.surface;
@@ -338,7 +339,7 @@
             panel.style.transform = panel.style.transform || 'translate3d(0,8px,0) scale(.96)';
         }
 
-        panel.className = getSurfaceClass(options);
+        panel.className = mergeClasses(getSurfaceClass(options), 'motion-reduce:transition-none');
     }
 
     function createStructure(instance) {
@@ -350,14 +351,11 @@
         const body = document.createElement('div');
         const footer = document.createElement('div');
 
-        root.className = getRootClass(options);
         root.setAttribute('data-jq-modal', '');
         root.setAttribute('data-modal-id', instance.id);
 
-        backdrop.className = options.classes.backdrop;
         backdrop.setAttribute('data-modal-backdrop', 'true');
 
-        panel.className = getSurfaceClass(options);
         panel.setAttribute('role', 'dialog');
         panel.setAttribute('aria-modal', 'true');
         panel.setAttribute('data-modal-panel', 'true');
@@ -914,7 +912,10 @@
                             const item = first ? formRef.elements.namedItem(first.name) : null;
                             const field = item instanceof HTMLElement ? item : item?.[0];
                             if (field instanceof HTMLElement) {
-                                if (validatorOptions.scrollToError !== false) field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                                if (validatorOptions.scrollToError !== false) {
+                                    const reduceMotion = global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+                                    field.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'smooth' });
+                                }
                                 if (validatorOptions.focusOnError !== false && current()) field.focus({ preventScroll: true });
                             }
                             return;
@@ -1126,11 +1127,11 @@
         runtime.instances.delete(instance.id);
         cancelAnimationFrame(instance.enterFrame);
         clearTimeout(instance.closeTimer);
+        instance.cleanupCloseMotion?.();
         if (instance.cleanupEvents) instance.cleanupEvents();
         if (instance.imageCleanup) instance.imageCleanup();
         if (instance.root.parentNode) instance.root.parentNode.removeChild(instance.root);
 
-        runtime.instances.delete(instance.id);
         runtime.stack = runtime.stack.filter(item => item.id !== instance.id);
         const overlay = instance.overlay;
         instance.overlay = null;
@@ -1145,16 +1146,22 @@
         const instance = runtime.instances.get(id);
         if (!instance || instance.isClosing) return false;
         instance.isClosing = true;
+        const finish = () => finalizeDestroy(instance, reason || 'api');
+        const motion = global.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if (motion?.matches) {
+            finish();
+            return true;
+        }
 
         const leave = getAnimationStyles(instance, 'leave');
         instance.root.style.opacity = '0';
         instance.panel.style.opacity = leave.opacity;
         instance.panel.style.transform = leave.transform;
 
-        instance.closeTimer = window.setTimeout(() => {
-            if (!runtime.instances.has(id)) return;
-            finalizeDestroy(instance, reason || 'api');
-        }, 180);
+        const onMotionChange = event => { if (event.matches) finish(); };
+        motion?.addEventListener?.('change', onMotionChange);
+        instance.cleanupCloseMotion = () => motion?.removeEventListener?.('change', onMotionChange);
+        instance.closeTimer = window.setTimeout(finish, 180);
 
         return true;
     }
@@ -1299,7 +1306,7 @@
 
     JquanUIComponents.modal = {
         name: 'jquanui-modal',
-        version: '2.2.0',
+        version: '2.3.1',
         requires: ['jquanui-overlay-manager'],
         install(api) {
             api.addBehaviors({

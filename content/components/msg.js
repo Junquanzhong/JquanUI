@@ -31,6 +31,7 @@ export default {
     ]
   ],
   "notes": [
+    "消息容器挂在 document.body 上，使用 fixed 和 z-[2147483640] 显示在普通固定或吸顶页头之上。",
     "Msg 是轻量、短时的系统消息，内容字段使用 content；show() 返回 { id, close(), update() }。promise() 会更新同一条 loading 消息，并将原 Promise 的成功值或异常继续向外传递。"
   ],
   "kind": "ui",

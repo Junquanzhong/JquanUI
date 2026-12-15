@@ -15,30 +15,17 @@
         <button type="button" jq-tab jq-target="#tab-b">交付说明</button>
       </nav>
       <div jq-tab-content>
-        <section id="tab-a" jq-tab-panel>第一面板内容</section>
-        <section id="tab-b" jq-tab-panel>第二面板内容</section>
+        <section id="tab-a" jq-tab-panel></section>
+        <section id="tab-b" jq-tab-panel></section>
       </div>
     </div>
     <button id="start-review" type="button" class="mt-6 rounded-xl bg-blue-600 px-4 py-3 font-medium text-white">打开标签页配置审查</button>
-    <p class="mt-3 text-sm text-slate-600">选择“首尾循环”，比较末页停留与回到首页，再复制最终修改方案。</p>
+    <p class="mt-3 text-sm text-slate-600">打开审查后可调整首尾循环，也可在“交付说明”中选取模板生成的文字，修改文案、字号或颜色后复制方案。</p>
     <p id="load-status" role="status" class="mt-3 text-sm text-slate-500"></p>
   </main>
-  <script>
-    document.getElementById('start-review').addEventListener('click', async event => {
-      const button = event.currentTarget; button.disabled = true;
-      try {
-        const tabs = await JquanUI.import('tabs');
-        if (!tabs.getHandle('#sample-tabs')) tabs.mount('#sample-tabs', { autoplay: false, interval: 3200, loop: true, duration: 0 });
-        const review = await JquanUI.import('reviewMode');
-        if (!review.state().enabled) review.configure({ enabled: true, root: '#preview', allowURL: false });
-        review.open(); review.select('#sample-tabs');
-      } catch (_) { document.getElementById('load-status').textContent = '加载失败，请再次点击重试。'; }
-      finally { button.disabled = false; }
-    });
-    addEventListener('pagehide', () => {
-      window.JquanUIComponents?.reviewModeApi?.destroy();
-      window.JquanUIComponents?.tabsApi?.getHandle('#sample-tabs')?.destroy();
-    });
-  </script>
+  <template id="delivery-template">
+    <p data-jq-review-key="delivery-note" class="text-md font-medium text-slate-600 bg-white">交付前请确认页面文案</p>
+  </template>
+  <script src="./review-mode-tabs.js"></script>
 </body>
 </html>

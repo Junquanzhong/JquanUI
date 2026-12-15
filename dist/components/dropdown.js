@@ -1,17 +1,18 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
     const runtimeState = global.__JquanUIComponentRuntime || (global.__JquanUIComponentRuntime = { uid: 0, dialogOpenCount: 0 });
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
     const owners = new WeakMap();
 
     const defaultClasses = {
         root: 'jq-dropdown relative inline-block text-left',
-        menu: `jq-dropdown-menu absolute min-w-48 p-1.5 ${uiPreset.classes.panel || 'border border-slate-200 bg-white text-slate-900 shadow-lg rounded-2xl'} z-50 transition-all duration-200 ease-out`,
+        menu: `jq-dropdown-menu absolute min-w-48 p-1.5 ${(semanticStyle ? "border border-border bg-surface text-text shadow-sm rounded-2xl" : "border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl")} z-50 transition-all duration-200 ease-out motion-reduce:transition-none`,
         menuClosed: 'opacity-0 scale-95 pointer-events-none invisible -translate-y-1',
         menuOpen: 'opacity-100 scale-100 pointer-events-auto visible translate-y-0',
-        item: `jq-dropdown-item flex items-center w-full min-h-9 px-3 py-2 rounded-lg border-0 bg-transparent text-left text-[14px] text-slate-700 cursor-pointer transition-colors duration-200 ${uiPreset.classes.focus || 'focus:outline-none focus:ring-2 focus:ring-blue-200'}`,
-        itemHighlight: uiPreset.classes.surfaceMuted || 'bg-slate-50',
-        itemFocus: uiPreset.classes.focus || 'focus:outline-none focus:ring-2 focus:ring-blue-200'
+        item: `jq-dropdown-item flex items-center w-full min-h-9 px-3 py-2 rounded-lg border-0 bg-transparent text-left text-[14px] text-slate-700 cursor-pointer transition-colors duration-200 ${(semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")}`,
+        itemHighlight: (semanticStyle ? "bg-surface-muted" : "bg-slate-50"),
+        itemFocus: (semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")
     };
 
     function nextId(prefix) {
@@ -25,7 +26,7 @@
 
     JquanUIComponents.dropdown = {
         name: 'jquanui-dropdown',
-        version: '1.5.0',
+        version: '1.6.1',
         requires: [],
         install(api) {
             api.addBehaviors({
@@ -102,14 +103,83 @@
                         }));
                     };
 
-                    const positionContextMenu = point => {
-                        if (!point) return;
-                        const rect = menu.getBoundingClientRect();
-                        const padding = 8;
-                        const left = Math.max(padding, Math.min(point.x, window.innerWidth - rect.width - padding));
-                        const top = Math.max(padding, Math.min(point.y, window.innerHeight - rect.height - padding));
-                        edit(menu, 'style', () => { menu.style.left = `${Math.round(left)}px`; menu.style.top = `${Math.round(top)}px`; });
+                    const properties = ['position', 'top', 'left', 'bottom', 'right', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left'];
+                    let releasePosition = null;
+                    const trackPosition = () => {
+                        const view = global.visualViewport;
+                        const saved = properties.map(key => [key, menu.style.getPropertyValue(key), menu.style.getPropertyPriority(key)]);
+                        const written = new Map();
+                        let frame = null;
+                        const write = (key, value) => {
+                            menu.style.setProperty(key, value);
+                            written.set(key, menu.style.getPropertyValue(key));
+                        };
+                        const position = () => {
+                            const padding = 8;
+                            const leftEdge = (view?.offsetLeft || 0) + padding;
+                            const topEdge = (view?.offsetTop || 0) + padding;
+                            const rightEdge = leftEdge + (view?.width || global.innerWidth) - 2 * padding;
+                            const bottomEdge = topEdge + (view?.height || global.innerHeight) - 2 * padding;
+                            const anchor = node.getBoundingClientRect();
+                            const width = menu.offsetWidth;
+                            const height = menu.offsetHeight;
+                            let left = align === 'end' ? anchor.right - width : anchor.left;
+                            let top;
+                            if (triggerMode === 'contextmenu' && lastContextPoint) {
+                                ({ x: left, y: top } = lastContextPoint);
+                            } else {
+                                const above = anchor.top - topEdge - padding;
+                                const below = bottomEdge - anchor.bottom - padding;
+                                const useTop = pos === 'top' ? above >= height || above >= below : below < height && above > below;
+                                top = useTop ? anchor.top - height - padding : anchor.bottom + padding;
+                            }
+                            write('left', Math.round(Math.max(leftEdge, Math.min(left, rightEdge - width))) + 'px');
+                            write('top', Math.round(Math.max(topEdge, Math.min(top, bottomEdge - height))) + 'px');
+                        };
+                        const schedule = () => {
+                            if (frame !== null) return;
+                            frame = global.requestAnimationFrame(() => {
+                                frame = null;
+                                if (live() && node.getAttribute('data-state') === 'open') position();
+                            });
+                        };
+                        const originalStyle = menu.getAttribute('style');
+                        const originalCss = menu.style.cssText;
+                        write('position', 'fixed');
+                        write('right', 'auto');
+                        write('bottom', 'auto');
+                        // Edge offsets already account for the legacy spacing classes.
+                        for (const side of ['top', 'right', 'bottom', 'left']) write('margin-' + side, '0px');
+                        global.addEventListener('resize', schedule);
+                        global.addEventListener('scroll', schedule, true);
+                        view?.addEventListener('resize', schedule);
+                        view?.addEventListener('scroll', schedule);
+                        const observer = typeof global.ResizeObserver === 'function' ? new global.ResizeObserver(schedule) : null;
+                        observer?.observe(node);
+                        observer?.observe(menu);
+                        position();
+                        return () => {
+                            global.removeEventListener('resize', schedule);
+                            global.removeEventListener('scroll', schedule, true);
+                            view?.removeEventListener('resize', schedule);
+                            view?.removeEventListener('scroll', schedule);
+                            observer?.disconnect();
+                            if (frame !== null) global.cancelAnimationFrame(frame);
+                            for (const [key,value,priority] of saved) {
+                                if (menu.style.getPropertyValue(key) === written.get(key) && !menu.style.getPropertyPriority(key)) {
+                                    menu.style.setProperty(key, value, priority);
+                                }
+                            }
+                            const currentStyle = menu.getAttribute('style');
+                            if (menu.style.cssText === originalCss && currentStyle !== originalStyle) {
+                                // Preserve the original attribute serialization when no other style changed.
+                                if (originalStyle === null) menu.removeAttribute('style');
+                                else menu.setAttribute('style', originalStyle);
+                            }
+                            releasePosition = null;
+                        };
                     };
+
 
                     const syncItems = () => {
                         const list = items();
@@ -133,9 +203,7 @@
                         applyState(false);
                         highlightedIndex = -1;
                         syncItems();
-                        if (triggerMode === 'contextmenu') {
-                            edit(menu, 'style', () => { menu.style.left = ''; menu.style.top = ''; });
-                        }
+                        releasePosition?.();
                         const beforeFocus = document.activeElement;
                         dispatch('close');
                         if (!current(revision)) return false;
@@ -153,7 +221,8 @@
                         applyState(true);
                         syncItems();
                         global.JquanUI?.compile(menu.className, { sync: true });
-                        if (triggerMode === 'contextmenu') positionContextMenu(lastContextPoint);
+                        releasePosition?.();
+                        releasePosition = trackPosition();
                         dispatch('open', detail);
                         return current(revision) && node.getAttribute('data-state') === 'open';
                     };
@@ -315,6 +384,7 @@
                         }
                         document.removeEventListener('click', onDocumentClick);
                         cancelHover();
+                        releasePosition?.();
                         for (const [element, saved] of attributes) for (const [name, values] of saved) {
                             if (element.getAttribute(name) !== values.after) continue;
                             if (values.before === null) element.removeAttribute(name); else element.setAttribute(name, values.before);

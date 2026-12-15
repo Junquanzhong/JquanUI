@@ -1,18 +1,37 @@
-import type { ApprovalFlowApi, AssetFolderTreeApi, AuditTimelineApi, CommentThreadApi, CopyApi, DashboardStatsApi, DataFilterPresetBarApi, NavigationBuilderApi, NotificationCenterPanelApi, PaginationApi, QuickActionLauncherApi, RecentActivityFeedApi, ReviewQueuePanelApi, RoleMemberAssignerApi, SiteLocaleSwitcherApi, TaskInboxApi, WorkspaceSwitcherApi } from './browser-globals';
-export type { ApprovalFlowApi, ApprovalFlowHandle, ApprovalFlowStep, ApprovalFlowState, ApprovalFlowChange } from './browser-globals';
-export type { CommentThreadApi, CommentThreadHandle, CommentThreadItem, CommentThreadEntry, CommentThreadState, CommentThreadChange, CommentThreadReplyRequest } from './browser-globals';
-export type { NavigationBuilderApi, NavigationBuilderHandle, NavigationBuilderItem, NavigationBuilderEntry, NavigationBuilderState, NavigationBuilderChange } from './browser-globals';
-export type { DashboardStatsApi, DashboardStatsHandle, DashboardStatsState, DashboardStatsChange, DashboardStatItem } from './browser-globals';
-export type { AuditTimelineApi, AuditTimelineHandle, AuditTimelineState, AuditTimelineChange, AuditTimelineItem } from './browser-globals';
+import type { FilePreviewApi } from "./components/filePreview";
+export type { FilePreviewApi, FilePreviewOptions, FilePreviewSource, FilePreviewHandle, FilePreviewState } from "./components/filePreview";
+import type { VideoBgApi } from "./components/videoBg";
+export type { VideoBgApi, VideoBgState, VideoBgOptions, VideoBgHandle } from "./components/videoBg";
+import type { MdBlocksApi } from "./components/mdBlocks";
+export type { MdBlocksApi, MdBlockNode, MdBlockContainer } from "./components/mdBlocks";
+import type { TemplateApi, MdViewerApi, ContentOutlinePanelApi } from './browser-globals';
+export type { TemplateApi, TemplateFragment, TemplateHandle, TemplateFragmentOptions, MdViewerApi, MdViewerHandle, MdViewerOptions, MdHeading, ContentOutlinePanelApi, OutlineHandle, OutlineOptions, OutlineItem, OutlineState } from './browser-globals';
+import type { DropdownPlugin } from './components/dropdown';
+export type { DropdownPlugin } from './components/dropdown';
+import type { UploadApi } from './components/upload';
+export type { UploadApi } from './components/upload';
+import type { SchemaFormApi } from './components/schemaForm';
+export type { SchemaFormApi } from './components/schemaForm';
+import type { ToastApi } from './components/toast';
+export type { ToastApi } from './components/toast';
+import type { TagInputApi } from './browser-globals';
+export type { TagInputApi } from './browser-globals';
+import type { DateTimePickerApi } from './browser-globals';
+export type { DateTimePickerApi } from './browser-globals';
+import type { TreeApi } from './browser-globals';
+export type { TreeApi } from './browser-globals';
+import type { FormValidatorApi } from './browser-globals';
+export type { FormValidatorApi } from './browser-globals';
+import type { CrudApi } from './components/crud';
+export type { CrudApi } from './components/crud';
+import type { TableApi } from './components/table';
+export type { TableApi } from './components/table';
+import type { I18nApi } from './components/i18n';
+export type { I18nApi } from './components/i18n';
+import type { AssetFolderTreeApi, CopyApi, NotificationCenterPanelApi, PaginationApi, QuickActionLauncherApi, SiteLocaleSwitcherApi, } from './browser-globals';
 export type { AssetFolderTreeApi, AssetFolderTreeHandle, AssetFolderTreeState, AssetFolderTreeChange, AssetFolderItem, AssetFolderEntry } from './browser-globals';
-export type { ReviewQueuePanelApi, ReviewQueueHandle, ReviewQueueState, ReviewQueueChange, ReviewQueueItem } from './browser-globals';
-export type { RecentActivityFeedApi, RecentActivityFeedHandle, RecentActivityFeedState, RecentActivityFeedChange, RecentActivityItem } from './browser-globals';
 export type { QuickActionLauncherApi, QuickActionLauncherHandle, QuickActionLauncherState, QuickActionItem } from './browser-globals';
-export type { RoleMemberAssignerApi, RoleMemberAssignerHandle, RoleMemberAssignerOptions, RoleMemberAssignerState, RoleMemberAssignerChange } from './browser-globals';
-export type { TaskInboxApi, TaskInboxHandle, TaskInboxItem, TaskInboxState, TaskInboxChange } from './browser-globals';
 export type { NotificationCenterPanelApi, NotificationCenterPanelHandle, NotificationItem, NotificationPanelState, NotificationPanelChange } from './browser-globals';
-export type { DataFilterPresetBarApi, FilterPreset, FilterPresetState, FilterPresetChange, FilterPresetBarHandle } from './browser-globals';
-export type { WorkspaceSwitcherApi, WorkspaceSwitcherHandle, WorkspaceItem, WorkspaceState, WorkspaceChange } from './browser-globals';
 export type { CopyApi, CopyOptions, CopyResult } from './browser-globals';
 export type { SiteLocaleSwitcherApi, SiteLocaleSwitcherHandle, SiteLocaleItem, SiteLocaleState, SiteLocaleChange } from './browser-globals';
 export type { PaginationApi, PaginationOptions, PaginationState, PaginationHandle, PaginationTarget, PaginationLabels, PaginationClassName, PaginationChange, PaginationPageResult } from './browser-globals';
@@ -32,7 +51,7 @@ export type { DrawerApi, DrawerHandle, DrawerOptions, DrawerTarget } from './com
 export type { PopoverApi, PopoverHandle, PopoverOptions, PopoverTarget } from './components/popover';
 export type { ModalApi, ModalHandle, ModalOptions, ModalState } from './components/modal';
 export type { SelectApi, SelectHandle, SelectOptions, SelectState, SelectUpdateDetail } from './components/select';
-export type { CarouselApi, CarouselHandle, CarouselOptions, CarouselState, CarouselTarget, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselUpdateDetail } from './components/carousel';
+export type { CarouselApi, CarouselHandle, CarouselOptions, CarouselState, CarouselTarget, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselMediaDetail, CarouselUpdateDetail } from './components/carousel';
 export type { TabsApi, TabsHandle, TabsOptions, TabsClassOptions, TabsState, TabsTarget, TabsGoToOptions, TabsChangeDetail } from './components/tabs';
 export type ContentEntry = string | string[] | { files?: ContentEntry; paths?: ContentEntry };
 
@@ -166,7 +185,31 @@ export interface FlushOptions {
   maxMs?: number;
 }
 
+export interface ThemeChangeDetail {
+  theme: string;
+  previousTheme: string;
+}
+
+export interface JquanCapabilities {
+  readonly containerQueries: boolean;
+  readonly anchorPosition: boolean;
+  readonly viewTransitions: boolean;
+  readonly property: boolean;
+  readonly popover: boolean;
+  readonly dialog: boolean;
+  readonly inert: boolean;
+  readonly lightDark: boolean;
+  readonly reducedMotion: boolean;
+  readonly forcedColors: boolean;
+}
+
 export interface JquanRuntimeApi {
+  import(name: 'filePreview' | 'filePreview.js', options?: ComponentImportOptions): Promise<FilePreviewApi>;
+  import(name: 'videoBg' | 'videoBg.js', options?: ComponentImportOptions): Promise<VideoBgApi>;
+  import(name: 'mdBlocks' | 'mdBlocks.js', options?: ComponentImportOptions): Promise<MdBlocksApi>;
+  readonly capabilities: JquanCapabilities;
+  /** Apply a named theme and dispatch jquan:theme:change on document after a change. */
+  setTheme(themeName: string): void;
   /** Historical display version, including the label; retained for compatibility. */
   version: string;
   /** Pure semver, equal to debug/metrics/ready version and package.json version. */
@@ -175,30 +218,33 @@ export interface JquanRuntimeApi {
   versionLabel: string;
   import(name: 'pagination' | 'pagination.js', options?: ComponentImportOptions): Promise<PaginationApi>;
   import(name: 'siteLocaleSwitcher' | 'siteLocaleSwitcher.js', options?: ComponentImportOptions): Promise<SiteLocaleSwitcherApi>;
-  import(name: 'workspaceSwitcher' | 'workspaceSwitcher.js', options?: ComponentImportOptions): Promise<WorkspaceSwitcherApi>;
-  import(name: 'dataFilterPresetBar' | 'dataFilterPresetBar.js', options?: ComponentImportOptions): Promise<DataFilterPresetBarApi>;
   import(name: 'notificationCenterPanel' | 'notificationCenterPanel.js', options?: ComponentImportOptions): Promise<NotificationCenterPanelApi>;
-  import(name: 'taskInbox' | 'taskInbox.js', options?: ComponentImportOptions): Promise<TaskInboxApi>;
-  import(name: 'roleMemberAssigner' | 'roleMemberAssigner.js', options?: ComponentImportOptions): Promise<RoleMemberAssignerApi>;
-  import(name: 'approvalFlow' | 'approvalFlow.js', options?: ComponentImportOptions): Promise<ApprovalFlowApi>;
-  import(name: 'commentThread' | 'commentThread.js', options?: ComponentImportOptions): Promise<CommentThreadApi>;
-  import(name: 'navigationBuilder' | 'navigationBuilder.js', options?: ComponentImportOptions): Promise<NavigationBuilderApi>;
-  import(name: 'dashboardStats' | 'dashboardStats.js', options?: ComponentImportOptions): Promise<DashboardStatsApi>;
-  import(name: 'auditTimeline' | 'auditTimeline.js', options?: ComponentImportOptions): Promise<AuditTimelineApi>;
   import(name: 'assetFolderTree' | 'assetFolderTree.js', options?: ComponentImportOptions): Promise<AssetFolderTreeApi>;
-  import(name: 'reviewQueuePanel' | 'reviewQueuePanel.js', options?: ComponentImportOptions): Promise<ReviewQueuePanelApi>;
-  import(name: 'recentActivityFeed' | 'recentActivityFeed.js', options?: ComponentImportOptions): Promise<RecentActivityFeedApi>;
   import(name: 'quickActionLauncher' | 'quickActionLauncher.js', options?: ComponentImportOptions): Promise<QuickActionLauncherApi>;
   import(name: 'copy' | 'copy.js', options?: ComponentImportOptions): Promise<CopyApi>;
   import(name: 'drawer', options?: ComponentImportOptions): Promise<DrawerApi>;
   import(name: 'dom' | 'dom.js', options?: ComponentImportOptions): Promise<DomApi>;
   import(name: 'popover', options?: ComponentImportOptions): Promise<PopoverApi>;
-  import(name: 'modal', options?: ComponentImportOptions): Promise<ModalApi>;
-  import(name: 'select', options?: ComponentImportOptions): Promise<SelectApi>;
+  import(name: 'modal' | 'modal.js', options?: ComponentImportOptions): Promise<ModalApi>;
+  import(name: 'select' | 'select.js', options?: ComponentImportOptions): Promise<SelectApi>;
   import(name: 'overlayManager', options?: ComponentImportOptions): Promise<OverlayManagerApi>;
+  import(name: 'template' | 'template.js', options?: ComponentImportOptions): Promise<TemplateApi>;
+  import(name: 'mdViewer' | 'mdViewer.js', options?: ComponentImportOptions): Promise<MdViewerApi>;
+  import(name: 'contentOutlinePanel' | 'contentOutlinePanel.js', options?: ComponentImportOptions): Promise<ContentOutlinePanelApi>;
   import(name: 'carousel', options?: ComponentImportOptions): Promise<CarouselApi>;
-  import(name: 'tabs', options?: ComponentImportOptions): Promise<TabsApi>;
-  import(name: 'reviewMode', options?: ComponentImportOptions): Promise<ReviewModeApi>;
+  import(name: 'tabs' | 'tabs.js', options?: ComponentImportOptions): Promise<TabsApi>;
+  import(name: 'reviewMode' | 'reviewMode.js', options?: ComponentImportOptions): Promise<ReviewModeApi>;
+  import(name: 'tagInput' | 'tagInput.js', options?: ComponentImportOptions): Promise<TagInputApi>;
+  import(name: 'dateTimePicker' | 'dateTimePicker.js', options?: ComponentImportOptions): Promise<DateTimePickerApi>;
+  import(name: 'tree' | 'tree.js', options?: ComponentImportOptions): Promise<TreeApi>;
+  import(name: 'formValidator' | 'formValidator.js', options?: ComponentImportOptions): Promise<FormValidatorApi>;
+  import(name: 'crud' | 'crud.js', options?: ComponentImportOptions): Promise<CrudApi>;
+  import(name: 'table' | 'table.js', options?: ComponentImportOptions): Promise<TableApi>;
+  import(name: 'i18n' | 'i18n.js', options?: ComponentImportOptions): Promise<I18nApi>;
+  import(name: 'dropdown' | 'dropdown.js', options?: ComponentImportOptions): Promise<DropdownPlugin>;
+  import(name: 'upload' | 'upload.js', options?: ComponentImportOptions): Promise<UploadApi>;
+  import(name: 'schemaForm' | 'schemaForm.js', options?: ComponentImportOptions): Promise<SchemaFormApi>;
+  import(name: 'toast' | 'toast.js', options?: ComponentImportOptions): Promise<ToastApi>;
   /** Load one or more local components from the browser component directory. */
   import<T = unknown>(names: string | string[], options?: ComponentImportOptions): Promise<T | T[]>;
   /** Queue explicit classes and resolve when those classes have been processed. */

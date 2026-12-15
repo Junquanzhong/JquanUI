@@ -47,8 +47,23 @@
     "val"
   ],
   "components": {
-    "overlayPreset": {
-      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
+    "filePreview": {
+      "reason": "文件预览卡与媒体节点由组件创建，选择器优先走 domApi，独立脚本保留原生回退。",
+      "maximum": {
+        "querySelector": 1,
+        "createElement": 1
+      }
+    },
+    "videoBg": {
+      "reason": "按需创建背景媒体、海报与遮罩，监听文档可见性，手动脚本支持原生选择器。",
+      "maximum": {
+        "querySelector": 1,
+        "createElement": 4,
+        "addEventListener": 1
+      }
+    },
+    "mdBlocks": {
+      "reason": "Service has no native DOM calls",
       "maximum": {}
     },
     "overlayManager": {
@@ -59,25 +74,13 @@
         "removeEventListener": 3
       }
     },
-    "uiPreset": {
-      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
-      "maximum": {}
-    },
     "template": {
       "reason": "模板片段、解析与跨文档挂载具有多根及多节点语义，保留原生路径。",
       "maximum": {
-        "createElement": 3,
+        "createElement": 5,
         "createTreeWalker": 1,
         "getElementById": 8,
         "querySelector": 2
-      }
-    },
-    "appShell": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 14,
-        "getElementById": 1,
-        "querySelector": 1
       }
     },
     "button": {
@@ -232,10 +235,6 @@
       "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
       "maximum": {}
     },
-    "store": {
-      "reason": "当前没有已识别的 document 调用；新增调用需审查来源和复用选择。",
-      "maximum": {}
-    },
     "table": {
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
@@ -302,7 +301,7 @@
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
         "addEventListener": 1,
-        "createElement": 15,
+        "createElement": 16,
         "querySelector": 3,
         "removeEventListener": 1
       }
@@ -331,13 +330,6 @@
         "querySelector": 2
       }
     },
-    "recentActivityFeed": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 6,
-        "querySelector": 1
-      }
-    },
     "quickActionLauncher": {
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
@@ -352,24 +344,10 @@
         "querySelector": 1
       }
     },
-    "reviewQueuePanel": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 7,
-        "querySelector": 1
-      }
-    },
     "assetFolderTree": {
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
         "createElement": 5,
-        "querySelector": 1
-      }
-    },
-    "taskInbox": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 8,
         "querySelector": 1
       }
     },
@@ -380,136 +358,10 @@
         "querySelector": 1
       }
     },
-    "workspaceSwitcher": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 2,
-        "querySelector": 1
-      }
-    },
-    "dataFilterPresetBar": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 1,
-        "querySelector": 1
-      }
-    },
-    "roleMemberAssigner": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 9,
-        "querySelector": 1
-      }
-    },
     "contentOutlinePanel": {
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
         "createElement": 1,
-        "querySelector": 1
-      }
-    },
-    "mediaLibraryPanel": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 10,
-        "querySelector": 1
-      }
-    },
-    "revisionCompare": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "querySelector": 1
-      }
-    },
-    "publishScheduler": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 10,
-        "querySelector": 1
-      }
-    },
-    "kanbanBoard": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 12,
-        "querySelector": 1
-      }
-    },
-    "approvalFlow": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 11,
-        "querySelector": 1
-      }
-    },
-    "commentThread": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createDocumentFragment": 1,
-        "createElement": 8,
-        "querySelector": 1
-      }
-    },
-    "navigationBuilder": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 13,
-        "querySelector": 1
-      }
-    },
-    "dashboardStats": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 5,
-        "querySelector": 1
-      }
-    },
-    "auditTimeline": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 6,
-        "querySelector": 1
-      }
-    },
-    "permissionMatrix": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 22,
-        "querySelector": 1
-      }
-    },
-    "collectionFieldDesigner": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 17,
-        "querySelector": 1
-      }
-    },
-    "recordMetaPanel": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 18,
-        "querySelector": 1
-      }
-    },
-    "batchActions": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 6,
-        "querySelector": 1
-      }
-    },
-    "queryToolbar": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 11,
-        "querySelector": 1
-      }
-    },
-    "filterBuilder": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 13,
         "querySelector": 1
       }
     },
@@ -576,20 +428,6 @@
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {
         "createElement": 21,
-        "querySelector": 1
-      }
-    },
-    "mediaPicker": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 25,
-        "querySelector": 1
-      }
-    },
-    "relationPicker": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 16,
         "querySelector": 1
       }
     },

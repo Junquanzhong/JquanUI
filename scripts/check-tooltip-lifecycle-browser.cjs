@@ -29,6 +29,7 @@ async function main(){
   const key=async(key,modifiers=0)=>{const codes={ArrowDown:40,ArrowUp:38,ArrowLeft:37,ArrowRight:39,PageUp:33,PageDown:34,Home:36,End:35,Enter:13,Escape:27,Tab:9,' ':32};await command('Input.dispatchKeyEvent',{type:'keyDown',key,modifiers,windowsVirtualKeyCode:codes[key],...(key===' '?{text:' '}:key==='Enter'?{text:'\r'}:{})});await command('Input.dispatchKeyEvent',{type:'keyUp',key,modifiers,windowsVirtualKeyCode:codes[key]});};
   const timezoneIndex=process.argv.indexOf('--timezone');if(timezoneIndex>=0)await command('Emulation.setTimezoneOverride',{timezoneId:process.argv[timezoneIndex+1]});
   if(process.argv.includes('--examples')){
+   fs.mkdirSync(evidence,{recursive:true});
    for(const width of [1280,390]){
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});await evaluate('window.previousExample=true');
     await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/example'});let ready=false;
@@ -55,9 +56,27 @@ async function main(){
    const pointer=async()=>{await command('Input.dispatchMouseEvent',{type:'mousePressed',x:(await evaluate("innerWidth"))-25,y:15,button:'left',clickCount:1});await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:(await evaluate("innerWidth"))-25,y:15,button:'left',clickCount:1});};
    await command('Page.bringToFront');
    const result=await probe({evaluate,key,pointer,expectFix:!snapshot});
+   if(!snapshot){
+    await evaluate(`(async()=>{
+      const style=document.createElement('style');
+      style.textContent=await (await fetch('/css/JquanUIex@3.0.css')).text();
+      document.head.append(style);
+      const n=document.createElement('button');
+      n.id='mixed-tip';n.style.margin='100px';n.dataset.tips='Mixed';n.textContent='Trigger';
+      document.body.append(n);JquanUI.enhance(n);
+    })()`);
+    const pos=await evaluate('(()=>{const r=document.querySelector("#mixed-tip").getBoundingClientRect();return {x:r.left+4,y:r.top+4}})()');
+    await command('Input.dispatchMouseEvent',{type:'mouseMoved',...pos});
+    await delay(400);
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#mixed-tip"),"::after").content'),'none');
+    assert.equal(await evaluate('document.querySelector(".jq-tooltip:not([hidden])")?.textContent'),'Mixed');
+    await evaluate('window.mixedTip=document.querySelector("#mixed-tip");mixedTip.remove()');
+    await delay(80);
+    assert.equal(await evaluate('mixedTip.hasAttribute("jq-tooltip-ready")'),false);
+   }
    assert(result.assertions>=10);results.push(result);console.log(label+' '+entry+' '+JSON.stringify(result));
   }
-  assert(results.every(r=>r.version===(snapshot?'1.2.0':'1.3.0')&&Object.keys(r.flags).length===11&&Object.values(r.flags).every(v=>v===!snapshot)));
+  assert(results.every(r=>r.version===(snapshot?'1.2.0':'1.3.1')&&Object.keys(r.flags).length===11&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'11')+'/11; Tooltip='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

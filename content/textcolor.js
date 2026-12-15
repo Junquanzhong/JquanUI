@@ -20,12 +20,6 @@ export default class TextColorDoc {
         // 数据驱动：标准色阶
         const standardColors = ['slate', 'gray', 'zinc', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         
-        // 数据驱动：扩展中式色阶
-        const chineseColors = [
-            'placergold', 'coralorange', 'cherrypink', 'goldenmarigold', 'tomatored', 'watermelonred', 
-            'mintgreen', 'skyazure', 'jadegreen', 'dodgerblue', 'royalblue', 'peace', 
-            'graphite', 'silvergray', 'midnight', 'mistwhite', 'snowwhite', 'cloudgray'
-        ];
         
         const weights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
@@ -77,7 +71,7 @@ export default class TextColorDoc {
                     <section class="space-y-4 lg:col-span-2">
                         <div>
                             <h2 class="mb-1 text-sm font-bold text-slate-800">文本语义与透明度</h2>
-                            <p class="text-sm leading-relaxed text-slate-600">使用 <code class="inline-code">text-primary</code> 等主题色保持可维护性，需要层次差异时追加透明度后缀。</p>
+                            <p class="text-sm leading-relaxed text-slate-600"><code class="inline-code">text-slate-400</code> 使用内置色阶 #94a3b8。本站在 Core 加载前通过 theme.extend.colors.primary 配置主题色，<code class="inline-code">text-primary/40</code> 使用该颜色的 40% 不透明度。</p>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" data-text-choice="text-primary" class="text-playground-btn rounded-lg border border-primary bg-primary/10 px-3 py-2 text-left text-sm font-semibold text-primary">text-primary</button>
@@ -85,6 +79,7 @@ export default class TextColorDoc {
                             <button type="button" data-text-choice="text-success" class="text-playground-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-700">text-success</button>
                             <button type="button" data-text-choice="text-danger" class="text-playground-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-700">text-danger</button>
                             <button type="button" data-text-choice="text-slate-700" class="text-playground-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-700">text-slate-700</button>
+                            <button type="button" data-text-choice="text-slate-400" class="text-playground-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-700">text-slate-400</button>
                             <button type="button" data-text-choice="text-primary/40" class="text-playground-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-700">text-primary/40</button>
                         </div>
                     </section>
@@ -199,18 +194,7 @@ export default class TextColorDoc {
                 </div>
             </div>
 
-            <!-- 模块 4：中式拓展色阶 -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md bg-slate-50/90">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-yin-yang text-primary text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">拓展：中式排版色阶 (Chinese Text Palette)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8 flex flex-col gap-1">
-                    ${chineseColors.map(color => renderTextRow(color)).join('')}
-                </div>
-            </div>
+            <p class="mb-8 text-sm text-slate-600">更多配色见 <a class="text-primary underline" href="./ex.html#text">EX 扩展色阶</a>，使用时请单独引入扩展样式表。</p>
 
         </div>
         `;
@@ -224,7 +208,7 @@ export default class TextColorDoc {
         const status = container.querySelector('#text-playground-status');
         const code = container.querySelector('#text-playground-code');
         const buttons = container.querySelectorAll('.text-playground-btn');
-        const choices = ['text-primary', 'text-secondary', 'text-success', 'text-danger', 'text-slate-700', 'text-primary/40'];
+        const choices = Array.from(buttons, button => button.dataset.textChoice);
         if (target && status && code) {
             buttons.forEach(button => button.addEventListener('click', () => {
                 const value = button.dataset.textChoice;

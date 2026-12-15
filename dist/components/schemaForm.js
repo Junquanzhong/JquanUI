@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
 
     const runtime = {
         seed: 0,
@@ -20,7 +21,7 @@
             row: 'grid gap-4 md:grid-cols-2',
             label: 'text-sm font-medium text-slate-700',
             help: 'text-xs leading-5 text-slate-500',
-            input: uiPreset.classes.control || 'h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700',
+            input: (semanticStyle ? "h-9 px-3 rounded-lg border border-border bg-surface text-text" : "h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700"),
             textarea: 'min-h-[104px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700',
             actions: 'flex flex-wrap gap-3 pt-2',
             switchWrap: 'inline-flex items-center gap-3',
@@ -101,6 +102,12 @@
             if (field.maxLength) rules.push({ type: 'maxLength', maxLength: field.maxLength });
             if (field.min !== undefined) rules.push({ type: 'min', min: field.min });
             if (field.max !== undefined) rules.push({ type: 'max', max: field.max });
+            if (field.type === 'date') {
+                for (const rule of rules) {
+                    if (rule.type === 'min') rule.validator = (_value, _rule, context) => !context.field?.validity.rangeUnderflow;
+                    if (rule.type === 'max') rule.validator = (_value, _rule, context) => !context.field?.validity.rangeOverflow;
+                }
+            }
             if (field.pattern) rules.push({ type: 'pattern', pattern: field.pattern });
             if (rules.length) generated[field.name] = rules;
         });
@@ -191,8 +198,39 @@
         return node;
     }
 
-    function render(instance) {
+    function releaseForm(instance) {
         instance.unbindForm?.();
+        instance.validatorHandle?.destroy?.();
+        instance.validatorHandle = null;
+        for (const { handle } of instance.children.splice(0)) handle.destroy();
+    }
+
+    function mountControl(field, source) {
+        if (source.ownerDocument !== global.document) return null;
+        switch (field.type) {
+            case 'select':
+                return JquanUIComponents.selectApi?.mount(source, {
+                    searchable: false,
+                    clearable: false,
+                    ...(field.placeholder ? { placeholder: field.placeholder } : {})
+                });
+            case 'number':
+                if (source.step === 'any') return null;
+                return JquanUIComponents.numberInputApi?.mount(source);
+            case 'date':
+                if (source.step && Number(source.step) !== 1) return null;
+                try {
+                    return JquanUIComponents.dateTimePickerApi?.mount(source, { placeholder: field.placeholder || undefined });
+                } catch (error) {
+                    if (!(error instanceof RangeError)) throw error;
+                    return null; // The native field can display values outside picker bounds.
+                }
+        }
+    }
+
+    function render(instance) {
+        releaseForm(instance);
+        const controls = [];
         const root = instance.root;
         const classes = instance.options.classes;
         const form = document.createElement('form');
@@ -223,17 +261,26 @@
             const row = document.createElement('div');
             row.className = group.fields.length > 1 ? classes.row : 'grid gap-4';
             group.fields.forEach(function (field) {
-                const wrap = document.createElement('label');
+                const enhance = field.enhance === true && ['select', 'number', 'date'].includes(field.type);
+                const wrap = document.createElement(enhance ? 'div' : 'label');
                 wrap.className = classes.field;
+                const label = field.label || field.name || 'Field';
+                let title;
                 wrap.setAttribute('data-field', field.name || '');
                 if (field.type !== 'switch' && field.type !== 'checkbox') {
-                    const title = document.createElement('span');
+                    title = document.createElement(enhance ? 'label' : 'span');
                     title.className = classes.label;
-                    title.textContent = field.label || field.name || 'Field';
+                    title.textContent = label;
                     wrap.appendChild(title);
                 }
                 const control = createInput(field, instance.values[field.name], classes);
                 wrap.appendChild(control);
+                if (enhance) {
+                    control.id = nextId();
+                    title.htmlFor = control.id;
+                    control.setAttribute('aria-label', label);
+                    controls.push({ field, source: control, wrap });
+                }
                 if (field.help) {
                     const help = document.createElement('div');
                     help.className = classes.help;
@@ -248,7 +295,7 @@
         actions.className = classes.actions;
         const submit = document.createElement('button');
         submit.type = 'submit';
-        submit.className = uiPreset.classes.action || 'inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700';
+        submit.className = (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200");
         submit.textContent = instance.options.submitText;
         actions.appendChild(submit);
         form.appendChild(actions);
@@ -256,6 +303,15 @@
         root.innerHTML = '';
         root.appendChild(form);
         instance.form = form;
+        try {
+            for (const { field, source, wrap } of controls) {
+                const handle = mountControl(field, source);
+                if (handle) instance.children.push({ name: field.name, handle, wrap });
+            }
+        } catch (error) {
+            releaseForm(instance);
+            throw error;
+        }
     }
 
     function readValues(instance) {
@@ -286,6 +342,7 @@
     }
 
     function writeValues(instance, patch, replace) {
+        if (runtime.instances.get(instance.id) !== instance) return instance.values;
         instance.values = replace ? buildInitialValues(instance.schema, patch || {}) : Object.assign({}, instance.values, patch || {});
         render(instance);
         mountValidator(instance);
@@ -293,7 +350,6 @@
     }
 
     function mountValidator(instance) {
-        if (instance.validatorHandle?.destroy) instance.validatorHandle.destroy();
         if (JquanUIComponents.formValidatorApi) {
             const validatorOptions = Object.assign({}, ensureValidatorSchema(instance.schema, instance.options.validator));
             if (typeof validatorOptions.onSuccess !== 'function') validatorOptions.onSuccess = function () { return false; };
@@ -302,6 +358,16 @@
             validatorOptions.onValidate = function (result) {
                 if (typeof onValidate === 'function') onValidate.call(this, result);
                 if (result.trigger !== 'submit' || instance.form !== form || runtime.instances.get(instance.id) !== instance) return;
+                const firstError = result.fields?.find(field => !field.valid);
+                const control = firstError && instance.children.find(child => child.name === firstError.name);
+                const trigger = control?.wrap.querySelector('[jq-select-trigger],[jq-dtp-trigger]');
+                if (trigger && !trigger.disabled) {
+                    if (validatorOptions.scrollToError !== false) {
+                        const reduce = global.JquanUI?.capabilities?.reducedMotion;
+                        trigger.scrollIntoView({ block: 'center', behavior: reduce ? 'instant' : 'smooth' });
+                    }
+                    if (validatorOptions.focusOnError !== false) trigger.focus({ preventScroll: true });
+                }
                 instance.root.dispatchEvent(new CustomEvent('jquan:schema-form:submit', {
                     bubbles: true,
                     detail: Object.assign({}, result, { values: readValues(instance) })
@@ -329,6 +395,7 @@
             schema: normalizeSchema(merged.schema),
             values: buildInitialValues(normalizeSchema(merged.schema), merged.values),
             validatorHandle: null,
+            children: [],
             form: null,
             state() {
                 return {
@@ -399,6 +466,7 @@
                 return instance.state();
             },
             patchSchema(schema) {
+                if (runtime.instances.get(id) !== instance) return instance.state();
                 instance.schema = normalizeSchema(schema);
                 instance.values = buildInitialValues(instance.schema, instance.values);
                 render(instance);
@@ -409,10 +477,10 @@
                 return instance.state();
             },
             destroy() {
-                instance.validatorHandle?.destroy?.();
-                instance.unbindForm?.();
-                root.removeAttribute('data-schema-form-id');
+                if (runtime.instances.get(id) !== instance) return false;
                 runtime.instances.delete(id);
+                root.removeAttribute('data-schema-form-id');
+                releaseForm(instance);
                 return true;
             }
         };
@@ -437,7 +505,7 @@
     JquanUIComponents.schemaFormApi = schemaFormApi;
     JquanUIComponents.schemaForm = {
         name: 'jquanui-schema-form',
-        version: '1.0.1',
+        version: '1.1.0',
         requires: ['jquanui-form-validator'],
         install(api) {
             api.addBehaviors({

@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = (styleOptions?.overlay ?? styleOptions?.ui) === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const overlayPreset = JquanUIComponents.overlayPreset || { classes: {} };
 
     const runtime = {
         instances: new Map(),
@@ -9,12 +10,12 @@
 
     const defaultClasses = {
         root: 'jq-popover relative inline-block',
-        panel: `jq-popover-panel min-w-44 max-w-[min(92vw,320px)] p-3 ${overlayPreset.classes.panelRadius || 'rounded-2xl'} ${overlayPreset.classes.floatingPanel || 'border border-slate-200 bg-white text-slate-900 shadow-xl'} transition-all duration-200 ease-out`,
+        panel: `jq-popover-panel min-w-44 max-w-[min(92vw,320px)] p-3 ${"rounded-2xl"} ${(semanticStyle ? "fixed border border-border bg-surface text-text shadow-xl" : "fixed border border-slate-200 bg-white text-slate-900 shadow-xl")} transition-all duration-200 ease-out motion-reduce:transition-none`,
         panelClosed: 'opacity-0 scale-95 pointer-events-none invisible',
         panelOpen: 'opacity-100 scale-100 pointer-events-auto visible',
-        arrow: `jq-popover-arrow absolute w-2.5 h-2.5 ${overlayPreset.classes.arrow || 'bg-white border-slate-200'} rotate-45`,
-        close: `jq-popover-close ${overlayPreset.classes.close || 'border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer hover:text-slate-800 transition-colors'}`,
-        focus: overlayPreset.classes.focus || 'focus:outline-none focus:ring-2 focus:ring-blue-200'
+        arrow: `jq-popover-arrow absolute w-2.5 h-2.5 ${(semanticStyle ? "bg-surface border-border" : "bg-white border-slate-200")} rotate-45`,
+        close: `jq-popover-close ${(semanticStyle ? "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-text-muted cursor-pointer" : "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer")}`,
+        focus: (semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")
     };
 
     function nextId(prefix) {
@@ -28,11 +29,12 @@
 
     function getViewportPadding(node) {
         const pad = Number(node.getAttribute('data-popover-padding') ?? 8);
-        return Number.isFinite(pad) ? pad : 8;
+        return Number.isFinite(pad) ? Math.max(0, pad) : 8;
     }
 
     function getPlacement(node) {
-        return node.getAttribute('data-popover-pos') || 'bottom';
+        const position = node.getAttribute('data-popover-pos');
+        return ['top', 'right', 'bottom', 'left'].includes(position) ? position : 'bottom';
     }
 
     function getOffset(node) {
@@ -118,8 +120,8 @@
         instance.overlay = null;
         if (instance.frame) cancelAnimationFrame(instance.frame);
         instance.frame = null;
-        window.removeEventListener('resize', instance.onScrollOrResize, true);
-        window.removeEventListener('scroll', instance.onScrollOrResize, true);
+        instance.releasePosition?.();
+        instance.releasePosition = null;
         instance.root.setAttribute('data-popover-open', 'false');
         setState(instance.root, 'closed');
         instance.trigger.setAttribute('aria-expanded', 'false');
@@ -139,56 +141,63 @@
         const { root, trigger, panel } = instance;
         const placement = getPlacement(root);
         const offset = getOffset(root);
-        const padding = getViewportPadding(root);
+        const view = global.visualViewport;
+        const width = view?.width || global.innerWidth;
+        const height = view?.height || global.innerHeight;
+        const pad = Math.min(getViewportPadding(root), width / 2, height / 2);
+        const leftEdge = (view?.offsetLeft || 0) + pad;
+        const topEdge = (view?.offsetTop || 0) + pad;
+        const rightEdge = leftEdge + width - pad * 2;
+        const bottomEdge = topEdge + height - pad * 2;
         const rect = trigger.getBoundingClientRect();
-        const panelRect = panel.getBoundingClientRect();
-        let top = 0;
-        let left = 0;
-        let finalPlacement = placement;
+        // Layout dimensions keep the anchor stable while the panel animates its scale.
+        const panelWidth = panel.offsetWidth;
+        const panelHeight = panel.offsetHeight;
+        const vertical = placement === 'top' || placement === 'bottom';
+        const before = vertical ? rect.top - topEdge - offset : rect.left - leftEdge - offset;
+        const after = vertical ? bottomEdge - rect.bottom - offset : rightEdge - rect.right - offset;
+        const size = vertical ? panelHeight : panelWidth;
+        const prefersBefore = placement === 'top' || placement === 'left';
+        const useBefore = prefersBefore ? before >= size || before >= after : after < size && before > after;
+        const finalPlacement = vertical ? (useBefore ? 'top' : 'bottom') : (useBefore ? 'left' : 'right');
+        const top = vertical ? (useBefore ? rect.top - panelHeight - offset : rect.bottom + offset)
+            : rect.top + (rect.height - panelHeight) / 2;
+        const left = vertical ? rect.left + (rect.width - panelWidth) / 2
+            : (useBefore ? rect.left - panelWidth - offset : rect.right + offset);
 
-        const placeBottom = () => { top = rect.bottom + offset; left = rect.left + (rect.width / 2) - (panelRect.width / 2); };
-        const placeTop = () => { top = rect.top - panelRect.height - offset; left = rect.left + (rect.width / 2) - (panelRect.width / 2); };
-        const placeLeft = () => { top = rect.top + (rect.height / 2) - (panelRect.height / 2); left = rect.left - panelRect.width - offset; };
-        const placeRight = () => { top = rect.top + (rect.height / 2) - (panelRect.height / 2); left = rect.right + offset; };
-
-        if (placement === 'top') placeTop();
-        else if (placement === 'left') placeLeft();
-        else if (placement === 'right') placeRight();
-        else placeBottom();
-
-        const overflowTop = top < padding;
-        const overflowBottom = top + panelRect.height > window.innerHeight - padding;
-        const overflowLeft = left < padding;
-        const overflowRight = left + panelRect.width > window.innerWidth - padding;
-
-        if (placement === 'bottom' && overflowBottom && !overflowTop) {
-            finalPlacement = 'top';
-            placeTop();
-        } else if (placement === 'top' && overflowTop && !overflowBottom) {
-            finalPlacement = 'bottom';
-            placeBottom();
-        } else if (placement === 'left' && overflowLeft && !overflowRight) {
-            finalPlacement = 'right';
-            placeRight();
-        } else if (placement === 'right' && overflowRight && !overflowLeft) {
-            finalPlacement = 'left';
-            placeLeft();
-        }
-
-        top = Math.max(padding, Math.min(top, window.innerHeight - panelRect.height - padding));
-        left = Math.max(padding, Math.min(left, window.innerWidth - panelRect.width - padding));
-
-        panel.style.top = `${Math.round(top)}px`;
-        panel.style.left = `${Math.round(left)}px`;
-        panel.style.transformOrigin = finalPlacement === 'bottom'
-            ? 'top center'
-            : finalPlacement === 'top'
-                ? 'bottom center'
-                : finalPlacement === 'left'
-                    ? 'center right'
-                    : 'center left';
+        panel.style.top = `${Math.round(Math.max(topEdge, Math.min(top, bottomEdge - panelHeight)))}px`;
+        panel.style.left = `${Math.round(Math.max(leftEdge, Math.min(left, rightEdge - panelWidth)))}px`;
+        panel.style.transformOrigin = { bottom: 'top center', top: 'bottom center', left: 'center right', right: 'center left' }[finalPlacement];
         panel.dataset.popoverPlacement = finalPlacement;
         applyArrow(instance, finalPlacement);
+    }
+
+    function trackPosition(instance) {
+        const viewport = global.visualViewport;
+        let frame = null;
+        const schedule = () => {
+            if (!instance.overlay || frame !== null) return;
+            frame = global.requestAnimationFrame(() => {
+                frame = null;
+                if (instance.overlay && instance.trigger.isConnected && instance.panel.isConnected) positionPanel(instance);
+            });
+        };
+        global.addEventListener('resize', schedule);
+        global.addEventListener('scroll', schedule, true);
+        viewport?.addEventListener('resize', schedule);
+        viewport?.addEventListener('scroll', schedule);
+        const observer = typeof global.ResizeObserver === 'function' ? new global.ResizeObserver(schedule) : null;
+        observer?.observe(instance.trigger, { box: 'border-box' });
+        observer?.observe(instance.panel, { box: 'border-box' });
+        return () => {
+            global.removeEventListener('resize', schedule);
+            global.removeEventListener('scroll', schedule, true);
+            viewport?.removeEventListener('resize', schedule);
+            viewport?.removeEventListener('scroll', schedule);
+            observer?.disconnect();
+            if (frame !== null) global.cancelAnimationFrame(frame);
+            frame = null;
+        };
     }
 
     function openInstance(id) {
@@ -228,8 +237,7 @@
                 if (!hover && instance.autoFocus && instance.overlay.isTop() && !panel.contains(document.activeElement)) instance.overlay.focus();
             }
         });
-        window.addEventListener('resize', instance.onScrollOrResize, true);
-        window.addEventListener('scroll', instance.onScrollOrResize, true);
+        instance.releasePosition = trackPosition(instance);
         dispatch(instance, 'open', {
             placement: panel.dataset.popoverPlacement || getPlacement(root)
         });
@@ -326,7 +334,7 @@
             onClose: typeof options?.onClose === 'function' ? options.onClose : null,
             basePanelClass: panel.className,
             cleanup: null, overlay: null, frame: null, destroyed: false,
-            onScrollOrResize: () => { if (instance.overlay) positionPanel(instance); }
+            releasePosition: null
         };
         while (runtime.instances.has(instance.id)) instance.id = nextId('jq-popover');
         instance.handle = createHandle(instance);
@@ -439,7 +447,7 @@
 
     JquanUIComponents.popover = {
         name: 'jquanui-popover',
-        version: '1.6.0',
+        version: '1.7.1',
         requires: ['jquanui-overlay-manager'],
         install(api) {
             api.addBehaviors({

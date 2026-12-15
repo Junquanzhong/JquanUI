@@ -80,7 +80,7 @@ export default {
     ]
   ],
   "notes": [
-    "优先复用已有 Table、CRUD、FilterBuilder、Pagination、Storage 和 HTTP API，不在 Data 中复制这些能力。",
+    "优先复用已有 Table、CRUD、Pagination、Storage 和 HTTP API，不在 Data 中复制这些能力。",
     "IndexedDB 会兼容已有更高版本并按需创建缺失 Store；事务失败会完整回滚记录、索引、revision 和事件历史。",
     "需要完整参数、Schema 迁移、同步恢复和 AI 调用规范时，阅读 skills/jquanui/DATA.md。",
     "敏感数据、权限和最终数据源必须由服务端负责。"

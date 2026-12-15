@@ -4,7 +4,7 @@ import { initCodeHighlighter } from '../js/code-block.mjs';
 export default class FilterDoc {
     // 辅助器：渲染滤镜演示方块（支持普通滤镜与 Backdrop 滤镜）
     static renderFilterBox(title, filterClass, isBackdrop = false) {
-        const imgSrc = "https://www.jquan.win/upload/20250625/22696b8e5cff58.webp";
+        const imgSrc = "https://dailybing.com/images/bing/67c67ae86428c966725e24233da6b4223a2efe09.webp";
         
         let visualHtml = '';
         if (isBackdrop) {
@@ -12,7 +12,7 @@ export default class FilterDoc {
             visualHtml = `
                 <div class="w-full h-32 relative rounded-xl overflow-hidden shadow-sm border border-slate-200">
                     <!-- 底图 -->
-                    <img src="${imgSrc}" class="w-full h-full object-cover absolute inset-0 z-0">
+                    <img src="${imgSrc}" alt="" class="w-full h-full object-cover absolute inset-0 z-0">
                     <!-- 演示面板：带半透明背景和 backdrop-filter -->
                     <div class="absolute inset-0 z-10 flex items-center justify-center p-4">
                         <div class="w-full h-full bg-white/30 rounded-lg shadow-sm border border-white/40 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:bg-white/20 ${filterClass}">

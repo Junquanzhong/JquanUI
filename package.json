@@ -1,6 +1,6 @@
 {
   "name": "jquanui",
-  "version": "4.72.0",
+  "version": "4.73.0",
   "description": "JquanUI runtime atomic CSS engine with build-time extraction tools.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -11,7 +11,9 @@
   "sideEffects": [
     "./dist/core/*.js",
     "./dist/full/*.js",
-    "./dist/components/*.js"
+    "./dist/components/*.js",
+    "./dist/prose.css",
+    "./dist/materials.css"
   ],
   "files": [
     "dist",
@@ -34,6 +36,8 @@
     "jquan-migrate": "dist/cli/jquan-migrate.cjs"
   },
   "exports": {
+    "./prose.css": "./dist/prose.css",
+    "./materials.css": "./dist/materials.css",
     "./components/reviewMode": {
       "types": "./dist/components/reviewMode.d.ts",
       "browser": "./dist/components/reviewMode.js",
@@ -167,6 +171,114 @@
       "browser": "./dist/components/dom.js",
       "node": "./dist/browser-noop.cjs",
       "default": "./dist/components/dom.js"
+    },
+    "./components/crud": {
+      "types": "./dist/components/crud.d.ts",
+      "browser": "./dist/components/crud.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/crud.js"
+    },
+    "./components/table": {
+      "types": "./dist/components/table.d.ts",
+      "browser": "./dist/components/table.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/table.js"
+    },
+    "./components/i18n": {
+      "types": "./dist/components/i18n.d.ts",
+      "browser": "./dist/components/i18n.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/i18n.js"
+    },
+    "./components/tagInput": {
+      "types": "./dist/components/tagInput.d.ts",
+      "browser": "./dist/components/tagInput.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/tagInput.js"
+    },
+    "./components/dateTimePicker": {
+      "types": "./dist/components/dateTimePicker.d.ts",
+      "browser": "./dist/components/dateTimePicker.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/dateTimePicker.js"
+    },
+    "./components/tree": {
+      "types": "./dist/components/tree.d.ts",
+      "browser": "./dist/components/tree.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/tree.js"
+    },
+    "./components/formValidator": {
+      "types": "./dist/components/formValidator.d.ts",
+      "browser": "./dist/components/formValidator.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/formValidator.js"
+    },
+    "./components/pagination": {
+      "types": "./dist/components/pagination.d.ts",
+      "browser": "./dist/components/pagination.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/pagination.js"
+    },
+    "./components/dropdown": {
+      "types": "./dist/components/dropdown.d.ts",
+      "browser": "./dist/components/dropdown.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/dropdown.js"
+    },
+    "./components/upload": {
+      "types": "./dist/components/upload.d.ts",
+      "browser": "./dist/components/upload.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/upload.js"
+    },
+    "./components/schemaForm": {
+      "types": "./dist/components/schemaForm.d.ts",
+      "browser": "./dist/components/schemaForm.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/schemaForm.js"
+    },
+    "./components/toast": {
+      "types": "./dist/components/toast.d.ts",
+      "browser": "./dist/components/toast.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/toast.js"
+    },
+    "./components/mdBlocks": {
+      "types": "./dist/components/mdBlocks.d.ts",
+      "browser": "./dist/components/mdBlocks.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/mdBlocks.js"
+    },
+    "./components/videoBg": {
+      "types": "./dist/components/videoBg.d.ts",
+      "browser": "./dist/components/videoBg.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/videoBg.js"
+    },
+    "./components/filePreview": {
+      "types": "./dist/components/filePreview.d.ts",
+      "browser": "./dist/components/filePreview.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/filePreview.js"
+    },
+    "./core.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/core/JquanUI@Core.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/core/JquanUI@Core.min.js"
+    },
+    "./components.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/components/JquanUI@components.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/components/JquanUI@components.min.js"
+    },
+    "./full.min": {
+      "types": "./dist/browser-globals.d.ts",
+      "browser": "./dist/full/JquanUI@full.min.js",
+      "node": "./dist/browser-noop.cjs",
+      "default": "./dist/full/JquanUI@full.min.js"
     }
   },
   "scripts": {
@@ -226,6 +338,10 @@
     "check:highfreq-lifecycle": "node scripts/check-highfreq-lifecycle-browser.cjs",
     "check:review-mode": "node scripts/check-review-mode-browser.cjs && node scripts/check-review-mode-editing-browser.cjs && node scripts/check-review-mode-loading-browser.cjs && node scripts/check-review-mode-editing-browser.cjs --draft-check && node scripts/check-review-mode-editing-browser.cjs --apply-check && node scripts/check-review-mode-popover-browser.cjs && node scripts/check-review-mode-theme-tokens-browser.cjs && node scripts/check-review-mode-typography-browser.cjs && node scripts/check-review-mode-tabs-loop-browser.cjs && node scripts/check-review-mode-input-drafts-browser.cjs && node scripts/check-review-mode-manual-copy-browser.cjs && node scripts/check-review-mode-carousel-controls-browser.cjs && node scripts/check-review-mode-manual-copy-browser.cjs --race-check",
     "check:core-diagnostics": "node scripts/check-core-class-diagnostics.cjs",
+    "check:material-tokens": "node scripts/check-core-distribution.cjs --probe --probe-script scripts/material-tokens-probe.js",
+    "check:prose-typography": "node scripts/check-core-distribution.cjs --probe --probe-script scripts/prose-typography-probe.js",
+    "check:feature-fallbacks": "node scripts/check-feature-fallbacks-browser.cjs",
+    "check:property-registration": "node scripts/check-property-registration.cjs",
     "check:core-distribution": "node scripts/check-core-distribution.cjs",
     "check:review-theme": "node scripts/check-review-mode-theme-tokens-browser.cjs",
     "check:review-typography": "node scripts/check-review-mode-typography-browser.cjs",
@@ -234,14 +350,13 @@
     "check:review-copy-race": "node scripts/check-review-mode-manual-copy-browser.cjs --race-check",
     "check:review-manual-copy": "node scripts/check-review-mode-manual-copy-browser.cjs",
     "build:component-deps": "node scripts/check-component-deps.cjs --write",
+    "check:anti-patterns": "node scripts/check-anti-patterns.cjs && node scripts/check-anti-patterns-contract.cjs",
     "check:component-deps": "node scripts/check-component-deps.cjs && node scripts/check-component-deps-contract.cjs",
     "build:dom-boundary": "node scripts/check-dom-boundary.cjs --write",
     "check:dom-boundary": "node scripts/check-dom-boundary.cjs && node scripts/check-dom-boundary-contract.cjs",
     "check:dom-resolver": "node scripts/check-dom-resolver-browser.cjs",
     "check:dom-workflow": "node scripts/check-dom-resolver-browser.cjs --batch workflow",
     "check:dom-content": "node scripts/check-dom-resolver-browser.cjs --batch content",
-    "check:dom-collaboration": "node scripts/check-dom-resolver-browser.cjs --batch collaboration",
-    "check:dom-admin": "node scripts/check-dom-resolver-browser.cjs --batch admin",
     "check:dom-selection": "node scripts/check-dom-resolver-browser.cjs --batch selection",
     "check:dom-output": "node scripts/check-dom-resolver-browser.cjs --batch output",
     "check:dom-input": "node scripts/check-dom-resolver-browser.cjs --batch input",
@@ -263,7 +378,6 @@
     "check:dropdown-lifecycle": "node scripts/check-dropdown-lifecycle-browser.cjs",
     "check:accordion-lifecycle": "node scripts/check-accordion-lifecycle-browser.cjs",
     "check:tree-lifecycle": "node scripts/check-tree-lifecycle-browser.cjs",
-    "check:app-shell-lifecycle": "node scripts/check-app-shell-lifecycle-browser.cjs",
     "check:number-input-lifecycle": "node scripts/check-number-input-lifecycle-browser.cjs",
     "check:tag-input-lifecycle": "node scripts/check-tag-input-lifecycle-browser.cjs",
     "check:tag-input-keyboard": "node scripts/check-tag-input-keyboard-browser.cjs",
@@ -271,23 +385,16 @@
     "check:tag-input-theme-labels": "node scripts/check-tag-input-theme-labels-browser.cjs",
     "check:tag-input-chips": "node scripts/check-tag-input-chips-browser.cjs",
     "check:tag-input-form": "node scripts/check-tag-input-form-browser.cjs",
-    "check:approval-flow": "node scripts/check-approval-flow-browser.cjs",
-    "check:comment-thread": "node scripts/check-comment-thread-browser.cjs",
-    "check:navigation-builder": "node scripts/check-navigation-builder-browser.cjs",
-    "check:dashboard-stats": "node scripts/check-dashboard-stats-browser.cjs",
-    "check:audit-timeline": "node scripts/check-audit-timeline-browser.cjs",
     "check:asset-folder-tree": "node scripts/check-asset-folder-tree-browser.cjs",
-    "check:review-queue-panel": "node scripts/check-review-queue-panel-browser.cjs",
-    "check:recent-activity-feed": "node scripts/check-recent-activity-feed-browser.cjs",
     "check:quick-action-launcher": "node scripts/check-quick-action-launcher-browser.cjs",
-    "check:role-member-assigner": "node scripts/check-role-member-assigner-browser.cjs",
-    "check:task-inbox": "node scripts/check-task-inbox-browser.cjs",
     "check:notification-center": "node scripts/check-notification-center-browser.cjs",
-    "check:filter-preset-bar": "node scripts/check-filter-preset-bar-browser.cjs",
-    "check:workspace-switcher": "node scripts/check-workspace-switcher-browser.cjs",
     "check:copy-lifecycle": "node scripts/check-copy-lifecycle-browser.cjs",
     "check:site-locale-switcher": "node scripts/check-site-locale-switcher-browser.cjs",
-    "check:pagination-lifecycle": "node scripts/check-pagination-lifecycle-browser.cjs && node scripts/check-pagination-lifecycle-browser.cjs --interaction"
+    "check:schema-form-controls": "node scripts/check-core-distribution.cjs --probe --probe-script scripts/schema-form-controls-probe.js",
+    "check:pagination-lifecycle": "node scripts/check-pagination-lifecycle-browser.cjs && node scripts/check-pagination-lifecycle-browser.cjs --interaction",
+    "check:dist": "node scripts/build-component-import.cjs --check && node scripts/build-core.cjs --check && node scripts/build-component-bundles.cjs --check",
+    "check:component-contract": "node scripts/check-component-contract.cjs",
+    "check:delivery": "node scripts/check-delivery.cjs"
   },
   "publishConfig": {
     "access": "public"
@@ -303,8 +410,11 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "acorn": "8.19.0",
+    "css.escape": "1.5.1",
     "fake-indexeddb": "^6.2.5",
+    "parse5": "7.3.0",
     "terser": "5.44.0",
-    "acorn": "8.19.0"
+    "typescript": "5.9.3"
   }
 }

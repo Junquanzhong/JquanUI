@@ -10,7 +10,7 @@ export default {
   "summary": "对 modal 的抽屉模式封装，适合侧边编辑、详情预览、过滤面板。",
   "install": "await JquanUI.import('drawer'); // 自动安装 overlayManager → modal → drawer",
   "declarative": "<button jq-drawer-trigger\n  data-drawer-target=\"#drawer-content\"\n  data-drawer-title=\"高级筛选\"\n  data-drawer-placement=\"right\">\n  打开抽屉\n</button>",
-  "imperative": "const drawer = await JquanUI.import('drawer');\nconst panel = drawer.open({\n  id: 'filters',\n  title: '高级筛选',\n  placement: 'right',\n  content: '<p>筛选条件</p>'\n});\npanel.patch({ description: '按当前条件缩小范围' });\n// await panel.close(); // true 表示开始退出动画；state().destroyed 之后 DOM 已移除\n// panel.destroy(); // 路由卸载时立即清理",
+  "imperative": "const drawer = await JquanUI.import('drawer');\nconst panel = drawer.open({\n  id: 'filters',\n  title: '高级筛选',\n  placement: 'right',\n  content: '<p>筛选条件</p>'\n});\npanel.patch({ description: '按当前条件缩小范围' });\n// await panel.close(); // true 表示接受关闭。state().destroyed 为 true 时 DOM 已移除\n// panel.destroy(); // 路由卸载时立即清理",
   "attrs": [
     [
       "`jq-drawer-trigger`",
@@ -48,7 +48,7 @@ export default {
     ],
     [
       "句柄或服务 `close / destroy`",
-      "close(reason?) 返回 Promise<boolean>，经过 beforeClose 和退出动画；destroy() 立即销毁并返回 boolean。旧句柄不会命中同 id 新实例。"
+      "close(reason?) 返回 Promise<boolean>。beforeClose 同意后按系统偏好处理退出动效。destroy() 立即销毁并返回 boolean。旧句柄不会命中同 id 新实例。"
     ],
     [
       "`closeAll()`",
@@ -60,12 +60,12 @@ export default {
     ]
   ],
   "notes": [
-    "依赖：自动导入会安装 overlayManager → modal → drawer；手动脚本/npm 请按相同顺序安装，并加载 overlayPreset。没有额外 Drawer 焦点陷阱或滚动锁。",
+    "依赖：自动导入会安装 overlayManager → modal → drawer；手动脚本/npm 请按相同顺序安装。没有额外 Drawer 焦点陷阱或滚动锁。",
     "参数：id:string 可选（默认自动生成）；target:string|HTMLElement 可选，读取 innerHTML；placement:left|right|top|bottom 默认 right；size 默认 md；title/description 默认空字符串；content、footer、actions、classes、trapFocus、zIndex、beforeClose、表单和图片选项复用 ModalOptions。",
     "closeOnBackdropClick、closeOnEscape、lockScroll 默认 true，trapFocus 默认 true；关闭仅释放自身共享层，下层锁保留。beforeClose 返回 false 或抛错否决关闭；setBusy(true) 阻止普通关闭。",
     "onOpen(handle)、onClose(handle,reason)、onDestroy(handle,reason) 接收稳定 Drawer 句柄。更新回调时仍保留内部注册清理；旧实例关闭回调不能删除同 id 新实例。",
     "update 与 patch 累积已有参数；修改 target 且未给 content 时重新读取模板。服务目标支持业务 id、当前句柄、根节点或其后代；旧句柄返回 null/false。",
-    "关闭开始时 close() 可已得到 true，退出动画期间 DOM 和共享层仍存在；通过 state().isClosing/destroyed 区分。路由卸载用 destroy()；节点移除由 Modal/OverlayManager 自动清理。",
+    "Drawer 复用 Modal 2.3 的减弱动效处理。开启偏好时立即完成关闭，退出动画中启用也会立即释放浮层并恢复焦点。常规动画期间通过 state().isClosing/destroyed 区分进度。路由卸载用 destroy()；节点移除由 Modal/OverlayManager 自动清理。",
     "不新增定位、portal 或跨 ShadowRoot/iframe 能力。内容字符串按 HTML 使用，请先处理业务数据。类型可从 jquanui/components/drawer 导入。"
   ],
   "kind": "ui",
@@ -81,7 +81,7 @@ export default {
       "id": "imperative",
       "title": "命令式 / API 用法",
       "language": "javascript",
-      "code": "const drawer = await JquanUI.import('drawer');\nconst panel = drawer.open({\n  id: 'filters',\n  title: '高级筛选',\n  placement: 'right',\n  content: '<p>筛选条件</p>'\n});\npanel.patch({ description: '按当前条件缩小范围' });\n// await panel.close(); // true 表示开始退出动画；state().destroyed 之后 DOM 已移除\n// panel.destroy(); // 路由卸载时立即清理",
+      "code": "const drawer = await JquanUI.import('drawer');\nconst panel = drawer.open({\n  id: 'filters',\n  title: '高级筛选',\n  placement: 'right',\n  content: '<p>筛选条件</p>'\n});\npanel.patch({ description: '按当前条件缩小范围' });\n// await panel.close(); // true 表示接受关闭。state().destroyed 为 true 时 DOM 已移除\n// panel.destroy(); // 路由卸载时立即清理",
       "preview": false
     },
     {

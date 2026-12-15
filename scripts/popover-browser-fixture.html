@@ -66,5 +66,63 @@ window.runPopoverChecks = async () => {
   check(document.body.style.overflow === 'scroll' && document.body.style.getPropertyPriority('overflow') === 'important', 'Original scroll state survives mixed layers');
   return {assertions};
 };
+
+window.checkPopoverPlacement = async expectFix => {
+  const root = document.createElement('div');
+  root.innerHTML = '<button jq-popover-trigger>Anchor</button><section jq-popover-panel>Panel</section>';
+  const [trigger, panel] = root.children;
+  trigger.style.cssText = 'position:fixed;left:80px;top:60px;width:40px;height:24px';
+  panel.style.cssText = 'box-sizing:border-box;width:180px;height:36px;transition:none';
+  document.body.append(root);
+  const handle = popApi.mount(root, {autoFocus:false, trapFocus:false});
+  const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const read = () => Number.parseFloat(panel.style.top);
+  const result = {};
+  try {
+    handle.open();
+    await frames();
+    const start = read();
+    trigger.style.height = '64px';
+    await frames();
+    result.anchorResize = read() === start + 40;
+    trigger.style.top = innerHeight - 135 + 'px';
+    dispatchEvent(new Event('scroll'));
+    await frames();
+    result.followScroll = panel.dataset.popoverPlacement === 'bottom' && read() > start;
+    panel.style.height = '180px';
+    await frames();
+    result.panelFlip = panel.dataset.popoverPlacement === 'top' && panel.getBoundingClientRect().bottom < trigger.getBoundingClientRect().top;
+    trigger.style.top = Math.round(innerHeight * .62) + 'px';
+    trigger.style.height = '24px';
+    panel.style.height = Math.round(innerHeight * .72) + 'px';
+    dispatchEvent(new Event('resize'));
+    await frames();
+    result.largerSide = panel.dataset.popoverPlacement === 'top' && read() >= 8;
+    root.setAttribute('data-popover-padding', '-20');
+    root.setAttribute('data-popover-pos', 'invalid');
+    trigger.style.left = '-60px';
+    dispatchEvent(new Event('resize'));
+    await frames();
+    result.clamped = Number.parseFloat(panel.style.left) >= 0 && ['top','bottom'].includes(panel.dataset.popoverPlacement);
+    handle.close();
+    const closedPosition = read();
+    trigger.style.height = '40px';
+    dispatchEvent(new Event('scroll'));
+    await frames();
+    result.closedQuiet = read() === closedPosition;
+    handle.open();
+    const beforeDestroy = read();
+    dispatchEvent(new Event('resize'));
+    handle.destroy();
+    trigger.style.height = '80px';
+    await frames();
+    result.destroyQuiet = read() === beforeDestroy && handle.state() === null && overlays.stack().length === 0;
+    if (expectFix) for (const [key,value] of Object.entries(result)) { if (!value) throw Error(key + ': ' + JSON.stringify(result)); }
+    return result;
+  } finally {
+    handle.destroy();
+    root.remove();
+  }
+};
 window.preparePopoverKeyboard = async () => { pop.open(); await pause(240); document.getElementById('last').focus(); };
 </script></body></html>

@@ -54,7 +54,7 @@
         const style = document.createElement('style');
         style.id = 'jquanui-template-styles';
         style.textContent = `
-[jq-template],[data-jq-template]{
+[jq-template],[data-jq-template],jq-fragment{
   display:block;
   width:100%;
 }
@@ -1610,7 +1610,132 @@
         return createHandle(id);
     }
 
+    // Keep fragment files separate from the legacy template loader and its cache.
+    const fragmentRequests = new Map();
+    const fragmentMounts = new WeakMap();
+    function fragmentData(raw, role) {
+        if (raw == null) return {};
+        try {
+            const value = JSON.parse(raw);
+            if (isPlainObject(value) && !Object.hasOwn(value, '__proto__')) return value;
+        } catch {}
+        throw new Error('Invalid fragment JSON object (' + role + ')');
+    }
+
+    function parseFragment(raw) {
+        // Inert parsing. Prefer verbatim script text over template markup and bare HTML.
+        const box = document.createElement('template');
+        box.innerHTML = String(raw);
+        const root = box.content;
+        const node = root.querySelector('script[type="application/jq-template"]') || root.querySelector('template');
+        const read = role => fragmentData(root.querySelector('script[type="application/json"][data-role="' + role + '"]')?.textContent, role);
+        const data = read('data'), meta = read('meta');
+        const name = node?.dataset.name || '';
+        const version = node?.dataset.version || '';
+        const selected = node?.tagName === 'SCRIPT' ? node.textContent : node?.innerHTML;
+        if (node) box.innerHTML = selected;
+        const discard = root.querySelectorAll('script,style,link,base,meta,iframe,object,embed');
+        discard.forEach(el => el.remove());
+        const plain = !node && !/<(?:html|head|body|!doctype)\b/i.test(raw);
+        const template = discard.length ? box.innerHTML : (selected ?? (plain ? String(raw) : box.innerHTML));
+        if (!template.trim()) throw new Error('Empty fragment template');
+        return { template, data, meta, name, version };
+    }
+
+    function fragmentUrl(src, origins) {
+        if (typeof src !== 'string' || !src.trim()) throw new Error('Missing fragment src');
+        const url = new URL(src, document.baseURI);
+        if (!/^https?:$/.test(url.protocol) || url.username || url.password ||
+            (url.origin !== global.location.origin && !(Array.isArray(origins) && origins.includes(url.origin)))) {
+            throw new Error('Fragment origin denied: ' + url.origin);
+        }
+        url.hash = '';
+        return url.href;
+    }
+
+    async function loadFragment(src, options = {}) {
+        const key = fragmentUrl(src, options.allowedOrigins);
+        const ttl = normalizeTtl(options.ttl ?? 60000);
+        let entry = fragmentRequests.get(key);
+        if (!entry || (entry.done && Date.now() - entry.done >= ttl)) {
+            entry = {};
+            fragmentRequests.set(key, entry);
+            entry.promise = (async () => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 10000);
+                try {
+                    const res = await global.fetch(key, { redirect: 'error', credentials: 'same-origin', signal: controller.signal });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const fragment = parseFragment(await res.text());
+                    if (fragmentRequests.get(key) !== entry) throw new Error('Fragment invalidated');
+                    entry.done = Date.now();
+                    if (!ttl) fragmentRequests.delete(key);
+                    if (fragmentRequests.size > 64) {
+                        for (const [id, value] of fragmentRequests) {
+                            if (value.done && id !== key) fragmentRequests.delete(id);
+                            if (fragmentRequests.size <= 64) break;
+                        }
+                    }
+                    return fragment;
+                } catch (error) {
+                    if (fragmentRequests.get(key) === entry) fragmentRequests.delete(key);
+                    throw new Error(key + ': ' + error.message, { cause: error });
+                } finally {
+                    clearTimeout(timer);
+                }
+            })();
+        }
+        return structuredClone(await entry.promise);
+    }
+
+    function registerFragment(name, fragment) {
+        if (typeof name !== 'string' || !/^[a-zA-Z][\w.-]*$/.test(name) || ['constructor','prototype','__proto__'].includes(name) ||
+            typeof fragment?.template !== 'string') throw new Error('Invalid fragment registration');
+        if (Object.hasOwn(runtime.templates, name)) throw new Error('Duplicate template: ' + name);
+        return templateApi.registerTemplate(name, fragment.template);
+    }
+
+    function cleanFragment(html) {
+        const box = document.createElement('template');
+        box.innerHTML = html;
+        if (box.content.querySelector('jq-fragment')) throw new Error('Nested jq-fragment is not supported');
+        box.content.querySelectorAll('style,base,template').forEach(node => node.remove());
+        box.content.querySelectorAll('[style]').forEach(node => node.removeAttribute('style'));
+        return box.innerHTML;
+    }
+
+    async function mountFragment(target, options = {}) {
+        const host = resolveElement(target);
+        if (!host) throw new Error('Missing fragment host');
+        if (resolveInstance(host)) throw new Error('Fragment host already mounted');
+        const task = {};
+        fragmentMounts.set(host, task);
+        const current = () => fragmentMounts.get(host) === task;
+        try {
+            const fragment = await loadFragment(options.src ?? host.getAttribute('src'), options);
+            if (!current() || !host.isConnected || resolveInstance(host)) return null;
+            const data = { ...fragment.data, ...fragmentData(host.getAttribute('data-props'), 'props'), ...options.data };
+            const handle = mount(host, { template: fragment.template, data, safe: true, safeSanitizer: cleanFragment, autoRender: false });
+            try {
+                handle.render();
+                return handle;
+            } catch (error) {
+                handle.destroy();
+                throw error;
+            }
+        } catch (error) {
+            if (!current()) return null;
+            throw error;
+        } finally {
+            if (current()) fragmentMounts.delete(host);
+        }
+    }
+
     const templateApi = {
+        parseFragment, loadFragment, mountFragment, registerFragment,
+        invalidateFragment(src, options = {}) {
+            return fragmentRequests.delete(fragmentUrl(src, options.allowedOrigins));
+        },
         compile(template, options = {}) {
             return getCompiledTemplate(template, options);
         },
@@ -1660,8 +1785,10 @@
             return record ? createHandle(record.id) : null;
         },
         destroy(target) {
-            const handle = this.get(target);
-            return handle ? handle.destroy() : false;
+            const host = resolveElement(target);
+            const cancelled = fragmentMounts.delete(host);
+            const handle = this.get(host);
+            return handle ? handle.destroy() : cancelled;
         },
         registerTemplate(name, template) {
             runtime.templates[String(name)] = String(template == null ? '' : template);
@@ -1798,10 +1925,29 @@
 
     JquanUIComponents.template = {
         name: 'jquanui-template',
-        version: '1.5.0',
+        version: '1.6.0',
         requires: [],
         install(api) {
             bindTemplateHmr();
+            api.addBehaviors({
+                selector: 'jq-fragment[src]',
+                setup(node) {
+                    let disposed = false;
+                    let mounted;
+                    if (resolveInstance(node) || fragmentMounts.has(node)) return;
+                    mountFragment(node).then(handle => {
+                        if (!disposed && handle) mounted = resolveInstance(node);
+                    }).catch(error => {
+                        if (!disposed) node.dispatchEvent(new CustomEvent('jquan:fragment:error', { bubbles: true, detail: { error } }));
+                    });
+                    const task = fragmentMounts.get(node);
+                    return () => {
+                        disposed = true;
+                        if (fragmentMounts.get(node) === task) fragmentMounts.delete(node);
+                        if (mounted && resolveInstance(node) === mounted) templateApi.destroy(node);
+                    };
+                }
+            });
             api.addBehaviors({
                 selector: defaults.selector,
                 setup(node) {

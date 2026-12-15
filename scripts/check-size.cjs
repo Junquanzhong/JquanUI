@@ -5,9 +5,14 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const MAX_UNPACKED_BYTES = 4.25 * 1024 * 1024;
-const MAX_PROJECTED_TARBALL_BYTES = 780 * 1024;
-const MAX_FILE_COUNT = 130;
+const MAX_UNPACKED_BYTES = (4.25 + 1.25) * 1024 * 1024; // includes three minified browser entries
+const MAX_PROJECTED_TARBALL_BYTES = (780 + 232) * 1024;
+// Includes the opt-in prose.css and materials.css exports.
+// mdBlocks standalone runtime and declarations.
+// videoBg standalone runtime and declarations.
+// filePreview standalone runtime and declarations.
+// One lazy document adapter, without third-party readers.
+const MAX_FILE_COUNT = 152;
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

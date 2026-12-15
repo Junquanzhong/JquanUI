@@ -59,11 +59,6 @@ export default class GradientDoc {
             "from-rose-500 via-fuchsia-500 to-violet-500"
         ];
 
-        const legacyV1 = [
-            "seasalt", "taurine", "blueberry", "strawberry", "cranberry", 
-            "lemon", "violetblue", "basalt", "iceblue", "straw", "fireunicorn"
-        ];
-
         // -----------------------------------------------------------
         // 引擎处理器 (Engine Parsers)
         // -----------------------------------------------------------
@@ -72,12 +67,6 @@ export default class GradientDoc {
         const parseTailwind = (list) => list.map(c => ({
             class: `bg-gradient-to-r ${c}`,
             label: c.split(' ').map(x => x.replace(/from-|via-|to-/, '')).join('→')
-        }));
-
-        // 解析 V1.3 老牌渐变预设
-        const parseV1 = (list, glowing = false) => list.map(c => ({
-            class: `bg-gradient bg-${c}${glowing ? ' glowing' : ''}`,
-            label: c
         }));
 
         // 统一组件卡片渲染器
@@ -186,37 +175,7 @@ export default class GradientDoc {
                 </div>
             </div>
 
-            <!-- 模块 5：经典 V1.3 渐变库 -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden relative isolate">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-archive text-slate-500 text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">经典渐变 (V1.3 Legacy Gradients)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-4 md:gap-4">
-                        ${renderCards(parseV1(legacyV1, false))}
-                    </div>
-                </div>
-            </div>
-
-            <!-- 模块 6：发光特效 (Glowing) -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden relative isolate">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-sparkle text-amber-500 text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">发光特效附加 (Glowing Effect)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8">
-                    <p class="text-sm text-slate-500 mb-6"><i class="ph ph-info"></i> 在旧版类名后追加 <code class="inline-code">glowing</code> 即可激活阴影发光特效。请注意查看卡片周边的光晕。</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-4 md:gap-6">
-                        ${renderCards(parseV1(legacyV1, true))}
-                    </div>
-                </div>
-            </div>
-
+            <a href="ex.html#classic" class="inline-flex items-center gap-2 text-sm text-primary underline">经典渐变 V1.3 与发光特效已移至 EX <i class="ph ph-arrow-right"></i></a>
         </div>
         `;
     }
@@ -244,8 +203,7 @@ export default class GradientDoc {
             { class: 'bg-gradient-to-{direction}', desc: '设置渐变方向，如 to-r, to-b, to-br 等' },
             { class: 'from-{color}', desc: '设置渐变起点颜色' },
             { class: 'via-{color}', desc: '设置渐变途经点颜色' },
-            { class: 'to-{color}', desc: '设置渐变终点颜色' },
-            { class: 'glowing', desc: '用于 V1.3 老牌渐变，触发发光特效' }
+            { class: 'to-{color}', desc: '设置渐变终点颜色' }
         ];
         
         return apiData.filter(item => 

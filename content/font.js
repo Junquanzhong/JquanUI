@@ -163,8 +163,8 @@ window.JQUAN_CONFIG = {
                                 复合声明保持原生 CSS font 简写语义
                             </p>
                         </div>
-                        <div class="rounded-xl overflow-hidden bg-slate-950 flex items-center">
-                            <pre class="!m-0 !rounded-none w-full"><code class="language-html">&lt;p class="font-[700_1rem/1.5_sans-serif]"&gt;
+                        <div class="min-w-0 flex items-center">
+                            <pre class="!m-0 w-full"><code class="language-html bg-transparent">&lt;p class="font-[700_1rem/1.5_sans-serif]"&gt;
     复合字体声明
 &lt;/p&gt;</code></pre>
                         </div>

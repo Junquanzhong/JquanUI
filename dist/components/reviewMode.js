@@ -53,6 +53,12 @@
     const tabsOptions = { autoplay: '自动播放', interval: '切换间隔（毫秒）', loop: '首尾循环' };
     const selectOptions = { disabled: '禁用控件', searchable: '允许搜索', clearable: '允许清空' };
     const popoverOptions = { open: '打开浮层' };
+    let editable = null, onExport = null;
+    const permits = field => !editable || editable.has(field);
+    const componentFields = { carousel: carouselOptions, tabs: tabsOptions, select: selectOptions, popover: popoverOptions };
+    const knownFields = new Set(['text', ...Object.keys(fields).map(key => 'utility:' + key),
+        ...Object.keys(attributes).map(key => 'attribute:' + key),
+        ...Object.entries(componentFields).flatMap(([key, options]) => Object.keys(options).map(name => 'component:' + key + '.' + name))]);
     let writingComponent = false, applyingPlan = false;
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const clone = value => Array.isArray(value) ? value.slice() : value;
@@ -137,16 +143,20 @@
         return matching.length === 1 ? matching[0] : null;
     }
 
+    function projectColors(theme = (global.JquanUI?.config || global.JQUAN_CONFIG || {}).theme || {}) {
+        const keys = (value, prefix = '', depth = 0) => depth > 3 || !value || typeof value !== 'object' ? [] : Object.entries(value).flatMap(([name, item]) => {
+            const key = prefix + (name === 'DEFAULT' ? '' : name);
+            return typeof item === 'object' ? keys(item, `${key}-`, depth + 1) : [key];
+        });
+        return [...keys(theme.extend?.colors), ...keys(theme.colors), ...Object.keys(theme.semantic || {})];
+    }
+
     function utilities(query = '') {
         if (typeof query !== 'string') return [];
         const term = query.trim().toLowerCase().slice(0, 120);
         const runtime = global.JquanUI?.runtimeConfig?.() || {};
         const theme = (global.JquanUI?.config || global.JQUAN_CONFIG || {}).theme || {};
-        const keys = (value, prefix = '', depth = 0) => depth > 3 || !value || typeof value !== 'object' ? [] : Object.entries(value).flatMap(([name, item]) => {
-            const key = prefix + (name === 'DEFAULT' ? '' : name);
-            return typeof item === 'object' ? keys(item, `${key}-`, depth + 1) : [key];
-        });
-        const colorKeys = Array.from(new Set([...keys(theme.extend?.colors), ...keys(theme.colors), ...Object.keys(theme.semantic || {}), ...Object.keys(runtime.colors || {})])).filter(key => /^[a-z][a-z0-9-]*$/i.test(key)).slice(0, 64);
+        const colorKeys = Array.from(new Set([...projectColors(theme), ...Object.keys(runtime.colors || {})])).filter(key => /^[a-z][a-z0-9-]*$/i.test(key)).slice(0, 64);
         const spacingKeys = Array.from(new Set([...Object.keys(theme.extend?.spacing || {}), ...Object.keys(runtime.spacing || {})])).filter(key => /^[a-z0-9][a-z0-9.-]*$/i.test(key)).slice(0, 32);
         // Core resolves token values.
         // Extend first; 64 distinct tokens per field.
@@ -175,7 +185,7 @@
                 ...tokens(theme.boxShadow, 'shadow', '主题阴影', true)
             ]
         };
-        return Object.entries(fields).map(([field, value]) => {
+        return Object.entries(fields).filter(([field]) => permits('utility:' + field)).map(([field, value]) => {
             const options = value.values.map((token, index) => ({ token, label: value.labels[index] || token }));
             const prefix = { color: 'text', 'background-color': 'bg', 'border-color': 'border', padding: 'p', margin: 'm', gap: 'gap' }[field];
             if (prefix) {
@@ -290,6 +300,10 @@
     }
 
     function componentOptions() {
+        return mountedOptions().filter(item => permits('component:' + item.component + '.' + item.option));
+    }
+
+    function mountedOptions() {
         const handle = carouselHandle(selected), snapshot = handle?.state();
         if (!snapshot) {
             const tabs = tabsHandle(selected), state = tabs?.state();
@@ -317,6 +331,7 @@
 
     function setComponentOption(component, option, value) {
         if (applyingPlan || !active || !['carousel', 'tabs', 'select', 'popover'].includes(component) || !Object.hasOwn(component === 'tabs' ? tabsOptions : component === 'select' ? selectOptions : component === 'popover' ? popoverOptions : carouselOptions, option)) return false;
+        if (!permits('component:' + component + '.' + option)) return false;
         const booleanOption = option !== 'interval';
         if (booleanOption ? typeof value !== 'boolean' : typeof value !== 'number' || !Number.isFinite(value) || value < 1200) return false;
         const handle = component === 'tabs' ? tabsHandle(selected) : component === 'select' ? selectHandle(selected) : component === 'popover' ? popoverHandle(selected) : carouselHandle(selected);
@@ -379,13 +394,13 @@
     }
 
     function setUtility(property, token) {
-        if (applyingPlan || !active || !eligible(selected) || !Object.hasOwn(fields, property)) return false;
+        if (applyingPlan || !active || !eligible(selected) || !Object.hasOwn(fields, property) || !permits('utility:' + property)) return false;
         if (token !== null && (typeof token !== 'string' || !/^-?[a-z][a-z0-9.-]*(?:\/[a-z0-9.-]+)?$/i.test(token) || utilityField(token) !== property)) return false;
         return commit(newRecord('utility', property), token === null ? [] : [token]);
     }
 
     function setText(value, index) {
-        if (applyingPlan || !active || !eligible(selected) || typeof value !== 'string' || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'IFRAME', 'IMG', 'BR', 'HR', 'VIDEO', 'AUDIO'].includes(selected.tagName)) return false;
+        if (!permits('text') || applyingPlan || !active || !eligible(selected) || typeof value !== 'string' || ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'IFRAME', 'IMG', 'BR', 'HR', 'VIDEO', 'AUDIO'].includes(selected.tagName)) return false;
         const direct = Array.from(selected.childNodes).map((node, childIndex) => ({ node, index: childIndex })).filter(item => item.node.nodeType === Node.TEXT_NODE);
         if (index === undefined) {
             if (direct.length > 1 || (!direct.length && selected.childNodes.length)) return false;
@@ -400,7 +415,7 @@
     }
 
     function canAttribute(node, name) {
-        return Object.hasOwn(attributes, name) && (name !== 'href' || ['A', 'AREA'].includes(node.tagName)) && (name !== 'alt' || ['IMG', 'AREA'].includes(node.tagName));
+        return Object.hasOwn(attributes, name) && permits('attribute:' + name) && (name !== 'href' || ['A', 'AREA'].includes(node.tagName)) && (name !== 'alt' || ['IMG', 'AREA'].includes(node.tagName));
     }
 
     function editAttribute(name, value) {
@@ -483,7 +498,7 @@
             if (kind === 'text') return /^(?:0|[1-9]\d*)$/.test(name) && Number.isSafeInteger(Number(name)) && [change.before, change.after].every(value => value === null || typeof value === 'string');
             if (kind !== 'component' || plan.schemaVersion !== 2) return false;
             const [component, option] = name.split('.');
-            const options = { carousel: carouselOptions, tabs: tabsOptions, select: selectOptions, popover: popoverOptions };
+            const options = componentFields;
             if (name !== `${component}.${option}` || !Object.hasOwn(options, component) || !Object.hasOwn(options[component], option)) return false;
             return [change.before, change.after].every(value => option === 'interval' ? typeof value === 'number' && Number.isFinite(value) : typeof value === 'boolean');
         });
@@ -547,6 +562,7 @@
         const entries = [], seen = new Set();
         plan.changes.forEach((change, index) => {
             if (!change || !change.target?.stable) { issue(index, change, 'unstable-target'); return; }
+            if (!permits(change.field.startsWith('text:') ? 'text' : change.field)) { issue(index, change, 'invalid-field'); return; }
             if (change.status !== 'ready') { issue(index, change, 'non-ready-status'); return; }
             if (seen.has(change.field + '\u0000' + change.target.selector)) { issue(index, change, 'duplicate-field'); return; }
             seen.add(change.field + '\u0000' + change.target.selector);
@@ -631,10 +647,14 @@
         return result;
     }
 
+    function snapshotPlan() {
+        const url = new URL(global.location.href); url.searchParams.delete('jqui-review');
+        return { schemaVersion: changedRecords().some(record => record.kind === 'component') ? 2 : 1, createdAt: startedAt, page: url.pathname + url.search + url.hash, changes: changes() };
+    }
+
     function exportPlan(format = 'text') {
         if (!['text', 'json'].includes(format)) return '';
-        const url = new URL(global.location.href); url.searchParams.delete('jqui-review');
-        const plan = { schemaVersion: changedRecords().some(record => record.kind === 'component') ? 2 : 1, createdAt: startedAt, page: url.pathname + url.search + url.hash, changes: changes() };
+        const plan = snapshotPlan();
         const json = JSON.stringify(plan, null, 2);
         if (format === 'json') return json;
         const lines = plan.changes.map((change, index) => `${index + 1}. ${change.label} — ${fieldLabel(change.field)}: ${JSON.stringify(change.before)} → ${JSON.stringify(change.after)}${change.status === 'ready' && change.target.stable ? '' : '（需核对定位或页面冲突）'}`);
@@ -650,12 +670,17 @@
         let result;
         try { result = await registry.copyApi.copyText(text); } catch (_) { result = { ok: false }; }
         const ok = result?.ok === true;
-        if (active && revision === generation && request === copySequence && text === exportPlan(format)) {
+        if (revision !== generation || request !== copySequence || text !== exportPlan(format)) return ok;
+        if (active) {
             status.textContent = ok ? '修改方案已复制，可交给开发者或 AI' : '自动复制未完成，方案已全选，请手动复制';
             if (!ok) {
                 manualPlan = { text, format }; renderManualPlan();
                 const output = panel.querySelector('[data-review-plan]'); output.focus({ preventScroll: true }); output.select();
             }
+        }
+        if (ok && onExport) {
+            try { Promise.resolve(onExport(snapshotPlan())).catch(error => console.error('[reviewMode] onExport', error)); }
+            catch (error) { console.error('[reviewMode] onExport', error); }
         }
         return ok;
     }
@@ -718,8 +743,8 @@
         const textNodes = info.textNodes.length ? info.textNodes : selected.childNodes.length ? [] : [{ index: 0, value: '' }];
         const content = element('section', 'p-3 rounded-2xl border border-slate-200 bg-white');
         content.hidden = !!utilityQuery.trim();
-        content.append(element('h3', 'mb-3 text-xs font-semibold text-slate-500 tracking-wide', '内容'));
-        if (!['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'IFRAME', 'IMG', 'BR', 'HR', 'VIDEO', 'AUDIO'].includes(selected.tagName)) {
+        content.append(element('h3', 'mb-3 text-xs font-semibold text-slate-500 tracking-wide', '内容 · 双击页面文字可编辑'));
+        if (permits('text') && !['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'IFRAME', 'IMG', 'BR', 'HR', 'VIDEO', 'AUDIO'].includes(selected.tagName)) {
             textNodes.forEach((text, index) => {
                 const label = element('label', 'block mb-2 text-xs font-medium text-slate-600', textNodes.length > 1 ? `文字片段 ${index + 1}` : '文字内容');
                 const input = element('textarea', 'block w-full mt-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 font-normal focus:ring-2 focus:ring-blue-500');
@@ -766,7 +791,9 @@
             if (!owns(search)) return;
             utilityQuery = search.value.slice(0, 120); content.hidden = !!utilityQuery.trim(); renderUtilityGroups(groupHost); compileUI(); scheduleGeometry();
         });
-        renderUtilityGroups(groupHost); wrap.append(groupHost);
+        if (!editable || Array.from(editable).some(field => field.startsWith('utility:'))) {
+            renderUtilityGroups(groupHost); wrap.append(groupHost);
+        } else searchLabel.remove();
         const attrs = element('details', 'p-3 rounded-2xl border border-slate-200 bg-white');
         attrs.append(element('summary', 'text-sm font-semibold text-slate-700 cursor-pointer', '链接与无障碍'));
         for (const [name, title] of Object.entries(attributes)) {
@@ -780,13 +807,142 @@
             controls.append(button('应用属性', () => { if (!editAttribute(name, input.value)) status.textContent = '属性值未应用，请核对链接地址或页面更新'; }), button('移除属性', () => editAttribute(name, null)));
             attrs.append(label, controls);
         }
-        wrap.append(attrs);
+        if (attrs.childElementCount > 1) wrap.append(attrs);
+        if (!wrap.childElementCount) wrap.append(element('p', 'p-3 text-sm text-slate-500', '当前元素仅供查看'));
         return wrap;
+    }
+
+    function renderSizeScale(grid, options, current) {
+        const steps = options.filter(item => fields['font-size'].values.includes(item.token));
+        if (steps.length < 2) return;
+        let index = current.length === 1 ? steps.findIndex(item => item.token === current[0]) : -1;
+        if (index < 0) {
+            steps.unshift({ label: current.length ? '当前字号' : '默认' });
+            index = 0;
+        }
+        const row = element('div', 'col-span-2 flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700');
+        const range = element('input', 'flex-1 min-w-0 h-8 cursor-pointer accent-blue-600');
+        range.type = 'range';
+        range.min = '0';
+        range.max = String(steps.length - 1);
+        range.value = String(index);
+        range.setAttribute('data-review-edit', 'scale:font-size');
+        range.setAttribute('aria-label', '字号档位');
+        const output = element('span', 'text-xs font-medium');
+        const display = () => {
+            const { label, token } = steps[range.valueAsNumber];
+            output.textContent = label;
+            range.setAttribute('aria-valuetext', token ? `${label} · ${token}` : label);
+        };
+        display();
+        range.addEventListener('input', display);
+        range.addEventListener('change', () => {
+            const token = steps[range.valueAsNumber].token;
+            if (owns(range) && token) setUtility('font-size', token);
+        });
+        row.append(element('span', 'text-xs', 'A'), range, element('span', 'text-lg font-bold', 'A'), output);
+        grid.append(row);
+    }
+
+    function renderSpacing(grid, descriptor, current, label, input) {
+        const { field, options } = descriptor;
+        const steps = options.filter(item => fields[field].values.includes(item.token) && item.token !== 'm-auto');
+        const index = current.length === 1 ? steps.findIndex(item => item.token === current[0]) : -1;
+        const row = element('div', 'col-span-2 flex items-end gap-2');
+        const step = delta => {
+            const next = current.length && index < 0 ? null : steps[Math.max(0, index) + delta];
+            const control = button(delta > 0 ? '＋' : '−', () => next && setUtility(field, next.token));
+            control.disabled = !next;
+            control.setAttribute('data-review-edit', `step:${field}:${delta}`);
+            control.setAttribute('aria-label', (delta > 0 ? '增大' : '减小') + descriptor.label);
+            control.title = next ? next.label + ' · ' + next.token : '请从下拉框选择其他档位';
+            return control;
+        };
+        label.classList.add('flex-1');
+        input.classList.add('h-10');
+        row.append(step(-1), label, step(1));
+        grid.append(row);
+    }
+
+    function renderPalette(grid, descriptor, current, colors) {
+        const { field, label, options } = descriptor;
+        const sections = { '项目色': [], '常用色': [], '更多颜色': [] };
+        for (const item of options) {
+            const key = item.token.slice(item.token.indexOf('-') + 1);
+            const title = colors.has(key) ? '项目色' : fields[field].values.includes(item.token) ? '常用色' : '更多颜色';
+            sections[title].push(item);
+        }
+        for (const [title, items] of Object.entries(sections)) {
+            const palette = element('div', 'col-span-2 flex flex-wrap items-center gap-2');
+            palette.setAttribute('role', 'group');
+            palette.setAttribute('aria-label', label + title);
+            for (const item of items) {
+                const background = item.token.replace(/^(text|border)-/, 'bg-');
+                if (utilityField(background) !== 'background-color') continue;
+                const pressed = current.includes(item.token);
+                const swatch = button(background === 'bg-transparent' ? '∕' : '', () => setUtility(field, item.token));
+                swatch.className = `w-8 h-8 p-0 rounded-full border border-slate-300 text-slate-500 focus:ring-2 focus:ring-blue-500 ${background}${pressed ? ' ring-2 ring-blue-500 ring-offset-2' : ''}`;
+                swatch.setAttribute('data-review-swatch', item.token);
+                swatch.setAttribute('data-review-field', field);
+                swatch.setAttribute('data-review-edit', 'swatch:' + item.token);
+                swatch.setAttribute('aria-label', `${label}：${item.label} (${item.token})`);
+                swatch.setAttribute('aria-pressed', String(pressed));
+                swatch.title = `${item.label} · ${item.token}`;
+                palette.append(swatch);
+            }
+            if (!palette.childElementCount) continue;
+            if (title === '更多颜色' && !utilityQuery.trim()) {
+                const more = element('details', 'col-span-2');
+                more.open = items.some(item => current.includes(item.token));
+                more.append(element('summary', 'mb-2 text-xs text-blue-600 cursor-pointer', title), palette);
+                grid.append(more);
+            } else {
+                palette.prepend(element('span', 'text-xs text-slate-500', title));
+                grid.append(palette);
+            }
+        }
+    }
+
+    function renderBox() {
+        const box = element('div', 'col-span-2 text-xs text-center');
+        box.setAttribute('data-review-box', '');
+        let layer = box;
+        for (const [name, label, style] of [
+            ['margin', '外边距', 'bg-amber-50 text-amber-800 border-amber-200'],
+            ['border', '边框', 'bg-slate-100 text-slate-700 border-slate-300'],
+            ['padding', '内边距', 'bg-blue-50 text-blue-800 border-blue-200']
+        ]) {
+            const ring = element('div', 'rounded-xl border p-2 ' + style);
+            const value = element('div', 'mt-1 mb-2 grid grid-cols-4 gap-1 break-words');
+            value.setAttribute('data-review-layer', name);
+            for (const direction of ['上', '右', '下', '左']) value.append(element('span', '', direction));
+            ring.append(element('strong', '', label), value);
+            layer.append(ring);
+            layer = ring;
+        }
+        layer.append(element('div', 'p-2 rounded-lg bg-white text-slate-700', '内容'));
+        return box;
+    }
+
+    function updateBox() {
+        const box = panel.querySelector('[data-review-box]');
+        if (!box || !box.closest('details').open) return;
+        const style = getComputedStyle(selected);
+        for (const row of box.querySelectorAll('[data-review-layer]')) {
+            const name = row.dataset.reviewLayer;
+            ['Top', 'Right', 'Bottom', 'Left'].forEach((side, index) => {
+                const cell = row.children[index];
+                const value = style[name + side + (name === 'border' ? 'Width' : '')];
+                const text = '上右下左'[index] + ' ' + value;
+                if (cell.textContent !== text) cell.textContent = text;
+            });
+        }
     }
 
     function renderUtilityGroups(wrap) {
         wrap.replaceChildren();
         const catalog = utilities(utilityQuery);
+        const colors = new Set(projectColors());
         if (!catalog.length) {
             wrap.append(element('p', 'p-4 rounded-xl bg-white text-sm text-slate-500', '没有匹配的样式，请换个关键词。'));
             return;
@@ -800,7 +956,7 @@
             summary.append(doc.createTextNode(title), element('span', 'ml-2 text-xs font-normal text-slate-400', String(catalog.filter(item => item.group === group).length)));
             details.append(summary);
             const grid = element('div', 'grid grid-cols-2 gap-3 px-3 pb-3');
-            if (group === 'spacing') grid.append(element('p', 'col-span-2 text-xs text-slate-500', '整体替换此类间距，包括方向类；撤销可恢复。'));
+            if (group === 'spacing') grid.append(renderBox(), element('p', 'col-span-2 text-xs text-slate-500', '整体替换此类间距，包括方向类；撤销可恢复。'));
             for (const descriptor of catalog.filter(item => item.group === group)) {
                 const property = descriptor.field;
                 const label = element('label', 'block min-w-0 text-xs font-medium text-slate-500', descriptor.label);
@@ -815,26 +971,19 @@
                 else input.value = current[0] || '';
                 input.title = current.join(' ') || '默认；选项会同步预览';
                 input.addEventListener('change', () => { if (owns(input)) setUtility(property, input.value || null); });
-                label.append(input); grid.append(label);
-                if (['color', 'background-color', 'border-color'].includes(property)) {
-                    const palette = element('div', 'col-span-2 flex flex-wrap items-center gap-2');
-                    palette.setAttribute('aria-label', `${descriptor.label}预览`);
-                    for (const item of descriptor.options.slice(0, 10)) {
-                        const background = item.token.replace(/^(text|border)-/, 'bg-');
-                        if (utilityField(background) !== 'background-color') continue;
-                        const swatch = button('', () => setUtility(property, item.token));
-                        swatch.className = `w-7 h-7 p-0 rounded-full border border-slate-300 focus:ring-2 focus:ring-blue-500 ${background}${current.includes(item.token) ? ' ring-2 ring-blue-500 ring-offset-2' : ''}`;
-                        swatch.setAttribute('data-review-swatch', item.token);
-                        swatch.setAttribute('data-review-field', property);
-                        swatch.setAttribute('aria-label', `${descriptor.label}：${item.label} (${item.token})`);
-                        swatch.setAttribute('aria-pressed', String(current.includes(item.token)));
-                        swatch.title = `${item.label} · ${item.token}`;
-                        palette.append(swatch);
-                    }
-                    grid.append(palette);
+                label.append(input);
+                const color = ['color', 'background-color', 'border-color'].includes(property);
+                if (group === 'spacing' && !utilityQuery.trim()) {
+                    renderSpacing(grid, descriptor, current, label, input);
+                    continue;
                 }
+                if (color || property === 'font-size' || property === 'font-family') label.classList.add('col-span-2');
+                grid.append(label);
+                if (property === 'font-size' && !utilityQuery.trim()) renderSizeScale(grid, descriptor.options, current);
+                if (color) renderPalette(grid, descriptor, current, colors);
             }
             details.append(grid);
+            if (group === 'spacing') details.addEventListener('toggle', () => { if (owns(details)) scheduleGeometry(); });
             details.addEventListener('toggle', () => { if (owns(details) && !utilityQuery.trim()) details.open ? expandedGroups.add(group) : expandedGroups.delete(group); });
             wrap.append(details);
         }
@@ -850,6 +999,29 @@
         panel.replaceChildren(output, selectButton, backButton); compileUI();
     }
 
+    function comparison(change, display) {
+        const pair = element('div', 'grid grid-cols-2 gap-2 mt-3 text-xs');
+        pair.setAttribute('data-review-compare', '');
+        for (const key of ['before', 'after']) {
+            const value = change[key], before = key === 'before';
+            const sample = element('div', 'min-w-0 overflow-hidden rounded-xl p-2 break-words whitespace-pre-wrap ' +
+                (before ? 'bg-slate-100 text-slate-600' : 'bg-blue-50 text-blue-800'));
+            const field = change.field.slice('utility:'.length);
+            if (Array.isArray(value) && value.length === 1 && /^[a-z][a-z0-9.-]*(?:\/[a-z0-9.-]+)?$/i.test(value[0])) {
+                const token = value[0];
+                if (['color', 'border-color', 'background-color'].includes(field)) {
+                    const background = token.replace(/^(text|border)-/, 'bg-');
+                    if (utilityField(background) === 'background-color') sample.append(element('div', 'h-6 mb-2 rounded-lg border border-slate-300 ' + background));
+                } else if (['font-size', 'font-family', 'font-weight', 'font-style', 'text-decoration-line'].includes(field)) {
+                    sample.append(element('div', 'mb-2 truncate ' + token, 'Aa 字'));
+                }
+            }
+            sample.append((before ? '原值：' : '最终：') + display(value));
+            pair.append(sample);
+        }
+        return pair;
+    }
+
     function renderChanges(body) {
         const list = changedRecords(), snapshots = changes();
         if (!list.length) { body.append(element('p', 'p-5 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500', '暂无修改。选择元素后调整文字或外观，最终方案会出现在这里。')); return; }
@@ -859,7 +1031,7 @@
             card.setAttribute('data-review-change', record.field);
             const header = element('div', 'flex items-center justify-between gap-2');
             header.append(element('h3', 'text-sm font-semibold text-slate-800 break-words', `${record.label} · ${fieldLabel(record.field)}`), element('span', `text-xs ${change.status === 'ready' ? 'text-emerald-600' : 'text-amber-600'}`, { ready: '待确认', conflict: '页面已更新', detached: '元素已移除' }[change.status]));
-            card.append(header, element('p', 'mt-3 text-xs text-slate-400 break-words', `原值：${display(change.before)}`), element('p', 'mt-2 text-sm text-slate-800 break-words', `最终：${display(change.after)}`));
+            card.append(header, comparison(change, display));
             if (!change.target.stable) card.append(element('p', 'mt-2 text-xs text-amber-600', '结构定位，交付前请核对元素。'));
             const actions = element('div', 'flex gap-2 mt-3');
             const locate = button('定位元素', () => {
@@ -881,6 +1053,12 @@
                 return;
             }
             manualPlan = null; status.textContent = '方案已变化，请重新复制';
+        }
+        // A page mutation can redraw the panel before the queued toggle event.
+        if (!utilityQuery.trim()) for (const group of panel.querySelectorAll('[data-review-group]')) {
+            const key = group.dataset.reviewGroup;
+            if (group.open) expandedGroups.add(key);
+            else expandedGroups.delete(key);
         }
         const scrollTop = panel.scrollTop;
         const focused = owns(doc.activeElement) && doc.activeElement.getAttribute('data-review-edit');
@@ -971,6 +1149,7 @@
             outline.hidden = true;
             return;
         }
+        updateBox();
         const rect = visualTarget(selected).getBoundingClientRect();
         outline.hidden = rect.width === 0 || rect.height === 0;
         // Measured geometry stays inline.
@@ -1024,6 +1203,58 @@
         return true;
     }
 
+    function quickEdit(event) {
+        const node = event.target;
+        if (!permits('text') || !picking || !eligible(node) || node.isContentEditable || node.closest('input,textarea,select,option') || selectionTarget(node) !== node) return;
+        if (host.querySelector('[data-review-inline]')) return;
+        const parts = describe(node).textNodes;
+        if (!parts.length) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        editorView = 'edit'; utilityQuery = '';
+        if (selected !== node || !panel.querySelector('[data-review-apply]') || panel.querySelector('[data-review-edit="search"]')?.value) selectNode(node);
+        const { clientX: x, clientY: y } = event;
+        const part = parts.length === 1 ? parts[0] : parts.find(item => {
+            const range = new Range();
+            range.selectNodeContents(node.childNodes[item.index]);
+            return Array.from(range.getClientRects()).some(r => x >= r.left && x < r.right && y >= r.top && y < r.bottom);
+        });
+        const dialog = element('dialog', 'fixed m-auto p-4 rounded-2xl shadow-2xl border border-blue-200 bg-white w-96 max-w-[calc(100vw-2rem)]');
+        if (!part || !dialog.showModal) {
+            panel.querySelector('[data-review-apply]')?.scrollIntoView({ block: 'nearest' });
+            status.textContent = '请在面板选择文字片段';
+            return;
+        }
+        const ref = node.childNodes[part.index];
+        dialog.setAttribute('data-review-inline', '');
+        dialog.setAttribute('aria-label', '编辑文字');
+        const input = element('textarea', 'block w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-base text-slate-900 focus:ring-2 focus:ring-blue-500');
+        input.setAttribute('aria-label', '文字内容');
+        input.rows = 3;
+        input.value = part.value;
+        const cancel = () => { dialog.close(); dialog.remove(); };
+        const confirm = () => {
+            if (!owns(dialog) || !dialog.open) return;
+            cancel();
+            if (selected !== node || !eligible(node) || node.childNodes[part.index] !== ref || ref.data !== part.value || !setText(input.value, part.index)) {
+                if (status) status.textContent = '文字已变化，请重新选择';
+            }
+        };
+        const actions = element('div', 'flex justify-end gap-2 mt-3');
+        const apply = button('应用文字', confirm, 'primary');
+        apply.setAttribute('data-review-confirm', '');
+        actions.append(button('取消', cancel), apply);
+        dialog.append(element('p', 'mb-2 text-sm font-semibold text-blue-700', '编辑文字'), input, actions);
+        dialog.addEventListener('cancel', cancel);
+        dialog.addEventListener('keydown', e => {
+            if (!e.isComposing && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); confirm(); }
+        });
+        host.append(dialog);
+        compileUI();
+        dialog.showModal();
+        input.select();
+    }
+
     function open() {
         if (!enabled || !root || !root.isConnected || !global.JquanUI) return false;
         if (active) return true;
@@ -1072,9 +1303,11 @@
                 if (selectHandle(node)?.control?.()?.disabled) selectNode(node);
             }
         };
+        listen(global, 'dblclick', quickEdit, true);
         listen(global, 'pointerdown', intercept, true);
         listen(global, 'click', intercept, true);
         listen(global, 'keydown', event => {
+            if (owns(event.target) && event.target.closest?.('[data-review-inline]')) return;
             if (historyShortcut(event)) return;
             if (event.key === 'Escape') {
                 event.preventDefault(); event.stopImmediatePropagation(); close();
@@ -1109,6 +1342,7 @@
         if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
         const focusInside = owns(doc.activeElement);
+        host?.querySelector('[data-review-inline]')?.close();
         host?.remove();
         host = panel = outline = status = pickButton = selected = toolbar = null;
         undoButton = redoButton = copyButton = null;
@@ -1119,6 +1353,9 @@
 
     function configure(options) {
         const next = options || {};
+        const { editableFields, onExport: callback } = next;
+        if (editableFields !== undefined && (!Array.isArray(editableFields) || Array.from(editableFields).some(key => !knownFields.has(key)))) return false;
+        if (callback !== undefined && typeof callback !== 'function') return false;
         const nextRoot = next.root === undefined ? doc.body : resolve(next.root);
         if (!nextRoot || !(nextRoot instanceof HTMLElement) || !nextRoot.isConnected || nextRoot.getRootNode() !== doc) return false;
         restoreTracked(); generation++;
@@ -1126,6 +1363,8 @@
         triggerCleanup?.(); triggerCleanup = null;
         enabled = next.enabled === true;
         root = nextRoot;
+        editable = editableFields === undefined ? null : new Set(editableFields);
+        onExport = callback;
         editorView = 'edit'; utilityQuery = '';
         startedAt = new Date().toISOString();
         if (enabled) {
@@ -1145,7 +1384,7 @@
         restoreTracked(); generation++;
         close();
         triggerCleanup?.(); triggerCleanup = null;
-        enabled = false; root = null;
+        enabled = false; root = null; editable = onExport = null;
         editorView = 'edit'; utilityQuery = '';
     }
 
@@ -1153,7 +1392,7 @@
         setText, setUtility, utilities, componentOptions, setComponentOption, revert, setAttribute: editAttribute, undo() { return travel(false); }, redo() { return travel(true); }, reset, changes, exportPlan, copyPlan, saveDraft, loadDraft, clearDraft, applyPlan };
     registry.reviewModeApi = api;
     registry.reviewMode = {
-        name: 'jquanui-review-mode', version: '0.18.1', requires: ['jquanui-copy'],
+        name: 'jquanui-review-mode', version: '0.22.0', requires: ['jquanui-copy'],
         install() {
             const config = global.JQUAN_CONFIG && global.JQUAN_CONFIG.reviewMode;
             if (config) {

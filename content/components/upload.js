@@ -7,7 +7,7 @@ export default {
   "version": "2.1.0",
   "file": "dist/components/upload.js",
   "api": "JquanUIComponents.uploadApi",
-  "summary": "文件上传组件，支持拖拽、粘贴、预览、文件队列管理和自定义上传流程。",
+  "summary": "文件上传组件，支持拖拽、粘贴、预览、文件队列管理和自定义上传流程。声明式初始化读取 data-upload-multiple、data-upload-auto、data-upload-paste。直接 mount 请传 multiple、autoUpload、paste。",
   "install": "JquanUI.use(JquanUIComponents.upload);",
   "declarative": "<div jq-upload\n  data-upload-url=\"/api/upload\"\n  data-upload-auto=\"false\"\n  data-upload-accept=\"image/*\"></div>",
   "imperative": "const uploader = JquanUIComponents.uploadApi.mount('#demo-upload', {\n  url: '/api/upload',\n  autoUpload: false,\n  preview: true\n});\n\nuploader.upload();\nuploader.files();\nuploader.clear();",
@@ -48,6 +48,7 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 从 jquanui/components/upload 导入 UploadOptions 和 UploadHandle。自定义 request 接收 AbortSignal。upload() 结算队列调度并返回句柄，完成与错误通过回调读取。",
     "文档页示例一般建议关闭真实上传，只演示文件进入队列、读取状态、清空列表这些行为。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",
     "非法或空CSS仍保留SyntaxError；缺失容器/非元素抛组件Error。mount同ID退休旧实例；get、操作和销毁核对当前element与实例身份。存活实例复用稳定句柄；退休句柄files为空、add/upload/retry/preview/update为null、clear/remove/destroy为false。",

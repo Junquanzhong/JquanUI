@@ -352,12 +352,6 @@ async function main() {
     const storageResult = await evaluate(`document.querySelector('#preview-storage-output')?.textContent || ''`);
     assert(/components/.test(storageResult), `Storage preview read failed: ${storageResult.slice(0, 240)}`);
 
-    await visit('filterBuilder');
-    const filterBefore = await evaluate(`document.querySelectorAll('#preview-filter-builder [jq-filter-builder-row]').length`);
-    await evaluate(`document.querySelector('#preview-filter-append').click()`);
-    const filterAfter = await evaluate(`document.querySelectorAll('#preview-filter-builder [jq-filter-builder-row]').length`);
-    assert(filterAfter === filterBefore + 1, `FilterBuilder append failed: ${filterBefore} -> ${filterAfter}.`);
-
     await visit('crud');
     assert(await evaluate(`document.querySelector('#preview-crud-root')?.textContent.trim().length > 0`), 'Crud preview did not render its table.');
     await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
@@ -399,6 +393,16 @@ async function main() {
     const uiFeedback = await evaluate(`document.querySelector('#block-app [data-ui-feedback]')?.textContent || ''`);
     assert(/已触发交互/.test(uiFeedback), `UI component interaction feedback did not update: ${JSON.stringify({ uiButtonBefore, uiFeedback })}`);
 
+    for(const id of ["navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]) {
+      await evaluate('location.hash = '+JSON.stringify(id));
+      const ready=await evaluate(`new Promise(resolve=>{
+        const deadline=Date.now()+2500;
+        const check=()=>document.getElementById('source-${id}-0')?.textContent.trim().length>30 ? resolve(true) :
+          Date.now()>deadline ? resolve(false) : setTimeout(check,50);
+        check();
+      })`);
+      assert(ready,'Missing HTML layout: '+id);
+    }
     assert(consoleErrors.length === 0, `Component documentation browser console errors: ${consoleErrors.join(' | ')}`);
     socket.close();
     console.log(`[JquanUI] component documentation browser check ok (${version.Browser || 'Edge'}, ${expectedDocIds.length} modules, admin blocks, mobile 390px)`);

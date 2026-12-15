@@ -1,4 +1,11 @@
+import type { DropdownPlugin } from './components/dropdown';
+import type { UploadApi } from './components/upload';
+import type { SchemaFormApi } from './components/schemaForm';
+import type { ToastApi } from './components/toast';
+import type { I18nApi } from './components/i18n';
+import type { TableApi } from './components/table';
 import type { JquanRuntimeApi } from './index';
+import type { ThemeChangeDetail } from './index';
 import type { DomApi } from './components/dom';
 export type { DomApi } from './components/dom';
 import type { SelectApi, SelectUpdateDetail } from './components/select';
@@ -8,7 +15,7 @@ export type { CrudApi, CrudHandle, CrudOptions, CrudForm } from './components/cr
 import type { DrawerApi } from './components/drawer';
 import type { PopoverApi } from './components/popover';
 import type { OverlayManagerApi } from './components/overlayManager';
-import type { CarouselApi, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselUpdateDetail } from './components/carousel';
+import type { CarouselApi, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselMediaDetail, CarouselUpdateDetail } from './components/carousel';
 import type { TabsApi, TabsChangeDetail } from './components/tabs';
 import type { ReviewModeApi } from './components/reviewMode';
 export type { ReviewApplyOptions, ReviewApplyResult, ReviewApplyIssue, ReviewApplyIssueCode } from './components/reviewMode';
@@ -18,7 +25,7 @@ export type { ModalApi, ModalHandle, ModalState } from './components/modal';
 export type { DrawerApi, DrawerHandle, DrawerOptions } from './components/drawer';
 export type { PopoverApi, PopoverHandle, PopoverOptions } from './components/popover';
 export type { ComponentImportOptions } from './index';
-export type { CarouselApi, CarouselHandle, CarouselOptions, CarouselState, CarouselTarget, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselUpdateDetail } from './components/carousel';
+export type { CarouselApi, CarouselHandle, CarouselOptions, CarouselState, CarouselTarget, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselMediaDetail, CarouselUpdateDetail } from './components/carousel';
 export type { TabsApi, TabsHandle, TabsOptions, TabsClassOptions, TabsState, TabsTarget, TabsGoToOptions, TabsChangeDetail } from './components/tabs';
 
 export interface FaviconSource {
@@ -39,6 +46,7 @@ export interface FaviconStatusOptions {
   background?: string;
   label?: string;
   strokeWidth?: number;
+  /** Loading animates only when the system allows motion. Set false to keep it static. */
   animate?: boolean;
   interval?: number;
 }
@@ -97,16 +105,6 @@ export interface IframeBridge {
 export interface IframeBridgeApi {
   createParent(options: IframeBridgeOptions & { iframe: string | HTMLIFrameElement }): IframeBridge;
   createChild(options?: Omit<IframeBridgeOptions, 'iframe'>): IframeBridge;
-}
-
-export interface OverlayPresetValues {
-  classes: Record<string, string>;
-  tones: Record<'info' | 'success' | 'warning' | 'error' | 'loading', string>;
-  icons: Record<'info' | 'success' | 'warning' | 'error' | 'loading', string>;
-}
-export interface OverlayPreset extends OverlayPresetValues {
-  mode: 'legacy' | 'semantic';
-  presets: { legacy: OverlayPresetValues; semantic: OverlayPresetValues };
 }
 
 export interface DateTimePickerState { open: boolean; mode: 'date' | 'time' | 'datetime'; value: string; draftValue: string; }
@@ -175,7 +173,95 @@ export interface CodeBlockApi {
   getState(target: string | HTMLElement): CodeBlockState | null;
 }
 export interface MdHeading { id: string; text: string; level: number; }
+export interface OutlineOptions {
+  root?: HTMLElement | null;
+  offset?: number;
+  levels?: readonly number[];
+}
+export interface OutlineItem {
+  id?: string; title?: string; text?: string; level?: number; meta?: string;
+}
+export interface OutlineState { id: string; active: string; items: OutlineItem[]; }
+export interface OutlineHandle {
+  readonly id: string;
+  element(): HTMLElement | null;
+  observe(options?: OutlineOptions & {content?: HTMLElement}): boolean;
+  unobserve(): boolean;
+  activate(id: string): OutlineState | null;
+  setItems(items: OutlineItem[]): OutlineState | null;
+  state(): OutlineState;
+  destroy(): boolean;
+}
+export interface ContentOutlinePanelApi {
+  mount(target: string | HTMLElement, options?: { items?: OutlineItem[]; active?: string; classes?: Record<string,string> }): OutlineHandle | null;
+  destroy(target: string | HTMLElement): boolean;
+}
+export interface TemplateFragment {
+  template: string;
+  name: string;
+  version: string;
+  data: Record<string, unknown>;
+  meta: Record<string, unknown>;
+}
+export interface TemplateFragmentOptions {
+  allowedOrigins?: readonly string[];
+  ttl?: number;
+}
+type TemplateData = Record<string, unknown>;
+type TemplateTarget = HTMLElement | string;
+export interface TemplateHandle {
+  readonly id: string;
+  patch(data: TemplateData, rerender?: boolean): this | null;
+  setData(data: TemplateData, rerender?: boolean): this | null;
+  update(options?: TemplateData): this | null;
+  render(data?: TemplateData): string;
+  renderAsync(data?: TemplateData): Promise<string>;
+  data(): TemplateData;
+  template(): string;
+  html(): string;
+  state(): TemplateData | null;
+  destroy(): boolean;
+}
+export interface TemplateApi {
+  parseFragment(source: string): TemplateFragment;
+  loadFragment(src: string, options?: TemplateFragmentOptions): Promise<TemplateFragment>;
+  invalidateFragment(src: string, options?: TemplateFragmentOptions): boolean;
+  registerFragment(name: string, fragment: Pick<TemplateFragment, 'template'>): this;
+  mountFragment(target: TemplateTarget, options?: TemplateFragmentOptions & { src?: string; data?: TemplateData }): Promise<TemplateHandle | null>;
+  mount(target: TemplateTarget, options?: TemplateData): TemplateHandle;
+  mountAsync(target: TemplateTarget, options?: TemplateData): Promise<TemplateHandle>;
+  get(target: TemplateTarget): TemplateHandle | null;
+  destroy(target: TemplateTarget): boolean;
+  render(template: string, data?: TemplateData, options?: TemplateData): string;
+  renderAsync(template: string, data?: TemplateData, options?: TemplateData): Promise<string>;
+  renderToString: TemplateApi['render'];
+  renderToStringAsync: TemplateApi['renderAsync'];
+  registerTemplate(name: string, value: string): this;
+  registerTemplates(values: Record<string, string>): this;
+  unregisterTemplate(name: string): this;
+  registerFilter(name: string, filter: (...args: any[]) => unknown): this;
+  unregisterFilter(name: string): this;
+  templates(): string[];
+  filters(): string[];
+  clearCache(): this;
+  cacheSize(): number;
+  compile(source: string, options?: TemplateData): unknown;
+  ast: TemplateApi['compile'];
+  dependencies: TemplateApi['compile'];
+  dependencyGraph(name: string, options?: TemplateData): Promise<unknown>;
+  createFileLoader(options?: TemplateData): unknown;
+  useLoader(loader: unknown): this;
+  clearLoader(): this;
+  preload(names: string | string[], options?: TemplateData): Promise<string[]>;
+  clearTemplateCache(name?: string): this;
+  templateCacheSize(): number;
+  inspectTemplate(name: string): TemplateData | null;
+  inspect(name: string): TemplateData | null;
+  invalidate(names?: string | string[]): unknown;
+  refresh(names?: string | string[]): Promise<unknown>;
+}
 export interface MdViewerOptions {
+  blocks?: boolean;
   source?: string;
   src?: string;
   autoRender?: boolean;
@@ -202,6 +288,7 @@ export interface MdViewerHandle {
   destroy(): boolean;
 }
 export interface MdViewerApi {
+  mountToc(target: string | HTMLElement, handle: MdViewerHandle, options?: OutlineOptions): Promise<OutlineHandle | null>;
   mount(target: string | HTMLElement, options?: MdViewerOptions): Promise<MdViewerHandle | null>;
   get(target: string | HTMLElement): MdViewerHandle | null;
   render(target: string | HTMLElement, options?: MdViewerOptions): Promise<MdViewerHandle | null>;
@@ -235,6 +322,7 @@ export interface FormValidatorOptions {
   validateOnInput?: boolean;
   validateOnBlur?: boolean;
   focusOnError?: boolean;
+  /** Scroll to the first invalid field on submit. Reduced motion uses instant scrolling. */
   scrollToError?: boolean;
   onSuccess?: (context: { form: HTMLFormElement; values: Record<string, unknown>; results: FormValidationResult; instance: FormValidatorHandle }) => unknown;
   onError?: FormValidatorOptions['onSuccess'];
@@ -301,35 +389,6 @@ export interface TreeHandle {
 export interface TreeApi {
   mount(target: string | Element, options?: TreeOptions): TreeHandle | null;
   destroy(target: string | Element): boolean;
-}
-
-export interface AppShellRouter {
-  readonly id: string;
-  current(): { path: string; [key: string]: unknown } | null;
-  push(location: string | { path: string; query?: Record<string, unknown> }): Promise<unknown>;
-  replace(location: string | { path: string; query?: Record<string, unknown> }): Promise<unknown>;
-  destroy(): boolean;
-}
-export interface AppShellTab { path: string; title: string; closable: boolean; }
-export interface AppShellMenuItem {
-  path?: string; label?: string; permission?: string | string[]; permissionMode?: string; children?: AppShellMenuItem[];
-}
-export interface AppShellOptions {
-  id?: string; title?: string; brand?: string; layout?: 'sidebar' | 'topbar' | 'mixed';
-  menu?: AppShellMenuItem[]; router?: Record<string, unknown> | null;
-  headerActions?: { key?: string; label?: string; className?: string; onClick?: (context: { event: MouseEvent; button: HTMLButtonElement; router: AppShellRouter | null | undefined; shell: AppShellHandle }) => unknown }[];
-  homePath?: string; tabs?: boolean; cacheableTabsOnly?: boolean; classes?: Record<string, string>;
-  sidebarWidth?: number; loadingText?: string;
-}
-export interface AppShellHandle {
-  readonly id: string;
-  router(): AppShellRouter | null | undefined; tabs(): AppShellTab[];
-  open(path: string): AppShellHandle | null; closeTab(path: string): boolean;
-  update(patch?: AppShellOptions): AppShellHandle | null; destroy(): boolean;
-}
-export interface AppShellApi {
-  mount(target: string | HTMLElement, options?: AppShellOptions): AppShellHandle | null;
-  get(id: string): AppShellHandle | null;
 }
 
 export interface NumberInputState {
@@ -457,64 +516,6 @@ export interface CopyApi {
   copyElement(target: string | HTMLElement, options?: CopyOptions): Promise<CopyResult>;
 }
 
-export interface WorkspaceItem {
-  id?: string | number;
-  title?: string;
-  meta?: string;
-  [key: string]: unknown;
-}
-export interface WorkspaceState {
-  id: string;
-  active: string;
-  current: WorkspaceState['items'][number] | null;
-  items: (WorkspaceItem & { id: string; title: string; meta: string })[];
-}
-export type WorkspaceChange = WorkspaceState & ({ action: 'activate'; itemId: string } | { action: 'setItems' });
-export interface WorkspaceSwitcherHandle {
-  readonly id: string;
-  activate(id: string | number): WorkspaceState | null;
-  setItems(items: WorkspaceItem[]): WorkspaceState | null;
-  state(): WorkspaceState | null;
-  destroy(): boolean;
-}
-export interface WorkspaceSwitcherApi {
-  mount(target: string | Element, options?: {
-    items?: WorkspaceItem[];
-    active?: string | number;
-    classes?: Partial<Record<'root' | 'list' | 'item' | 'itemActive' | 'meta', string>>;
-  }): WorkspaceSwitcherHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface FilterPreset {
-  key?: string | number;
-  label?: string;
-  filters?: Record<string, unknown>;
-  [field: string]: unknown;
-}
-export interface FilterPresetState {
-  id: string;
-  active: string;
-  preset: FilterPresetState['presets'][number] | null;
-  presets: (FilterPreset & { key: string })[];
-}
-export type FilterPresetChange = FilterPresetState & ({ action: 'activate'; key: string } | { action: 'setPresets' });
-export interface FilterPresetBarHandle {
-  readonly id: string;
-  activate(key: string | number): FilterPresetState | null;
-  setPresets(presets: FilterPreset[]): FilterPresetState | null;
-  state(): FilterPresetState | null;
-  destroy(): boolean;
-}
-export interface DataFilterPresetBarApi {
-  mount(target: string | Element, options?: {
-    presets?: FilterPreset[];
-    active?: string | number;
-    classes?: Partial<Record<'root' | 'item' | 'itemActive', string>>;
-  }): FilterPresetBarHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
 export interface NotificationItem {
   id?: string | number;
   title?: string;
@@ -544,240 +545,6 @@ export interface NotificationCenterPanelApi {
     labels?: { markRead?: string; read?: string };
     classes?: Partial<Record<'root' | 'item' | 'itemUnread' | 'head' | 'title' | 'meta' | 'body' | 'actions' | 'action', string>>;
   }): NotificationCenterPanelHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface TaskInboxItem {
-  id?: string | number;
-  title?: string;
-  meta?: string;
-  description?: string;
-  status?: string;
-  [field: string]: unknown;
-}
-export interface TaskInboxState {
-  id: string;
-  items: (TaskInboxItem & { id: string; status: string })[];
-}
-export type TaskInboxChange = TaskInboxState &
-  ({ action: 'markDone' | 'snooze'; taskId: string } | { action: 'setItems' | 'prepend' });
-export interface TaskInboxHandle {
-  readonly id: string;
-  state(): TaskInboxState | null;
-  setItems(items: TaskInboxItem[]): TaskInboxState | null;
-  markDone(id: string | number): TaskInboxState | null;
-  snooze(id: string | number): TaskInboxState | null;
-  prepend(item: TaskInboxItem): TaskInboxState | null;
-  destroy(): boolean;
-}
-export interface TaskInboxApi {
-  mount(target: string | Element, options?: {
-    items?: TaskInboxItem[];
-    labels?: { done?: string; snooze?: string; status?: Record<string, string> };
-    classes?: Partial<Record<'root' | 'item' | 'head' | 'title' | 'meta' | 'desc' | 'actions' | 'action', string>>;
-  }): TaskInboxHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface RoleMemberAssignerOptions {
-  roles?: { key?: string | number; label?: string; [field: string]: unknown }[];
-  members?: { id?: string | number; name?: string; meta?: string; [field: string]: unknown }[];
-  assignments?: Record<string, (string | number)[]>;
-  labels?: { members?: string; assign?: string; remove?: string };
-  classes?: Partial<Record<'root' | 'sidebar' | 'role' | 'roleActive' | 'panel' | 'grid' | 'member' | 'memberActive' | 'title' | 'meta' | 'action', string>>;
-}
-export interface RoleMemberAssignerState {
-  id: string;
-  activeRole: string;
-  assignments: Record<string, string[]>;
-  roles: (NonNullable<RoleMemberAssignerOptions['roles']>[number] & { key: string })[];
-  members: (NonNullable<RoleMemberAssignerOptions['members']>[number] & { id: string })[];
-}
-export type RoleMemberAssignerChange = RoleMemberAssignerState &
-  ({ action: 'setRole'; key: string } | { action: 'toggle'; memberId: string; role: string } | { action: 'setAssignments' });
-export interface RoleMemberAssignerHandle {
-  readonly id: string;
-  state(): RoleMemberAssignerState | null;
-  setRole(key: string | number): RoleMemberAssignerState | null;
-  toggle(id: string | number): RoleMemberAssignerState | null;
-  setAssignments(assignments: RoleMemberAssignerOptions['assignments']): RoleMemberAssignerState | null;
-  destroy(): boolean;
-}
-export interface RoleMemberAssignerApi {
-  mount(target: string | Element, options?: RoleMemberAssignerOptions): RoleMemberAssignerHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface ApprovalFlowStep {
-  id?: string | number;
-  title?: string;
-  actor?: string;
-  time?: string;
-  description?: string;
-  status?: string;
-  [field: string]: unknown;
-}
-export interface ApprovalFlowState {
-  id: string;
-  steps: (ApprovalFlowStep & { id: string | number; status: string })[];
-}
-export type ApprovalFlowChange = ApprovalFlowState & (
-  { action: 'setSteps'; stepId?: never } |
-  { action: 'approve' | 'reject'; stepId: string }
-);
-export interface ApprovalFlowHandle {
-  readonly id: string;
-  state(): ApprovalFlowState | null;
-  setSteps(steps: ApprovalFlowStep[]): ApprovalFlowState | null;
-  approve(id: string | number): ApprovalFlowState | null;
-  reject(id: string | number): ApprovalFlowState | null;
-  destroy(): boolean;
-}
-export interface ApprovalFlowApi {
-  mount(target: string | Element, options?: {
-    steps?: ApprovalFlowStep[];
-    labels?: { approve?: string; reject?: string; status?: Record<string, string> };
-    classes?: Partial<Record<'root' | 'surface' | 'list' | 'step' | 'head' | 'title' | 'badge' | 'badgeDone' |
-      'badgeWarn' | 'badgeDanger' | 'meta' | 'desc' | 'actions' | 'action', string>>;
-  }): ApprovalFlowHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface CommentThreadItem {
-  id?: string | number;
-  author?: string;
-  time?: string;
-  content?: string;
-  replies?: CommentThreadItem[];
-  [field: string]: unknown;
-}
-export interface CommentThreadEntry extends CommentThreadItem {
-  id: string | number;
-  replies: CommentThreadEntry[];
-}
-export interface CommentThreadState {
-  id: string;
-  items: CommentThreadEntry[];
-}
-export interface CommentThreadReplyRequest {
-  id: string;
-  commentId: string;
-}
-export type CommentThreadChange = CommentThreadState & (
-  { action: 'reply'; commentId: string } |
-  { action: 'setItems' | 'appendComment'; commentId?: never }
-);
-export interface CommentThreadHandle {
-  readonly id: string;
-  state(): CommentThreadState | null;
-  setItems(items: CommentThreadItem[]): CommentThreadState | null;
-  appendComment(comment: CommentThreadItem): CommentThreadState | null;
-  reply(id: string | number, comment: CommentThreadItem): CommentThreadState | null;
-  destroy(): boolean;
-}
-export interface CommentThreadApi {
-  mount(target: string | Element, options?: {
-    items?: CommentThreadItem[];
-    replyMode?: 'demo' | 'request';
-    labels?: { reply?: string };
-    classes?: Partial<Record<'root' | 'item' | 'head' | 'author' | 'time' | 'body' | 'replies' | 'actions' | 'action', string>>;
-  }): CommentThreadHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface NavigationBuilderItem {
-  id?: string | number;
-  label?: string;
-  path?: string;
-  icon?: string;
-  [field: string]: unknown;
-}
-export type NavigationBuilderEntry = NavigationBuilderItem & { id: string | number };
-export interface NavigationBuilderState {
-  id: string;
-  items: NavigationBuilderEntry[];
-  tree: NavigationBuilderEntry[];
-}
-export type NavigationBuilderChange = NavigationBuilderState & (
-  { action: 'edit' | 'removeItem'; itemId: string } |
-  { action: 'appendItem' | 'moveUp' | 'moveDown' | 'setItems'; itemId?: never }
-);
-export interface NavigationBuilderHandle {
-  readonly id: string;
-  state(): NavigationBuilderState | null;
-  items(): NavigationBuilderEntry[] | null;
-  appendItem(item?: NavigationBuilderItem): NavigationBuilderState | null;
-  removeItem(id: string | number): NavigationBuilderState | null;
-  setItems(items: NavigationBuilderItem[]): NavigationBuilderState | null;
-  destroy(): boolean;
-}
-export interface NavigationBuilderApi {
-  mount(target: string | Element, options?: {
-    items?: NavigationBuilderItem[];
-    labels?: Partial<Record<'add' | 'label' | 'path' | 'icon' | 'up' | 'down' | 'remove' | 'help', string>>;
-    classes?: Partial<Record<'root' | 'surface' | 'toolbar' | 'list' | 'row' | 'control' | 'action' | 'danger' | 'help', string>>;
-  }): NavigationBuilderHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface DashboardStatItem {
-  key?: string | number;
-  label?: string;
-  value?: string | number;
-  delta?: string | number;
-  trend?: 'up' | 'down';
-  description?: string;
-  [field: string]: unknown;
-}
-export interface DashboardStatsState {
-  id: string;
-  items: (DashboardStatItem & { key: string | number })[];
-}
-export interface DashboardStatsChange extends DashboardStatsState {
-  action: 'setItems';
-}
-export interface DashboardStatsHandle {
-  readonly id: string;
-  state(): DashboardStatsState | null;
-  setItems(items: DashboardStatItem[]): DashboardStatsState | null;
-  destroy(): boolean;
-}
-export interface DashboardStatsApi {
-  mount(target: string | Element, options?: {
-    items?: DashboardStatItem[];
-    classes?: Partial<Record<'root' | 'card' | 'label' | 'value' | 'deltaUp' | 'deltaDown' | 'desc', string>>;
-  }): DashboardStatsHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface AuditTimelineItem {
-  id?: string | number;
-  title?: string;
-  actor?: string;
-  time?: string;
-  description?: string;
-  target?: string;
-  [field: string]: unknown;
-}
-export interface AuditTimelineState {
-  id: string;
-  items: (AuditTimelineItem & { id: string | number })[];
-}
-export interface AuditTimelineChange extends AuditTimelineState {
-  action: 'setItems' | 'prepend';
-}
-export interface AuditTimelineHandle {
-  readonly id: string;
-  state(): AuditTimelineState | null;
-  setItems(items: AuditTimelineItem[]): AuditTimelineState | null;
-  prepend(item: AuditTimelineItem): AuditTimelineState | null;
-  destroy(): boolean;
-}
-export interface AuditTimelineApi {
-  mount(target: string | Element, options?: {
-    items?: AuditTimelineItem[];
-    classes?: Partial<Record<'root' | 'item' | 'head' | 'title' | 'time' | 'meta' | 'desc', string>>;
-  }): AuditTimelineHandle | null;
   destroy(target: string | Element): boolean;
 }
 
@@ -821,73 +588,6 @@ export interface AssetFolderTreeApi {
   destroy(target: string | Element): boolean;
 }
 
-export interface ReviewQueueItem {
-  id?: string | number;
-  title?: string;
-  meta?: string;
-  body?: string;
-  status?: string;
-  [field: string]: unknown;
-}
-export interface ReviewQueueState {
-  id: string;
-  focused: string | number;
-  items: (ReviewQueueItem & { id: string | number; status: string })[];
-}
-export type ReviewQueueChange = ReviewQueueState & (
-  { action: 'setItems'; reviewId?: never } |
-  { action: 'approve' | 'reject' | 'focus'; reviewId: string | number }
-);
-export interface ReviewQueueHandle {
-  readonly id: string;
-  state(): ReviewQueueState | null;
-  approve(id: string | number): ReviewQueueState | null;
-  reject(id: string | number): ReviewQueueState | null;
-  focus(id: string | number): ReviewQueueState | null;
-  setItems(items: ReviewQueueItem[]): ReviewQueueState | null;
-  destroy(): boolean;
-}
-export interface ReviewQueuePanelApi {
-  mount(target: string | Element, options?: {
-    items?: ReviewQueueItem[];
-    labels?: { approve?: string; reject?: string; status?: Record<string, string> };
-    classes?: Partial<Record<'root' | 'item' | 'head' | 'title' | 'meta' | 'body' | 'actions' | 'action', string>>;
-  }): ReviewQueueHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
-export interface RecentActivityItem {
-  id?: string | number;
-  title?: string;
-  meta?: string;
-  body?: string;
-  type?: string;
-  [field: string]: unknown;
-}
-export interface RecentActivityFeedState {
-  id: string;
-  items: (RecentActivityItem & { id: string | number })[];
-}
-export interface RecentActivityFeedChange extends RecentActivityFeedState {
-  action: 'setItems' | 'prepend' | 'append' | 'clear';
-}
-export interface RecentActivityFeedHandle {
-  readonly id: string;
-  state(): RecentActivityFeedState | null;
-  setItems(items: RecentActivityItem[]): RecentActivityFeedState | null;
-  prepend(item: RecentActivityItem): RecentActivityFeedState | null;
-  append(item: RecentActivityItem): RecentActivityFeedState | null;
-  clear(): RecentActivityFeedState | null;
-  destroy(): boolean;
-}
-export interface RecentActivityFeedApi {
-  mount(target: string | Element, options?: {
-    items?: RecentActivityItem[];
-    classes?: Partial<Record<'root' | 'item' | 'head' | 'title' | 'meta' | 'body' | 'badge', string>>;
-  }): RecentActivityFeedHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
 export interface QuickActionItem {
   id?: string | number;
   title?: string;
@@ -921,33 +621,32 @@ export interface QuickActionLauncherApi {
 }
 
 declare const JquanUIComponents: {
-  approvalFlowApi: ApprovalFlowApi;
-  commentThreadApi: CommentThreadApi;
-  navigationBuilderApi: NavigationBuilderApi;
-  dashboardStatsApi: DashboardStatsApi;
-  auditTimelineApi: AuditTimelineApi;
   assetFolderTreeApi: AssetFolderTreeApi;
-  reviewQueuePanelApi: ReviewQueuePanelApi;
-  recentActivityFeedApi: RecentActivityFeedApi;
   quickActionLauncherApi: QuickActionLauncherApi;
-  roleMemberAssignerApi: RoleMemberAssignerApi;
-  taskInboxApi: TaskInboxApi;
   notificationCenterPanelApi: NotificationCenterPanelApi;
-  dataFilterPresetBarApi: DataFilterPresetBarApi;
-  workspaceSwitcherApi: WorkspaceSwitcherApi;
   copyApi: CopyApi;
   siteLocaleSwitcherApi: SiteLocaleSwitcherApi;
   paginationApi: PaginationApi;
   tagInputApi: TagInputApi;
   numberInputApi: NumberInputApi;
-  appShellApi: AppShellApi;
   treeApi: TreeApi;
   accordionApi: AccordionApi;
   dateTimePickerApi: DateTimePickerApi;
+  mdBlocksApi: import('./components/mdBlocks').MdBlocksApi;
+  templateApi: TemplateApi;
+  videoBgApi: import('./components/videoBg').VideoBgApi;
+  filePreviewApi: import('./components/filePreview').FilePreviewApi;
   mdViewerApi: MdViewerApi;
+  contentOutlinePanelApi: ContentOutlinePanelApi;
   codeBlockApi: CodeBlockApi;
   formValidatorApi: FormValidatorApi;
   crudApi: CrudApi;
+  dropdown: DropdownPlugin;
+  uploadApi: UploadApi;
+  schemaFormApi: SchemaFormApi;
+  toastApi: ToastApi;
+  i18nApi: I18nApi;
+  tableApi: TableApi;
   domApi: DomApi;
   selectApi: SelectApi;
   modalApi: ModalApi;
@@ -958,7 +657,6 @@ declare const JquanUIComponents: {
   tabsApi: TabsApi;
   reviewModeApi: ReviewModeApi;
   reviewMode: { name: 'jquanui-review-mode'; version: string; requires: string[]; install(): void; teardown(): void };
-  overlayPreset: OverlayPreset;
   faviconApi: FaviconApi;
   favicon: { name: 'jquanui-favicon'; version: string; requires: string[]; install(): void; teardown(): void };
   iframeBridgeApi: IframeBridgeApi;
@@ -969,30 +667,31 @@ declare const JquanUIComponents: {
 declare global {
   const JquanDOM: DomApi;
   const JquanUI: JquanRuntimeApi;
+  interface DocumentEventMap {
+    'jquan:theme:change': CustomEvent<ThemeChangeDetail>;
+  }
   interface HTMLElementEventMap {
-    'jquan:approval-flow:change': CustomEvent<ApprovalFlowChange>;
-    'jquan:comment-thread:change': CustomEvent<CommentThreadChange>;
-    'jquan:comment-thread:reply-request': CustomEvent<CommentThreadReplyRequest>;
-    'jquan:navigation-builder:change': CustomEvent<NavigationBuilderChange>;
-    'jquan:dashboard-stats:change': CustomEvent<DashboardStatsChange>;
-    'jquan:audit-timeline:change': CustomEvent<AuditTimelineChange>;
     'jquan:asset-folder-tree:change': CustomEvent<AssetFolderTreeChange>;
-    'jquan:review-queue-panel:change': CustomEvent<ReviewQueueChange>;
-    'jquan:recent-activity-feed:change': CustomEvent<RecentActivityFeedChange>;
     'jquan:quick-action-launcher:search': CustomEvent<QuickActionLauncherState>;
     'jquan:quick-action-launcher:execute': CustomEvent<QuickActionLauncherState & { actionId: string }>;
     'jquan:quick-action-launcher:change': CustomEvent<QuickActionLauncherState & { action: 'setItems' }>;
-    'jquan:role-member-assigner:change': CustomEvent<RoleMemberAssignerChange>;
-    'jquan:task-inbox:change': CustomEvent<TaskInboxChange>;
     'jquan:notification-center-panel:change': CustomEvent<NotificationPanelChange>;
-    'jquan:data-filter-preset-bar:change': CustomEvent<FilterPresetChange>;
-    'jquan:workspace-switcher:change': CustomEvent<WorkspaceChange>;
     'jquan:site-locale-switcher:change': CustomEvent<SiteLocaleChange>;
     'jquan:tag-input:change': CustomEvent<TagInputChangeDetail>;
     'jquan:number-input:change': CustomEvent<NumberInputChangeDetail>;
     'jquan:carousel:change': CustomEvent<CarouselChangeDetail>;
     'jquan:carousel:play': CustomEvent<CarouselPlayDetail>;
     'jquan:carousel:pause': CustomEvent<CarouselPauseDetail>;
+    'jquan:video-bg:loading': CustomEvent<import('./components/videoBg').VideoBgState>;
+    'jquan:video-bg:paused': CustomEvent<import('./components/videoBg').VideoBgState>;
+    'jquan:video-bg:playing': CustomEvent<import('./components/videoBg').VideoBgState>;
+    'jquan:video-bg:fallback': CustomEvent<import('./components/videoBg').VideoBgState>;
+    'jquan:video-bg:ended': CustomEvent<import('./components/videoBg').VideoBgState>;
+    'jquan:file-preview:idle': CustomEvent<import('./components/filePreview').FilePreviewState>;
+    'jquan:file-preview:loading': CustomEvent<import('./components/filePreview').FilePreviewState>;
+    'jquan:file-preview:ready': CustomEvent<import('./components/filePreview').FilePreviewState>;
+    'jquan:file-preview:fallback': CustomEvent<import('./components/filePreview').FilePreviewState>;
+    'jquan:carousel:media': CustomEvent<CarouselMediaDetail>;
     'jquan:carousel:update': CustomEvent<CarouselUpdateDetail>;
     'jquan:tabs:change': CustomEvent<TabsChangeDetail>;
     'jquan:select:update': CustomEvent<SelectUpdateDetail>;

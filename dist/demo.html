@@ -175,11 +175,12 @@
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h2>SPA Shell</h2>
-                            <div class="muted">Router, stable shell, keep-alive views, tabs, breadcrumb, and permission-aware navigation.</div>
+                            <h2>SPA Router</h2>
+                            <div class="muted">Router, keep-alive views and permission-aware navigation.</div>
                         </div>
                     </div>
-                    <div id="app-shell-root"></div>
+                    <nav><a href="#/">Dashboard</a> · <a href="#/customers">Customers</a> · <a href="#/reports">Reports</a> · <a href="#/admin">Admin</a></nav>
+                    <div id="demo-router"></div>
                 </div>
 
                 <div class="panel">
@@ -248,7 +249,6 @@
     <script src="./core/JquanUI@Core.js"></script>
     <script src="./components/JquanUI@components.js"></script>
     <script>
-        window.JquanUI.use(window.JquanUIComponents.appShell);
         window.JquanUI.use(window.JquanUIComponents.button);
         window.JquanUI.use(window.JquanUIComponents.upload);
         window.JquanUI.use(window.JquanUIComponents.pagination);
@@ -303,33 +303,8 @@
             return new Promise(resolve => setTimeout(resolve, ms));
         }
 
-        const appShell = JquanUIComponents.appShellApi.mount('#app-shell-root', {
-            title: 'Mini SPA Workspace',
-            brand: 'JquanUI',
-            layout: 'mixed',
-            headerActions: [
-                {
-                    key: 'home',
-                    label: 'Home',
-                    onClick(context) {
-                        context.router.push('/');
-                    }
-                },
-                {
-                    key: 'refresh-report',
-                    label: 'Refresh Reports',
-                    onClick(context) {
-                        context.router.push('/reports');
-                    }
-                }
-            ],
-            menu: [
-                { label: 'Dashboard', path: '/' },
-                { label: 'Customers', path: '/customers', permission: 'customer:create' },
-                { label: 'Reports', path: '/reports' },
-                { label: 'Admin', path: '/admin', permission: 'customer:delete' }
-            ],
-            router: {
+        const router = JquanUIComponents.routerApi.create({
+            root: '#demo-router',
                 cacheLimit: 6,
                 routes: [
                     {
@@ -384,7 +359,6 @@
                         }
                     }
                 ]
-            }
         });
 
         JquanUIComponents.crudApi.mount('#crud-root', {
@@ -534,14 +508,12 @@
         document.getElementById('grant-delete').addEventListener('click', async () => {
             JquanUIComponents.permissionApi.grant('customer:delete');
             await JquanUIComponents.crudApi.reload('crud-root', 'permission');
-            appShell.update();
             log('permission grant', { permission: 'customer:delete' });
         });
 
         document.getElementById('revoke-delete').addEventListener('click', async () => {
             JquanUIComponents.permissionApi.revoke('customer:delete');
             await JquanUIComponents.crudApi.reload('crud-root', 'permission');
-            appShell.update();
             log('permission revoke', { permission: 'customer:delete' });
         });
 

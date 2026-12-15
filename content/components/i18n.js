@@ -214,6 +214,7 @@ export default {
     }
   },
   "notes": [
+    "TypeScript 可从 jquanui/components/i18n 导入 I18nApi。JquanUI.import(组件名) 会推断该类型。",
     "语言包组织有三种等价入口：① registerMessages({ locale: { greeting: 文本 } }) 放入默认 common；② registerMessages({ locale: { common: {...}, account: {...} } }, { nested:true }) 显式拆成 namespace；③ registerLocale(locale, messages, { namespace: 'account' }) 按模块注册。common.greeting 是 namespace + key，common.menu.file 继续按点路径查找嵌套对象，也支持同名的字面点号 key。",
     "自动 namespace 识别仅在所有顶层值都是对象，且至少有 defaultNamespace/fallbackNamespaces 中的名称时触发。非 common 业务 namespace 推荐显式 nested:true；普通嵌套对象使用 nested:false 或显式 namespace，避免命名歧义。",
     "生命周期：先引入组件并注册消息，再 await init() 一次；日常切换 await setLocale(nextLocale)。默认检测顺序是 URL、存储、<html lang>、浏览器、默认语言；locale 不是无条件覆盖其他来源。固定首屏用 detectOrder:['default']，保留用户选择用 ['storage','default']。",

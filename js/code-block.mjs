@@ -202,9 +202,9 @@ async function processBlock(codeEl, config) {
         langBadge.dataset.jquanCodeLanguage = 'true';
         preEl.appendChild(langBadge);
     }
-    // B. 复制按钮 (User Custom: bg-white hover-bg-primary right-6)
+    // B. 复制按钮 (User Custom: bg-white hover:bg-primary right-6)
     const copyBtn = document.createElement('button');
-    copyBtn.className = 'absolute top-3 right-3 p-1.5 rounded-md bg-white hover-bg-primary text-gray-400 hover-text-white transition-all z-20 focus-outline-none backdrop-blur-sm';
+    copyBtn.className = 'absolute top-3 right-3 p-1.5 rounded-md bg-white hover-bg-primary text-gray-400 hover:text-white transition-all z-20 focus-visible:ring-2 backdrop-blur-sm';
     copyBtn.innerHTML = config.copyIcon;
     copyBtn.title = "复制代码";
     copyBtn.addEventListener('click', async () => {
@@ -240,7 +240,7 @@ async function processBlock(codeEl, config) {
     }
     // F. 代码列 (User Custom: text-gray-300 text-gray)
     const codeContentCol = document.createElement('code');
-    codeContentCol.className = 'bg-transparent py-3 px-4 whitespace-pre font-mono text-sm leading-6 text-gray-300 text-gray';
+    codeContentCol.className = 'bg-transparent py-3 px-4 whitespace-pre font-mono text-sm leading-6 text-slate-700';
     if (!config.showLineNumbers) codeContentCol.classList.add('pl-4');
     
     // 首屏先显示纯文本，避免代码块因高亮器加载而延迟出现。

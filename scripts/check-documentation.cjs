@@ -65,7 +65,9 @@ assert(roadmap.includes('每次扩展必须同步类型、文档'), 'Roadmap mis
 assert(dataSurface.includes('DataValidationError') && dataSurface.includes('createDataInspector'), 'Data API surface manifest is stale');
 assert(readme.includes('Ecosystem design rule'), 'README missing ecosystem design rule');
 assert(readme.includes('components.html') && skill.includes('Iframe 通信组件') && skill.includes('iframeBridgeApi'), 'Iframe Bridge documentation missing');
-for (const page of ['index.html', 'components.html', 'admin-blocks.html']) {
+assert(!read('css/app.css').includes('JquanUIex@'), 'Shared documentation CSS must not load CSS Extras');
+for (const page of ['index.html', 'components.html', 'admin-blocks.html', 'ex.html']) {
+  assert(read(page).includes('JquanUIex@3.0.css') === (page === 'ex.html'), 'Only CSS Extras should include the optional stylesheet');
   const source = read(page);
   assert(source.includes('data-jquan-docs-nav'), `${page} missing shared documentation navigation mount`);
   assert((source.match(/data-jquan-docs-nav/g) || []).length === 1, `${page} must have exactly one shared documentation navigation mount`);
@@ -124,11 +126,11 @@ async function runDocsShellSmoke(templateApi) {
       return '<span data-footer-template-rendered="true"></span>';
     }
   });
-  assert(templateRenderCalls.length === 2 && templateRenderCalls.some(call => call.source === "{% include 'docs-nav.html' %}" && call.data.items.length === 3 && call.options.templates['docs-nav.html']), 'Documentation shell must render navigation through the Template include');
+  assert(templateRenderCalls.length === 2 && templateRenderCalls.some(call => call.source === "{% include 'docs-nav.html' %}" && call.data.items.length === 4 && call.data.items.some(item => item.href === 'ex.html') && call.options.templates['docs-nav.html']), 'Documentation shell must render navigation through the Template include');
   assert(templateRenderCalls.some(call => call.source === "{% include 'docs-footer.html' %}" && call.data.version === packageVersion && call.options.templates['docs-footer.html']), 'Documentation shell must render footer through the Template include');
   assert(templateResult.nav.includes('data-template-rendered="true"') && templateResult.footer.includes('data-footer-template-rendered="true"'), 'Documentation shell Template render output was not mounted');
   const fallbackResult = await runDocsShellSmoke(null);
-  assert(fallbackResult.nav.includes('components.html') && fallbackResult.nav.includes('UI 展示页') && fallbackResult.footer.includes(`JquanUI v${packageVersion}`), 'Documentation shell fallback must preserve navigation and footer');
+  assert(fallbackResult.nav.includes('ex.html') && fallbackResult.nav.includes('components.html') && fallbackResult.nav.includes('UI 展示页') && fallbackResult.footer.includes(`JquanUI v${packageVersion}`), 'Documentation shell fallback must preserve navigation and footer');
   assert(readme.includes('skills/jquanui/SKILL.md') && skill.includes('createParent') && skill.includes('createChild') && skill.includes('targetOrigin') && skill.includes('MessageChannel'), 'Iframe Bridge usage documentation incomplete');
   assert(readme.includes('favicon') && skill.includes('Favicon 图标组件') && skill.includes('faviconApi') && skill.includes('prefers-color-scheme'), 'Favicon documentation missing');
 assert(componentDocs.includes("activeId: 'iframeBridge'") && /categoryOrder = \['基础交互'/.test(componentDocs) && componentDocs.includes("'网络与集成'") && /new URL\('\.\.\/content\/components\/index\.js', script\?\.src \|\| document\.baseURI\)/.test(componentDocs), 'Component docs navigation order or module loading is stale');
@@ -150,7 +152,7 @@ assert(fontDocs.includes('font-[700_1rem/1.5_sans-serif]'), 'Font docs missing a
   assert(!containerDocs.includes('<style>') && !containerDocs.includes('@container (min-width: 400px)'), 'Container docs should not fall back to a page CSS block for the primary demo');
   assert(readme.includes('position-area-top') && readme.includes('view-transition-group-nearest'), 'README modern platform utility guidance is stale');
   assert(skill.includes('position-try-order-*') && skill.includes('view-transition-types-*'), 'AI Skill modern platform utility guidance is stale');
-assert(read('content/modern-css.js').includes('position-area-top-span-right') && read('content/modern-css.js').includes('view-transition-group-nearest'), 'Modern CSS documentation examples are stale');
+assert(read('content/modern-css.js').includes('supports-anchor-position:position-area-[top]') && modernCssDocs.includes('relative mt-2 supports-anchor-position:fixed') && read('content/modern-css.js').includes('view-transition-group-nearest'), 'Modern CSS documentation examples are stale');
 assert(modernCssDocs.includes('modern-dialog') && modernCssDocs.includes('modal:opacity-100') && modernCssDocs.includes('dialog-open'), 'Modern CSS documentation is missing the native Dialog demo');
 assert(modernCssDocs.includes('dark-audit') && modernCssDocs.includes('max-dark-missing'), 'Modern CSS documentation is missing dark migration audit guidance');
 assert(modernCssDocs.includes('modern-popover') && modernCssDocs.includes('popover-open:opacity-100') && modernCssDocs.includes('popover-open'), 'Modern CSS documentation is missing the native Popover demo');
@@ -164,9 +166,13 @@ for (const file of ['content/build-toolchain.js', 'docs/build-integrations.md', 
   }
 }
 assert(readme.includes('docs/build-integrations.md#component-scaffold'), 'README missing the component scaffold guide');
+for (const file of ['content/build-toolchain.js', 'docs/build-integrations.md', 'skills/jquanui/SKILL.md']) {
+  assert(read(file).includes('check:anti-patterns'), file + ': missing component anti-pattern check');
+}
 assert(buildToolchainDocs.includes('jquan-extract') && buildToolchainDocs.includes('vitePlugin') && buildToolchainDocs.includes('postcssPlugin'), 'Build toolchain documentation is missing CLI/Vite/PostCSS examples');
 assert(buildToolchainDocs.includes('renderCriticalCss') && buildToolchainDocs.includes('injectCriticalCss') && buildToolchainDocs.includes('SSR 关键 CSS'), 'Build toolchain documentation is missing SSR critical CSS guidance');
 assert(buildToolchainDocs.includes('jquan-tokens') && buildToolchainDocs.includes('W3C Design Tokens') && buildToolchainDocs.includes('tokens-toggle'), 'Build toolchain documentation is missing Design Tokens bridge guidance');
+assert(buildToolchainDocs.includes('check-component-reuse.cjs') && read('skills/jquanui/SKILL.md').includes('docs/component-reuse.md'), 'Missing reuse audit guidance');
 assert(buildToolchainDocs.includes('build-toolchain-code-host') && buildToolchainDocs.includes('build-pipeline-status') && buildToolchainDocs.includes('initCodeHighlighter'), 'Build toolchain documentation is missing the interactive code playground');
 assert(architectureDocs.includes('diagnosticMonitor') && architectureDocs.includes('clearInterval(ArchitectureDoc.diagnosticMonitor)'), 'Architecture diagnostics monitor must be cleaned up on unmount');
 assert(pluginDocs.includes('addBase(cssStr)') && pluginDocs.includes('addBehaviors(behaviors)') && pluginDocs.includes('addScanHook(handler)'), 'Plugin documentation is missing the public lifecycle API surface');

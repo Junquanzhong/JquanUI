@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = (styleOptions?.overlay ?? styleOptions?.ui) === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const overlayPreset = JquanUIComponents.overlayPreset || { classes: {}, tones: {}, icons: {} };
 
     const defaultConfig = {
         placement: 'top-center',
@@ -19,32 +20,32 @@
     };
 
     const defaultClasses = {
-        container: `jq-msg-container ${overlayPreset.classes.stackContainer || 'fixed flex flex-col pointer-events-none'} z-[2147483640]`,
+        container: `jq-msg-container ${"fixed flex flex-col pointer-events-none"} z-[2147483640]`,
         containerStart: 'items-start',
         containerCenter: 'items-center',
         containerEnd: 'items-end',
-        item: `jq-msg ${overlayPreset.classes.surface || 'pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-xl'} flex items-start gap-2.5 min-w-65 max-w-[min(92vw,420px)] px-3.5 py-3 ${overlayPreset.classes.panelRadius || 'rounded-2xl'} opacity-0 transition duration-200`,
-        icon: `${overlayPreset.classes.icon || 'inline-flex items-center justify-center rounded-full text-[11px] font-bold'} min-w-5 h-5 mt-0.5`,
-        body: overlayPreset.classes.body || 'grid gap-1 min-w-0 flex-1',
-        content: overlayPreset.classes.title || 'text-sm font-semibold leading-5 break-words',
-        description: overlayPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words',
-        close: overlayPreset.classes.close || 'border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer'
+        item: `jq-msg ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} flex items-start gap-2.5 min-w-65 max-w-[min(92vw,420px)] px-3.5 py-3 ${"rounded-2xl"} opacity-0 transition duration-200`,
+        icon: `${"inline-flex items-center justify-center rounded-full text-[11px] font-bold"} min-w-5 h-5 mt-0.5`,
+        body: "grid gap-1 min-w-0 flex-1",
+        content: "text-sm font-semibold leading-5 break-words",
+        description: (semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words"),
+        close: (semanticStyle ? "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-text-muted cursor-pointer" : "border-0 bg-transparent p-0 w-5 h-5 leading-5 text-sm text-slate-500 cursor-pointer")
     };
 
     const typeToneMap = {
-        info: overlayPreset.tones.info || 'bg-blue-100 text-blue-700',
-        success: overlayPreset.tones.success || 'bg-green-100 text-green-700',
-        warning: overlayPreset.tones.warning || 'bg-amber-100 text-amber-700',
-        error: overlayPreset.tones.error || 'bg-red-100 text-red-700',
-        loading: overlayPreset.tones.loading || 'bg-blue-100 text-blue-700'
+        info: (semanticStyle ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200" : "bg-blue-100 text-blue-700"),
+        success: (semanticStyle ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200" : "bg-green-100 text-green-700"),
+        warning: (semanticStyle ? "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-200" : "bg-amber-100 text-amber-700"),
+        error: (semanticStyle ? "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200" : "bg-red-100 text-red-700"),
+        loading: (semanticStyle ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200" : "bg-blue-100 text-blue-700")
     };
 
     const typeIconMap = {
-        info: overlayPreset.icons.info || 'i',
-        success: overlayPreset.icons.success || 'ok',
-        warning: overlayPreset.icons.warning || '!',
-        error: overlayPreset.icons.error || 'x',
-        loading: overlayPreset.icons.loading || '...'
+        info: "i",
+        success: "ok",
+        warning: "!",
+        error: "x",
+        loading: "..."
     };
 
     function nextId() {

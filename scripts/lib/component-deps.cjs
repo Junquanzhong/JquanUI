@@ -21,7 +21,7 @@ function inspect(root) {
   assert(Array.isArray(files) && files.length && new Set(files).size === files.length, 'Invalid/duplicate component files');
   files.forEach(file => assert(/^[A-Za-z][A-Za-z0-9]*\.js$/.test(file), 'Invalid component path: ' + file));
   const names = files.map(file => file.slice(0, -3)), known = new Set(names);
-  const actualFiles = fs.readdirSync(path.join(root, 'dist/components')).filter(file => file.endsWith('.js') && file !== 'JquanUI@components.js' && !/-DESKTOP-/.test(file)).sort();
+  const actualFiles = fs.readdirSync(path.join(root, 'dist/components')).filter(file => file.endsWith('.js') && !/^JquanUI@components(?:\.min)?\.js$/.test(file) && !/-DESKTOP-/.test(file)).sort();
   assert.deepEqual(files.slice().sort(), actualFiles, 'Component files/manifest drift');
   const nodes = files.map((file, index) => {
     const source = read(root, 'dist/components/' + file), ast = parse(source, { ecmaVersion: 'latest', locations: true });
@@ -121,6 +121,10 @@ function analyze(root) {
   assert.equal(policy.schemaVersion, 1, 'Unsupported dependency policy schema');
   assert.deepEqual(Object.keys(policy.optional).sort(), Array.from(names).sort(), 'Optional allowlist must cover the exact component set');
   for (const name of Object.keys(policy.operational)) assert(names.has(name), 'Unknown operational consumer: ' + name);
+  const lazyImports = policy.lazyImports ?? {};
+  for (const [name, targets] of Object.entries(lazyImports)) {
+    assert(names.has(name) && Array.isArray(targets) && targets.length, 'Invalid lazy import consumer: ' + name);
+  }
   const catalog = {};
   for (const node of nodes) {
     const operational = policy.operational[node.name] || [];
@@ -128,14 +132,16 @@ function analyze(root) {
     // Preserve historical importer order: operational, declared requires, then presets.
     node.load = Array.from(new Set([...operational, ...node.required, ...presets]));
     node.load.forEach(name => assert(names.has(name), `${node.name}: unknown load dependency ${name}`));
-    for (const field of [operational, policy.optional[node.name]]) {
+    for (const field of [operational, policy.optional[node.name], lazyImports[node.name] || []]) {
       assert(Array.isArray(field) && new Set(field).size === field.length, node.name + ': invalid/duplicate policy dependencies');
       field.forEach(name => assert(names.has(name) && name !== node.name, `${node.name}: invalid policy target ${name}`));
     }
     node.optional = sorted(node.references.map(ref => ref.target).filter(name => !node.load.includes(name)));
     assert.deepEqual(node.optional, policy.optional[node.name].slice().sort(), `${node.name}: optional reference allowlist drift`);
     assert.equal(node.registryExtensions.length, 0, `${node.name}: unknown registry fields ${JSON.stringify(node.registryExtensions)}`);
-    node.imports.forEach(name => assert(node.load.includes(name), `${node.name}: explicit import must be a load dependency: ${name}`));
+    node.lazyImports = sorted(node.imports.filter(name => !node.load.includes(name)));
+    assert(node.lazyImports.every(name => node.optional.includes(name)), node.name + ': lazy import must be optional');
+    assert.deepEqual(node.lazyImports, (lazyImports[node.name] || []).slice().sort(), node.name + ': lazy import allowlist drift');
     catalog[node.name] = node.load;
   }
   acyclic(catalog, 'Import');
@@ -179,14 +185,14 @@ function report(model) {
   };
   return JSON.stringify({ schemaVersion: 1, direction: model.direction, components: model.nodes.map(node => ({
     name: node.name, file: 'dist/components/' + node.file, plugin: node.plugin, requiredPlugins: node.requires,
-    load: node.load, optional: node.optional, transitiveLoad: closure(node.name),
+    load: node.load, optional: node.optional, ...(node.lazyImports.length ? { lazyImports: node.lazyImports } : {}), transitiveLoad: closure(node.name),
     profiles: Object.keys(model.profiles).filter(profile => model.profiles[profile].includes(node.file)),
     references: node.references
   })) }, null, 2) + '\n';
 }
 function markdown(model) {
   return '# 组件依赖矩阵（生成）\n\n运行 `npm run build:component-deps` 更新；规则与限制见 [依赖契约](architecture/component-dependencies.md)。\n\n' +
-    '方向为消费者 → 依赖。load 为 import 自动加载，optional 为业务按需组合，不自动加载。`—` 表示无依赖；独立 Data 不计入组件图。\n\n' +
+    '方向为消费者 → 依赖。load 为 import 自动加载，optional 不随消费者自动加载。JSON 中 lazyImports 表示调用特定方法时会发起导入的可选依赖。`—` 表示无依赖；独立 Data 不计入组件图。\n\n' +
     '| 组件 | 插件 requires | load | optional | 聚合入口 |\n|---|---|---|---|---|\n' + model.nodes.map(node =>
       `| ${node.name} | ${node.requires.join(', ') || '—'} | ${node.load.join(', ') || '—'} | ${node.optional.join(', ') || '—'} | ${Object.keys(model.profiles).filter(profile => model.profiles[profile].includes(node.file)).join(', ') || '仅按需'} |`
     ).join('\n') + '\n';

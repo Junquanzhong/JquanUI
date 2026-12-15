@@ -1,5 +1,14 @@
 {
   "schemaVersion": 1,
+  "lazyImports": {
+    "filePreview": [
+      "mdViewer"
+    ],
+    "mdViewer": [
+      "contentOutlinePanel",
+      "mdBlocks"
+    ]
+  },
   "operational": {
     "modal": [
       "overlayManager"
@@ -24,94 +33,25 @@
       "sessionStorage",
       "cookie"
     ],
-    "recentActivityFeed": [
-      "dom"
-    ],
     "quickActionLauncher": [
       "dom"
     ],
     "siteLocaleSwitcher": [
       "dom"
     ],
-    "reviewQueuePanel": [
-      "dom"
-    ],
     "assetFolderTree": [
-      "dom"
-    ],
-    "taskInbox": [
       "dom"
     ],
     "notificationCenterPanel": [
       "dom"
     ],
-    "workspaceSwitcher": [
-      "dom"
-    ],
-    "dataFilterPresetBar": [
-      "dom"
-    ],
-    "roleMemberAssigner": [
-      "dom"
-    ],
     "contentOutlinePanel": [
-      "dom"
-    ],
-    "mediaLibraryPanel": [
-      "dom"
-    ],
-    "revisionCompare": [
-      "dom"
-    ],
-    "publishScheduler": [
-      "dom"
-    ],
-    "kanbanBoard": [
-      "dom"
-    ],
-    "approvalFlow": [
-      "dom"
-    ],
-    "commentThread": [
-      "dom"
-    ],
-    "navigationBuilder": [
-      "dom"
-    ],
-    "dashboardStats": [
-      "dom"
-    ],
-    "auditTimeline": [
-      "dom"
-    ],
-    "permissionMatrix": [
-      "dom"
-    ],
-    "collectionFieldDesigner": [
-      "dom"
-    ],
-    "recordMetaPanel": [
-      "dom"
-    ],
-    "batchActions": [
-      "dom"
-    ],
-    "queryToolbar": [
-      "dom"
-    ],
-    "filterBuilder": [
       "dom"
     ],
     "tree": [
       "dom"
     ],
     "schemaForm": [
-      "dom"
-    ],
-    "mediaPicker": [
-      "dom"
-    ],
-    "relationPicker": [
       "dom"
     ],
     "watermark": [
@@ -131,15 +71,16 @@
     ]
   },
   "optional": {
-    "overlayPreset": [],
-    "overlayManager": [],
-    "uiPreset": [],
-    "template": [],
-    "appShell": [
+    "filePreview": [
       "dom",
-      "permission",
-      "router"
+      "mdViewer"
     ],
+    "videoBg": [
+      "dom"
+    ],
+    "mdBlocks": [],
+    "overlayManager": [],
+    "template": [],
     "button": [],
     "cookie": [],
     "copy": [],
@@ -165,7 +106,9 @@
     "map": [],
     "mdViewer": [
       "codeBlock",
-      "dom"
+      "contentOutlinePanel",
+      "dom",
+      "mdBlocks"
     ],
     "modal": [
       "formValidator"
@@ -188,9 +131,6 @@
     ],
     "sessionStorage": [],
     "storage": [],
-    "store": [
-      "storage"
-    ],
     "table": [
       "dom",
       "permission"
@@ -214,32 +154,11 @@
       "i18n"
     ],
     "dom": [],
-    "recentActivityFeed": [],
     "quickActionLauncher": [],
     "siteLocaleSwitcher": [],
-    "reviewQueuePanel": [],
     "assetFolderTree": [],
-    "taskInbox": [],
     "notificationCenterPanel": [],
-    "workspaceSwitcher": [],
-    "dataFilterPresetBar": [],
-    "roleMemberAssigner": [],
     "contentOutlinePanel": [],
-    "mediaLibraryPanel": [],
-    "revisionCompare": [],
-    "publishScheduler": [],
-    "kanbanBoard": [],
-    "approvalFlow": [],
-    "commentThread": [],
-    "navigationBuilder": [],
-    "dashboardStats": [],
-    "auditTimeline": [],
-    "permissionMatrix": [],
-    "collectionFieldDesigner": [],
-    "recordMetaPanel": [],
-    "batchActions": [],
-    "queryToolbar": [],
-    "filterBuilder": [],
     "watermark": [],
     "export": [],
     "print": [],
@@ -248,9 +167,11 @@
     "video": [],
     "audio": [],
     "tree": [],
-    "schemaForm": [],
-    "mediaPicker": [],
-    "relationPicker": [],
+    "schemaForm": [
+      "dateTimePicker",
+      "numberInput",
+      "select"
+    ],
     "numberInput": [
       "dom",
       "i18n"

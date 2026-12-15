@@ -88,6 +88,7 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 可从 jquanui/components/tagInput 导入 TagInputApi。JquanUI.import(组件名) 会推断该类型。",
     "很适合做搜索关键词、系统标签、邮件白名单、技能项、筛选条件 chips 等高频输入场景。",
     "1.0.1 的字符串目标优先使用现有 dom.query，再保留 document.getElementById 的裸 id 回退；query 缺失时原生回退，晚加载 DOM 后自动复用。非法 CSS 先抛 SyntaxError，不会继续 id 回退。直接元素参数只接受当前 realm 的 HTMLElement，之后还需通过组件自身类型检查；跨文档元素不支持，不等同于 dom.resolveElement。",
     "JquanUI.import 自动前置 DOM；手动脚本/旧 DOM 缺少 query 时维持原解析，requires 仍为空。依赖与状态不放入 Core。",

@@ -50,7 +50,7 @@ vm.runInContext(fs.readFileSync(componentPath, 'utf8'), context, { filename: com
 
 const api = context.JquanUIComponents.templateApi;
 assert(api && typeof api.useLoader === 'function', 'templateApi.useLoader should be available');
-assert(context.JquanUIComponents.template.version === '1.5.0', 'template component version should be 1.5.0');
+assert(context.JquanUIComponents.template.version === '1.6.0', 'template component version should be 1.6.0');
 assert(fs.readFileSync(componentPath, 'utf8').includes('patchDomChildren'), 'template component should contain the opt-in DOM patch path');
   assert(api.render("{% include 'prebuilt.html' %}", { label: 'Bundled' }) === '<strong>Bundled</strong>', 'global prebuilt templates should register before the component installs');
   assert(api.renderToString('<p>{{ value }}</p>', { value: 'SSR' }) === '<p>SSR</p>', 'renderToString should alias synchronous string rendering');

@@ -57,6 +57,7 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 可从 jquanui/components/dateTimePicker 导入 DateTimePickerApi。JquanUI.import(组件名) 会推断该类型。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",
     "仅支持当前realm原生HTMLInputElement；空串提前按未找到处理，其余非法CSS抛SyntaxError。mount/get返回同一存活句柄，重复mount同source不合并新配置；同id不同source先退休旧实例并恢复原source。",
     "setValue默认同步源input，并发出input、change和jquan:date-time-picker:change；专属事件detail为{value,date,mode,instance}。选择date会立即提交；time/datetime使用Apply。表单提交读取原input.value。",

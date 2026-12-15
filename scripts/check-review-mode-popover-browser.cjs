@@ -140,7 +140,7 @@ async function main() {
       return { initial, edited, closed, deduped, reopened, finalChange, undone, redone, conflict };
     })()`);
     for (const key of ['initial', 'edited', 'closed', 'deduped', 'reopened', 'finalChange', 'undone', 'redone', 'conflict']) assert.equal(result[key], true, key);
-    assert.equal(await evaluate('JquanUIComponents.reviewMode.version'), '0.18.1');
+    assert.equal(await evaluate('JquanUIComponents.reviewMode.version'), '0.22.0');
     console.log('[JquanUI] review popover adapter ok (mounted-only, open state, dedupe, undo/redo, external conflict)');
   } finally {
     for (const item of pending.values()) clearTimeout(item.timer);

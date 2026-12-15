@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('assert/strict'),fs=require('fs'),http=require('http'),path=require('path');
 const {spawn}=require('child_process');
+const checkSelectMotion = require('./select-motion-checks.cjs');
 const root=path.resolve(__dirname,'..');
 const browserPath=process.env.JQUAN_BROWSER||['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 assert(browserPath,'Set JQUAN_BROWSER to Chromium.');
@@ -44,6 +45,8 @@ async function main(){
         const output=await evaluate(`(async()=>{const api=JquanUIComponents.selectApi,h=api.get('#single');let context;h.update({remoteMethod:(q,handle,c)=>{context=c;return []}});h.open();const input=document.querySelector('[jq-select-search]');input.value='probe';input.dispatchEvent(new Event('input',{bubbles:true}));await pause(150);return 'stable='+(api.get('#single')===h)+'; context='+!!context?.signal+'; stack='+JquanUIComponents.overlayManagerApi.stack().length;})()`);
         assert.equal(output,snapshot==='modified'?'stable=true; context=true; stack=1':'stable=false; context=false; stack=0');console.log(output);continue;
       }
+      const motion = await checkSelectMotion({ command, evaluate });
+      console.log('[JquanUI] select motion ' + entry + ' ' + JSON.stringify(motion));
       const result=await evaluate('runSelectChecks()');
       const added=await evaluate('runSelectLifecycleChecks()');
       await evaluate('prepareSelectKeyboard()');await key('Escape');await delay(260);

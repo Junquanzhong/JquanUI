@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
     const instances = new WeakMap();
     let seed = 0;
     const defaults = {
@@ -14,7 +15,7 @@
             meta: 'text-xs text-slate-500',
             body: 'text-sm text-slate-600',
             actions: 'flex flex-wrap gap-2',
-            action: uiPreset.classes.action || 'inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700'
+            action: (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200")
         }
     };
     function resolveTarget(target) {

@@ -88,14 +88,14 @@ async function main() {
     const results = await f.import(['drawer', 'schemaForm', 'table', 'storage', 'dom']);
     verify(results.map(value => value.component).join(',') === 'drawer,schemaForm,table,storage,dom', 'Batch preserves input order');
     verify(f.executions.indexOf('modal') < f.executions.indexOf('drawer') && f.installs.indexOf('modal') < f.installs.indexOf('drawer'), 'Required dependency executes and installs first');
-    verify(f.executions.indexOf('uiPreset') < f.executions.indexOf('table') && f.executions.indexOf('pagination') < f.executions.indexOf('table'), 'Presets and operational dependencies load before consumers');
+    verify(!f.executions.includes('uiPreset') && f.executions.indexOf('pagination') < f.executions.indexOf('table'), 'Operational dependencies load before consumers');
     verify(['localStorage', 'sessionStorage', 'cookie'].every(name => f.installs.indexOf(name) < f.installs.indexOf('storage')), 'Storage drivers install first');
     verify((await f.import('dialog')) === f.registry.dialog, 'Component without API returns the plugin');
-    verify((await f.import('uiPreset')) === f.registry.uiPreset, 'Preset returns its registered object');
+    verify(!f.registry.uiPreset, 'No preset registration');
     const anchored = fixture();
     await anchored.import('popover');
     verify(anchored.installs.join(',') === 'overlayManager,popover', 'Popover importer installs its shared overlay dependency');
-    verify(anchored.executions.indexOf('overlayPreset') < anchored.executions.indexOf('popover'), 'Popover preset loads before registration');
+    verify(!anchored.executions.includes('overlayPreset'), 'Popover is self-contained');
     const select = fixture();
     await select.import('select');
     verify(select.installs.join(',') === 'overlayManager,select', 'Select importer installs its shared overlay dependency');

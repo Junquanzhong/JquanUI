@@ -1,6 +1,7 @@
 (function (global) {
+    const styleOptions = (window.JquanUI?.config || window.JQUAN_CONFIG || {}).componentPresets;
+    const semanticStyle = styleOptions?.ui === 'semantic';
     const JquanUIComponents = global.JquanUIComponents || (global.JquanUIComponents = {});
-    const uiPreset = JquanUIComponents.uiPreset || { classes: {} };
 
     const runtime = {
         seed: 0,
@@ -12,25 +13,25 @@
         toolbar: 'jq-table-toolbar flex flex-wrap items-center justify-between gap-3',
         toolbarMain: 'jq-table-toolbar-main flex flex-wrap items-center gap-2',
         toolbarSide: 'jq-table-toolbar-side flex flex-wrap items-center gap-2',
-        meta: uiPreset.classes.description || 'text-[13px] leading-5 text-slate-500 break-words',
-        button: `${uiPreset.classes.action || 'inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200'} ${uiPreset.classes.tableFocus || ''}`.trim(),
-        select: uiPreset.classes.control || 'h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700',
-        scroll: `jq-table-scroll overflow-auto ${uiPreset.classes.panel || 'border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl'}`,
-        table: `jq-table min-w-full text-sm ${uiPreset.classes.tableText || 'text-slate-700'} border-collapse`,
-        headRow: uiPreset.classes.tableHead || 'bg-slate-50',
-        headCell: `${uiPreset.classes.tableCell || 'px-4 py-3 border-b border-slate-100 align-middle'} text-left font-semibold ${uiPreset.classes.tableTitle || 'text-slate-900'} whitespace-nowrap`,
-        bodyCell: `${uiPreset.classes.tableCell || 'px-4 py-3 border-b border-slate-100 align-middle'} text-left`,
+        meta: (semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words"),
+        button: `${(semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200")} ${(semanticStyle ? "focus-visible:ring-2 focus-visible:ring-focus" : "")}`.trim(),
+        select: (semanticStyle ? "h-9 px-3 rounded-lg border border-border bg-surface text-text" : "h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700"),
+        scroll: `jq-table-scroll overflow-auto ${(semanticStyle ? "border border-border bg-surface text-text shadow-sm rounded-2xl" : "border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl")}`,
+        table: `jq-table min-w-full text-sm ${(semanticStyle ? "text-text" : "text-slate-700")} border-collapse`,
+        headRow: (semanticStyle ? "bg-surface-muted" : "bg-slate-50"),
+        headCell: `${(semanticStyle ? "px-4 py-3 border-b border-border align-middle" : "px-4 py-3 border-b border-slate-100 align-middle")} text-left font-semibold ${(semanticStyle ? "text-text" : "text-slate-900")} whitespace-nowrap`,
+        bodyCell: `${(semanticStyle ? "px-4 py-3 border-b border-border align-middle" : "px-4 py-3 border-b border-slate-100 align-middle")} text-left`,
         row: 'jq-table-row',
         rowClickable: 'cursor-pointer',
-        rowHover: uiPreset.classes.tableRowHover || 'hover:bg-slate-50',
-        rowStriped: uiPreset.classes.tableRowStriped || 'even:bg-slate-50/60',
-        empty: `jq-table-empty px-4 py-8 text-center ${uiPreset.classes.tableMuted || 'text-slate-500'}`,
-        loading: `jq-table-loading px-4 py-8 text-center ${uiPreset.classes.tableMuted || 'text-slate-500'}`,
+        rowHover: (semanticStyle ? "hover:bg-surface-muted" : "hover:bg-slate-50"),
+        rowStriped: (semanticStyle ? "even:bg-surface-muted/60" : "even:bg-slate-50/60"),
+        empty: `jq-table-empty px-4 py-8 text-center ${(semanticStyle ? "text-text-muted" : "text-slate-500")}`,
+        loading: `jq-table-loading px-4 py-8 text-center ${(semanticStyle ? "text-text-muted" : "text-slate-500")}`,
         sort: 'jq-table-sort inline-flex items-center gap-2 cursor-pointer select-none',
-        sortMarker: `jq-table-sort-marker text-xs ${uiPreset.classes.tableMuted || 'text-slate-400'}`,
-        filter: `jq-table-filter mt-2 block w-full min-w-0 ${uiPreset.classes.controlSm || 'h-8 px-2 rounded-md border border-slate-200 bg-white text-slate-700'}`,
+        sortMarker: `jq-table-sort-marker text-xs ${(semanticStyle ? "text-text-muted" : "text-slate-400")}`,
+        filter: `jq-table-filter mt-2 block w-full min-w-0 ${(semanticStyle ? "h-8 px-2 rounded-md border border-border bg-surface text-text" : "h-8 px-2 rounded-md border border-slate-200 bg-white text-slate-700")}`,
         actions: 'jq-table-actions flex flex-wrap gap-2',
-        summary: `jq-table-summary grid gap-1 px-4 py-3 ${uiPreset.classes.panel || 'border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl'} ${uiPreset.classes.surfaceMuted || 'bg-slate-50'}`,
+        summary: `jq-table-summary grid gap-1 px-4 py-3 ${(semanticStyle ? "border border-border bg-surface text-text shadow-sm rounded-2xl" : "border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl")} ${(semanticStyle ? "bg-surface-muted" : "bg-slate-50")}`,
         selectionCell: 'w-12',
         checkbox: 'jq-table-checkbox',
         pagination: 'jq-table-pagination'
@@ -57,6 +58,7 @@
         emptyText: 'No data',
         loadingText: 'Loading...',
         pagination: null,
+        virtual: null,
         remote: null,
         toolbar: {
             refresh: false,
@@ -91,12 +93,15 @@
         const task = record.task; record.task = null; record.revision += 1;
         task?.controller.abort(); return task;
     }
+    function releasePagination(record) {
+        const node = record.element.querySelector('[data-role="pagination"]');
+        if (node) JquanUIComponents.paginationApi?.get(node)?.destroy();
+    }
     function destroyRecord(record) {
         if (!isLive(record)) return false;
-        record.destroyed = true; cancelTask(record); runtime.instances.delete(record.id);
-        const paginationNode = record.element.querySelector('[data-role="pagination"]');
-        if (paginationNode && JquanUIComponents.paginationApi) JquanUIComponents.paginationApi.get(paginationNode)?.destroy();
-        record.element.onclick = null; record.element.innerHTML = ''; return true;
+        record.destroyed = true; record.releaseViewport?.(); cancelTask(record); runtime.instances.delete(record.id);
+        releasePagination(record);
+        record.element.onclick = null; record.element.onchange = null; record.element.innerHTML = ''; return true;
     }
 
     function mergeClasses() {
@@ -153,6 +158,7 @@
         merged.data = Array.isArray(merged.data) ? merged.data : [];
         merged.toolbar = Object.assign({}, defaults.toolbar, input?.toolbar || {});
         merged.classes = Object.assign({}, defaultClasses, input?.classes || {});
+        merged.virtual = normalizeVirtual(merged.virtual);
         return merged;
     }
 
@@ -261,10 +267,14 @@
         return `<th class="${mergeClasses(record.options.classes.headCell, alignClass(column.align), column.classes.headCell)}"${column.width ? ` width="${Number(column.width) || column.width}"` : ''}>${sortHtml}${filterHtml}</th>`;
     }
 
-    function renderCell(record, row, column) {
+    function renderCell(record, row, column, virtual) {
+        const height = record.options.virtual?.rowHeight;
+        const cell = (classes, content) => virtual
+            ? `<td class="${classes}" style="height:${height}px;padding-block:0"><div class="overflow-hidden" style="max-height:${height - 1}px">${content}</div></td>`
+            : `<td class="${classes}">${content}</td>`;
         if (column.key === '__select__') {
             const rowId = getRowId(row, record.options.rowKey);
-            return `<td class="${mergeClasses(record.options.classes.bodyCell, record.options.classes.selectionCell)}"><input class="${record.options.classes.checkbox}" type="checkbox" data-role="row-select" data-id="${rowId}" ${record.state.selection.has(rowId) ? 'checked' : ''}></td>`;
+            return cell(mergeClasses(record.options.classes.bodyCell, record.options.classes.selectionCell), `<input class="${record.options.classes.checkbox}" type="checkbox" data-role="row-select" data-id="${escapeHtml(rowId)}" ${record.state.selection.has(rowId) ? 'checked' : ''}>`);
         }
         if (column.key === '__actions__') {
             const permissionApi = JquanUIComponents.permissionApi;
@@ -275,14 +285,14 @@
                 const label = action.label || action.key || 'Action';
                 return `<button type="button" class="${mergeClasses(record.options.classes.button, action.className)}" data-role="row-action" data-action-key="${action.key}" data-row-id="${escapeHtml(getRowId(row, record.options.rowKey))}">${escapeHtml(label)}</button>`;
             }).join('');
-            return `<td class="${record.options.classes.bodyCell}"><div class="${record.options.classes.actions}">${buttons}</div></td>`;
+            return cell(record.options.classes.bodyCell, `<div class="${record.options.classes.actions}">${buttons}</div>`);
         }
         const rawValue = readValue(row, column.key);
         const rendered = typeof column.render === 'function'
             ? column.render(rawValue, row, record.state)
             : rawValue;
         const content = rendered == null || rendered === '' ? (column.emptyText || '') : rendered;
-        return `<td class="${mergeClasses(record.options.classes.bodyCell, alignClass(column.align), column.classes.bodyCell)}">${content == null ? '' : content}</td>`;
+        return cell(mergeClasses(record.options.classes.bodyCell, alignClass(column.align), column.classes.bodyCell), content ?? '');
     }
 
     function renderSummary(record, rows, total) {
@@ -298,7 +308,111 @@
         return `<div class="${record.options.classes.summary}">${typeof result === 'string' ? result : String(result)}</div>`;
     }
 
-    function render(record) {
+
+    function normalizeVirtual(value) {
+        if (value !== true && !isPlainObject(value)) return null;
+        const integer = (number, fallback, min, max) => Number.isFinite(number)
+            ? Math.max(min, Math.min(max, Math.round(number))) : fallback;
+        return {
+            height: integer(value.height, 360, 96, 4000),
+            rowHeight: integer(value.rowHeight, 48, 24, 400),
+            overscan: integer(value.overscan, 4, 0, 50),
+            label: typeof value.label === 'string' && value.label.trim() ? value.label : 'Table rows'
+        };
+    }
+
+    function renderRow(record, row, columns, index, virtual) {
+        const { options } = record;
+        const rowId = getRowId(row, options.rowKey);
+        const cells = columns.map(column => renderCell(record, row, column, virtual)).join('');
+        const stripes = virtual
+            ? options.classes.rowStriped.split(/\s+/).map(token => token.startsWith('even:')
+                ? (index % 2 ? token.slice(5) : '') : token).join(' ')
+            : options.classes.rowStriped;
+        const classes = mergeClasses(options.classes.row, typeof options.onRowClick === 'function' && options.classes.rowClickable,
+            options.hover && options.classes.rowHover, options.striped && stripes);
+        return `<tr class="${classes}" data-row-key="${escapeHtml(rowId)}" data-clickable="${typeof options.onRowClick === 'function' ? 'true' : 'false'}"${virtual ? ` aria-rowindex="${index + 2}"` : ''}>${cells}</tr>`;
+    }
+
+    function attachViewport(record, rows, columns, restoreFocus) {
+        const viewport = record.element.querySelector('[data-table-viewport]');
+        const table = viewport.querySelector('table');
+        const body = table.tBodies[0];
+        const top = body.rows[0];
+        const bottom = body.rows[1];
+        const { rowHeight, overscan } = record.options.virtual;
+        // Establish the full scroll extent before restoring the previous offset.
+        bottom.cells[0].style.height = (rows.length * rowHeight) + 'px';
+        viewport.scrollTop = record.scrollTop || 0;
+        viewport.scrollLeft = record.scrollLeft || 0;
+        let start = 0, end = 0, animation = 0;
+        const paint = () => {
+            const offset = viewport.scrollTop;
+            const visible = Math.max(0, viewport.clientHeight - table.tHead.offsetHeight);
+            const first = Math.max(0, Math.min(rows.length - 1, Math.floor(offset / rowHeight) - overscan));
+            const last = Math.min(rows.length, Math.ceil((offset + visible) / rowHeight) + overscan + 1);
+            if (first === start && last === end) return;
+            const keptStart = Math.max(first, start);
+            const keptEnd = Math.min(last, end);
+
+            const remove = row => {
+                if (row.contains(viewport.ownerDocument.activeElement)) viewport.focus({ preventScroll: true });
+                row.remove();
+            };
+            const markup = (from, to) => rows.slice(from, to).map((row, index) =>
+                renderRow(record, row, columns, from + index, true)).join('');
+
+            if (keptStart >= keptEnd) {
+                while (top.nextElementSibling !== bottom) remove(top.nextElementSibling);
+                top.insertAdjacentHTML('afterend', markup(first, last));
+            } else {
+                for (let index = start; index < keptStart; index++) remove(top.nextElementSibling);
+                for (let index = end; index > keptEnd; index--) remove(bottom.previousElementSibling);
+                if (first < keptStart) top.insertAdjacentHTML('afterend', markup(first, keptStart));
+                if (last > keptEnd) bottom.insertAdjacentHTML('beforebegin', markup(keptEnd, last));
+            }
+            top.cells[0].style.height = first * rowHeight + 'px';
+            bottom.cells[0].style.height = (rows.length - last) * rowHeight + 'px';
+            start = first;
+            end = last;
+        };
+        const schedule = () => {
+            if (animation) return;
+            animation = global.requestAnimationFrame(() => { animation = 0; paint(); });
+        };
+        const keydown = event => {
+            if (event.target !== viewport || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const page = Math.max(rowHeight, viewport.clientHeight - table.tHead.offsetHeight);
+            const distances = { ArrowUp: -rowHeight, ArrowDown: rowHeight, PageUp: -page, PageDown: page };
+            if (Object.hasOwn(distances, event.key)) viewport.scrollTop += distances[event.key];
+            else if (event.key === 'Home' || event.key === 'End') viewport.scrollTop = event.key === 'Home' ? 0 : viewport.scrollHeight;
+            else return;
+            event.preventDefault();
+            schedule();
+        };
+        const observer = typeof global.ResizeObserver === 'function' ? new global.ResizeObserver(schedule) : null;
+        observer?.observe(viewport);
+        observer?.observe(table.tHead);
+        viewport.addEventListener('scroll', schedule, { passive: true });
+        viewport.addEventListener('keydown', keydown);
+        record.viewport = viewport;
+        record.releaseViewport = () => {
+            observer?.disconnect();
+            viewport.removeEventListener('scroll', schedule);
+            viewport.removeEventListener('keydown', keydown);
+            global.cancelAnimationFrame(animation);
+            record.viewport = null;
+            record.releaseViewport = null;
+        };
+        paint();
+        if (restoreFocus) viewport.focus({ preventScroll: true });
+    }
+    function render(record, resetScroll = false) {
+        const before = record.viewport;
+        const restoreFocus = before?.contains(before.ownerDocument.activeElement);
+        if (before) { record.scrollTop = before.scrollTop; record.scrollLeft = before.scrollLeft; }
+        if (resetScroll) record.scrollTop = 0;
+        record.releaseViewport?.();
         const { element, options } = record;
         const columns = getVisibleColumns(record);
         const finalColumns = options.selectable
@@ -310,7 +424,8 @@
 
         const current = getCurrentRows(record);
         const pageRows = current.rows;
-        const selectableIds = pageRows.map(row => getRowId(row, options.rowKey)).filter(Boolean);
+        const virtual = options.virtual && !options.loading && pageRows.length > 0;
+        const selectableIds = options.selectable ? pageRows.map(row => getRowId(row, options.rowKey)).filter(Boolean) : [];
         const allSelected = selectableIds.length > 0 && selectableIds.every(id => record.state.selection.has(id));
 
         const colgroup = finalColumns.some(column => column.width)
@@ -330,26 +445,21 @@
         } else if (!pageRows.length) {
             bodyHtml = `<tr><td colspan="${finalColumns.length}" class="${options.classes.empty}">${escapeHtml(options.emptyText)}</td></tr>`;
         } else {
-            bodyHtml = pageRows.map(row => {
-                const rowId = getRowId(row, options.rowKey);
-                const cells = finalColumns.map(column => renderCell(record, row, column)).join('');
-                const rowClass = mergeClasses(
-                    options.classes.row,
-                    typeof options.onRowClick === 'function' && options.classes.rowClickable,
-                    options.hover && options.classes.rowHover,
-                    options.striped && options.classes.rowStriped
-                );
-                return `<tr class="${rowClass}" data-row-key="${escapeHtml(rowId)}" data-clickable="${typeof options.onRowClick === 'function' ? 'true' : 'false'}">${cells}</tr>`;
-            }).join('');
+            if (virtual) {
+                bodyHtml = Array(2).fill(`<tr aria-hidden="true"><td colspan="${Math.max(1, finalColumns.length)}" style="padding:0;border:0"></td></tr>`).join('');
+            } else {
+                bodyHtml = pageRows.map((row, index) => renderRow(record, row, finalColumns, index, false)).join('');
+            }
         }
 
         const summaryHtml = renderSummary(record, pageRows, current.total);
+        releasePagination(record);
         element.innerHTML = `<div class="${options.classes.root}">
 ${renderToolbar(record, current.total, record.state.selection.size)}
-  <div class="${options.classes.scroll}">
-    <table class="${options.classes.table}">
+  <div class="${options.classes.scroll}"${virtual ? ` data-table-viewport tabindex="0" role="region" aria-label="${escapeHtml(options.virtual.label)}" style="height:${options.virtual.height}px;overflow:auto;overflow-anchor:none"` : ''}>
+    <table class="${options.classes.table}"${virtual ? ` aria-rowcount="${pageRows.length + 1}" style="table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0"` : ''}>
       ${colgroup}
-      <thead><tr class="${options.classes.headRow}">${headerHtml}</tr></thead>
+      <thead${virtual ? ' style="position:sticky;top:0;z-index:1"' : ''}><tr class="${options.classes.headRow}">${headerHtml}</tr></thead>
       <tbody>${bodyHtml}</tbody>
     </table>
   </div>
@@ -357,7 +467,8 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
   <div class="${options.classes.pagination}" data-role="pagination"></div>
 </div>`;
 
-        bind(record, current.total);
+        if (virtual) attachViewport(record, pageRows, finalColumns, restoreFocus);
+        bind(record, current.total, pageRows);
         return record;
     }
 
@@ -375,7 +486,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         if (!isLive(record) || !record.options.remote?.enabled || typeof record.options.remote.load !== 'function') return null;
         cancelTask(record); const task = { controller: new AbortController() }; record.task = task;
         record.options.loading = true;
-        render(record);
+        render(record, ['sort', 'filter', 'pagination'].includes(reason));
         const payload = buildRemotePayload(record, reason);
         let result;
         try {
@@ -416,7 +527,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         return payload;
     }
 
-    function bind(record, total) {
+    function bind(record, total, currentRows) {
         const { element, options, state } = record;
         element.onclick = event => {
             const refreshButton = event.target.closest('[data-action="refresh"]');
@@ -441,7 +552,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
                         render(record);
                     });
                 } else {
-                    render(record);
+                    render(record, true);
                 }
                 emitChange(record, 'sort');
                 return;
@@ -480,7 +591,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
                         render(record);
                     });
                 } else {
-                    render(record);
+                    render(record, true);
                 }
                 emitChange(record, 'filter');
             };
@@ -508,14 +619,37 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
             };
         }
 
-        element.querySelectorAll('[data-role="row-select"]').forEach(input => {
-            input.onchange = () => {
-                const key = input.getAttribute('data-id');
-                if (input.checked) state.selection.add(key);
+        if (selectAll && record.viewport) {
+            const updateSelectAll = () => {
+                const rows = currentRows ?? getCurrentRows(record).rows;
+                let selected = 0, total = 0;
+                for (const row of rows) {
+                    const key = getRowId(row, options.rowKey);
+                    if (key) { total++; if (state.selection.has(key)) selected++; }
+                }
+                selectAll.checked = total > 0 && selected === total;
+                selectAll.indeterminate = selected > 0 && !selectAll.checked;
+            };
+            updateSelectAll();
+            element.onchange = event => {
+                if (!event.target.matches('[data-role="row-select"]')) return;
+                const key = event.target.getAttribute('data-id');
+                if (event.target.checked) state.selection.add(key);
                 else state.selection.delete(key);
+                updateSelectAll();
                 emitChange(record, 'selection');
             };
-        });
+        } else {
+            element.onchange = null;
+            element.querySelectorAll('[data-role="row-select"]').forEach(input => {
+                input.onchange = () => {
+                    const key = input.getAttribute('data-id');
+                    if (input.checked) state.selection.add(key);
+                    else state.selection.delete(key);
+                    emitChange(record, 'selection');
+                };
+            });
+        }
 
         if (state.pagination) {
             const paginationNode = element.querySelector('[data-role="pagination"]');
@@ -535,7 +669,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
                                 render(record);
                             });
                         } else {
-                            render(record);
+                            render(record, true);
                         }
                         emitChange(record, 'pagination');
                     }
@@ -585,7 +719,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
         }
         if (patch.pagination === null) record.state.pagination = null;
         else if (patch.pagination) record.state.pagination = Object.assign(record.state.pagination || { page: 1, pageSize: 10 }, patch.pagination);
-        render(record);
+        render(record, Object.hasOwn(patch, 'pagination'));
         emitChange(record, reason);
         return createHandle(record);
     }
@@ -626,7 +760,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
             setFilter(key, value) {
                 if (!isLive(record)) return null;
                 record.state.filters[key] = value;
-                render(record);
+                render(record, true);
                 return this;
             },
             clearSelection() {
@@ -666,7 +800,7 @@ ${renderToolbar(record, current.total, record.state.selection.size)}
 
     JquanUIComponents.table = {
         name: 'jquanui-table',
-        version: '2.3.0',
+        version: '2.4.0',
         requires: [],
         install() {}
     };

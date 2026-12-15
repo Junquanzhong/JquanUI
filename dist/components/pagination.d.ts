@@ -1,0 +1,1 @@
+export type { PaginationApi, PaginationOptions, PaginationHandle, PaginationState, PaginationTarget, PaginationLabels, PaginationClassName, PaginationChange, PaginationPageResult } from '../browser-globals';

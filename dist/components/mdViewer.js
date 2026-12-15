@@ -22,6 +22,7 @@
         source: '',
         src: '',
         sanitize: true,
+        blocks: false,
         breaks: true,
         gfm: true,
         autoRender: true,
@@ -59,16 +60,8 @@
 
     function normalizeOptions(input) {
         const merged = Object.assign({}, defaults, input || {});
-        merged.sanitize = merged.sanitize !== false;
-        merged.breaks = merged.breaks !== false;
-        merged.gfm = merged.gfm !== false;
-        merged.autoRender = merged.autoRender !== false;
-        merged.autoObserve = merged.autoObserve === true;
-        merged.highlight = merged.highlight !== false;
-        merged.toc = merged.toc === true;
-        merged.anchor = merged.anchor !== false;
-        merged.mermaid = merged.mermaid !== false;
-        merged.math = merged.math === true;
+        for (const key of ['sanitize','breaks','gfm','autoRender','highlight','anchor','mermaid']) merged[key] = merged[key] !== false;
+        for (const key of ['autoObserve','toc','math']) merged[key] = merged[key] === true;
         return merged;
     }
 
@@ -103,12 +96,7 @@
 [jq-md-content] > :last-child{
   margin-bottom:0;
 }
-[jq-md-content] h1,
-[jq-md-content] h2,
-[jq-md-content] h3,
-[jq-md-content] h4,
-[jq-md-content] h5,
-[jq-md-content] h6{
+[jq-md-content] :is(h1,h2,h3,h4,h5,h6){
   position:relative;
   margin:1.5em 0 .65em;
   line-height:1.3;
@@ -120,17 +108,10 @@
 [jq-md-content] h4{font-size:1.125rem;}
 [jq-md-content] h5{font-size:1rem;}
 [jq-md-content] h6{font-size:.875rem;}
-[jq-md-content] p,
-[jq-md-content] ul,
-[jq-md-content] ol,
-[jq-md-content] blockquote,
-[jq-md-content] table,
-[jq-md-content] pre,
-[jq-md-content] figure{
+[jq-md-content] :is(p,ul,ol,blockquote,table,pre,figure){
   margin:1em 0;
 }
-[jq-md-content] ul,
-[jq-md-content] ol{
+[jq-md-content] :is(ul,ol){
   padding-left:1.4em;
 }
 [jq-md-content] blockquote{
@@ -179,22 +160,18 @@
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   font-size:.92em;
 }
-[jq-md-heading-anchor]{
+[data-jq-md-heading-anchor]{
   margin-left:.45rem;
   color:rgb(148 163 184 / 1);
   font-size:.9em;
   opacity:0;
   transition:opacity .2s ease;
 }
-[jq-md-content] h1:hover [jq-md-heading-anchor],
-[jq-md-content] h2:hover [jq-md-heading-anchor],
-[jq-md-content] h3:hover [jq-md-heading-anchor],
-[jq-md-content] h4:hover [jq-md-heading-anchor],
-[jq-md-content] h5:hover [jq-md-heading-anchor],
-[jq-md-content] h6:hover [jq-md-heading-anchor]{
+[jq-md-content] :is(h1,h2,h3,h4,h5,h6):hover [data-jq-md-heading-anchor],
+[data-jq-md-heading-anchor]:focus{
   opacity:1;
 }
-[jq-md-mermaid]{
+[data-jq-md-mermaid]{
   overflow:auto;
   padding:1rem;
   border:1px solid rgb(226 232 240 / 1);
@@ -293,6 +270,7 @@
                 import('https://unpkg.com/marked@12.0.2/lib/marked.esm.js' + retry),
                 import('https://unpkg.com/dompurify@3.1.6/dist/purify.es.mjs' + retry)
             ]).then(([markedModule, purifierModule]) => {
+                runtime.Marked = markedModule.Marked;
                 runtime.parser = markedModule.marked || markedModule.default || markedModule;
                 runtime.purifier = purifierModule.default || purifierModule;
                 return runtime;
@@ -377,13 +355,14 @@
 
         renderer.heading = function (text, level) {
             const plain = String(text).replace(/<[^>]*>/g, '').trim();
-            const baseSlug = slugify(plain) || `${options.anchorPrefix}-${level}`;
-            const count = headingIds.get(baseSlug) || 0;
-            headingIds.set(baseSlug, count + 1);
-            const anchorId = count ? `${baseSlug}-${count + 1}` : baseSlug;
+            const baseSlug = slugify(plain) || `${slugify(options.anchorPrefix) || 'md-heading'}-${level}`;
+            let anchorId = baseSlug, count = headingIds.get(baseSlug) || 1;
+            while (headingIds.has(anchorId)) anchorId = baseSlug + '-' + ++count;
+            headingIds.set(baseSlug, count);
+            if (anchorId !== baseSlug) headingIds.set(anchorId, 1);
             tocItems.push({ level, text: plain, id: anchorId });
             const anchor = options.anchor
-                ? `<a jq-md-heading-anchor href="#${anchorId}" aria-label="Anchor">#</a>`
+                ? `<a data-jq-md-heading-anchor href="#${anchorId}" aria-label="Anchor">#</a>`
                 : '';
             return `<h${level} id="${anchorId}">${text}${anchor}</h${level}>`;
         };
@@ -411,10 +390,10 @@
             const lang = String(language || '').trim().toLowerCase();
             const safeCode = escapeHtml(code || '');
             if (lang === 'mermaid') {
-                return `<div jq-md-mermaid class="mermaid">${safeCode}</div>`;
+                return `<div data-jq-md-mermaid class="mermaid">${safeCode}</div>`;
             }
             const className = lang ? `language-${lang}` : 'language-plaintext';
-            return `<pre><code class="${className}" data-language="${escapeHtml(lang || 'plaintext')}">${safeCode}</code></pre>`;
+            return `<pre><code class="${escapeHtml(className)}" data-language="${escapeHtml(lang || 'plaintext')}">${safeCode}</code></pre>`;
         };
 
         renderer.table = function (header, body) {
@@ -438,12 +417,16 @@
         await ensureParser();
         const tocItems = [];
         const renderer = createRenderer(options, tocItems);
-        runtime.parser.use({
+        let parser = runtime.parser;
+        if (options.blocks === true) {
+            const blocks = await global.JquanUI.import('mdBlocks', { install: false });
+            parser = new runtime.Marked({ extensions: [blocks.extension()] });
+        }
+        const html = parser.parse(cleanMarkdown(markdown || ''), {
             gfm: options.gfm,
             breaks: options.breaks,
             renderer
         });
-        const html = runtime.parser.parse(cleanMarkdown(markdown || ''));
         if (!options.sanitize) return { html, toc: tocItems };
         const sanitized = runtime.purifier.sanitize(html, {
             ADD_TAGS: ['mjx-container', 'svg', 'g', 'path', 'rect', 'circle', 'line', 'text', 'marker', 'defs', 'foreignObject'],
@@ -477,6 +460,7 @@
         if (!target) return null;
         const container = resolveElement(target);
         if (!container) return null;
+        if (container.hasAttribute('data-content-outline-panel-id')) return null;
         container.setAttribute('jq-md-toc', '');
         container.innerHTML = tocItems.map(item => {
             const indent = Math.max(0, item.level - 1) * 12;
@@ -577,6 +561,7 @@
     function destroyRecord(record) {
         if (!isLive(record)) return false;
         record.destroyed = true;
+        record.outline?.destroy();
         runtime.instances.delete(record.id);
         if (record.observer) record.observer.disconnect();
         cancelTask(record);
@@ -634,7 +619,6 @@
                 record.toc = parsed.toc;
                 releaseResources(record.resources);
                 record.resources = task.resources;
-                // Each task owns its content node; late libraries only retain that subtree.
                 element.innerHTML = `<div jq-md-content>${parsed.html}</div>`;
                 const content = element.firstElementChild;
                 if (!cleanMarkdown(markdown)) element.classList.add(options.emptyClass);
@@ -643,6 +627,8 @@
                 if (options.mermaid) await renderMermaid(content, current);
                 if (!current()) return null;
                 if (options.math) await renderMath(content, current, task.resources);
+                if (!current()) return null;
+                if (record.outline && !record.outline.setItems(parsed.toc)) record.outline = null;
                 if (!current()) return null;
                 if (options.toc && options.tocSelector) renderTOC(options.tocSelector, parsed.toc);
                 element.classList.remove(options.loadingClass, options.errorClass);
@@ -734,6 +720,21 @@
     }
 
     const mdViewerApi = {
+        async mountToc(target, handle, options = {}) {
+            const record = runtime.instances.get(handle?.id);
+            const root = resolveElement(target);
+            if (!record || !handle || record.handle !== handle || !root || root.contains(record.element) || record.element.contains(root)) return null;
+            const request = record.tocRequest = {};
+            const api = await global.JquanUI.import('contentOutlinePanel', { install: false });
+            if (!isLive(record) || request !== record.tocRequest || !root.isConnected) return null;
+            if (root.hasAttribute('data-content-outline-panel-id') && (record.tocRoot !== root || !record.outline?.element?.())) return null;
+            record.outline?.destroy();
+            const panel = api.mount(root, { items: record.toc });
+            record.outline = panel;
+            record.tocRoot = root;
+            if (!panel.observe({ ...options, content: record.element })) { panel.destroy(); record.outline = null; return null; }
+            return panel;
+        },
         mount(target, options = {}) {
             return mount(target, options);
         },
@@ -759,7 +760,7 @@
 
     JquanUIComponents.mdViewer = {
         name: 'jquanui-md-viewer',
-        version: '1.2.0',
+        version: '1.4.0',
         requires: [],
         install(api) {
             api.addBehaviors({

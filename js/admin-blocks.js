@@ -9,6 +9,17 @@
     };
 
     const BLOCK_META = {
+        card: { chinese:'卡片', category:'基础样式', summary:'带标题和正文的基础卡片，以及悬停或聚焦时翻面的图文卡片。', icon:'ph-cards' },
+        imghover: { chinese:'图片条纹遮罩', category:'基础样式', summary:'悬停或用 Tab 聚焦图片，查看菱形裁切、斜纹遮罩和标题动画。', icon:'ph-image' },
+        breadcrumb: { chinese:'面包屑', category:'基础样式', summary:'用有序列表展示导航层级和当前页面。', icon:'ph-path' },
+        pages: { chinese:'分页条', category:'基础样式', summary:'静态翻页链接，页码和地址由业务页面生成。', icon:'ph-dots-three-circle' },
+        tags: { chinese:'标签组', category:'基础样式', summary:'支持自动换行的状态标签与分类标签。', icon:'ph-tag' },
+        stripedTable: { chinese:'条纹表格', category:'基础样式', summary:'交替底色和行悬停，窄屏可横向滚动。', icon:'ph-table' },
+        starRating: { chinese:'只读星级', category:'基础样式', summary:'展示评分与文字分值，用于评价摘要。', icon:'ph-star' },
+        transfer: {"chinese":"穿梭框","summary":"用两个原生多选列表展示待选和已选成员。移动和保存由页面处理。","icon":"ph-arrows-left-right","category":"业务组件"},
+        filterBuilder: {"chinese":"组合筛选","summary":"用原生表单组织字段、运算符和条件。","icon":"ph-funnel","category":"业务组件"},
+        mediaPicker: {"chinese":"媒体选择","summary":"使用原生复选框选择多个文件。","icon":"ph-image","category":"业务组件"},
+        appShell: { chinese: '应用外壳', category: '应用框架', summary: '语义导航、页头与自适应内容区。链接请替换为业务地址。', icon: 'ph-layout' },
         taskInbox: { chinese: '任务收件箱', category: '数据展示', summary: '用于展示待处理任务、提醒和跟进事项。', icon: 'ph-check-square-offset' },
         notificationCenterPanel: { chinese: '通知中心面板', category: '反馈与浮层', summary: '基于 group-hover 纯 CSS 实现的下拉通知悬浮面板。', icon: 'ph-bell-ringing' },
         workspaceSwitcher: { chinese: '工作区切换器', category: '应用框架', summary: '纯 CSS 实现的下拉选择器，用于多空间快速切换。', icon: 'ph-squares-four' },
@@ -46,6 +57,115 @@
     };
 
     const blocks = [
+        { id:'card', variants:[
+            { name:'标题与正文', template:`<article class="w-full max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <header class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+    <h3 class="font-semibold text-slate-900">湖畔步道</h3>
+    <span class="rounded-full bg-teal-50 px-2 py-1 text-xs text-teal-800">轻徒步</span>
+  </header>
+  <div class="p-5">
+    <p class="text-sm leading-relaxed text-slate-600">从北岸码头出发，沿松林走到观景台。傍晚可以看到湖面上的落日。</p>
+    <p class="mt-4 text-xs text-slate-500">全程 4.8 公里 · 约 90 分钟</p>
+  </div>
+</article>` },
+            { name:'双面翻转', template:`<a href="./examples/video-bg-lake.webp" class="group block w-full max-w-sm rounded-2xl [perspective:1000px]">
+  <span class="relative block h-52 transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus:[transform:rotateY(180deg)] motion-reduce:transition-none">
+    <span class="absolute inset-0 overflow-hidden rounded-2xl bg-slate-800 [backface-visibility:hidden]">
+      <img src="./examples/video-bg-lake.webp" alt="" class="h-full w-full object-cover">
+      <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-5 pt-12 text-xl font-semibold text-white">湖畔步道</span>
+    </span>
+    <span class="absolute inset-0 grid place-content-center gap-3 rounded-2xl bg-teal-900 p-5 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <strong class="text-xl">北岸码头 → 观景台</strong>
+      <span class="text-sm text-teal-100">4.8 公里 · 查看湖景原图</span>
+    </span>
+  </span>
+</a>` }
+        ] },
+        { id:'imghover', variants:[{ name:'菱形裁切与斜纹遮罩', template:`<a href="./examples/video-bg-lake.webp" class="group relative isolate block w-full max-w-md overflow-hidden rounded-2xl bg-gradient-to-r from-teal-500 to-yellow-200">
+  <img src="./examples/video-bg-lake.webp" alt="" class="aspect-video w-full object-cover transition-all duration-500 [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] group-hover:[clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)] group-focus:[clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)] group-hover:opacity-50 group-focus:opacity-50 motion-reduce:transition-none">
+  <span aria-hidden="true" class="absolute inset-0 bg-slate-950/30 [background-image:repeating-linear-gradient(45deg,#0f172a33_0_10px,transparent_10px_20px)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"></span>
+  <span class="absolute inset-0 grid -rotate-[55deg] place-content-center gap-2 text-center text-white opacity-0 drop-shadow-md transition-all duration-500 group-hover:rotate-0 group-hover:opacity-100 group-focus:rotate-0 group-focus:opacity-100 motion-reduce:transition-none">
+    <strong class="text-2xl font-bold">湖光山色</strong>
+    <span class="text-sm">查看原图 →</span>
+  </span>
+</a>` }] },
+        { id:'breadcrumb', variants:[{ name:'层级导航', template:`<nav aria-label="面包屑">
+  <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+    <li><a class="hover:text-indigo-700" href="/">首页</a></li>
+    <li><span aria-hidden="true" class="mr-2 text-slate-400">/</span><a class="hover:text-indigo-700" href="/library">资料库</a></li>
+    <li aria-current="page" class="font-medium text-slate-900"><span aria-hidden="true" class="mr-2 text-slate-400">/</span>设计规范</li>
+  </ol>
+</nav>` }] },
+        { id:'pages', variants:[{ name:'数字分页', template:`<nav aria-label="分页" class="flex flex-wrap items-center gap-1 text-sm text-slate-700">
+  <a rel="prev" href="?page=1" class="rounded-lg px-2 py-2 hover:bg-slate-100">上一页</a>
+  <a href="?page=1" class="rounded-lg px-3 py-2 hover:bg-slate-100">1</a>
+  <span aria-current="page" class="rounded-lg bg-indigo-600 px-3 py-2 font-semibold text-white">2</span>
+  <a href="?page=3" class="rounded-lg px-3 py-2 hover:bg-slate-100">3</a>
+  <a rel="next" href="?page=3" class="rounded-lg px-2 py-2 hover:bg-slate-100">下一页</a>
+</nav>` },{ name:'紧凑分页', template:`<nav aria-label="分页" class="inline-flex items-center rounded-lg border border-slate-200 text-sm">
+  <a rel="prev" href="?page=1" class="px-3 py-2 hover:bg-slate-50">上一页</a>
+  <span aria-current="page" class="border-x border-slate-200 px-4 py-2 tabular-nums">2 / 12</span>
+  <a rel="next" href="?page=3" class="px-3 py-2 hover:bg-slate-50">下一页</a>
+</nav>` }] },
+        { id:'tags', variants:[{ name:'状态标签', template:`<ul class="flex flex-wrap gap-2 text-xs font-medium">
+  <li class="rounded-full bg-emerald-50 px-3 py-1 text-emerald-800">已发布</li>
+  <li class="rounded-full bg-amber-50 px-3 py-1 text-amber-800">待审核</li>
+  <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">草稿</li>
+</ul>` }] },
+        { id:'stripedTable', variants:[{ name:'内容列表', template:`<div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+  <table aria-label="内容列表" class="w-full whitespace-nowrap text-left text-sm">
+    <thead class="bg-slate-100"><tr><th scope="col" class="px-4 py-3">标题</th><th scope="col" class="px-4 py-3">状态</th></tr></thead>
+    <tbody>
+      <tr class="bg-white hover:bg-indigo-50"><td class="px-4 py-3">设计规范</td><td class="px-4 py-3">已发布</td></tr>
+      <tr class="bg-slate-50 hover:bg-indigo-50"><td class="px-4 py-3">使用手册</td><td class="px-4 py-3">草稿</td></tr>
+    </tbody>
+  </table>
+</div>` }] },
+        { id:'starRating', variants:[{ name:'评价摘要', template:`<span class="inline-flex items-center gap-2">
+  <span aria-hidden="true" class="text-xl tracking-wider text-amber-500">★★★★<span class="text-slate-300">★</span></span>
+  <span class="text-sm font-medium tabular-nums text-slate-700">4 / 5</span>
+</span>` }] },
+        { id: 'transfer', variants: [{ name: '穿梭框', template: `<div class="grid w-full gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+  <label class="grid gap-2 font-semibold">待选成员<select multiple size="5" class="rounded-xl border border-slate-200 p-3 font-normal"><option>陈晓</option><option>林青</option><option>周海</option></select></label>
+  <div class="flex justify-center gap-2 sm:flex-col"><button type="button" class="rounded-lg bg-indigo-600 px-4 py-2 text-white">移入 →</button><button type="button" class="rounded-lg border px-4 py-2">← 移出</button></div>
+  <label class="grid gap-2 font-semibold">已选成员<select multiple size="5" class="rounded-xl border border-slate-200 p-3 font-normal"><option>苏云</option></select></label>
+</div>` }] },
+        { id: 'filterBuilder', variants: [{ name: '组合筛选', template: `<fieldset class="grid gap-3 rounded-xl border border-slate-200 p-5"><legend class="px-2 font-semibold">满足全部条件</legend>
+  <div class="flex flex-wrap gap-3"><select aria-label="字段" class="rounded-lg border p-2"><option>标题</option><option>作者</option></select><select aria-label="匹配方式" class="rounded-lg border p-2"><option>包含</option><option>等于</option></select><input aria-label="条件值" class="min-w-0 flex-1 rounded-lg border p-2" placeholder="关键词"></div>
+  <label><input type="checkbox"> 只看已发布</label>
+</fieldset>` }] },
+        { id: 'mediaPicker', variants: [{ name: '媒体选择', template: `<fieldset class="grid gap-3 rounded-xl border p-5"><legend class="px-2 font-semibold">选择附件</legend>
+  <label class="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><input type="checkbox" name="files" value="cover" checked> 封面图.webp</label>
+  <label class="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><input type="checkbox" name="files" value="notes"> 设计说明.pdf</label>
+</fieldset>` }] },
+        {
+            id: 'appShell',
+            variants: [{
+                name: '响应式侧栏与工作区',
+                template: `
+<div class="grid w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-[12rem_1fr]">
+  <nav aria-label="工作区" class="flex flex-wrap gap-2 bg-slate-900 p-4 text-sm text-slate-300 md:flex-col">
+    <strong class="w-full px-3 py-2 text-white">北岸工作室</strong>
+    <a class="rounded-lg bg-slate-700 px-3 py-2 text-white" href="/overview" aria-current="page">工作概览</a>
+    <a class="rounded-lg px-3 py-2 hover:bg-slate-800" href="/projects">项目</a>
+    <a class="rounded-lg px-3 py-2 hover:bg-slate-800" href="/settings">设置</a>
+  </nav>
+  <section class="min-w-0">
+    <header class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <h2 class="font-semibold text-slate-900">工作概览</h2>
+      <span class="text-sm text-slate-500">林青</span>
+    </header>
+    <div class="p-6">
+      <h3 class="text-xl font-bold">本周项目</h3>
+      <ul class="mt-4 grid gap-3 text-sm">
+        <li class="rounded-xl bg-slate-50 p-4">品牌手册 · 等待审核</li>
+        <li class="rounded-xl bg-slate-50 p-4">官网改版 · 设计中</li>
+      </ul>
+    </div>
+  </section>
+</div>`
+            }]
+        },
         {
             id: 'contentMediaSplit',
             variants: [
@@ -1298,6 +1418,19 @@
     let currentCategory = UI_TEXT.all;
     let currentView = 'grid'; // 'grid' | 'detail'
     let currentBlockId = null;
+    const staticLayouts = new Set(["card","imghover","breadcrumb","pages","tags","stripedTable","starRating","appShell","kanbanBoard","taskInbox","recentActivityFeed","dashboardStats","auditTimeline","recordMetaPanel","navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]);
+    function readLayout() {
+        const id = location.hash.slice(1);
+        if (!staticLayouts.has(id)) return;
+        currentBlockId = id;
+        currentView = 'detail';
+    }
+    readLayout();
+    window.addEventListener('hashchange', () => {
+        currentView = 'grid';
+        readLayout();
+        renderMain();
+    });
     let uiComponentDocs = [];
 
     async function loadUiComponentDocs() {
@@ -1540,6 +1673,7 @@
     function renderMain() {
         const app = document.getElementById('block-app');
         if (!app) return;
+        if (currentView === 'grid' && staticLayouts.has(location.hash.slice(1))) history.replaceState(null,'',location.pathname+location.search);
 
         if (currentView === 'grid' && currentCategory === UI_TEXT.uiComponents) {
             renderUiComponents();
@@ -1591,6 +1725,7 @@
             app.querySelectorAll('[data-id]').forEach(function (card) {
                 card.addEventListener('click', function () {
                     currentBlockId = card.getAttribute('data-id');
+                    if (staticLayouts.has(currentBlockId)) history.pushState(null,'','#'+currentBlockId);
                     currentView = 'detail';
                     renderMain();
                 });
@@ -1661,6 +1796,9 @@
             });
 
             detailHtml += `</div>`;
+            if (staticLayouts.has(block.id)) {
+                detailHtml = '<p class="mx-auto mb-4 max-w-6xl text-sm text-slate-600">HTML 区块 · 复制源码即可使用。数据、路由和操作逻辑由业务页面接入。</p>' + detailHtml;
+            }
             app.innerHTML = detailHtml;
             enhanceRenderedRoot(app);
 

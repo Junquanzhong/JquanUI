@@ -8,7 +8,18 @@ const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/manifest.json'), 'utf8'));
 const cacheDir = path.join(root, '.tmp', 'npm-cache');
-const MAX_PACKED_BYTES = 840 * 1024;
+// Covers public types and the bundled Table and overlay layout code, plus component reduced-motion support.
+// Includes opt-in controls for SchemaForm, FilterBuilder and QueryToolbar in the standalone component and Components bundle.
+// Includes the opt-in Prose and materials stylesheets.
+// Review Mode 0.20–0.21 adds on-demand visual controls, inline editing and skill guidance.
+// mdViewer 1.3 and interactive outline, including bundled code and types.
+// mdBlocks 1.0 is only shipped standalone with its types.
+// Template 1.6 fragments in standalone, Components and Full, plus declarations.
+// Carousel 1.10 video support in standalone, Components and Full.
+// Standalone videoBg and its public declarations.
+// Standalone filePreview and its public declarations.
+// filePreview 1.1 document adapter and options (+5 KiB).
+const MAX_PACKED_BYTES = (898 + 336) * 1024;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -47,7 +58,7 @@ assert(fileCount === manifest.budgets.fileCount, `pack file count mismatch: ${fi
 assert(unpackedSize === manifest.budgets.unpackedBytes, `pack unpacked size mismatch: ${unpackedSize} !== ${manifest.budgets.unpackedBytes}`);
 assert(packedSize > 0 && packedSize <= MAX_PACKED_BYTES, `packed size budget exceeded: ${packedSize} > ${MAX_PACKED_BYTES}`);
 
-for (const required of Object.keys(manifest.hashes || {})) {
+for (const required of ['dist/core/JquanUI@Core.min.js', 'dist/components/JquanUI@components.min.js', 'dist/full/JquanUI@full.min.js', 'dist/adapters/filePreview.mjs', ...Object.keys(manifest.hashes || {})]) {
   assert(files.some(file => file.path === required), `pack missing manifest hash target: ${required}`);
 }
 

@@ -16,11 +16,6 @@ export default class RingColorDoc {
         ];
         const standardColors = ['slate', 'gray', 'zinc', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         
-        const chineseColors = [
-            'placergold', 'coralorange', 'cherrypink', 'goldenmarigold', 'tomatored', 'watermelonred', 
-            'mintgreen', 'skyazure', 'jadegreen', 'dodgerblue', 'royalblue', 'peace', 
-            'graphite', 'silvergray', 'midnight', 'mistwhite', 'snowwhite', 'cloudgray'
-        ];
         
         const weights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
         // 完全剔除冗余类，使用标准的 ring-2 配合 ring-color 触发
@@ -144,18 +139,7 @@ export default class RingColorDoc {
                     ${standardColors.map(color => renderRingRow(color)).join('')}
                 </div>
             </div>
-            <!-- 模块 4：中式拓展环色阶 -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md bg-slate-50/90">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-yin-yang text-primary text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">拓展：中式环色阶 (Chinese Ring Palette)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8 flex flex-col gap-3">
-                    ${chineseColors.map(color => renderRingRow(color)).join('')}
-                </div>
-            </div>
+            <p class="mb-8 text-sm text-slate-600">更多配色见 <a class="text-primary underline" href="./ex.html#ring">EX 扩展色阶</a>，使用时请单独引入扩展样式表。</p>
         </div>
         `;
     }

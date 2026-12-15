@@ -3,7 +3,7 @@
 
 
   const config = global.JquanUI?.config || global.JQUAN_CONFIG || {};
-  const semantic = (JquanUIComponents.uiPreset?.mode || config.componentPresets?.ui) === 'semantic';
+  const semantic = config.componentPresets?.ui === 'semantic';
   function color(role, fallback, alpha) {
     if (!semantic) return fallback;
     const base = fallback.replace(/ \/ [^)]+/, '');
@@ -63,6 +63,9 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"]{border-color:${
 [jq-select-clear]:hover{background:${color("surface-muted", "#f1f5f9")};}
 [jq-select-arrow]{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;color:${color("text-muted", "#64748b")};margin-top:-3px;}
 ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arrow]{transform:rotate(-135deg);margin-top:3px;}
+@media (prefers-reduced-motion: reduce){
+  [jq-select-arrow]{transition:none;}
+}
 [jq-select-panel]{position:fixed;top:0;left:0;right:auto;z-index:80;display:grid;gap:10px;padding:10px;box-sizing:border-box;width:220px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);border:1px solid ${color("border", "#e2e8f0")};border-radius:16px;background:${color("surface", "#fff")};${semantic ? `color:${color('text', '#0f172a')};` : ''}box-shadow:0 20px 40px rgb(15 23 42 / .12);overflow:hidden;}
 [jq-select-panel][hidden]{display:none;}
 [jq-select-search]{box-sizing:border-box;width:100%;height:38px;padding:0 12px;border:1px solid ${color("border", "#e2e8f0")};border-radius:12px;background:${color("surface", "#fff")};color:${color("text", "#0f172a")};}
@@ -346,51 +349,73 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   function positionPanel(record) {
     if (!record.open || record.panel.hidden) return;
-    const margin = 8;
-    const gap = 8;
-    const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-    const viewportHeight = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
-    const triggerRect = record.trigger.getBoundingClientRect();
-    if (!triggerRect.width || !triggerRect.height || !viewportWidth || !viewportHeight) return;
+    const margin = 8, gap = 8;
+    const view = global.visualViewport;
+    const width = view?.width || global.innerWidth;
+    const height = view?.height || global.innerHeight;
+    const minX = (view?.offsetLeft || 0) + margin;
+    const minY = (view?.offsetTop || 0) + margin;
+    const maxX = minX + width - 2 * margin;
+    const maxY = minY + height - 2 * margin;
+    const { trigger, panel, listNode } = record;
+    const anchor = trigger.getBoundingClientRect();
+    if (!anchor.width || !anchor.height) return;
+    const panelWidth = Math.max(0, Math.min(Math.max(anchor.width, 220), maxX - minX));
+    panel.style.width = panelWidth + 'px';
+    panel.style.maxWidth = Math.max(0, maxX - minX) + 'px';
 
-    const availableWidth = Math.max(0, viewportWidth - margin * 2);
-    const width = Math.min(Math.max(triggerRect.width, 220), availableWidth);
-    record.panel.style.width = `${width}px`;
-    record.panel.style.maxWidth = `${availableWidth}px`;
-    record.panel.style.maxHeight = `${Math.max(0, viewportHeight - margin * 2)}px`;
-
-    const panelRect = record.panel.getBoundingClientRect();
-    const panelHeight = Math.min(panelRect.height, Math.max(0, viewportHeight - margin * 2));
-    const maxLeft = Math.max(margin, viewportWidth - width - margin);
-    const left = Math.min(Math.max(triggerRect.left, margin), maxLeft);
-    const bottomTop = triggerRect.bottom + gap;
-    const topTop = triggerRect.top - panelHeight - gap;
-    const canPlaceAbove = topTop >= margin;
-    const canPlaceBelow = bottomTop + panelHeight <= viewportHeight - margin;
-    let top = bottomTop;
-    let placement = 'bottom';
-
-    if (!canPlaceBelow && canPlaceAbove) {
-      top = topTop;
-      placement = 'top';
-    } else {
-      top = Math.min(Math.max(top, margin), Math.max(margin, viewportHeight - panelHeight - margin));
-    }
-
-    record.panel.style.left = `${left}px`;
-    record.panel.style.top = `${top}px`;
-    record.panel.dataset.placement = placement;
+    const above = Math.max(0, anchor.top - gap - minY);
+    const below = Math.max(0, maxY - anchor.bottom - gap);
+    const chrome = panel.offsetHeight - listNode.offsetHeight;
+    const preferredListHeight = Math.min(280, listNode.scrollHeight);
+    const wants = chrome + preferredListHeight;
+    const top = below < wants && above > below;
+    const side = top ? above : below;
+    // Keep the search and status controls visible when either side has little room.
+    const space = Math.min(maxY - minY, Math.max(side, chrome + Math.min(preferredListHeight, 40)));
+    panel.style.maxHeight = Math.max(0, space) + 'px';
+    listNode.style.maxHeight = Math.max(0, Math.min(280, space - chrome)) + 'px';
+    panel.style.left = Math.max(minX, Math.min(anchor.left, maxX - panelWidth)) + 'px';
+    const panelHeight = panel.offsetHeight;
+    const targetTop = top ? anchor.top - gap - panelHeight : anchor.bottom + gap;
+    panel.style.top = Math.max(minY, Math.min(targetTop, maxY - panelHeight)) + 'px';
+    panel.dataset.placement = top ? 'top' : 'bottom';
   }
+
+  function trackPanel(record) {
+    const view = global.visualViewport;
+    let frame = null;
+    const schedule = () => {
+      if (frame !== null || !record.open) return;
+      frame = global.requestAnimationFrame(() => {
+        frame = null;
+        if (record.trigger.isConnected) positionPanel(record);
+      });
+    };
+    global.addEventListener('resize', schedule);
+    global.addEventListener('scroll', schedule, true);
+    view?.addEventListener('resize', schedule);
+    view?.addEventListener('scroll', schedule);
+    const observer = typeof global.ResizeObserver === 'function' ? new global.ResizeObserver(schedule) : null;
+    observer?.observe(record.trigger, { box: 'border-box' });
+    observer?.observe(record.panel, { box: 'border-box' });
+    return () => {
+      global.removeEventListener('resize', schedule);
+      global.removeEventListener('scroll', schedule, true);
+      view?.removeEventListener('resize', schedule);
+      view?.removeEventListener('scroll', schedule);
+      observer?.disconnect();
+      if (frame !== null) global.cancelAnimationFrame(frame);
+      record.releasePosition = null;
+    };
+  }
+
 
   function close(record, restoreFocus) {
     cancelSearch(record);
     if (!record.open) return false;
     record.open = false;
-    if (record.reposition) {
-      window.removeEventListener('resize', record.reposition);
-      window.removeEventListener('scroll', record.reposition, true);
-      record.reposition = null;
-    }
+    record.releasePosition?.();
     record.panel.hidden = true;
     record.search = '';
     record.activeIndex = -1;
@@ -420,10 +445,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     record.panel.hidden = false;
     runtime.openId = record.id;
     render(record);
-    positionPanel(record);
-    record.reposition = () => positionPanel(record);
-    window.addEventListener('resize', record.reposition);
-    window.addEventListener('scroll', record.reposition, true);
+    record.releasePosition = trackPanel(record);
     record.overlay = manager.open({
       element: record.panel, ownerElement: record.source,
       outsideElements: [record.root, record.source], returnFocus: record.trigger,
@@ -814,7 +836,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       activeIndex: 0,
       filtered: options.options.slice(),
       cleanup: null,
-      reposition: null,
+      releasePosition: null,
       originalHidden: source.hidden
     };
 
@@ -845,7 +867,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   JquanUIComponents.select = {
     name: 'jquanui-select',
-    version: '1.5.1',
+    version: '1.6.1',
     requires: ['jquanui-overlay-manager'],
     install(api) {
       api.addBehaviors({

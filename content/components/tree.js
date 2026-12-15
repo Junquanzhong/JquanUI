@@ -64,6 +64,7 @@ export default {
     ]
   ],
   "notes": [
+    "TypeScript 可从 jquanui/components/tree 导入 TreeApi。JquanUI.import(组件名) 会推断该类型。",
     "适合 PocketBase / Directus / Strapi / PbootCMS 里的栏目树、菜单树、权限树。",
     "1.0.1 优先复用 DOM 1.3 resolveElement；import 自动先加载/安装 DOM。手动 script 未加载 DOM、旧 DOM 缺少方法时保留原生回退；晚加载后复用。requires 不变。",
     "options.data/expandedKeys/checkedKeys 默认 []，selectedKey 默认 null，checkable/selectable 默认 true。key 转字符串；state() 返回键数组和总数，tree() 返回数据深拷贝。",

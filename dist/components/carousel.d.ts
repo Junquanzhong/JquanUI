@@ -2,8 +2,13 @@ export type CarouselTarget = string | HTMLElement | CarouselHandle;
 
 export interface CarouselOptions {
   direction?: 'horizontal' | 'vertical';
+  /** Enables autoplay while the system allows motion. */
   autoplay?: boolean;
   interval?: number;
+  videoAdvance?: 'end' | 'interval';
+  videoAutoplayDelay?: number;
+  videoResetOnLeave?: boolean;
+  videoTimeout?: number;
   speed?: number;
   easing?: string;
   pauseOnHover?: boolean;
@@ -29,6 +34,9 @@ export interface CarouselOptions {
 
 export interface CarouselState {
   currentIndex: number;
+  hasVideo: boolean;
+  videoIndex: number;
+  infiniteEffective: boolean;
   currentPage: number;
   pageCount: number;
   total: number;
@@ -68,6 +76,11 @@ export interface CarouselChangeDetail {
   total: number;
   state: CarouselState;
   instance: CarouselHandle;
+}
+export interface CarouselMediaDetail extends CarouselChangeDetail {
+  type: 'video';
+  action: 'play' | 'end' | 'error' | 'blocked' | 'timeout';
+  src: string;
 }
 export interface CarouselPlayDetail extends CarouselChangeDetail { interval: number; }
 export interface CarouselPauseDetail extends CarouselChangeDetail { remainingMs: number; }

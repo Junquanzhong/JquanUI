@@ -1,6 +1,6 @@
 {
-  "entrypoints": ["index.html", "components.html", "admin-blocks.html"],
+  "entrypoints": ["index.html", "components.html", "admin-blocks.html", "ex.html"],
   "stylesheets": ["assets/phosphor/regular/style.css", "css/app.css"],
-  "imports": [{ "source": "css/app.css", "href": "JquanUIex@3.0.css", "layer": "legacy" }],
-  "isolatedEntrypoints": ["qa-smoke.html", "qa-regression-4.html"]
+  "imports": [{ "source": "ex.html", "href": "css/JquanUIex@3.0.css", "layer": "extras" }],
+  "isolatedEntrypoints": ["examples/dom-resolver.html", "examples/file-preview.html"]
 }

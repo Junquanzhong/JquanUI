@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>沿溪而行 · 交互目录示例</title>
+  <script src="../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <main class="mx-auto max-w-5xl px-4 py-8">
+    <header class="mb-6">
+      <p class="text-sm font-semibold text-emerald-700">步道手册 · 交互目录</p>
+      <h1 class="mt-2 text-3xl font-bold">沿溪而行</h1>
+      <p id="status" role="status" class="mt-2 text-sm text-slate-600">正在加载手册…</p>
+    </header>
+    <div class="grid gap-5 md:grid-cols-3">
+      <nav id="outline" aria-label="路线章节" class="self-start min-w-0 max-h-40 overflow-auto md:max-h-96"></nav>
+      <div id="reader" tabindex="0" aria-label="步道手册正文" class="min-w-0 h-96 overflow-auto rounded-2xl border border-slate-200 bg-white p-5 md:col-span-2">
+        <article id="article"></article>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    const status = document.getElementById('status');
+    const source = [
+      '## 行前准备',
+      '从南门出发，沿溪水走到北岸。全程约两小时，雨后石阶湿滑，建议改走林间小路。',
+      '带上水、轻便雨衣和一张纸质地图。出发前把手机调成静音，留心溪边的鸟鸣。',
+      '## 穿过竹林',
+      '经过木桥后向左转，沿绿色标记上坡。竹林尽头有两条岔路，靠近小溪的那一条通往观景台。',
+      '### 休息点',
+      '石阶旁的长椅面朝山谷。风从林间穿过时，能听见竹叶沙沙作响。请带走随身物品。',
+      '## 抵达观景台',
+      '观景台的东侧有一块路线图。沿蓝色标记向下，经过两座小桥就能到达北岸。',
+      '傍晚的光线从西侧照进山谷，桥边的小路很快就会变暗。日落前请留够回程时间。',
+      '## 返回北岸',
+      '在最后一个岔路口右转，沿石墙走到公交站。'
+    ].join('\n\n');
+    try {
+      const md = await JquanUI.import('mdViewer', {install:false});
+      const viewer = await md.mount('#article', {source, highlight:false});
+      addEventListener('pagehide', () => viewer.destroy(), {once:true});
+      const panel = await md.mountToc('#outline',viewer,{root:document.getElementById('reader'),levels:[2,3],offset:20});
+      status.textContent = panel ? '选择章节跳转，或滚动正文查看当前章节。' : '目录暂不可用。';
+    } catch {
+      status.textContent = '加载失败，请检查网络并刷新页面。';
+    }
+  </script>
+</body>
+</html>

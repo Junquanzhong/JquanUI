@@ -42,7 +42,7 @@ async function main(){
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else if(probe){
     const result=await evaluate(`(async()=>{const root=document.getElementById('preview');root.innerHTML='<h1 id="title">Original title</h1>';review.configure({enabled:true,root});review.open();review.select('#title');const original=JquanUIComponents.copyApi.copyText;JquanUIComponents.copyApi.copyText=async()=>({ok:false});review.setText('Client title');const ok=await review.copyPlan();const field=document.querySelector('[data-review-plan]');const result={version:JquanUIComponents.reviewMode.version,ok,manual:!!field,selected:!!field&&field.selectionEnd===field.value.length,after:!!field&&field.value.includes('Client title')};JquanUIComponents.copyApi.copyText=original;review.destroy();return result})()`);
-    assert.deepEqual(result,old?{version:'0.16.1',ok:false,manual:false,selected:false,after:false}:{version:'0.18.1',ok:false,manual:true,selected:true,after:true});
+    assert.deepEqual(result,old?{version:'0.16.1',ok:false,manual:false,selected:false,after:false}:{version:'0.22.0',ok:false,manual:true,selected:true,after:true});
     console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} ${entry} ${JSON.stringify(result)}`);
    }else{
     const result=await evaluate(fs.readFileSync(path.join(root,'scripts/review-mode-manual-copy-checks.js'),'utf8'));
@@ -60,12 +60,13 @@ async function main(){
     const observed=await evaluate(`(async()=>{const api=JquanUIComponents.reviewModeApi,copy=JquanUIComponents.copyApi,original=copy.copyText;api.configure({enabled:true,root:'#preview',allowURL:false});api.open();api.select('#sample-title');const edited=api.setText('客户确认标题');copy.copyText=async()=>({ok:false});const ok=await api.copyPlan();const field=document.querySelector('[data-review-plan]');const result={ok,edited,changes:api.changes().length,status:document.querySelector('[role="status"]')?.textContent,manual:!!field,selected:!!field&&field.selectionEnd===field.value.length,overflow:document.documentElement.scrollWidth>innerWidth};copy.copyText=original;api.destroy();return result})()`);
     if(!(observed.ok===false&&observed.manual&&observed.selected&&observed.overflow===false)) throw Error('example manual '+JSON.stringify(observed));
    }
+   fs.mkdirSync(fixture, {recursive:true});
    fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
    console.log('[JquanUI] manual copy example ok (on-demand, failed clipboard, selected fallback, 1280/390px)');
   }
  }finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();browser.kill();await new Promise(r=>server.close(r))}
  if(race){console.log(`${old?snapshot==='baseline'?'BASELINE':'ROLLBACK':'MODIFIED'} entries=4; latest-request-wins=${!old}`);return}
- console.log(probe ? (old?(snapshot==='baseline'?'BASELINE':'ROLLBACK')+' entries=4; manual=false; selected=false; version=0.16.1':'MODIFIED entries=4; manual=true; selected=true; version=0.18.1') : 'MODIFIED entries=4; checks=16; version=0.18.1; example=1280/390px');
+ console.log(probe ? (old?(snapshot==='baseline'?'BASELINE':'ROLLBACK')+' entries=4; manual=false; selected=false; version=0.16.1':'MODIFIED entries=4; manual=true; selected=true; version=0.22.0') : 'MODIFIED entries=4; checks=16; version=0.22.0; example=1280/390px');
  console.log('[JquanUI] review manual copy ok');
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

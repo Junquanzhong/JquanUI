@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JquanUI Prose 排版样例</title>
+  <script>document.documentElement.className = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';</script>
+  <link rel="stylesheet" href="../dist/prose.css">
+  <style>
+    :root { font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    body { margin: 0; padding: 24px; background: #fff; }
+    .dark body { background: #0f172a; }
+    main > article { margin-inline: auto; }
+    .vertical-sample { overflow: auto; max-inline-size: 65ch; margin: 2rem auto 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <article id="article" class="jq-prose">
+      <h1>城市阅读指南</h1>
+      <p id="short">从图书馆出发，记录散步途中值得停留的地方。</p>
+      <h2 id="route">沿街的阅读空间</h2>
+      <p id="long">周六的早晨，从城东的社区图书馆进入老街。沿路有公共书架、咖啡馆和可供短憩的长椅。在地图上搜寻 Reading Room，用15分钟阅读一小段故事，再继续去下一个街区。出发前可查看<a href="#route">沿街路线</a>，把开放时间和返回站点存入手机。</p>
+      <ol id="steps">
+        <li><strong>09:30</strong> 社区图书馆</li>
+        <li><strong>10:15</strong> 架空层书摊
+          <ul><li>借阅区旁有无障碍入口</li></ul>
+        </li>
+      </ol>
+      <blockquote>“每条路线都可以从一页书开始。”</blockquote>
+      <p>用 <code id="inline-code">route.json</code> 保存路线，也可以打印下面的数据。</p>
+      <pre id="code" tabindex="0" aria-label="路线数据"><code class="bg-transparent">const route = { title: "Reading Room", opening: "09:30", duration: 15, includesAccessibleEntrance: true, checkpoints: ["community-library", "reading-stand", "return-stop"] };</code></pre>
+    </article>
+    <div class="vertical-sample">
+      <article id="vertical" class="jq-prose jq-prose-vertical">
+        <h2>竖排摘录</h2>
+        <p>“一页书，一段路。”沿街步行十五分钟，便可抵达阅读室。</p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

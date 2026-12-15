@@ -3,6 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),evidence=path.join(root,'verification/dropdown-lifecycle-2026-11-27');
 const index=process.argv.indexOf('--snapshot'),snapshot=index<0?null:process.argv[index+1];assert(!snapshot||['baseline','rollback-copy'].includes(snapshot));
+const placementOnly=process.argv.includes('--placement');
+const snapshotEvidence=placementOnly ? path.join(root,'verification/overlay-placement-2026-12-08') : evidence;
+const checkPlacement=require('./overlay-placement-checks.cjs');
 const label=snapshot==='baseline'?'BASELINE':snapshot?'ROLLBACK':'MODIFIED',delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'dist/core/JquanUI@Core.js',min:'js/JquanUI@core.min.js',full:'dist/full/JquanUI@full.js',components:'dist/core/JquanUI@Core.js'};
 const probe=require('./dropdown-lifecycle-checks.cjs');
@@ -12,7 +15,7 @@ async function main(){
   if(url.pathname==='/example'){const source=fs.readFileSync(path.join(root,'content/components/dropdown.js'),'utf8'),doc=JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /,'').replace(/;\s*$/,''));res.setHeader('Content-Type','text/html;charset=utf-8');res.end(doc.examples.find(e=>e.id==='lifecycle-minimum').code.replace('<head>','<head><base href="/">'));return;}
   if(url.pathname==='/fixture'){const entry=url.searchParams.get('entry');assert(entries[entry]);res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/'+entries[entry]+'"></script>'+(entry==='components'?'<script src="/dist/components/JquanUI@components.js"></script>':'')+'</head><body><script>window.fixtureReady=true;</script></body></html>');return;}
   const relative=decodeURIComponent(url.pathname).slice(1);let file=path.resolve(root,relative);if(path.relative(root,file).startsWith('..')){res.writeHead(404);res.end();return;}
-  if(snapshot&&fs.existsSync(path.join(evidence,snapshot,relative)))file=path.join(evidence,snapshot,relative);
+  if(snapshot&&fs.existsSync(path.join(snapshotEvidence,snapshot,relative)))file=path.join(snapshotEvidence,snapshot,relative);
   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
   res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':'text/plain');fs.createReadStream(file).pipe(res);
  });
@@ -52,10 +55,17 @@ async function main(){
    let ready;for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousRouterPage&&window.fixtureReady&&window.JquanUI?.isReady()');if(!ready)await delay(50);}assert(ready,'Fixture ready');
    const pointer=async()=>{await command('Input.dispatchMouseEvent',{type:'mousePressed',x:(await evaluate("innerWidth"))-25,y:15,button:'left',clickCount:1});await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:(await evaluate("innerWidth"))-25,y:15,button:'left',clickCount:1});};
    await command('Page.bringToFront');
+   if (!snapshot || placementOnly) {
+    const flags=await checkPlacement({evaluate,command,expectFix:!snapshot});
+    if (snapshot) assert.equal(flags.selectResize,false);
+    console.log(label+' overlay placement '+entry+' '+JSON.stringify(flags));
+    if (placementOnly) continue;
+   }
    const result=await probe({evaluate,key,pointer,expectFix:!snapshot});
    assert(result.assertions>=9);results.push(result);console.log(label+' '+entry+' '+JSON.stringify(result));
   }
-  assert(results.every(r=>r.version===(snapshot?'1.4.0':'1.5.0')&&Object.keys(r.flags).length===9&&Object.values(r.flags).every(v=>v===!snapshot)));
+  if (placementOnly) return;
+  assert(results.every(r=>r.version===(snapshot?'1.4.0':'1.6.1')&&Object.keys(r.flags).length===9&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'9')+'/9; Dropdown='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

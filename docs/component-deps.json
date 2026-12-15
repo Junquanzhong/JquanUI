@@ -3,37 +3,77 @@
   "direction": "consumer -> dependency",
   "components": [
     {
-      "name": "overlayPreset",
-      "file": "dist/components/overlayPreset.js",
-      "plugin": null,
+      "name": "filePreview",
+      "file": "dist/components/filePreview.js",
+      "plugin": "jquanui-file-preview",
+      "requiredPlugins": [],
+      "load": [],
+      "optional": [
+        "dom",
+        "mdViewer"
+      ],
+      "lazyImports": [
+        "mdViewer"
+      ],
+      "transitiveLoad": [],
+      "profiles": [],
+      "references": [
+        {
+          "target": "dom",
+          "key": "domApi",
+          "line": 11
+        },
+        {
+          "target": "dom",
+          "key": "domApi",
+          "line": 11
+        },
+        {
+          "target": "mdViewer",
+          "key": "mdViewer",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "name": "videoBg",
+      "file": "dist/components/videoBg.js",
+      "plugin": "jquanui-video-bg",
+      "requiredPlugins": [],
+      "load": [],
+      "optional": [
+        "dom"
+      ],
+      "transitiveLoad": [],
+      "profiles": [],
+      "references": [
+        {
+          "target": "dom",
+          "key": "domApi",
+          "line": 7
+        },
+        {
+          "target": "dom",
+          "key": "domApi",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "name": "mdBlocks",
+      "file": "dist/components/mdBlocks.js",
+      "plugin": "jquanui-md-blocks",
       "requiredPlugins": [],
       "load": [],
       "optional": [],
       "transitiveLoad": [],
-      "profiles": [
-        "components",
-        "full"
-      ],
+      "profiles": [],
       "references": []
     },
     {
       "name": "overlayManager",
       "file": "dist/components/overlayManager.js",
       "plugin": "jquanui-overlay-manager",
-      "requiredPlugins": [],
-      "load": [],
-      "optional": [],
-      "transitiveLoad": [],
-      "profiles": [
-        "components",
-        "full"
-      ],
-      "references": []
-    },
-    {
-      "name": "uiPreset",
-      "file": "dist/components/uiPreset.js",
-      "plugin": null,
       "requiredPlugins": [],
       "load": [],
       "optional": [],
@@ -57,49 +97,6 @@
         "full"
       ],
       "references": []
-    },
-    {
-      "name": "appShell",
-      "file": "dist/components/appShell.js",
-      "plugin": "jquanui-app-shell",
-      "requiredPlugins": [],
-      "load": [
-        "uiPreset"
-      ],
-      "optional": [
-        "dom",
-        "permission",
-        "router"
-      ],
-      "transitiveLoad": [
-        "uiPreset"
-      ],
-      "profiles": [
-        "components",
-        "full"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 80
-        },
-        {
-          "target": "permission",
-          "key": "permissionApi",
-          "line": 111
-        },
-        {
-          "target": "router",
-          "key": "routerApi",
-          "line": 475
-        }
-      ]
     },
     {
       "name": "button",
@@ -167,37 +164,37 @@
         {
           "target": "carousel",
           "key": "carouselApi",
-          "line": 251
+          "line": 261
         },
         {
           "target": "tabs",
           "key": "tabsApi",
-          "line": 258
+          "line": 268
         },
         {
           "target": "select",
           "key": "selectApi",
-          "line": 264
+          "line": 274
         },
         {
           "target": "popover",
           "key": "popoverApi",
-          "line": 270
+          "line": 280
         },
         {
           "target": "select",
           "key": "selectApi",
-          "line": 282
+          "line": 292
         },
         {
           "target": "copy",
           "key": "copyApi",
-          "line": 645
+          "line": 665
         },
         {
           "target": "copy",
           "key": "copyApi",
-          "line": 651
+          "line": 671
         }
       ]
     },
@@ -254,8 +251,7 @@
       "optional": [],
       "transitiveLoad": [
         "modal",
-        "overlayManager",
-        "overlayPreset"
+        "overlayManager"
       ],
       "profiles": [
         "components",
@@ -274,24 +270,14 @@
       "file": "dist/components/dropdown.js",
       "plugin": "jquanui-dropdown",
       "requiredPlugins": [],
-      "load": [
-        "uiPreset"
-      ],
+      "load": [],
       "optional": [],
-      "transitiveLoad": [
-        "uiPreset"
-      ],
+      "transitiveLoad": [],
       "profiles": [
         "components",
         "full"
       ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 4
-        }
-      ]
+      "references": []
     },
     {
       "name": "formValidator",
@@ -403,7 +389,13 @@
       "load": [],
       "optional": [
         "codeBlock",
-        "dom"
+        "contentOutlinePanel",
+        "dom",
+        "mdBlocks"
+      ],
+      "lazyImports": [
+        "contentOutlinePanel",
+        "mdBlocks"
       ],
       "transitiveLoad": [],
       "profiles": [
@@ -414,12 +406,22 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 281
+          "line": 258
+        },
+        {
+          "target": "mdBlocks",
+          "key": "mdBlocks",
+          "line": 422
         },
         {
           "target": "codeBlock",
           "key": "codeBlockApi",
-          "line": 489
+          "line": 473
+        },
+        {
+          "target": "contentOutlinePanel",
+          "key": "contentOutlinePanel",
+          "line": 728
         }
       ]
     },
@@ -431,15 +433,13 @@
         "jquanui-overlay-manager"
       ],
       "load": [
-        "overlayManager",
-        "overlayPreset"
+        "overlayManager"
       ],
       "optional": [
         "formValidator"
       ],
       "transitiveLoad": [
-        "overlayManager",
-        "overlayPreset"
+        "overlayManager"
       ],
       "profiles": [
         "components",
@@ -447,19 +447,14 @@
       ],
       "references": [
         {
-          "target": "overlayPreset",
-          "key": "overlayPreset",
-          "line": 3
-        },
-        {
           "target": "formValidator",
           "key": "formValidatorApi",
-          "line": 888
+          "line": 886
         },
         {
           "target": "overlayManager",
           "key": "overlayManagerApi",
-          "line": 1003
+          "line": 1004
         }
       ]
     },
@@ -468,24 +463,14 @@
       "file": "dist/components/msg.js",
       "plugin": "jquanui-msg",
       "requiredPlugins": [],
-      "load": [
-        "overlayPreset"
-      ],
+      "load": [],
       "optional": [],
-      "transitiveLoad": [
-        "overlayPreset"
-      ],
+      "transitiveLoad": [],
       "profiles": [
         "components",
         "full"
       ],
-      "references": [
-        {
-          "target": "overlayPreset",
-          "key": "overlayPreset",
-          "line": 3
-        }
-      ]
+      "references": []
     },
     {
       "name": "select",
@@ -495,15 +480,13 @@
         "jquanui-overlay-manager"
       ],
       "load": [
-        "overlayManager",
-        "uiPreset"
+        "overlayManager"
       ],
       "optional": [
         "dom"
       ],
       "transitiveLoad": [
-        "overlayManager",
-        "uiPreset"
+        "overlayManager"
       ],
       "profiles": [
         "components",
@@ -511,19 +494,14 @@
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 6
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 136
+          "line": 139
         },
         {
           "target": "overlayManager",
           "key": "overlayManagerApi",
-          "line": 413
+          "line": 438
         }
       ]
     },
@@ -604,13 +582,11 @@
         "jquanui-overlay-manager"
       ],
       "load": [
-        "overlayManager",
-        "overlayPreset"
+        "overlayManager"
       ],
       "optional": [],
       "transitiveLoad": [
-        "overlayManager",
-        "overlayPreset"
+        "overlayManager"
       ],
       "profiles": [
         "components",
@@ -618,14 +594,9 @@
       ],
       "references": [
         {
-          "target": "overlayPreset",
-          "key": "overlayPreset",
-          "line": 3
-        },
-        {
           "target": "overlayManager",
           "key": "overlayManagerApi",
-          "line": 198
+          "line": 207
         }
       ]
     },
@@ -740,59 +711,25 @@
       ]
     },
     {
-      "name": "store",
-      "file": "dist/components/store.js",
-      "plugin": "jquanui-store",
-      "requiredPlugins": [],
-      "load": [],
-      "optional": [
-        "storage"
-      ],
-      "transitiveLoad": [],
-      "profiles": [
-        "components",
-        "full"
-      ],
-      "references": [
-        {
-          "target": "storage",
-          "key": "storageApi",
-          "line": 92
-        }
-      ]
-    },
-    {
       "name": "table",
       "file": "dist/components/table.js",
       "plugin": "jquanui-table",
       "requiredPlugins": [],
       "load": [
-        "pagination",
-        "uiPreset"
+        "pagination"
       ],
       "optional": [
         "dom",
         "permission"
       ],
       "transitiveLoad": [
-        "pagination",
-        "uiPreset"
+        "pagination"
       ],
       "profiles": [
         "components",
         "full"
       ],
       "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "pagination",
-          "key": "paginationApi",
-          "line": 98
-        },
         {
           "target": "pagination",
           "key": "paginationApi",
@@ -801,32 +738,32 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 114
+          "line": 119
         },
         {
           "target": "permission",
           "key": "permissionApi",
-          "line": 206
+          "line": 212
         },
         {
           "target": "permission",
           "key": "permissionApi",
-          "line": 270
+          "line": 280
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 522
+          "line": 656
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 523
+          "line": 657
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 525
+          "line": 659
         }
       ]
     },
@@ -835,24 +772,14 @@
       "file": "dist/components/tabs.js",
       "plugin": "jquanui-tabs",
       "requiredPlugins": [],
-      "load": [
-        "uiPreset"
-      ],
+      "load": [],
       "optional": [],
-      "transitiveLoad": [
-        "uiPreset"
-      ],
+      "transitiveLoad": [],
       "profiles": [
         "components",
         "full"
       ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        }
-      ]
+      "references": []
     },
     {
       "name": "tagInput",
@@ -903,48 +830,28 @@
       "file": "dist/components/toast.js",
       "plugin": "jquanui-toast",
       "requiredPlugins": [],
-      "load": [
-        "overlayPreset"
-      ],
+      "load": [],
       "optional": [],
-      "transitiveLoad": [
-        "overlayPreset"
-      ],
+      "transitiveLoad": [],
       "profiles": [
         "components",
         "full"
       ],
-      "references": [
-        {
-          "target": "overlayPreset",
-          "key": "overlayPreset",
-          "line": 3
-        }
-      ]
+      "references": []
     },
     {
       "name": "tooltip",
       "file": "dist/components/tooltip.js",
       "plugin": "jquanui-tooltip-lite",
       "requiredPlugins": [],
-      "load": [
-        "overlayPreset"
-      ],
+      "load": [],
       "optional": [],
-      "transitiveLoad": [
-        "overlayPreset"
-      ],
+      "transitiveLoad": [],
       "profiles": [
         "components",
         "full"
       ],
-      "references": [
-        {
-          "target": "overlayPreset",
-          "key": "overlayPreset",
-          "line": 3
-        }
-      ]
+      "references": []
     },
     {
       "name": "upload",
@@ -1041,10 +948,8 @@
         "http",
         "modal",
         "overlayManager",
-        "overlayPreset",
         "pagination",
-        "table",
-        "uiPreset"
+        "table"
       ],
       "profiles": [
         "components",
@@ -1127,62 +1032,25 @@
       "references": []
     },
     {
-      "name": "recentActivityFeed",
-      "file": "dist/components/recentActivityFeed.js",
-      "plugin": "jquanui-recent-activity-feed",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 17
-        }
-      ]
-    },
-    {
       "name": "quickActionLauncher",
       "file": "dist/components/quickActionLauncher.js",
       "plugin": "jquanui-quick-action-launcher",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "optional": [],
       "transitiveLoad": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "profiles": [
         "components"
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 20
+          "line": 21
         }
       ]
     },
@@ -1192,53 +1060,16 @@
       "plugin": "jquanui-site-locale-switcher",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "optional": [],
       "transitiveLoad": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "profiles": [
         "components"
       ],
       "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 19
-        }
-      ]
-    },
-    {
-      "name": "reviewQueuePanel",
-      "file": "dist/components/reviewQueuePanel.js",
-      "plugin": "jquanui-review-queue-panel",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
         {
           "target": "dom",
           "key": "domApi",
@@ -1252,57 +1083,20 @@
       "plugin": "jquanui-asset-folder-tree",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "optional": [],
       "transitiveLoad": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "profiles": [
         "components"
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 17
-        }
-      ]
-    },
-    {
-      "name": "taskInbox",
-      "file": "dist/components/taskInbox.js",
-      "plugin": "jquanui-task-inbox",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 20
+          "line": 18
         }
       ]
     },
@@ -1312,117 +1106,20 @@
       "plugin": "jquanui-notification-center-panel",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "optional": [],
       "transitiveLoad": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "profiles": [
         "components"
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 21
-        }
-      ]
-    },
-    {
-      "name": "workspaceSwitcher",
-      "file": "dist/components/workspaceSwitcher.js",
-      "plugin": "jquanui-workspace-switcher",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 18
-        }
-      ]
-    },
-    {
-      "name": "dataFilterPresetBar",
-      "file": "dist/components/dataFilterPresetBar.js",
-      "plugin": "jquanui-data-filter-preset-bar",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 12
-        }
-      ]
-    },
-    {
-      "name": "roleMemberAssigner",
-      "file": "dist/components/roleMemberAssigner.js",
-      "plugin": "jquanui-role-member-assigner",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 23
+          "line": 22
         }
       ]
     },
@@ -1432,66 +1129,6 @@
       "plugin": "jquanui-content-outline-panel",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 17
-        }
-      ]
-    },
-    {
-      "name": "mediaLibraryPanel",
-      "file": "dist/components/mediaLibraryPanel.js",
-      "plugin": "jquanui-media-library-panel",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 24
-        }
-      ]
-    },
-    {
-      "name": "revisionCompare",
-      "file": "dist/components/revisionCompare.js",
-      "plugin": "jquanui-revision-compare",
-      "requiredPlugins": [],
-      "load": [
         "dom"
       ],
       "optional": [],
@@ -1506,382 +1143,6 @@
           "target": "dom",
           "key": "domApi",
           "line": 18
-        }
-      ]
-    },
-    {
-      "name": "publishScheduler",
-      "file": "dist/components/publishScheduler.js",
-      "plugin": "jquanui-publish-scheduler",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 22
-        }
-      ]
-    },
-    {
-      "name": "kanbanBoard",
-      "file": "dist/components/kanbanBoard.js",
-      "plugin": "jquanui-kanban-board",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 24
-        }
-      ]
-    },
-    {
-      "name": "approvalFlow",
-      "file": "dist/components/approvalFlow.js",
-      "plugin": "jquanui-approval-flow",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 23
-        }
-      ]
-    },
-    {
-      "name": "commentThread",
-      "file": "dist/components/commentThread.js",
-      "plugin": "jquanui-comment-thread",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 18
-        }
-      ]
-    },
-    {
-      "name": "navigationBuilder",
-      "file": "dist/components/navigationBuilder.js",
-      "plugin": "jquanui-navigation-builder",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 16
-        }
-      ]
-    },
-    {
-      "name": "dashboardStats",
-      "file": "dist/components/dashboardStats.js",
-      "plugin": "jquanui-dashboard-stats",
-      "requiredPlugins": [],
-      "load": [
-        "dom"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 17
-        }
-      ]
-    },
-    {
-      "name": "auditTimeline",
-      "file": "dist/components/auditTimeline.js",
-      "plugin": "jquanui-audit-timeline",
-      "requiredPlugins": [],
-      "load": [
-        "dom"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 18
-        }
-      ]
-    },
-    {
-      "name": "permissionMatrix",
-      "file": "dist/components/permissionMatrix.js",
-      "plugin": "jquanui-permission-matrix",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 35
-        }
-      ]
-    },
-    {
-      "name": "collectionFieldDesigner",
-      "file": "dist/components/collectionFieldDesigner.js",
-      "plugin": "jquanui-collection-field-designer",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 32
-        }
-      ]
-    },
-    {
-      "name": "recordMetaPanel",
-      "file": "dist/components/recordMetaPanel.js",
-      "plugin": "jquanui-record-meta-panel",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 45
-        }
-      ]
-    },
-    {
-      "name": "batchActions",
-      "file": "dist/components/batchActions.js",
-      "plugin": "jquanui-batch-actions",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 31
-        }
-      ]
-    },
-    {
-      "name": "queryToolbar",
-      "file": "dist/components/queryToolbar.js",
-      "plugin": "jquanui-query-toolbar",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 36
-        }
-      ]
-    },
-    {
-      "name": "filterBuilder",
-      "file": "dist/components/filterBuilder.js",
-      "plugin": "jquanui-filter-builder",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 37
         }
       ]
     },
@@ -2024,27 +1285,20 @@
       "plugin": "jquanui-tree",
       "requiredPlugins": [],
       "load": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "optional": [],
       "transitiveLoad": [
-        "dom",
-        "uiPreset"
+        "dom"
       ],
       "profiles": [
         "components"
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 43
+          "line": 44
         }
       ]
     },
@@ -2057,98 +1311,50 @@
       ],
       "load": [
         "dom",
-        "formValidator",
-        "uiPreset"
+        "formValidator"
       ],
-      "optional": [],
+      "optional": [
+        "dateTimePicker",
+        "numberInput",
+        "select"
+      ],
       "transitiveLoad": [
         "dom",
-        "formValidator",
-        "uiPreset"
+        "formValidator"
       ],
       "profiles": [
         "components"
       ],
       "references": [
         {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
           "target": "dom",
           "key": "domApi",
-          "line": 38
+          "line": 39
+        },
+        {
+          "target": "select",
+          "key": "selectApi",
+          "line": 212
+        },
+        {
+          "target": "numberInput",
+          "key": "numberInputApi",
+          "line": 219
+        },
+        {
+          "target": "dateTimePicker",
+          "key": "dateTimePickerApi",
+          "line": 223
         },
         {
           "target": "formValidator",
           "key": "formValidatorApi",
-          "line": 297
+          "line": 353
         },
         {
           "target": "formValidator",
           "key": "formValidatorApi",
-          "line": 310
-        }
-      ]
-    },
-    {
-      "name": "mediaPicker",
-      "file": "dist/components/mediaPicker.js",
-      "plugin": "jquanui-media-picker",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 48
-        }
-      ]
-    },
-    {
-      "name": "relationPicker",
-      "file": "dist/components/relationPicker.js",
-      "plugin": "jquanui-relation-picker",
-      "requiredPlugins": [],
-      "load": [
-        "dom",
-        "uiPreset"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom",
-        "uiPreset"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "uiPreset",
-          "key": "uiPreset",
-          "line": 3
-        },
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 43
+          "line": 376
         }
       ]
     },

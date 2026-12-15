@@ -20,12 +20,6 @@ export default class BgColorDoc {
         // 数据驱动：标准色阶
         const standardColors = ['slate', 'gray', 'zinc', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         
-        // 数据驱动：扩展中式色阶 (已迁移至引擎核心或全局配置，此处仅负责渲染视图)
-        const chineseColors = [
-            'placergold', 'coralorange', 'cherrypink', 'goldenmarigold', 'tomatored', 'watermelonred', 
-            'mintgreen', 'skyazure', 'jadegreen', 'dodgerblue', 'royalblue', 'peace', 
-            'graphite', 'silvergray', 'midnight', 'mistwhite', 'snowwhite', 'cloudgray'
-        ];
         
         const weights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
@@ -208,18 +202,7 @@ export default class BgColorDoc {
                 </div>
             </div>
 
-            <!-- 模块 4：中式拓展色阶 -->
-            <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md bg-slate-50/90">
-                    <div class="flex items-center gap-2">
-                        <i class="ph ph-yin-yang text-primary text-lg"></i>
-                        <cite class="font-bold text-slate-800 not-italic">拓展：中式色阶 (Chinese Palette)</cite>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8 flex flex-col gap-2">
-                    ${chineseColors.map(color => renderColorRow(color)).join('')}
-                </div>
-            </div>
+            <p class="mb-8 text-sm text-slate-600">更多配色见 <a class="text-primary underline" href="./ex.html#bg">EX 扩展色阶</a>，使用时请单独引入扩展样式表。</p>
 
             <!-- 模块 5：背景修饰工具属性 (现代化浅色表格) -->
             <div class="mb-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
