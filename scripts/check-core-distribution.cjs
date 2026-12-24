@@ -81,6 +81,10 @@ async function main() {
       return result.result.value;
     };
     await command('Page.enable');
+    // Animation probes need a deterministic initial preference, including on Windows CI.
+    if (probeFile && ['carousel-gesture-probe.js', 'material-tokens-probe.js'].includes(path.basename(probeFile))) await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+    });
     async function navigate(query) {
       await evaluate('window.previousDistributionPage=true');
       await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/fixture?${query}` });
