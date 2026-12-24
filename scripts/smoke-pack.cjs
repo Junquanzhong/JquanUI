@@ -113,7 +113,10 @@ try {
 
   run('node', ['-e', `
     require('jquanui/core');
-    require('jquanui/full');
+    require('jquanui/core.min');
+    for (const id of ['jquanui/full', 'jquanui/full.min']) {
+      require('node:assert/strict').throws(() => require.resolve(id), {code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'});
+    }
     require('jquanui/components');
     require('jquanui/components/button');
     const fs = require('fs');

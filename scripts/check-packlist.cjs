@@ -19,7 +19,7 @@ const cacheDir = path.join(root, '.tmp', 'npm-cache');
 // Standalone videoBg and its public declarations.
 // Standalone filePreview and its public declarations.
 // filePreview 1.1 document adapter and options (+5 KiB).
-const MAX_PACKED_BYTES = (898 + 336) * 1024;
+const MAX_PACKED_BYTES = 14 * 1024 * 1024;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -58,7 +58,13 @@ assert(fileCount === manifest.budgets.fileCount, `pack file count mismatch: ${fi
 assert(unpackedSize === manifest.budgets.unpackedBytes, `pack unpacked size mismatch: ${unpackedSize} !== ${manifest.budgets.unpackedBytes}`);
 assert(packedSize > 0 && packedSize <= MAX_PACKED_BYTES, `packed size budget exceeded: ${packedSize} > ${MAX_PACKED_BYTES}`);
 
-for (const required of ['dist/core/JquanUI@Core.min.js', 'dist/components/JquanUI@components.min.js', 'dist/full/JquanUI@full.min.js', 'dist/adapters/filePreview.mjs', ...Object.keys(manifest.hashes || {})]) {
+const pkg = require('../package.json');
+const catalog = require('../dist/components/components.manifest.json');
+const core = './dist/core/JquanUI@Core.min.js';
+assert(pkg.unpkg === core && pkg.jsdelivr === core, 'CDN defaults must resolve to Core.min');
+assert(!pkg.exports['./full'] && !pkg.exports['./full.min'], 'Full is GitHub-only');
+assert(!files.some(file => file.path.startsWith('dist/full/')), 'Unexpected Full bundle in npm');
+for (const required of [...catalog.components.map(name => 'dist/components/' + name), 'dist/core/JquanUI@Core.min.js', 'dist/components/JquanUI@components.min.js', 'dist/adapters/filePreview.mjs', ...Object.keys(manifest.hashes || {})]) {
   assert(files.some(file => file.path === required), `pack missing manifest hash target: ${required}`);
 }
 

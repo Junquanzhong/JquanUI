@@ -4,7 +4,7 @@ export default {
   "title": "Dropdown",
   "chinese": "下拉菜单",
   "category": "基础交互",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "file": "dist/components/dropdown.js",
   "api": null,
   "summary": "声明式下拉菜单，支持 click / hover / contextmenu 触发、上下左右对齐、过渡动画以及 open / close / select 事件抛出。",
@@ -43,6 +43,7 @@ export default {
   ],
   "methods": [],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "默认面板过渡在 prefers-reduced-motion: reduce 时关闭。运行时切换系统偏好即生效，开关状态与焦点行为保持一致。",
     "data-dropdown-pos 指定首选方向，data-dropdown-align 指定起始或结束对齐。空间不足时菜单折返到空间更大的一侧，并限制在视口边缘。右键菜单继续以指针位置为基准。",
     "打开时使用 fixed 定位，并跟踪滚动、视口和尺寸变化。关闭或卸载时释放跟踪并还原定位样式。带 transform 的祖先会影响 fixed 的定位范围。",
@@ -55,7 +56,8 @@ export default {
     "实例按根节点身份登记，重复setup先退休旧记录；已断开节点不初始化。open/close/select通知和延迟focusout/hover后检查实例身份与操作序号；回调销毁/重挂/关闭再打开使旧尾部失效，不再误关新会话或移动其焦点。select事件仍非取消型；想保留打开可由业务显式再次交互，未新增命令式API。",
     "清理幂等：退休登记、解绑事件、取消延迟任务，再恢复本实例修改过的属性（class、state、aria、role、tabindex、生成id、type、hidden/inert、context样式等）。只有当前值仍等于组件最后写入才恢复原值，业务后续覆盖保留；class/style按整个属性比较，不对外部追加类做逐token合并。清理不发close/select、不调用业务回调；旧cleanup不影响同根新实例。",
     "本切片不注册OverlayManager共享栈，不锁滚动、不做嵌套菜单左右键导航、typeahead、打开期间resize/scroll重定位或运行时配置更新。组件菜单不能替代含表单的Popover；普通项自身隐藏/禁用状态导航时重新读取，CSS visibility:hidden或复杂嵌套遮挡未做完整可见性算法。完整lifecycle-minimum示例与npm run check:dropdown-lifecycle；无新公开类型/依赖，Core保持CSS引擎。",
-    "菜单button未显式type时补为button，避免选择动作意外提交外层form，卸载按条件还原。已取消、IME以及Alt/Ctrl/Meta组合键保留原行为，Shift+F10仅在contextmenu入口处理。运行时移动仍打开的菜单到新父容器会涉及浏览器焦点/过渡状态，视图结构替换优先移除旧根并重新增强新根。"
+    "菜单button未显式type时补为button，避免选择动作意外提交外层form，卸载按条件还原。已取消、IME以及Alt/Ctrl/Meta组合键保留原行为，Shift+F10仅在contextmenu入口处理。运行时移动仍打开的菜单到新父容器会涉及浏览器焦点/过渡状态，视图结构替换优先移除旧根并重新增强新根。",
+    "默认展开 240ms、收起 200ms，始终从上边缘展开或向上收起；仅过渡裁剪与透明度，不过渡定位。关闭时立即禁用交互，动画结束后恢复定位样式；减弱动效时立即收起。"
   ],
   "events": [
     [

@@ -7,10 +7,10 @@
 
     const defaultClasses = {
         root: 'jq-dropdown relative inline-block text-left',
-        menu: `jq-dropdown-menu absolute min-w-48 p-1.5 ${(semanticStyle ? "border border-border bg-surface text-text shadow-sm rounded-2xl" : "border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl")} z-50 transition-all duration-200 ease-out motion-reduce:transition-none`,
-        menuClosed: 'opacity-0 scale-95 pointer-events-none invisible -translate-y-1',
-        menuOpen: 'opacity-100 scale-100 pointer-events-auto visible translate-y-0',
-        item: `jq-dropdown-item flex items-center w-full min-h-9 px-3 py-2 rounded-lg border-0 bg-transparent text-left text-[14px] text-slate-700 cursor-pointer transition-colors duration-200 ${(semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")}`,
+        menu: `jq-dropdown-menu absolute min-w-48 p-1.5 ${(semanticStyle ? "border border-border bg-surface text-text shadow-sm rounded-2xl" : "border border-slate-200 bg-white text-slate-900 shadow-sm rounded-2xl")} z-50`,
+        menuClosed: 'pointer-events-none',
+        menuOpen: 'pointer-events-auto',
+        item: `jq-dropdown-item flex items-center w-full min-h-9 px-3 py-2 rounded-lg border-0 bg-transparent text-left text-[14px] text-slate-700 cursor-pointer transition-colors motion-reduce:transition-none duration-200 ${(semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")}`,
         itemHighlight: (semanticStyle ? "bg-surface-muted" : "bg-slate-50"),
         itemFocus: (semanticStyle ? "focus:outline-none focus:ring-2 focus:ring-focus" : "focus:outline-none focus:ring-2 focus:ring-blue-200")
     };
@@ -26,9 +26,10 @@
 
     JquanUIComponents.dropdown = {
         name: 'jquanui-dropdown',
-        version: '1.6.1',
+        version: '1.6.2',
         requires: [],
         install(api) {
+            api.addComponents?.(["[jq-dropdown-menu][data-jq-dropdown-motion]{opacity:1;clip-path:inset(-28px -28px -28px);visibility:visible;transition:clip-path 240ms cubic-bezier(.16,1,.3,1),opacity 180ms ease-out,visibility 0s}\n[jq-dropdown-menu][data-jq-dropdown-motion=closed]{opacity:0;clip-path:inset(0 -28px 100%);visibility:hidden;transition:clip-path 200ms cubic-bezier(.4,0,.7,1),opacity 180ms ease-in,visibility 0s 200ms}\n@media(prefers-reduced-motion:reduce){[jq-dropdown-menu][data-jq-dropdown-motion]{transition:none}}"]);
             api.addBehaviors({
                 selector: '[jq-dropdown]',
                 setup(node) {
@@ -59,18 +60,14 @@
                     const pos = node.getAttribute('data-dropdown-pos') || 'bottom';
                     const align = node.getAttribute('data-dropdown-align') || 'start';
                     const posClasses = pos === 'top' ? 'bottom-full mb-2' : 'top-full mt-2';
-                    const alignClasses = pos === 'top'
-                        ? (align === 'end' ? 'right-0 origin-bottom-right' : 'left-0 origin-bottom-left')
-                        : (align === 'end' ? 'right-0 origin-top-right' : 'left-0 origin-top-left');
-                    const menuClosedClasses = pos === 'top'
-                        ? classes.menuClosed.replace('-translate-y-1', 'translate-y-1')
-                        : classes.menuClosed;
+                    const alignClasses = align === 'end' ? 'right-0' : 'left-0';
+                    const menuClosedClasses = classes.menuClosed;
 
                     set(node, 'class', mergeClasses(classes.root, node.className));
                     if (menu.hasAttribute('hidden')) set(menu, 'hidden', null);
                     set(menu, 'class', mergeClasses(
                         classes.menu,
-                        triggerMode === 'contextmenu' ? 'fixed origin-top-left' : `${posClasses} ${alignClasses}`,
+                        triggerMode === 'contextmenu' ? 'fixed' : `${posClasses} ${alignClasses}`,
                         menu.className.replace(/\bhidden\b/g, '')
                     ));
 
@@ -92,6 +89,7 @@
                         const removeClasses = (isOpen ? menuClosedClasses : classes.menuOpen).split(/\s+/).filter(Boolean);
                         const current = menu.className.split(/\s+/).filter(Boolean);
                         set(menu, 'class', Array.from(new Set(current.filter(name => !removeClasses.includes(name)).concat(addClasses))).join(' '));
+                        set(menu, 'data-jq-dropdown-motion', isOpen ? 'open' : 'closed');
                         set(menu, 'aria-hidden', String(!isOpen));
                         set(menu, 'inert', isOpen ? null : '');
                     };
@@ -105,6 +103,22 @@
 
                     const properties = ['position', 'top', 'left', 'bottom', 'right', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left'];
                     let releasePosition = null;
+                    let leaveTimer = null;
+                    const motion = global.matchMedia?.('(prefers-reduced-motion: reduce)');
+                    const cancelLeave = () => { if (leaveTimer !== null) global.clearTimeout(leaveTimer); leaveTimer = null; };
+                    const finishLeave = () => { cancelLeave(); releasePosition?.(); };
+                    const onMotionChange = () => { if (motion.matches && leaveTimer !== null) finishLeave(); };
+                    const leavePosition = () => {
+                        if (!releasePosition) return;
+                        const style = global.getComputedStyle(menu);
+                        const ms = token => (parseFloat(token) || 0) * (token.trim().endsWith('ms') ? 1 : 1000);
+                        const duration = style.transitionDuration.split(',').map(ms);
+                        const delay = style.transitionDelay.split(',').map(ms);
+                        const wait = style.transitionProperty === 'none' ? 0 : Math.max(...style.transitionProperty.split(',').map((_, i) => duration[i % duration.length] + delay[i % delay.length]));
+                        if (!wait || motion?.matches) finishLeave();
+                        else leaveTimer = global.setTimeout(finishLeave, wait + 20);
+                    };
+                    motion?.addEventListener?.('change', onMotionChange);
                     const trackPosition = () => {
                         const view = global.visualViewport;
                         const saved = properties.map(key => [key, menu.style.getPropertyValue(key), menu.style.getPropertyPriority(key)]);
@@ -203,7 +217,7 @@
                         applyState(false);
                         highlightedIndex = -1;
                         syncItems();
-                        releasePosition?.();
+                        leavePosition();
                         const beforeFocus = document.activeElement;
                         dispatch('close');
                         if (!current(revision)) return false;
@@ -213,7 +227,7 @@
 
                     const open = detail => {
                         if (!live() || trigger.matches(':disabled,[disabled],[aria-disabled="true"]')) return false;
-                        cancelHover();
+                        cancelHover(); cancelLeave();
                         if (node.getAttribute('data-state') === 'open' && triggerMode !== 'contextmenu') return true;
                         const revision = ++record.revision;
                         set(node, 'data-state', 'open');
@@ -384,7 +398,8 @@
                         }
                         document.removeEventListener('click', onDocumentClick);
                         cancelHover();
-                        releasePosition?.();
+                        finishLeave();
+                        motion?.removeEventListener?.('change', onMotionChange);
                         for (const [element, saved] of attributes) for (const [name, values] of saved) {
                             if (element.getAttribute(name) !== values.after) continue;
                             if (values.before === null) element.removeAttribute(name); else element.setAttribute(name, values.before);

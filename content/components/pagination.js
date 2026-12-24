@@ -48,6 +48,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "TypeScript 可从 jquanui/components/pagination 导入 PaginationApi。JquanUI.import(组件名) 会推断该类型。",
     "table 组件内部也会联动使用它。",
     "在 Core/Full/Components 之前配置 componentPresets.ui = 'semantic'，并配置七个 theme.semantic 角色（见 modal 最小运行示例）；缺省 legacy 保持旧类名。分页直接读取同一配置。",

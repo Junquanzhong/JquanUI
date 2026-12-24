@@ -39,6 +39,7 @@ async function main(){
     assert(await evaluate('document.querySelector("[data-action=apply]").textContent==="Book appointment"&&document.querySelector("[jq-dtp-panel]").getAttribute("aria-label")==="Appointment"&&document.activeElement.dataset.date==="2026-11-25"&&dateLocaleExample.handle.state().draftValue==="2026-11-25T09:15"'),'English switch keeps draft/focus and updates name');
     await evaluate('dateLocaleExample.i18n.setLocale("zh-CN")');
     assert(await evaluate('document.querySelector("[jq-dtp-panel]").getAttribute("aria-label")==="预约时间"&&document.documentElement.scrollWidth<=innerWidth&&new FormData(document.querySelector("#booking")).get("appointment")==="2026-11-24T09:15"'),'Chinese and FormData unchanged');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('Escape');
     assert(await evaluate('!JquanUIComponents.domApi&&!JquanUIComponents.reviewModeApi&&!performance.getEntriesByType("resource").some(r=>r.name.includes("/dom.js")||r.name.includes("/reviewMode.js"))'),'optional stays unloaded');

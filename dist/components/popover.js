@@ -10,7 +10,7 @@
 
     const defaultClasses = {
         root: 'jq-popover relative inline-block',
-        panel: `jq-popover-panel min-w-44 max-w-[min(92vw,320px)] p-3 ${"rounded-2xl"} ${(semanticStyle ? "fixed border border-border bg-surface text-text shadow-xl" : "fixed border border-slate-200 bg-white text-slate-900 shadow-xl")} transition-all duration-200 ease-out motion-reduce:transition-none`,
+        panel: `jq-popover-panel min-w-44 max-w-[min(92vw,320px)] p-3 ${"rounded-2xl"} ${(semanticStyle ? "fixed border border-border bg-surface text-text shadow-xl" : "fixed border border-slate-200 bg-white text-slate-900 shadow-xl")} [transition-property:opacity,scale,transform] duration-200 ease-out motion-reduce:transition-none`,
         panelClosed: 'opacity-0 scale-95 pointer-events-none invisible',
         panelOpen: 'opacity-100 scale-100 pointer-events-auto visible',
         arrow: `jq-popover-arrow absolute w-2.5 h-2.5 ${(semanticStyle ? "bg-surface border-border" : "bg-white border-slate-200")} rotate-45`,
@@ -447,7 +447,7 @@
 
     JquanUIComponents.popover = {
         name: 'jquanui-popover',
-        version: '1.7.1',
+        version: '1.7.2',
         requires: ['jquanui-overlay-manager'],
         install(api) {
             api.addBehaviors({

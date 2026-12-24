@@ -35,6 +35,7 @@ async function main(){
     for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousExample&&!!window.numberExample?.handle');if(!ready)await delay(20);}assert(ready,'example ready');
     await command('Page.bringToFront');await evaluate('numberExample.source.focus()');await key('ArrowUp');assert(await evaluate('numberExample.handle.number()===3'),'keyboard step');await key('PageUp');assert(await evaluate('numberExample.handle.number()===8&&document.querySelector("#status").textContent.includes("keyboardLarge")'),'large step and callback');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('window.exampleOld=numberExample.handle;document.querySelector("#recreate").focus()');await key('Enter');assert(await evaluate('numberExample.isolated&&exampleOld.state()===null&&numberExample.handle.number()===8'),'recreate isolates old handle');
     await evaluate('dispatchEvent(new Event("pagehide"))');assert(await evaluate('numberExample.handle.state()===null&&!numberExample.source.isConnected&&!numberExample.view.isConnected'),'cleanup without resurrection');

@@ -56,6 +56,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "TypeScript 从 jquanui/components/schemaForm 导入 SchemaFormOptions 和 SchemaFormHandle。values() 返回记录，validate() 返回校验结果。",
     "适合 PocketBase collection 配置、Directus 内容模型、Strapi 内容录入、PbootCMS 配置页。",
     "1.0.1 优先复用 DOM 1.3 resolveElement；import 自动先加载/安装 DOM。手动 script 未加载 DOM、旧 DOM 缺少方法时保留原生回退；晚加载后复用。requires 不变，保留必需的 formValidator。",

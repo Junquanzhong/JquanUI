@@ -4,7 +4,7 @@ export default {
   "title": "Select",
   "chinese": "下拉单/多选",
   "category": "表单输入",
-  "version": "1.6.1",
+  "version": "1.7.2",
   "file": "dist/components/select.js",
   "api": "JquanUIComponents.selectApi",
   "summary": "基于原生 select 的增强型单选/多选组件，支持搜索、清空、最大选择数、键盘交互和原生表单值同步。",
@@ -12,6 +12,7 @@ export default {
   "declarative": "<select jq-select data-placeholder=\"选择技术栈\">\n  <option value=\"\">请选择</option>\n  <option value=\"vue\">Vue</option>\n  <option value=\"react\">React</option>\n  <option value=\"svelte\">Svelte</option>\n</select>\n\n<select id=\"demo-select\" jq-select multiple data-select-max=\"3\" data-select-max-text=\"最多只能选择 3 项\" data-helper-text=\"支持搜索与多选\" data-placeholder=\"选择最多 3 项\">\n  <option value=\"docs\">Docs</option>\n  <option value=\"dashboard\">Dashboard</option>\n  <option value=\"table\">Table</option>\n</select>",
   "imperative": "const select = JquanUIComponents.selectApi.mount('#demo-select', {\n  multiple: true,\n  searchable: true,\n  maxSelections: 3,\n  helperText: '支持搜索与多选',\n  maxSelectionsText: '最多只能选择 3 项'\n});\n\nselect.open();\nselect.select('docs');\nselect.setValue(['docs', 'dashboard']);",
   "attrs": [
+    ["`data-select-virtual`","设为 true 开启固定行高的长列表窗口，默认关闭。"],
     [
       "`jq-select`",
       "启用 Select 增强"
@@ -118,6 +119,11 @@ export default {
     ]
   ],
   "notes": [
+    "减弱动效同时关闭触发按钮与选项的过渡，键盘定位不受宿主平滑滚动样式影响。",
+    "选项面板定位完成后仅淡入 150ms，不移动面板也不等待动画再聚焦；关闭时立即隐藏。减弱动效时跳过淡入。",
+    "Select 1.7.1 支持在原生 select 上用 aria-labelledby 指定字段名称，并将 aria-describedby 传给触发按钮。清除按钮是独立的键盘焦点。开启 virtual 后，用 Enter 或空格打开时定位到当前已选的可用项。单选确认并收起后，焦点回到触发按钮。",
+    "通过 HTTP 打开 examples/select-accessibility.html 可体验 2,500 项列表、关闭搜索框和键盘清除。使用讲述人或 NVDA 检查表单值与活动项，移动焦点时不应提前修改选中值。",
+    "Select 1.7 开启 virtual 后，筛选结果超过 16 项时按滚动位置渲染最多 16 行，另保留可能位于窗口外的键盘活动项。每行高 42px、间隔 6px，适用于单行标签。保留原生表单、完整选项数据和搜索逻辑。它只减少增强层 DOM，远程分页仍由业务端负责。",
     "启用系统减弱动效时，展开箭头直接切换方向。ArrowDown 打开后聚焦搜索框或选项列表，Escape 关闭时焦点返回触发按钮。通过 check:select 验收。",
     "空间不足时，选项面板优先放在触发器可用空间更大的一侧，较长的选项列表在面板内滚动。打开期间跟踪触发器尺寸、页面滚动和视口变化。关闭或销毁后释放跟踪。",
     "TypeScript 可从 jquanui/components/select 导入 SelectApi。JquanUI.import(组件名) 会推断该类型。",
@@ -149,6 +155,13 @@ export default {
       "language": "javascript",
       "code": "const select = JquanUIComponents.selectApi.mount('#demo-select', {\n  multiple: true,\n  searchable: true,\n  maxSelections: 3,\n  helperText: '支持搜索与多选',\n  maxSelectionsText: '最多只能选择 3 项'\n});\n\nselect.open();\nselect.select('docs');\nselect.setValue(['docs', 'dashboard']);",
       "preview": false
+    },
+    {
+      "id": "virtual-list",
+      "title": "2,500 项可搜索列表",
+      "language": "html",
+      "preview": false,
+      "code": "<script src=\"./dist/core/JquanUI@Core.min.js\"></script>\n<label for=\"city\">城市</label>\n<select id=\"city\" name=\"city\"></select>\n<script type=\"module\">\n  const api = await JquanUI.import('select');\n  const handle = api.mount('#city', {\n    virtual: true,\n    options: Array.from({length: 2500}, (_, i) => ({value: String(i), label: '城市 ' + (i + 1)}))\n  });\n  handle.setValue('2050', false);\n  handle.open();\n  // handle.state().filteredCount 是完整结果数。页面卸载时调用 handle.destroy()。\n</script>"
     },
     {
       "id": "resolver-lifecycle",
@@ -206,6 +219,12 @@ export default {
           "boolean",
           "source.multiple",
           "多选模式"
+        ],
+        [
+          "virtual",
+          "boolean",
+          "false",
+          "超过 16 个选项时开启窗口化，可通过 update 切换。"
         ],
         [
           "searchable",

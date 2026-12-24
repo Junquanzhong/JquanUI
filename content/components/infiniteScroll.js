@@ -4,13 +4,13 @@ export default {
   "title": "InfiniteScroll",
   "chinese": "无缝滚动",
   "category": "内容与媒体",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "file": "dist/components/infiniteScroll.js",
   "api": "JquanUIComponents.infiniteScrollApi",
   "summary": "用于 logo wall、公告流、品牌列表等循环滚动场景。",
   "install": "JquanUI.use(JquanUIComponents.infiniteScroll);",
-  "declarative": "<section jq-infinite-scroll id=\"demo-marquee\">\n  <div jq-infinite-scroll-item>Vue</div>\n  <div jq-infinite-scroll-item>React</div>\n  <div jq-infinite-scroll-item>Svelte</div>\n</section>",
-  "imperative": "const scroller = JquanUIComponents.infiniteScrollApi.mount('#demo-marquee', {\n  speed: 28\n});\n\nscroller.pause();\nscroller.setSpeed(48);",
+  "declarative": "<section jq-infinite-scroll id=\"demo-marquee\">\n  <ul jq-infinite-scroll-content><li>Vue</li><li>React</li><li>Svelte</li></ul>\n</section>",
+  "imperative": "const scroller = JquanUIComponents.infiniteScrollApi.mount('#demo-marquee', {\n  speed: 1.2\n});\n\nscroller.pause();\nscroller.setSpeed(2);",
   "attrs": [
     [
       "`jq-infinite-scroll`",
@@ -40,6 +40,7 @@ export default {
     ]
   ],
   "notes": [
+    "自动滚动按经过的时间计算位移。speed 维持原来的标尺（约为 60Hz 下每帧的像素数，范围 0.2–12）。减弱动效时停止自动滚动，仍可手动拖动；关闭减弱动效后，仅在没有手动暂停等阻挡时恢复。pause() 不会因移出鼠标、拖动结束或页面重新可见而被解除。路由卸载时调用 destroy()。",
     "比 carousel 更适合连续滚动展示。"
   ],
   "kind": "ui",
@@ -48,14 +49,14 @@ export default {
       "id": "declarative",
       "title": "声明式用法",
       "language": "html",
-      "code": "<section jq-infinite-scroll id=\"demo-marquee\">\n  <div jq-infinite-scroll-item>Vue</div>\n  <div jq-infinite-scroll-item>React</div>\n  <div jq-infinite-scroll-item>Svelte</div>\n</section>",
+      "code": "<section jq-infinite-scroll id=\"demo-marquee\">\n  <ul jq-infinite-scroll-content><li>Vue</li><li>React</li><li>Svelte</li></ul>\n</section>",
       "preview": true
     },
     {
       "id": "imperative",
       "title": "命令式 / API 用法",
       "language": "javascript",
-      "code": "const scroller = JquanUIComponents.infiniteScrollApi.mount('#demo-marquee', {\n  speed: 28\n});\n\nscroller.pause();\nscroller.setSpeed(48);",
+      "code": "const scroller = JquanUIComponents.infiniteScrollApi.mount('#demo-marquee', {\n  speed: 1.2\n});\n\nscroller.pause();\nscroller.setSpeed(2);",
       "preview": false
     }
   ]

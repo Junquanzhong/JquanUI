@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const { buildWxss } = require('./jquan-wxss.cjs');
 const {
     createTemplateBundle,
     extractFromFiles,
@@ -17,10 +18,19 @@ function normalizeInputs(input, config = {}) {
     return Array.isArray(input) ? input : [input];
 }
 
-function buildExtraction(options = {}, root = process.cwd()) {
+function buildExtraction(options = {}, root = options.root || process.cwd()) {
+    if (options.target !== undefined && options.target !== 'css' && options.target !== 'wxss') {
+        throw new Error('[JquanUI] PostCSS target must be "css" or "wxss".');
+    }
     const config = options.config && typeof options.config === 'object'
         ? options.config
         : resolveConfig({ root, configFile: options.configFile });
+    if (options.target === 'wxss') {
+        if (options.split || options.baselineOutput || options.templateBundle) {
+            throw new Error('[JquanUI WXSS] split, baselineOutput and templateBundle are not supported.');
+        }
+        return buildWxss(options, config, root);
+    }
     const configFile = resolveConfigFile({ root, config: options.config, configFile: options.configFile });
     const inputs = normalizeInputs(options.input, config).map(item => path.resolve(root, item));
     return extractFromFiles(inputs, {
@@ -35,8 +45,11 @@ function buildExtraction(options = {}, root = process.cwd()) {
 
 function assertWarnings(result, options = {}) {
     if (!options.failOnWarn || !result || !result.report) return;
-    if (result.report.unresolvedClassCount > 0 || result.report.failedRuleCount > 0 || result.report.configWarnings?.length > 0) {
-        throw new Error(`[JquanUI] Static extraction found ${result.report.warnings} warning(s).`);
+    if (result.report.warnings > 0) {
+        const skipped = result.report.wxssSkippedRules?.slice(0, 5).map(item => `${item.selector}: ${item.reason}`) || [];
+        const unresolved = result.report.wxssSkippedRules ? result.report.unresolvedClasses.slice(0, 5).map(item => item.className) : [];
+        const details = skipped.concat(unresolved).filter(Boolean);
+        throw new Error(`[JquanUI] Static extraction found ${result.report.warnings} warning(s).${details.length ? ' ' + details.join('; ') : ''}`);
     }
 }
 
@@ -44,7 +57,17 @@ function jquanUIPostCSSPlugin(options = {}) {
     return {
         postcssPlugin: 'jquanui-static-extractor',
         Once(root, helpers = {}) {
-            if (typeof options.templateBundle === 'string' && options.templateBundle.trim()) {
+            const wxss = options.target === 'wxss';
+            const wxssResult = wxss ? buildExtraction(options, options.root || process.cwd()) : null;
+            if (wxss) {
+                assertWarnings(wxssResult, options);
+                root.walkAtRules('jquanui', atRule => {
+                    if (String(atRule.params || '').trim() === 'baseline') {
+                        throw new Error('[JquanUI WXSS] @jquanui baseline is not supported.');
+                    }
+                });
+            }
+            if (!wxss && typeof options.templateBundle === 'string' && options.templateBundle.trim()) {
                 const fs = require('fs');
                 const bundle = createTemplateBundle(options.templateInput || options.templateRoot || options.templates || 'templates', {
                     root: options.root || process.cwd(),
@@ -68,7 +91,7 @@ function jquanUIPostCSSPlugin(options = {}) {
                     });
                 }
             }
-            const result = buildExtraction(options, options.root || process.cwd());
+            const result = wxssResult || buildExtraction(options, options.root || process.cwd());
             let replaced = false;
 
             root.walkAtRules('jquanui', atRule => {
@@ -117,7 +140,7 @@ function jquanUIPostCSSPlugin(options = {}) {
                 });
             }
 
-            assertWarnings(result, options);
+            if (!wxss) assertWarnings(result, options);
         }
     };
 }

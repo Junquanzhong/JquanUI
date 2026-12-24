@@ -13,6 +13,8 @@ export interface CarouselOptions {
   easing?: string;
   pauseOnHover?: boolean;
   pauseOnVisibilityHidden?: boolean;
+  /** Wait for intersection and pause when offscreen. Defaults to false. */
+  pauseOnOffscreen?: boolean;
   arrows?: boolean;
   indicators?: boolean;
   keyboard?: boolean;
@@ -41,6 +43,8 @@ export interface CarouselState {
   pageCount: number;
   total: number;
   isPlaying: boolean;
+  /** True while awaiting visibility or outside the viewport when observation is enabled. */
+  offscreen: boolean;
   isDragging: boolean;
   visibleCount: number;
   interval: number;

@@ -295,7 +295,7 @@
         actions.className = classes.actions;
         const submit = document.createElement('button');
         submit.type = 'submit';
-        submit.className = (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200");
+        submit.className = (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors motion-reduce:transition-none duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors motion-reduce:transition-none duration-200");
         submit.textContent = instance.options.submitText;
         actions.appendChild(submit);
         form.appendChild(actions);

@@ -1,6 +1,22 @@
 # JquanUI 可视化审查模式提案
 
-## 当前基线：0.18.1 连续复制竞态修复
+## 0.22.0 客户审查流程验收（2026-12-14）
+
+2026-12-14，原提案 A–D 四阶段已通过验收，客户审查流程完成 4/4（100%）。完整组件回归、四入口各 126 项专项检查、文档、严格类型及安装测试均通过。本次不含 npm 发布。实际入口为 `await JquanUI.import('reviewMode')` 返回的实例。控制台使用实例方法，URL 和按钮由预览页按需加载，Core、Full 和 Components 均不内置审查面板。
+
+| 阶段 | 已实现能力 | 回归入口 |
+| --- | --- | --- |
+| A | 显式启用、范围限制、选择高亮、属性检查、退出恢复交互 | check-review-mode-browser、check-review-mode-loading-browser |
+| B | 文本节点、属性、35 个样式字段、键盘和移动端、撤销与重做 | check-review-mode-editing-browser、check-review-mode-typography-browser |
+| C | 保留首次原值和最终值、摘要及 JSON、自动复制和手动兜底、严格预检 | check-review-mode-manual-copy-browser、check-review-mode-editing-browser --apply-check |
+| D | Carousel、Tabs、Select、Popover、字段限制、复制回调、显式草稿 | check-review-mode-carousel-controls-browser、check-review-mode-typography-browser、check-review-mode-editing-browser --draft-check |
+
+- 0.20 加入字号滑块、分组色板和间距步进。
+- 0.21 加入双击分段改字、四向盒模型和字段前后对比。
+- 0.22 加入 `configure({editableFields, onExport})`。字段列表省略时沿用全部支持字段，空数组只读。最新有效的自动复制成功后传递独立方案快照。禁止字段不会出现在编辑控件中，回放遇到禁止字段时拒绝整份方案。
+- 可运行示例见 `examples/review-mode-typography.html`。完整组件回归使用 `npm run check:review-mode`。只读源码定位使用 `node scripts/check-review-source.cjs` 单独检查，运行时变量、框架插值和自动回写源码仍为后续方向。
+
+## 历史基线 0.18.1 连续复制竞态修复
 
 2026-11-12：copyPlan 的有效请求新增独立序号，只有最新请求可更新成功提示或手动复制面板。重试立即清除旧面板；每个 Promise 仍返回各自复制结果，过期请求不触碰新 UI。会话/文本校验和编辑历史沿用既有逻辑；无新增 API/schema/依赖，Core 与聚合入口保持原字节。专项 npm run check:review-copy-race；基线、修改与隔离回退证据见 verification/review-mode-copy-race-2026-11-12/VERIFICATION.txt。
 
@@ -8,7 +24,7 @@
 
 日期：2026-10-30。状态：**阶段 A、B/C、首批组件适配、持久化草稿与严格预览应用已实现；源码回写仍为提案**。
 
-当前实现基线为 Review Mode 0.18.1：六组共35字段，新增字体、文字装饰、空白与换行编辑及项目字体候选；保留项目字号/流体字号、圆角/radius 别名和阴影令牌。Carousel 1.8+、Tabs、Select 的已挂载实例支持受限配置编辑，Popover 1.6+ 通过只读 getHandle 捕获稳定实例，提供 `open:boolean` 编辑；Carousel 的 `indicators` / `progress` 通过稳定 setter 无损切换。`saveDraft/loadDraft/clearDraft` 支持显式保存和读取最终值方案，`applyPlan` 默认 dry-run 并在显式关闭 dry-run 后严格应用当前预览 DOM。草稿不会自动恢复页面，消费者仍需核对 schema、定位、原值和冲突；源码映射与源码回写尚未实现。
+当时的实现基线为 Review Mode 0.18.1：六组共35字段，新增字体、文字装饰、空白与换行编辑及项目字体候选；保留项目字号/流体字号、圆角/radius 别名和阴影令牌。Carousel 1.8+、Tabs、Select 的已挂载实例支持受限配置编辑，Popover 1.6+ 通过只读 getHandle 捕获稳定实例，提供 `open:boolean` 编辑；Carousel 的 `indicators` / `progress` 通过稳定 setter 无损切换。`saveDraft/loadDraft/clearDraft` 支持显式保存和读取最终值方案，`applyPlan` 默认 dry-run 并在显式关闭 dry-run 后严格应用当前预览 DOM。草稿不会自动恢复页面，消费者仍需核对 schema、定位、原值和冲突；源码映射与源码回写尚未实现。
 
 ## 0.15 字体、文字装饰与换行（2026-11-09）
 

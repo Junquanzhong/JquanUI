@@ -75,6 +75,7 @@ export default {
     ]
   ],
   "notes": [
+    "效果预览可在文本、Markdown 与图片文件之间切换，旁侧显示 adapter、加载状态、文件大小和回退原因；office 预览保持默认关闭。",
     "支持 TXT、LOG、CSV、JSON 原文，MD 和 Markdown 排版，PNG、JPEG、GIF 和 WebP 位图。SVG、HTML、旧版 DOC 和 XLS 文件只提供下载。位图还需通过文件签名和浏览器解码检查。",
     "部署时保留 dist/adapters/filePreview.mjs 与组件的相对路径。PDF 和 Office 默认只下载。开启后首次预览才请求适配器，PDF.js 由站点独立托管。",
     "PDF 使用单页画布和上一页、下一页按钮。测试版本 pdfjs-dist 5.4.624。未提供文本选择、表单和密码输入。缺少字体资源时部分字形可能缺失。",

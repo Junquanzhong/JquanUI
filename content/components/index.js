@@ -43,7 +43,6 @@ import doc42 from './schemaForm.js';
 import doc62 from './contentOutlinePanel.js';
 import doc64 from './notificationCenterPanel.js';
 import doc67 from './quickActionLauncher.js';
-import doc68 from './siteLocaleSwitcher.js';
 import doc70 from './assetFolderTree.js';
 import doc71 from './dom.js';
 import doc72 from './map.js';
@@ -105,7 +104,6 @@ export default [
   doc62,
   doc64,
   doc67,
-  doc68,
   doc70,
   doc71,
   doc72,

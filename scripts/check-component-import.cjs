@@ -61,6 +61,7 @@ function fixture(options = {}) {
         createElement() { return scriptElement(); }
     };
     context.JquanUI = {
+        engineVersion: '9.8.7-beta.2',
         hasPlugin: name => installed.has(name),
         use(plugin) {
             if (installed.has(plugin.name)) return false;
@@ -122,6 +123,42 @@ async function main() {
     const override = fixture();
     await override.import('dom', { baseURL: './local/', nonce: 'explicit' });
     verify(override.downloads[0].url === 'https://example.test/pages/nested/local/dom.js' && override.downloads[0].nonce === 'explicit', 'Relative per-call overrides use document.baseURI');
+    const jsdelivr = 'https://cdn.jsdelivr.net/npm/jquanui@9.8.7-beta.2/dist/components/';
+    const unpkg = 'https://unpkg.com/jquanui@9.8.7-beta.2/dist/components/';
+    const cdn = fixture({ config: { componentLoader: { source: 'jsdelivr', nonce: 'global' } } });
+    await cdn.import('drawer');
+    verify(cdn.downloads.length === 3 && cdn.downloads.every(d => d.url === jsdelivr + d.name + '.js'), 'CDN pins engineVersion for all dependencies');
+    await cdn.import('dom', { source: 'unpkg' });
+    verify(cdn.downloads.at(-1).url === unpkg + 'dom.js' && cdn.downloads.at(-1).nonce === 'global', 'Call overrides source while preserving nonce');
+    await cdn.import('tabs');
+    verify(cdn.downloads.at(-1).url === jsdelivr + 'tabs.js', 'A one-off override does not mutate global config');
+    const paths = fixture({ config: { componentLoader: { source: 'jsdelivr', baseURL: '/custom' } } });
+    for (const [name, options, directory] of [
+        ['dom', {}, 'custom'], ['tabs', { source: 'local' }, 'pages/nested/dist/components'],
+        ['carousel', { source: 'auto' }, 'pkg/dist/components'],
+        ['watermark', { source: 'unpkg', baseURL: '/assets' }, 'assets']
+    ]) {
+        await paths.import(name, options);
+        verify(paths.downloads.at(-1).url === 'https://example.test/' + directory + '/' + name + '.js', 'Directory priority: ' + name);
+    }
+    const concurrent = fixture();
+    const shared = await Promise.all([concurrent.import('drawer', { source: 'unpkg', install: false }), concurrent.import('drawer.js', { source: 'local' })]);
+    verify(shared[0] === shared[1] && concurrent.downloads.length === 3 && concurrent.downloads.every(d => d.url.startsWith(unpkg)), 'Concurrent sources share the first request per name');
+    verify(concurrent.installs.join(',') === 'overlayManager,modal,drawer', 'Install policy stays per caller');
+    await concurrent.import('drawer', { source: 'jsdelivr' });
+    verify(concurrent.downloads.length === 3, 'Changing source reuses registered components');
+    const retry = fixture({ config: { componentLoader: { source: 'unpkg' } } });
+    retry.outcomes.set('dom', 'error');
+    const failed = await Promise.allSettled([retry.import('dom'), retry.import('dom', { source: 'local' })]);
+    verify(failed.every(r => r.status === 'rejected' && r.reason.url === unpkg + 'dom.js') && retry.downloads.length === 1, 'Concurrent failures share one URL without implicit fallback');
+    retry.outcomes.delete('dom');
+    await retry.import('dom', { source: 'local' });
+    verify(retry.downloads[1].url === 'https://example.test/pages/nested/dist/components/dom.js', 'Explicit retry can change source');
+    const invalidSource = fixture();
+    for (const source of ['cdn', '', '__proto__', null, false, ['local']]) {
+        await assert.rejects(invalidSource.import(['drawer', 'dom'], { source }), e => e.code === 'COMPONENT_INVALID_OPTIONS'); checks++;
+    }
+    verify(!invalidSource.downloads.length, 'Invalid sources fail before any downloads');
     for (const bad of ['../dom', 'https://example.test/dom.js', 'unknown', '__proto__', 42]) {
         await assert.rejects(f.import(bad), error => error.code === 'COMPONENT_UNKNOWN'); checks++;
     }

@@ -55,7 +55,7 @@
         shell: 'relative',
         lang: 'pointer-events-none absolute bottom-3 right-3 z-10 select-none text-xs uppercase tracking-widest text-slate-400',
         actions: 'contents',
-        copy: 'absolute right-3 top-3 z-20 inline-flex rounded-md bg-white p-1.5 text-slate-400 transition-all backdrop-blur-sm hover:bg-primary hover:text-white focus:outline-none',
+        copy: 'absolute right-3 top-3 z-20 inline-flex rounded-md bg-white p-1.5 text-slate-400 transition-colors motion-reduce:transition-none backdrop-blur-sm hover:bg-primary hover:text-white focus:outline-none',
         bodyBase: 'overflow-auto max-h-[500px] scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent',
         grid: 'grid min-w-full grid-cols-[auto_1fr] gap-0',
         lines: 'select-none border-r border-slate-200 py-3 pr-3 pl-3 text-right text-xs leading-6 text-slate-500 flex flex-col',

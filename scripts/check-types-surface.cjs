@@ -6,6 +6,8 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const indexTypes = fs.readFileSync(path.join(root, 'dist/index.d.ts'), 'utf8');
+if (!/\bex\?:\s*boolean\s*\|\s*string\s*\|\s*\{[^}]*source\?:[^}]*href\?:[^}]*\}/s.test(indexTypes)) throw new Error('Missing JquanConfig.ex type.');
+if (!/loadEx\(\):\s*HTMLLinkElement\s*\|\s*null/.test(indexTypes)) throw new Error('Missing JquanRuntimeApi.loadEx type.');
 for (const field of ['version', 'engineVersion', 'versionLabel']) {
   if (!new RegExp('\\b' + field + ': string;').test(indexTypes)) throw new Error('Missing runtime version field: ' + field);
 }

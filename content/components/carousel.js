@@ -4,14 +4,15 @@ export default {
   "title": "Carousel",
   "chinese": "轮播",
   "category": "内容与媒体",
-  "version": "1.10.0",
+  "version": "1.11.2",
   "file": "dist/components/carousel.js",
   "api": "JquanUIComponents.carouselApi",
-  "summary": "单页支持视频与图文混排。支持方向、圆点指示器、外部分页器、缩略图导航、主从联动轮播、缩略图独立封面源、自动播放进度条、切换时间控制、触控滑动和程序化跳转。 稳定句柄隔离旧实例，update / destroy 清理自动播放进度帧。箭头使用 .jq-carousel-arrow 定位，离屏页通过 inert 禁止聚焦，多项可见时按实际可见范围处理。",
+  "summary": "单页支持视频与图文混排。支持方向、圆点指示器、外部分页器、缩略图导航、主从联动轮播、缩略图独立封面源、自动播放进度条、切换时间控制、触控滑动和程序化跳转。 稳定句柄隔离旧实例，update / destroy 清理自动播放进度帧。声明式与手动 mount 的箭头均以各自轮播容器为定位基准，无需手写 relative，离屏页通过 inert 禁止聚焦，多项可见时按实际可见范围处理。",
   "install": "JquanUI.use(JquanUIComponents.carousel);",
   "declarative": "<section jq-carousel id=\"demo-carousel\" class=\"h-48\" aria-label=\"精选内容\"\n  data-carousel-autoplay=\"false\" data-carousel-speed=\"420\">\n  <article jq-carousel-item class=\"flex h-full items-center justify-center bg-blue-100 text-blue-900\">第一张</article>\n  <article jq-carousel-item class=\"flex h-full items-center justify-center bg-amber-100 text-amber-900\">第二张</article>\n</section>",
   "imperative": "// 在 JquanUI.use(carousel) 自动增强之前 mount，首次配置才会生效。\nconst carousel = JquanUIComponents.carouselApi.mount('#demo-carousel', {\n  autoplay: true,\n  interval: 4000,\n  speed: 420,\n  indicators: true,\n  onChange(index, handle) { console.log(index, handle.state()); }\n});\nJquanUI.use(JquanUIComponents.carousel); // 安装组件样式与声明式 behavior\n\ncarousel.goTo(1, false); // 索引从 0 开始；false 表示不使用切换动画\ncarousel.pause();\n// 视图卸载时（移除声明式标记，避免排队的增强再次挂载）：\n// const root = carousel.element();\n// root.removeAttribute('jq-carousel'); root.remove(); carousel.destroy();",
   "attrs": [
+    ["`data-carousel-pause-offscreen`","设为 true 时，轮播进入视口后开始自动播放，离开时暂停。默认 false。"],
     ["`data-carousel-video-src`","在 jq-carousel-item 上填写视频 URL。单页模式激活后才加载，固定静音、行内播放。"],
     ["`data-carousel-video-poster`","视频封面 URL，减弱动效、多页展示及加载失败时使用。"],
     ["`videoAdvance / data-carousel-video-advance`","end（默认）等待视频结束。interval 按原间隔切页。"],
@@ -138,6 +139,12 @@ export default {
           "切换曲线。"
         ],
         [
+            "pauseOnOffscreen",
+            "boolean",
+            "false",
+            "使用 IntersectionObserver 暂停视口外的计时器和视频。浏览器不支持时沿用普通播放。"
+          ],
+          [
           "pauseOnHover / pauseOnVisibilityHidden",
           "boolean",
           "true / true",
@@ -222,6 +229,9 @@ export default {
     }
   },
   "notes": [
+    "系统减弱动效也会关闭分页点和缩略图的状态过渡。",
+    "拖动只跟踪主指针；非循环首尾带轻微阻尼，松手回弹。浏览器取消手势时回到当前页，不翻页。拖动期间暂停播放；同页回弹沿用剩余时间，翻到新页后重新计时。手动暂停不会因拖动而解除。",
+    "Carousel 1.11 开启 pauseOnOffscreen 后，首次观察前及完全离开视口时 state().offscreen 为 true。进入视口时恢复剩余计时或视频，仍受 autoplay、页面可见性、悬停、拖动和减弱动效偏好约束。手动 pause() 在离屏时也会记录，返回后需 play() 恢复。update / destroy 会断开旧观察器。",
     "视频背景首版适用于 visibleCount=1。请为轮播指定高度，文案可用 relative z-10。含视频声明的轮播不克隆首尾项，单页 infinite 模式直接跳回首尾。多页只展示海报。",
     "autoplay=false 或系统减弱动效时不自动加载。主动 pause 后使用 play 恢复，关闭 autoplay 时先 setAutoplay(true)。悬停时正在播放的视频继续。destroy 释放媒体并恢复原始 HTML。",
     "state() 返回 hasVideo（已启用视频模式）、videoIndex（当前视频索引，图文页为 -1）、infiniteEffective（实际可循环）。isPlaying 包括等待视频结束的时间。",
@@ -249,6 +259,13 @@ export default {
       "title": "命令式 / API 用法",
       "language": "javascript",
       "code": "// 在 JquanUI.use(carousel) 自动增强之前 mount，首次配置才会生效。\nconst carousel = JquanUIComponents.carouselApi.mount('#demo-carousel', {\n  autoplay: true,\n  interval: 4000,\n  speed: 420,\n  indicators: true,\n  onChange(index, handle) { console.log(index, handle.state()); }\n});\nJquanUI.use(JquanUIComponents.carousel); // 安装组件样式与声明式 behavior\n\ncarousel.goTo(1, false); // 索引从 0 开始；false 表示不使用切换动画\ncarousel.pause();\n// 视图卸载时（移除声明式标记，避免排队的增强再次挂载）：\n// const root = carousel.element();\n// root.removeAttribute('jq-carousel'); root.remove(); carousel.destroy();",
+      "preview": false
+    },
+    {
+      "id": "offscreen",
+      "title": "进入视口才开始轮播",
+      "language": "html",
+      "code": "<section jq-carousel data-carousel-pause-offscreen=\"true\" class=\"h-48\" aria-label=\"精选内容\">\n  <article jq-carousel-item class=\"h-full bg-blue-100 p-6 text-blue-900\">海边</article>\n  <article jq-carousel-item class=\"h-full bg-amber-100 p-6 text-amber-900\">日落</article>\n</section>\n<script type=\"module\">\n  await JquanUI.import('carousel');\n</script>",
       "preview": false
     },
     {

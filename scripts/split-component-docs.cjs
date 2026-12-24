@@ -25,7 +25,7 @@ const categoryOverrides = {
   
   
   
-  router: '网络与集成', http: '网络与集成', i18n: '网络与集成', iframeBridge: '网络与集成', siteLocaleSwitcher: '网络与集成',
+  router: '网络与集成', http: '网络与集成', i18n: '网络与集成', iframeBridge: '网络与集成',
   permission: '浏览器工具', storage: '浏览器工具', localStorage: '浏览器工具', sessionStorage: '浏览器工具', cookie: '浏览器工具',
   copy: '浏览器工具', codeBlock: '浏览器工具', mdViewer: '浏览器工具', template: '浏览器工具', favicon: '浏览器工具', dom: '浏览器工具', export: '浏览器工具', print: '浏览器工具',
   

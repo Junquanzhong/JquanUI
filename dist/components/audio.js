@@ -6,11 +6,8 @@
         instances: new Map()
     };
 
-    const defaults = {
-        autoplay: false,
-        loop: false,
-        muted: false
-    };
+    const owners = new WeakMap();
+    const controlSelector = '[jq-audio-play],[jq-audio-mute],[jq-audio-progress],[jq-audio-volume]';
 
     function nextId() {
         runtime.seed += 1;
@@ -83,12 +80,16 @@
             });
         });
 
+        for (const type of ['ratechange', 'waiting', 'playing', 'error']) {
+            on(type, media, function () { dispatch(instance, type); });
+        }
+
         on('click', root, function (event) {
             const trigger = event.target.closest('[jq-audio-play],[jq-audio-mute]');
-            if (!trigger || !root.contains(trigger)) return;
+            if (!trigger || !root.contains(trigger) || trigger.closest('[jq-audio]') !== root.closest('[jq-audio]')) return;
             event.preventDefault();
             if (trigger.hasAttribute('jq-audio-play')) {
-                if (media.paused) media.play().catch(function () {});
+                if (media.paused) media.play().catch(function (error) { dispatch(instance, 'playerror', { message: error.message }); });
                 else media.pause();
                 return;
             }
@@ -125,17 +126,24 @@
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
+        const current = owners.get(root);
+        if (current) return current.handle;
         const existingId = root.getAttribute('data-audio-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
 
-        const media = root.querySelector('audio,[jq-audio-media]');
+        const media = Array.from(root.querySelectorAll('audio')).find(node => node.closest('[jq-audio]') === root.closest('[jq-audio]'));
         if (!media) return null;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        media.autoplay = !!merged.autoplay;
-        media.loop = !!merged.loop;
-        media.muted = !!merged.muted;
-
+        let id = existingId || root.id || nextId();
+        while (runtime.instances.has(id)) id = nextId();
+        const config = options || {};
+        const hadControls = media.hasAttribute('controls');
+        const custom = Array.from(root.querySelectorAll(controlSelector)).some(node => node.closest('[jq-audio]') === root.closest('[jq-audio]'));
+        const native = typeof config.nativeControls === 'boolean' ? config.nativeControls :
+            root.getAttribute('data-audio-controls') === 'native' ? true :
+            root.getAttribute('data-audio-controls') === 'custom' ? false : hadControls || !custom;
+        media.controls = native;
+        for (const key of ['autoplay', 'muted', 'loop']) {
+            if (typeof config[key] === 'boolean') media[key] = config[key];
+        }
         const instance = {
             id: id,
             root: root,
@@ -144,6 +152,10 @@
                 return {
                     id: id,
                     paused: media.paused,
+                    ended: media.ended,
+                    playbackRate: media.playbackRate,
+                    nativeControls: media.controls,
+                    error: media.error?.code ?? null,
                     muted: media.muted,
                     currentTime: Number(media.currentTime || 0).toFixed(2),
                     duration: Number.isFinite(media.duration) ? Number(media.duration).toFixed(2) : null,
@@ -173,6 +185,11 @@
                 sync(instance);
                 return instance.state();
             },
+            setPlaybackRate(value) {
+                if (!Number.isFinite(value) || value < 0.25 || value > 4) throw new RangeError('playbackRate must be between 0.25 and 4');
+                media.playbackRate = value;
+                return instance.state();
+            },
             setSource(src) {
                 media.src = src || '';
                 media.load();
@@ -186,8 +203,14 @@
             },
             state() { return instance.state(); },
             destroy() {
+                if (owners.get(root) !== instance) return false;
                 instance.cleanup?.();
-                root.removeAttribute('data-audio-id');
+                owners.delete(root);
+                if (media.controls === native) media.controls = hadControls;
+                if (root.getAttribute('data-audio-id') === id) {
+                    if (existingId === null) root.removeAttribute('data-audio-id');
+                    else root.setAttribute('data-audio-id', existingId);
+                }
                 runtime.instances.delete(id);
                 return true;
             }
@@ -196,6 +219,7 @@
         instance.handle = handle;
         root.setAttribute('data-audio-id', id);
         runtime.instances.set(id, instance);
+        owners.set(root, instance);
         bind(instance);
         sync(instance);
         return handle;
@@ -206,8 +230,7 @@
         destroy(target) {
             const root = resolveTarget(target);
             if (!root) return false;
-            const id = root.getAttribute('data-audio-id');
-            const instance = id ? runtime.instances.get(id) : null;
+            const instance = owners.get(root);
             return instance ? instance.handle.destroy() : false;
         }
     };
@@ -215,7 +238,7 @@
     JquanUIComponents.audioApi = audioApi;
     JquanUIComponents.audio = {
         name: 'jquanui-audio',
-        version: '1.0.1',
+        version: '1.1.0',
         requires: [],
         install(api) {
             api.addBehaviors({

@@ -68,6 +68,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "底层保留原生 input，表单提交、校验、disabled、readonly 与业务监听都能继续工作。",
     "组件会触发原生 input/change 事件，并额外派发 `jquan:number-input:change`。",
     "适合分页跳转、价格、库存、排序权重、阈值配置等需要快速调整数值的 B 端场景。",

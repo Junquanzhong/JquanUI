@@ -48,7 +48,6 @@
     "crud.js",
     "dom.js",
     "quickActionLauncher.js",
-    "siteLocaleSwitcher.js",
     "assetFolderTree.js",
     "notificationCenterPanel.js",
     "contentOutlinePanel.js",

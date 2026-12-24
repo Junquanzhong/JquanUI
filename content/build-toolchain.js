@@ -18,6 +18,7 @@ export default class BuildToolchainDoc {
 
             <div class="mb-8 max-w-4xl">
                 <h1 class="mb-2 text-3xl font-bold tracking-tight text-slate-800">构建工具链</h1>
+                <p class="mb-3 text-sm leading-relaxed text-slate-600">介绍与安装页的加载方案按必需依赖去重。导入目录变更时先执行 <code>node scripts/build-component-import.cjs</code>，再执行 <code>npm run build:core</code> 和 <code>npm run build:components</code> 更新压缩包及文档体积表，最后用 <code>npm run check:dist</code> 对账。4.75.0的 componentLoader.source 支持 auto、local、jsdelivr 和 unpkg，自定义目录用 baseURL。</p>
                 <p class="leading-relaxed text-slate-600">开发阶段可以直接加载 Core，生产阶段则把已知类名在构建期提取成 CSS，再按需要注入 SSR 关键 CSS。CLI、Vite、PostCSS、SSR 和 W3C Design Tokens 共用同一套解析与排序规则。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">聚合构建使用 <code>npm run build:bundles</code>，一致性校验使用 <code>npm run check:bundles</code>。Full 的 Core 与组件均使用固定版本 Terser 紧凑格式，<code>compress: false</code>、<code>mangle: false</code>，保留许可证注释；不做压缩变换或标识符重命名。独立 Core 源码保留开发注释，压缩 Core 继续由 <code>npm run build:core</code> 生成；构建后按 Core/min/Full 分别验证行为。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">提交前执行 <code>npm run check:version</code>：以 package.json 为当前版本真源，核对 Core/min/Full、迁移 CLI、manifest、发布摘要、README、首页徽章及三个文档入口的 Core URL。成功退出 0；不一致、标记缺失/重复、文件缺失或 JSON 错误退出 2。它只读检查、不自动修复，无参数、无浏览器依赖、无需销毁。更新版本后先同步源码/文档并生成产物，再执行 <code>npm run manifest</code> 与版本检查；历史 core-archive-v4.5 不比较当前版本，但导出和文件必须保留。<code>npm run check:version-contract</code> 在独立临时副本验证 18 种异常与历史入口兼容，完整 check 同时执行两项；静态版本校验不能替代浏览器行为对账。</p>
@@ -27,9 +28,11 @@ export default class BuildToolchainDoc {
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">组件复用登记核对实际子控件调用。运行 <code>node scripts/check-component-reuse.cjs</code> 检查源码和登记，<code>--target</code> 校验覆盖率。口径见 <a href="./docs/architecture/component-dependencies.md#component-reuse" class="text-primary underline">组件依赖契约</a>。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600"><code>npm run check:anti-patterns</code> 在组件源码中扫描全局 DOM 查询、浮层坐标、硬编码颜色、重复模板、固定断点和大层级。只读检查通过时退出 0，未登记命中或过期豁免退出 1。局部查询和合理豁免的说明见 <a class="text-primary underline" href="./docs/build-integrations.md#component-anti-patterns">组件反模式检查</a>。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">用 <code>npm run check -- --list</code> 查看回归分组，或用 <code>npm run check -- dom-resolver</code> 单独验收 DOM 解析。<code>npm run build:skill</code> 从 package.json 同步项目 Skill 版本，<code>npm run check:docs</code> 检查版本和活动副本。</p>
-                <p class="mt-3 text-sm leading-relaxed text-slate-600">公开版用 <code>npm install jquanui</code> 安装。验收源码改动时，用 <code>npm pack</code> 打包，再在业务目录用 <code>npm install /path/to/jquanui-4.73.0.tgz</code> 安装。<code>npm run smoke:pack</code> 在干净目录验证 CJS、ESM、浏览器与严格 TypeScript。</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">公开版用 <code>npm install jquanui</code> 安装。验收源码改动时，用 <code>npm pack</code> 打包，再在业务目录用 <code>npm install /path/to/jquanui-4.75.0.tgz</code> 安装。<code>npm run smoke:pack</code> 在干净目录验证 CJS、ESM、浏览器与严格 TypeScript。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">CI 快检用 <code>npm run check -- --only quick --jobs 3</code>。浏览器分片用 <code>npm run check -- --only browser --shard 1/3 --retry-browser</code>。<code>npm run check:dist</code> 检查导入目录、压缩 Core 及聚合包漂移。</p>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">高频组件可用 <code>import type { UploadOptions } from 'jquanui/components/upload'</code> 引用类型。<code>await JquanUI.import('upload')</code> 会推断 API。<code>npm run check:types-surface</code> 校验 20 个组件，安装包检查也会编译消费端代码。</p>
+                <h2 id="mini-program-wxss" class="mt-6 text-lg font-semibold text-slate-800">微信小程序 WXSS（4.75.0 实验）</h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">在 Node 构建中使用 <code>jquanui/postcss</code> 的 <code>target: 'wxss'</code> 扫描 WXML，共享 <code>jquan.config.cjs</code> 的主题令牌，通过 <code>@jquanui utilities;</code> 输出基础原子类。小程序不加载 Core。动态类以完整名称加入 <code>safelist</code>；不支持的规则会进入诊断。默认将 rem 转为 px，rpx 需显式配置。<a href="./docs/build-integrations.md#mini-program-wxss" class="text-primary underline">查看构建示例及验收边界</a>。</p>
                 <h2 id="component-scaffold" class="mt-6 text-lg font-semibold text-slate-800">组件脚手架</h2>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600"><code>jquan-gen</code> 是独立开发工具，需要 Node.js 18+。在 JquanUI 源码根目录运行，默认预览服务组件，<code>--ui</code> 选用 UI 骨架，<code>--write</code> 写入源码、独立 .d.ts、文档、测试和登记文件。新组件通过 <code>npm run check:component-contract</code> 验收。成功退出 0，参数错误、重名或源码布局不兼容时退出 2。</p>
                 <pre><code class="language-bash">npm pack ./packages/jquan-gen
@@ -357,3 +360,4 @@ npx jquan-tokens export \
             .map(([title, desc]) => ({ title, desc, actionValue: 'build-toolchain' }));
     }
 }
+

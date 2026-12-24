@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | crud | 记录表格 | 已复用 | table (load) | [295](../dist/components/crud.js#L295)、[337](../dist/components/crud.js#L337) | CRUD 调用 Table 来显示和更新记录。 |
 | crud | 新增、编辑与删除对话框 | 已复用 | modal (load) | [228](../dist/components/crud.js#L228)、[239](../dist/components/crud.js#L239)、[394](../dist/components/crud.js#L394)、[398](../dist/components/crud.js#L398) | 编辑表单和删除确认共用同一个 Modal 能力。 |
-| table | 表格分页 | 已复用 | pagination (load) | [98](../dist/components/table.js#L98)、[659](../dist/components/table.js#L659) | 启用分页时挂载 Pagination，重绘和销毁时释放句柄。 |
+| table | 表格分页 | 已复用 | pagination (load) | [101](../dist/components/table.js#L101)、[1517](../dist/components/table.js#L1517) | 启用分页时挂载 Pagination，重绘和销毁时释放句柄。 |
 | pagination | 每页条数 | 已复用 | select (optional) | [187](../dist/components/pagination.js#L187)、[196](../dist/components/pagination.js#L196)、[281](../dist/components/pagination.js#L281) | 按需增强，未加载 Select 时保留原生选择。 |
 | pagination | 跳页数字输入 | 已复用 | numberInput (optional) | [187](../dist/components/pagination.js#L187)、[196](../dist/components/pagination.js#L196)、[283](../dist/components/pagination.js#L283) | 按需增强，未加载 NumberInput 时保留原生输入。 |
 | schemaForm | 表单选项字段 | 已复用 | select (optional) | [205](../dist/components/schemaForm.js#L205)、[212](../dist/components/schemaForm.js#L212)、[264](../dist/components/schemaForm.js#L264)、[308](../dist/components/schemaForm.js#L308)、[501](../dist/components/schemaForm.js#L501) | 可选增强，提供方未加载时使用原生字段。表单重建或销毁时释放实例。 |

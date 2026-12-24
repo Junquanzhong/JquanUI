@@ -10,7 +10,7 @@
             root: 'grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm',
             search: (semanticStyle ? "h-9 px-3 rounded-lg border border-border bg-surface text-text" : "h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700"),
             grid: 'grid gap-3 sm:grid-cols-2',
-            item: 'grid gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left transition-colors duration-150 hover:border-primary/30 hover:bg-primary/5',
+            item: 'grid gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left transition-colors motion-reduce:transition-none duration-150 hover:border-primary/30 hover:bg-primary/5',
             title: 'text-sm font-semibold text-slate-800',
             meta: 'text-xs text-slate-500',
             body: 'text-sm text-slate-600',

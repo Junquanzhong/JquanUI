@@ -14,7 +14,7 @@ export default class ThemeModeDoc {
 
             <section class="mb-8 rounded-xl border border-slate-200 bg-white p-6">
                 <h2 class="mb-3 text-xl font-bold text-slate-800">普通设计令牌与配置诊断</h2>
-                <p class="mb-4 text-sm leading-relaxed text-slate-600">在 Core 前设置 JQUAN_CONFIG；npm 提取器使用同一份 config。theme 与 theme.extend 支持 borderRadius、boxShadow、fontSize、fontFamily、spacing、breakpoints 和 containers。它们合并内置档位，extend 的同名项覆盖 theme；radius 是 borderRadius 的兼容别名，同层 borderRadius 优先。无需组件或额外依赖。</p>
+                <p class="mb-4 text-sm leading-relaxed text-slate-600">在 Core 前设置 JQUAN_CONFIG；npm 提取器使用同一份 config。theme 与 theme.extend 支持 borderRadius、boxShadow、fontSize、fontFamily、spacing、breakpoints 和 containers。它们合并内置档位，extend 的同名项覆盖 theme；radius 是 borderRadius 的兼容别名，同层 borderRadius 优先。需要 CSS Extras 时可额外写 <code class="bg-transparent">ex: true</code>，Core 会按发行路径注入 <code class="bg-transparent">JquanUIex@3.0.css</code>；构建提取忽略 ex，不会把 EX 合并进原子 CSS。npm 项目仍可直接 <code class="bg-transparent">import 'jquanui/ex.css'</code>。无需组件或额外依赖。</p>
                 <pre><code class="language-javascript">window.JQUAN_CONFIG = {
   theme: { extend: {
     borderRadius: { DEFAULT: '6px', card: '18px' },

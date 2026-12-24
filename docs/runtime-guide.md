@@ -306,10 +306,11 @@ Use the browser runtime directly:
 <script src="./dist/core/JquanUI@Core.js"></script>
 ```
 
-CDN-style full bundle entry:
+CDN entry (Core and components from the same release):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jquanui/dist/full/JquanUI@full.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script type="module">await JquanUI.import("tabs");</script>
 ```
 
 Package subpath:
@@ -321,14 +322,13 @@ import 'jquanui/core';
 Browser bundle subpaths:
 
 ```js
-import 'jquanui/full';
-import 'jquanui/components';
+import 'jquanui/core.min';
 import 'jquanui/components/button';
 ```
 
 These browser subpaths register globals such as `window.JquanUI` and `window.JquanUIComponents`.
 
-`jquanui/components` contains the manifest's bundled components, excluding entries marked `onDemandOnly` (including Review Mode). `jquanui/full` is the curated browser profile: current Core plus 33 general-purpose components and the shared UI presets. Use individual `jquanui/components/*` subpaths when bundle size or explicit dependencies matter.
+`jquanui/components` contains the manifest's bundled components, excluding entries marked `onDemandOnly` (including Review Mode). Since 4.75, Full is available from GitHub only, not via npm or its CDN mirrors. Use individual `jquanui/components/*` subpaths when bundle size or explicit dependencies matter.
 
 ## Browser data layer
 

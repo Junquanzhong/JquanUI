@@ -2,9 +2,13 @@
 
 Atomic CSS runtime and build-time extraction.
 
-## 4.73.0 migration
+**4.75.0** · Core + on-demand components. See [print, modern CSS and font assets](docs/4.75-css.md).
 
-**升级前检查依赖**。4.73.0 移除了 27 个组件入口。请先替换对应的 import、脚本路径和组件调用。静态布局可从 UI 展示页复制 HTML，数据和事件由业务页面接入。暂未迁移的项目请运行 `npm install --save-exact jquanui@4.72.0`，避免版本范围自动升级。 [完整迁移清单](CHANGELOG.md#4730---2026-12-15)
+## 4.75.0 migration
+
+**Breaking change for Full users:** npm no longer ships `dist/full/`, `jquanui/full` or `jquanui/full.min`. Replace Full with Core and await `JquanUI.import()` for the components you use. If you need time to migrate, pin `jquanui@4.73.0` or download [Full from GitHub](https://github.com/Junquanzhong/JquanUI/tree/v4.75.0/dist/full).
+
+**升级前检查依赖**。4.73.0 移除了 27 个组件入口，4.75.0 另移除 siteLocaleSwitcher.js。已有站点请改用 i18n 的 data-i18n-switcher 按钮或 await i18n.setLocale(locale)，通过 i18n.on('change', handler) 监听；仅筛选内容时使用原生 select。请先替换对应的 import、脚本路径和组件调用。静态布局可从 UI 展示页复制 HTML，数据和事件由业务页面接入。暂未迁移的项目请运行 `npm install --save-exact jquanui@4.72.0`，避免版本范围自动升级。 [完整迁移清单](CHANGELOG.md#4730---2026-12-15)
 
 ## Install
 
@@ -16,11 +20,11 @@ For source builds, run `npm ci` and `npm pack` in the checkout, then install the
 
 ## Minified browser builds
 
-Load Core alone for on-demand imports, Core followed by Components for the larger bundle, or Full by itself. Browser subpaths are `jquanui/core.min`, `jquanui/components.min` and `jquanui/full.min`.
+Start with `jquanui/core.min` or the explicit versioned CDN script below. For compatibility, `jquanui/components.min` can still be loaded after Core.
 
-- `https://unpkg.com/jquanui@4.73.0/dist/core/JquanUI@Core.min.js`
-- `https://unpkg.com/jquanui@4.73.0/dist/components/JquanUI@components.min.js`
-- `https://unpkg.com/jquanui@4.73.0/dist/full/JquanUI@full.min.js`
+- `https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js`
+- `https://unpkg.com/jquanui@4.75.0/dist/components/JquanUI@components.min.js`
+- `https://cdn.jsdelivr.net/npm/jquanui@4.75.0/dist/core/JquanUI@Core.min.js`
 
 ## Runtime
 
@@ -31,11 +35,13 @@ Load Core alone for on-demand imports, Core followed by Components for the large
 </script>
 ```
 
+For local hosting, copy `dist/core/` and `dist/components/` from the package, preserving their layout. A standard CDN Core URL loads components from that same version. For bundled or rewritten URLs set `window.JQUAN_CONFIG = { componentLoader: { source: "jsdelivr" } }` before loading Core, or use `unpkg`, `local` or a custom `baseURL`.
+
 [Browser deployment and componentLoader.baseURL](docs/runtime-guide.md#runtime-deployment)
 
 | Property | Type / current value |
 | --- | --- |
-| `JquanUI.engineVersion` | string / `4.73.0` |
+| `JquanUI.engineVersion` | string / `4.75.0` |
 
 ## Browser component importer
 
@@ -79,7 +85,7 @@ See the [Data guide](skills/jquanui/DATA.md) and [examples](docs/runtime-guide.m
 
 ## PostCSS
 
-[PostCSS setup](docs/build-integrations.md#postcss)
+[PostCSS setup](docs/build-integrations.md#postcss) · [Mini Program WXSS (experimental, 4.74 development)](docs/build-integrations.md#mini-program-wxss)
 
 ## Config
 
@@ -96,3 +102,4 @@ Reuse components. Update docs, types and [skill](skills/jquanui/SKILL.md). See t
 ## Release Checks
 
 Run `npm run verify`. See [build and release commands](docs/build-integrations.md#release-checks).
+

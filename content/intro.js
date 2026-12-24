@@ -1,9 +1,11 @@
 // 🚀 Jquan UI Docs - Intro Section (The Modern Light Edition v4 - Architectural Standard)
 import { initCodeHighlighter } from '../js/code-block.mjs';
+import { renderLoadPlan, mountLoadPlan } from './load-plan.mjs';
 
 export default class IntroDoc {
     // 使用静态属性管理 Canvas 状态，完美适配单例路由架构
     static animationId = null;
+    static disposePlan = null;
     static canvas = null;
     static ctx = null;
     static pulses = [];
@@ -31,7 +33,7 @@ export default class IntroDoc {
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full size-2 bg-blue-500"></span>
                     </span>
-                    <span data-jquan-runtime-version class="text-[10px] sm:text-xs font-bold text-blue-600 tracking-wider uppercase whitespace-nowrap">JquanUI Runtime Engine v4.73.0 Active</span>
+                    <span data-jquan-runtime-version class="text-[10px] sm:text-xs font-bold text-blue-600 tracking-wider uppercase whitespace-nowrap">JquanUI Runtime Engine v4.75.0 Active</span>
                 </div>
 
                 <!-- 超级标题 -->
@@ -121,14 +123,14 @@ export default class IntroDoc {
             <h2 class="text-2xl font-bold mb-4">选择引入方式</h2>
             <p class="mb-4 text-slate-600 dark:text-slate-300">配置先于 Core 执行。同一页面只加载一个 Core；组件通过 JquanUI.import() 按需引入。</p>
             <h3 class="mb-2 text-xl font-bold">通过 npm 安装</h3>
-            <p class="mb-3 text-sm text-slate-600">4.73.0 移除了 27 个组件入口。请先核对 <a class="text-primary underline" href="CHANGELOG.md">迁移清单</a>，未迁移项目可用 npm install --save-exact jquanui@4.72.0 锁定版本。</p>
-            <p class="mb-3 text-sm text-slate-600">按需导入只需 Core。使用组件合集时先加载 Core，再加载 dist/components/JquanUI@components.min.js。精选包 dist/full/JquanUI@full.min.js 已包含 Core，可单独加载。</p>
-            <pre><code class="language-bash bg-transparent">npm install jquanui@4.73.0</code></pre>
+            <p class="mb-3 text-sm text-slate-600">当前版本为 4.75.0；4.73.0 已移除 27 个组件入口，升级前请先核对 <a class="text-primary underline" href="CHANGELOG.md">迁移清单</a>。未迁移项目可用 npm install --save-exact jquanui@4.72.0 锁定版本。</p>
+            <p class="mb-3 text-sm text-slate-600">按需导入只需 Core。使用组件合集时先加载 Core，再加载 dist/components/JquanUI@components.min.js。4.75 起 npm 不再提供 Full，原 jquanui/full 和 jquanui/full.min 请迁移到 Core + JquanUI.import()；仅 GitHub 源码包保留 dist/full/JquanUI@full.min.js。</p>
+            <pre><code class="language-bash bg-transparent">npm install jquanui@4.75.0</code></pre>
             <p class="my-3 text-slate-600 dark:text-slate-300">在浏览器构建器的入口文件加载 Core，即可在页面使用原子类。</p>
             <pre><code class="language-js bg-transparent">import 'jquanui/core';</code></pre>
             <h3 class="mt-6 mb-2 text-xl font-bold">通过 UNPKG 加载</h3>
             <p class="mb-3 text-slate-600 dark:text-slate-300">UNPKG 提供 npm 已发布版本的文件。在 HTML 中引入下面的脚本即可试用。</p>
-            <pre><code class="language-html bg-transparent">&lt;script src="https://unpkg.com/jquanui@4.73.0/dist/core/JquanUI@Core.min.js"&gt;&lt;/script&gt;
+            <pre><code class="language-html bg-transparent">&lt;script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"&gt;&lt;/script&gt;
 &lt;p class="text-lg font-bold text-blue-600"&gt;你好，JquanUI&lt;/p&gt;</code></pre>
             <div class="overflow-x-auto"><table class="w-full text-left text-sm">
                 <thead><tr><th class="p-3">部署形态</th><th class="p-3">入口</th><th class="p-3">组件位置</th></tr></thead>
@@ -154,13 +156,26 @@ window.JQUAN_CONFIG = {
 await import('jquanui/core'); // 浏览器构建器入口
 const dom = await window.JquanUI.import('dom');</code></pre>
             <p class="my-4 text-slate-600 dark:text-slate-300">dist 改名、扁平化或 Core 打包改名时同样需要 baseURL。Node/SSR 的 core、full 和组件子路径是无操作入口，不创建浏览器全局；构建提取从 jquanui 或 jquanui/extract 引入。</p>
+            ${renderLoadPlan()}
+            <h3 class="text-xl font-bold mb-3">指定组件来源</h3>
+            <p class="mb-3 text-slate-600 dark:text-slate-300">4.75.0 已支持自动推导。标准目录下，入口来自 CDN 就从同一版本的 CDN 加载组件，本地入口则读取相邻的 components 目录。只在需要分开部署时指定来源。</p>
+            <pre><code class="language-html bg-transparent">&lt;script&gt;
+  window.JQUAN_CONFIG = { componentLoader: { source: 'jsdelivr' } };
+&lt;/script&gt;
+&lt;script src="./dist/core/JquanUI@Core.min.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const modal = await JquanUI.import('modal');
+  const tabs = await JquanUI.import('tabs', { source: 'local' });
+&lt;/script&gt;</code></pre>
+            <p class="my-3 text-slate-600 dark:text-slate-300"><code>auto</code> 默认跟随 Core 或 Full。<code>local</code> 以 document.baseURI 为基准读取 ./dist/components/，会受 &lt;base&gt; 影响。<code>jsdelivr</code> 和 <code>unpkg</code> 使用引擎版本，需该版本已在 npm 发布。自托管目录仍用 baseURL。</p>
+            <p class="mb-5 text-slate-600 dark:text-slate-300">单次配置优先于全局，同级 baseURL 优先。必需依赖跟随本次来源。同名组件复用首次在途请求或已有注册，失败后可显式重试。数组按输入顺序返回 API 或插件，实例按各组件文档销毁。</p>
             <h3 class="text-xl font-bold mb-3">版本字段</h3>
             <div class="overflow-x-auto"><table class="w-full text-left text-sm">
                 <thead><tr><th class="p-3">无参属性 / 返回类型</th><th class="p-3">当前值</th><th class="p-3">用途</th></tr></thead>
                 <tbody>
-                    <tr><td class="p-3"><code>engineVersion: string</code></td><td class="p-3">4.73.0</td><td class="p-3">纯 semver，用于版本比较</td></tr>
+                    <tr><td class="p-3"><code>engineVersion: string</code></td><td class="p-3">4.75.0</td><td class="p-3">纯 semver，用于版本比较</td></tr>
                     <tr><td class="p-3"><code>versionLabel: string</code></td><td class="p-3">Enterprise Plugin Lifecycle</td><td class="p-3">描述标签</td></tr>
-                    <tr><td class="p-3"><code>version: string</code></td><td class="p-3">4.73.0 (Enterprise Plugin Lifecycle)</td><td class="p-3">兼容原有展示值</td></tr>
+                    <tr><td class="p-3"><code>version: string</code></td><td class="p-3">4.75.0 (Enterprise Plugin Lifecycle)</td><td class="p-3">兼容原有展示值</td></tr>
                 </tbody>
             </table></div>
             <pre><code class="language-js bg-transparent">console.log(JquanUI.engineVersion, JquanUI.versionLabel);
@@ -174,6 +189,8 @@ console.log(JquanUI.debug().version); // 与 engineVersion 相同的纯版本</c
     // 生命周期：挂载 (统一使用静态方法)
     // ==========================================
     static mount(container) {
+        IntroDoc.disposePlan?.();
+        IntroDoc.disposePlan = mountLoadPlan(container.querySelector('[data-load-plan]'));
         // 1. 初始化标准代码高亮器
         initCodeHighlighter({
             showLineNumbers: true,
@@ -188,6 +205,8 @@ console.log(JquanUI.debug().version); // 与 engineVersion 相同的纯版本</c
     // 生命周期：卸载清理 (防内存泄漏)
     // ==========================================
     static unmount() {
+        IntroDoc.disposePlan?.();
+        IntroDoc.disposePlan = null;
         if (IntroDoc.animationId) {
             cancelAnimationFrame(IntroDoc.animationId);
             IntroDoc.animationId = null;
@@ -292,3 +311,4 @@ console.log(JquanUI.debug().version); // 与 engineVersion 相同的纯版本</c
         IntroDoc.animationId = requestAnimationFrame(IntroDoc.animate.bind(IntroDoc));
     }
 }
+

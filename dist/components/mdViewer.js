@@ -167,6 +167,7 @@
   opacity:0;
   transition:opacity .2s ease;
 }
+@media(prefers-reduced-motion:reduce){[data-jq-md-heading-anchor]{transition:none}}
 [jq-md-content] :is(h1,h2,h3,h4,h5,h6):hover [data-jq-md-heading-anchor],
 [data-jq-md-heading-anchor]:focus{
   opacity:1;

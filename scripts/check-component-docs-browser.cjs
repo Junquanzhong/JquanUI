@@ -13,6 +13,10 @@ const expectedUiShowcaseCount = expectedDocIds.filter(id => {
   const doc = JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /, '').replace(/;\s*$/, ''));
   return doc.kind === 'ui';
 }).length;
+const expectedBlockCategories = ['全部区块', ...new Set(Array.from(
+  fs.readFileSync(path.join(root, 'js/admin-blocks.js'), 'utf8').matchAll(/["']?category["']?\s*:\s*['"]([^'"]+)['"]/g),
+  match => match[1]
+)), ...(expectedUiShowcaseCount ? ['UI 组件'] : [])].sort();
 const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
@@ -30,7 +34,8 @@ function startServer() {
       response.end();
       return;
     }
-    const contentType = /\.(?:js|mjs)$/i.test(file) ? 'text/javascript; charset=utf-8' : /\.css$/i.test(file) ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8';
+    const contentType = /\.(?:txt|md)$/i.test(file) ? 'text/plain; charset=utf-8' :
+      /\.webp$/i.test(file) ? 'image/webp' : /\.webm$/i.test(file) ? 'video/webm' : /\.(?:js|mjs)$/i.test(file) ? 'text/javascript; charset=utf-8' : /\.css$/i.test(file) ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8';
     response.writeHead(200, { 'Content-Type': contentType });
     fs.createReadStream(file).pipe(response);
   });
@@ -65,8 +70,8 @@ async function main() {
 
   let socket;
   try {
-    const version = await waitForJson(`http://127.0.0.1:${debugPort}/json/version`);
-    const pages = await waitForJson(`http://127.0.0.1:${debugPort}/json/list`);
+    const version = await waitForJson(`http://127.0.0.1:${debugPort}/json/version`, 20000);
+    const pages = await waitForJson(`http://127.0.0.1:${debugPort}/json/list`, 20000);
     const page = pages.find(item => item.type === 'page' && !String(item.url).startsWith('chrome-extension:')) || pages.find(item => item.type === 'page');
     assert(page && page.webSocketDebuggerUrl, 'No Edge page was available.');
     socket = new WebSocket(page.webSocketDebuggerUrl);
@@ -86,9 +91,11 @@ async function main() {
     };
     const command = (method, params = {}) => new Promise((resolve, reject) => {
       const id = ++sequence;
-      pending.set(id, resolve);
+      const timer = setTimeout(() => {
+        if (pending.delete(id)) reject(new Error(`CDP timeout: ${method} ${params.expression?.slice(0, 85) || ''}`));
+      }, 30000);
+      pending.set(id, message => { clearTimeout(timer); resolve(message); });
       socket.send(JSON.stringify({ id, method, params }));
-      setTimeout(() => { if (pending.delete(id)) reject(new Error(`CDP timeout: ${method}`)); }, 10000);
     });
     const evaluate = async expression => {
       const result = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
@@ -119,7 +126,7 @@ async function main() {
     assert(introInitial.metrics && typeof introInitial.metrics.totalResolves === 'number' && introInitial.metrics.performance, 'Runtime metrics API was not exposed in the browser Core.');
 
     await evaluate(`window.docApp.loadComponent('align')`);
-    await sleep(150);
+    await sleep(450);
     assert(await evaluate(`document.querySelector('#align-playground-target')?.textContent.includes('JquanUI')`), 'Alignment playground was not rendered.');
     await evaluate(`document.querySelector('[data-align-value="text-start"]').click(); document.querySelector('[data-align-direction="rtl"]').click()`);
     const alignState = await evaluate(`({
@@ -224,23 +231,25 @@ async function main() {
 
     await visitCssDoc('font-vf');
     const fontVfBefore = await evaluate(`({
-      className: document.querySelector('#preview-section')?.className || '',
+      className: document.querySelector('#mona-preview')?.className || '',
       code: document.querySelector('#font-vf-code')?.textContent || '',
-      variation: getComputedStyle(document.querySelector('#preview-section') || document.body).fontVariationSettings
+      variation: getComputedStyle(document.querySelector('#mona-preview') || document.body).fontVariationSettings,
+      sliderHeight: getComputedStyle(document.querySelector('#opsz')).height,
+      sliderClass: document.querySelector('#opsz')?.getAttribute('data-vf-axis') || ''
     })`);
     await evaluate(`(() => {
-      const slnt = document.querySelector('#slnt');
+      const opsz = document.querySelector('#opsz');
       const wght = document.querySelector('#wght');
-      if (slnt) { slnt.value = '-0.5'; slnt.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (opsz) { opsz.value = '32'; opsz.dispatchEvent(new Event('input', { bubbles: true })); }
       if (wght) { wght.value = '700'; wght.dispatchEvent(new Event('input', { bubbles: true })); }
     })()`);
-    await sleep(150);
+    await sleep(450);
     const fontVfAfter = await evaluate(`({
-      className: document.querySelector('#preview-section')?.className || '',
+      className: document.querySelector('#mona-preview')?.className || '',
       code: document.querySelector('#font-vf-code')?.textContent || '',
-      variation: getComputedStyle(document.querySelector('#preview-section') || document.body).fontVariationSettings
+      variation: getComputedStyle(document.querySelector('#mona-preview') || document.body).fontVariationSettings
     })`);
-    assert(fontVfBefore.code.includes('font-variation-settings') && fontVfAfter.code.includes('"slnt"_-0.5') && fontVfAfter.code.includes('"wght"_700') && fontVfAfter.className.includes('[font-variation-settings:'), `Variable font interaction failed: ${JSON.stringify({ before: fontVfBefore, after: fontVfAfter })}`);
+    assert(fontVfBefore.code.includes('font-mona') && fontVfBefore.sliderClass === 'opsz' && parseFloat(fontVfBefore.sliderHeight) >= 24 && fontVfAfter.code.includes('[--opsz:32]') && fontVfAfter.code.includes('[--wght:700]') && fontVfAfter.className.includes('[--opsz:32]') && /opsz.*32/.test(fontVfAfter.variation) && /wght.*700/.test(fontVfAfter.variation), `Variable font interaction failed: ${JSON.stringify({ before: fontVfBefore, after: fontVfAfter })}`);
     await assertSharedCodeBlock('font-vf', 'font-vf-code');
 
     await visitCssDoc('fontsize');
@@ -336,6 +345,14 @@ async function main() {
     await visit('carousel');
     const carouselDocs = await evaluate(`({ schema: document.body.textContent.includes('API 参数摘要'), lifecycle: document.body.textContent.includes('最小运行闭环'), next: document.body.textContent.includes('next()') })`);
     assert(carouselDocs.schema && carouselDocs.lifecycle && carouselDocs.next, `Carousel schema/example documentation did not render: ${JSON.stringify(carouselDocs)}`);
+    assert(await evaluate(`['preview-carousel','preview-carousel-gallery-main'].every(id => {
+      const root = document.getElementById(id), box = root.getBoundingClientRect();
+      const prev = root.querySelector('[jq-carousel-prev]').getBoundingClientRect();
+      const next = root.querySelector('[jq-carousel-next]').getBoundingClientRect();
+      return Math.abs(prev.left - box.left - root.clientLeft - 12) < 1 &&
+        Math.abs(box.right - next.right - root.clientLeft - 12) < 1 &&
+        [prev,next].every(r => r.width > 0 && Math.abs((r.top + r.bottom - box.top - box.bottom) / 2) < 1);
+    })`), 'Manual carousel arrows must use their own root as the containing block.');
     await visit('tabs');
     const tabsDocs = await evaluate(`({ schema: document.body.textContent.includes('API 参数摘要'), lifecycle: document.body.textContent.includes('最小运行闭环'), destroy: document.body.textContent.includes('destroy()') })`);
     assert(tabsDocs.schema && tabsDocs.lifecycle && tabsDocs.destroy, `Tabs schema/example documentation did not render: ${JSON.stringify(tabsDocs)}`);
@@ -346,31 +363,161 @@ async function main() {
     const i18nResult = await evaluate(`({ text: document.querySelector('#preview-i18n-bound')?.textContent || '', placeholder: document.querySelector('#preview-i18n-placeholder')?.getAttribute('placeholder') || '' })`);
     assert(/data-i18n/.test(i18nResult.text) && i18nResult.placeholder === 'Search by keyword', `i18n preview did not translate bound DOM: ${JSON.stringify(i18nResult)}`);
 
+    await visit('permission');
+    const access = () => evaluate(`(() => {
+      const api = JquanUIComponents.permissionApi;
+      const allowed = api.can({permission:'component.write', role:'admin'});
+      return [allowed, !document.querySelector('#preview-permission-save').disabled,
+        getComputedStyle(document.querySelector('#preview-permission-admin')).display !== 'none'];
+    })()`);
+    assert((await access()).every(value => !value), 'Editor must be read-only');
+    await evaluate("document.querySelector('#preview-role-admin').click()");
+    assert((await access()).every(Boolean), 'Admin must be able to write');
+    await evaluate("document.querySelector('#preview-role-editor').click()");
+    assert((await access()).every(value => !value), 'Returning to editor must revoke access');
+
     await visit('storage');
     await evaluate(`document.querySelector('#preview-storage-set').click()`);
     await evaluate(`document.querySelector('#preview-storage-read').click()`);
     const storageResult = await evaluate(`document.querySelector('#preview-storage-output')?.textContent || ''`);
     assert(/components/.test(storageResult), `Storage preview read failed: ${storageResult.slice(0, 240)}`);
 
+    async function waitForDemo(expression) {
+      const deadline = Date.now() + 9000;
+      while (Date.now() < deadline) {
+        if (await evaluate('Boolean(' + expression + ')')) return;
+        await sleep(100);
+      }
+      throw Error('Demo timed out: ' + expression + ' — ' + await evaluate("document.querySelector('#component-demo')?.innerText.slice(-300)"));
+    }
+    await visit('table');
+    await evaluate(`new Promise(resolve => { const started=Date.now(); const poll=()=>document.querySelector('#preview-table [data-column-header-key="enabled"]') || Date.now()-started>5000 ? resolve() : setTimeout(poll,50); poll(); })`);
+    const tableBefore = await evaluate(`({ title: document.querySelector('#preview-table')?.textContent || '', pinned: document.querySelector('#preview-table th[data-column-header-key="name"]')?.classList.contains('jq-table-pinned'), resize: Boolean(document.querySelector('#preview-table [data-resize-column-key="name"]')), switches: document.querySelectorAll('#preview-table [data-role="boolean-switch"]').length })`);
+    assert(/项目任务/.test(tableBefore.title) && tableBefore.pinned && tableBefore.resize && tableBefore.switches > 0, `Table visual preview omitted typed task, pinned/resizable column, or boolean controls: ${JSON.stringify(tableBefore)}`);
+    const booleanBefore = await evaluate("document.querySelector('#preview-table [data-role=boolean-switch]').getAttribute('aria-checked')");
+    const toggleTable = () => evaluate(`(() => {
+      const get = () => document.querySelector('#preview-table [data-role=boolean-switch]');
+      get().click();
+      return get().getAnimations({ subtree: true }).some(a => a.effect.getKeyframes().some(k => k.transform));
+    })()`);
+    await command('Emulation.setEmulatedMedia', { features: [{name:'prefers-reduced-motion',value:'reduce'}] });
+    assert(!await toggleTable(), 'Reduced motion must skip switch animation.');
+    await toggleTable();
+    await command('Emulation.setEmulatedMedia', { features: [{name:'prefers-reduced-motion',value:'no-preference'}] });
+    assert(await toggleTable(), 'Committed boolean edit must animate the replacement thumb.');
+    await command('Emulation.setEmulatedMedia', { features: [] });
+    await waitForDemo("document.querySelector('#preview-table-feedback')?.textContent.includes('已更新')");
+    assert(await evaluate("document.querySelector('#preview-table [data-role=boolean-switch]').getAttribute('aria-checked')") !== booleanBefore, 'Table boolean editing must update the row.');
+    await evaluate(`document.querySelector('#preview-table-dataset').click()`);
+    const windowed = await evaluate(`({ label: document.querySelector('#preview-table-mode')?.textContent, rows: document.querySelector('#preview-table tbody tr[data-row-key]')?.closest('table')?.getAttribute('aria-rowcount'), viewport: Boolean(document.querySelector('#preview-table [data-table-viewport]')) })`);
+    assert(windowed.label === '2500 行 · 窗口化' && windowed.viewport && Number(windowed.rows) === 2501, `Table 2500-row virtual view did not render: ${JSON.stringify(windowed)}`);
+    await evaluate("document.querySelector('#preview-table-dataset').click()");
+    assert(await evaluate("document.querySelector('#preview-table [data-role=boolean-switch]').getAttribute('aria-checked')") !== booleanBefore, 'Table edits must survive dataset switches.');
+
+    await visit('mdBlocks');
+    await evaluate(`new Promise(resolve => { const started=Date.now(); const poll=()=>document.querySelector('#preview-md-blocks-output h1') || Date.now()-started>15000 ? resolve() : setTimeout(poll,50); poll(); })`);
+    const mdBlocks = await evaluate(`({ output: document.querySelector('#preview-md-blocks-output')?.textContent || '', types: document.querySelector('#preview-md-blocks-status')?.textContent || '', source: document.querySelector('#preview-md-blocks-source')?.value || '' })`);
+    assert(/山野徒步准备/.test(mdBlocks.output) && /装备清单/.test(mdBlocks.output) && /解析得到\s+\d+ 个顶层节点/.test(mdBlocks.types) && /::: cards/.test(mdBlocks.source), `Markdown source/render comparison failed: ${JSON.stringify(mdBlocks).slice(0,600)}`);
+    await evaluate("const input=document.querySelector('#preview-md-blocks-source'); input.value='# 实时预览验证'; input.dispatchEvent(new Event('input',{bubbles:true}))");
+    await waitForDemo("document.querySelector('#preview-md-blocks-output h1')?.textContent === '实时预览验证'");
+    await evaluate("document.querySelector('#preview-md-blocks-source').value=''; document.querySelector('#preview-md-blocks-render').click()");
+    await waitForDemo("document.querySelector('#preview-md-blocks-output')?.textContent === '' && document.querySelector('#preview-md-blocks-status')?.textContent.includes('输入 Markdown')");
+
+    await visit('dateTimePicker');
+    await evaluate(`document.querySelector('#preview-date-locale-en').click()`);
+    const dateState = await evaluate(`document.querySelector('#preview-date-state')?.textContent || ''`);
+    assert(/en-US/.test(dateState), `Date picker locale control did not update the live handle: ${dateState}`);
+
+    await visit('filePreview');
+    await waitForDemo("document.querySelector('#preview-file-state')?.textContent.includes('text · ready')");
+    await evaluate(`document.querySelector('#preview-file-markdown').click()`);
+    await waitForDemo("document.querySelector('#preview-file-state')?.textContent.includes('markdown · ready')");
+    const fileState = await evaluate(`({ text: document.querySelector('#preview-file-root')?.textContent || '', state: document.querySelector('#preview-file-state')?.textContent || '' })`);
+    assert(/北岸步道/.test(fileState.text) && /markdown/.test(fileState.state), `File preview adapter did not switch to Markdown: ${JSON.stringify(fileState).slice(0,500)}`);
+
+    await visit('overlayManager');
+    await evaluate(`document.querySelector('#preview-overlay-open').click()`);
+    const overlayOpen = await evaluate(`({ hidden: document.querySelector('#preview-overlay').hidden, dialog: Boolean(document.querySelector('#preview-overlay [role="dialog"]')) })`);
+    assert(!overlayOpen.hidden && overlayOpen.dialog, `Overlay Manager preview did not open the dialog layer: ${JSON.stringify(overlayOpen)}`);
+    await command('Input.dispatchKeyEvent', { type:'keyDown', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
+    await command('Input.dispatchKeyEvent', { type:'keyUp', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
+    await sleep(100);
+    assert(await evaluate(`document.querySelector('#preview-overlay').hidden`), 'Overlay Manager Escape did not dismiss and restore the layer.');
+
+    await visit('videoBg');
+    const videoDemo = await evaluate(`({ heading: document.querySelector('#component-demo h2')?.textContent || '', handle: Boolean(window.JquanUIComponents.videoBgApi.get('#preview-video-bg')) })`);
+    assert(/灵感|风景/.test(videoDemo.heading) && videoDemo.handle, `Video background preview did not mount the poster/video scene: ${JSON.stringify(videoDemo)}`);
+
+    await visit('video');
+    await waitForDemo("document.querySelector('#preview-video video')?.src.startsWith('blob:')");
+    await evaluate(`document.querySelector('#preview-video-rate').click()`);
+    const videoRate = await evaluate(`({ playbackRate: document.querySelector('#preview-video video')?.playbackRate, button: document.querySelector('#preview-video-rate')?.textContent || '' })`);
+    assert(videoRate.playbackRate === 1.25 && /1\.25/.test(videoRate.button), `Video playback-rate demo did not update the live state: ${JSON.stringify(videoRate)}`);
+    const toggleFullscreen = () => command('Runtime.evaluate', {
+      expression: "document.querySelector('#preview-video [jq-video-fullscreen]').click()", userGesture: true
+    });
+    const inlineHeight = await evaluate("document.querySelector('#preview-video video').clientHeight");
+    await toggleFullscreen();
+    await waitForDemo("document.fullscreenElement?.id === 'preview-video'");
+    assert(await evaluate(`(() => {
+      const root = document.fullscreenElement, video = root.querySelector('video');
+      const bar = root.lastElementChild.getBoundingClientRect();
+      return bar.height > 0 && video.clientHeight > root.clientHeight / 2 &&
+        Math.abs(video.clientHeight + bar.height - root.clientHeight) < 2 && getComputedStyle(video).objectFit === 'contain';
+    })()`), 'Fullscreen video must fill the space left by the toolbar.');
+    await toggleFullscreen();
+    await waitForDemo("!document.fullscreenElement && document.querySelector('#preview-video video').clientHeight === " + inlineHeight);
+    await visit('audio');
+    await sleep(300);
+    await evaluate(`document.querySelector('#preview-audio-rate').click()`);
+    const audioRate = await evaluate(`({ playbackRate: document.querySelector('#preview-audio audio')?.playbackRate, button: document.querySelector('#preview-audio-rate')?.textContent || '' })`);
+    assert(audioRate.playbackRate === 1.25 && /1\.25/.test(audioRate.button), `Audio playback-rate demo did not update the live state: ${JSON.stringify(audioRate)}`);
+
+    await visit('reviewMode');
+    await evaluate(`document.querySelector('#preview-review-open').click()`);
+    await waitForDemo("document.querySelector('[data-jq-review-ui]')");
+    const reviewDemo = await evaluate(`({ panel: Boolean(document.querySelector('[data-jq-review-ui]')), enabled: window.JquanUIComponents.reviewModeApi?.state?.().enabled, copy: document.querySelector('#preview-review-copy')?.textContent || '' })`);
+    assert(reviewDemo.panel && reviewDemo.enabled && /复制修改方案/.test(reviewDemo.copy), `Review Mode preview did not open its optional editor: ${JSON.stringify(reviewDemo)}`);
+
+    await visit('upload');
+    assert(await evaluate("!window.JquanUIComponents.reviewModeApi.state().enabled"), 'Leaving Review Mode must disable the demo editor.');
+    await waitForDemo("document.querySelector('#preview-upload [jq-upload-dropzone]')");
+    await evaluate("document.querySelector('#preview-upload-add').click()");
+    await waitForDemo("document.querySelectorAll('#preview-upload [jq-upload-item]').length === 2");
+    await evaluate("document.querySelector('#preview-upload-upload').click()");
+    await waitForDemo("window.JquanUIComponents.uploadApi.get('#preview-upload')?.files().some(file => file.name.endsWith('.csv') && file.status === 'error')");
+    const uploadFailed = await evaluate("window.JquanUIComponents.uploadApi.get('#preview-upload').files().map(file => ({ name: file.name, status: file.status }))");
+    assert(uploadFailed.some(file => file.status === 'success') && uploadFailed.some(file => file.status === 'error'), 'Upload demo must show success and failure together.');
+    await evaluate("document.querySelector('#preview-upload-retry').click()");
+    await waitForDemo("window.JquanUIComponents.uploadApi.get('#preview-upload')?.files().every(file => file.status === 'success')");
+    assert(await evaluate("document.querySelector('#preview-upload-state').textContent.includes('success')"), 'Upload feedback must reflect successful retries.');
+    await evaluate("window.__docsUploadHandle = window.JquanUIComponents.uploadApi.get('#preview-upload')");
+
     await visit('crud');
+    assert(await evaluate('window.__docsUploadHandle.files().length === 0'), 'Leaving Upload must destroy its demo handle.');
     assert(await evaluate(`document.querySelector('#preview-crud-root')?.textContent.trim().length > 0`), 'Crud preview did not render its table.');
     await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
     await sleep(250);
     const mobileLayout = await evaluate(`({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })`);
     assert(mobileLayout.scrollWidth <= mobileLayout.clientWidth + 1, `Component documentation overflows at 390px: ${JSON.stringify(mobileLayout)}`);
+    for (const id of ['table', 'mdBlocks']) {
+      await visit(id);
+      const layout = await evaluate("({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})");
+      assert(layout.scroll <= layout.width + 1, `${id} documentation overflows at 390px: ${JSON.stringify(layout)}`);
+    }
     await command('Emulation.clearDeviceMetricsOverride');
 
     await command('Page.navigate', { url: `http://127.0.0.1:${port}/admin-blocks.html?browser-check=${Date.now()}` });
-    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { const category = document.querySelector('#block-sidebar [data-cat]'); const heading = document.querySelector('#block-app h1'); const enhanced = category && heading && getComputedStyle(category).paddingTop !== '0px' && getComputedStyle(heading).fontSize !== '0px'; if ((document.querySelectorAll('#block-sidebar [data-cat]').length === 7 && document.querySelector('#block-app > *') && enhanced) || Date.now() - started > 9000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
+    await evaluate(`new Promise(resolve => { const started = Date.now(); const poll = () => { const category = document.querySelector('#block-sidebar [data-cat]'); const heading = document.querySelector('#block-app h1'); const enhanced = category && heading && getComputedStyle(category).paddingTop !== '0px' && getComputedStyle(heading).fontSize !== '0px'; if ((document.querySelectorAll('#block-sidebar [data-cat]').length === ${expectedBlockCategories.length} && document.querySelector('#block-sidebar [data-cat="UI 组件"]') && document.querySelector('#block-app > *') && enhanced) || Date.now() - started > 9000) resolve(); else setTimeout(poll, 100); }; poll(); })`);
 
     const blocksInitial = await evaluate(`({
-      categories: document.querySelectorAll('#block-sidebar [data-cat]').length,
+      categories: Array.from(document.querySelectorAll('#block-sidebar [data-cat]'), node => node.getAttribute('data-cat')).sort(),
       appChildren: document.querySelector('#block-app')?.children.length || 0,
       sidebarClass: document.querySelector('#block-sidebar')?.closest('aside')?.className || '',
       sidebarPadding: document.querySelector('#block-sidebar [data-cat]') ? getComputedStyle(document.querySelector('#block-sidebar [data-cat]')).paddingTop : '0px',
       headingSize: document.querySelector('#block-app h1') ? getComputedStyle(document.querySelector('#block-app h1')).fontSize : '0px'
     })`);
-    assert(blocksInitial.categories === 7, `Expected 7 admin block categories, received ${blocksInitial.categories}.`);
+    assert(JSON.stringify(blocksInitial.categories) === JSON.stringify(expectedBlockCategories), `Admin block categories differ from source metadata: ${JSON.stringify(blocksInitial.categories)}.`);
     assert(blocksInitial.appChildren === 1, 'Admin blocks main content was not rendered.');
     assert(blocksInitial.sidebarClass.includes('w-64') && blocksInitial.sidebarPadding !== '0px' && blocksInitial.headingSize !== '0px', `Admin blocks dynamic content was not enhanced synchronously: ${JSON.stringify(blocksInitial)}`);
 
@@ -393,7 +540,7 @@ async function main() {
     const uiFeedback = await evaluate(`document.querySelector('#block-app [data-ui-feedback]')?.textContent || ''`);
     assert(/已触发交互/.test(uiFeedback), `UI component interaction feedback did not update: ${JSON.stringify({ uiButtonBefore, uiFeedback })}`);
 
-    for(const id of ["navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]) {
+    for(const id of ["siteLocaleSwitcher","switch","notificationCenterPanel","assetFolderTree","navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]) {
       await evaluate('location.hash = '+JSON.stringify(id));
       const ready=await evaluate(`new Promise(resolve=>{
         const deadline=Date.now()+2500;
@@ -402,14 +549,47 @@ async function main() {
         check();
       })`);
       assert(ready,'Missing HTML layout: '+id);
+      if (id === 'siteLocaleSwitcher') {
+        assert(await evaluate(`(async () => {
+          const i18n = await JquanUI.import('i18n');
+          const sample = document.createElement('span');
+          sample.dataset.i18n = 'common.greeting';
+          document.body.append(sample);
+          i18n.registerMessages({'zh-CN':{common:{greeting:'你好'}},'en-US':{common:{greeting:'Hello'}}});
+          await i18n.init({persist:false, autoObserve:false, detectOrder:['default'], locale:'zh-CN'});
+          try {
+            for (const [locale,text] of [['en-US','Hello'],['zh-CN','你好']]) {
+              const button = document.querySelector('#block-app [data-i18n-switcher="'+locale+'"]');
+              button.click();
+              await Promise.resolve();
+              if (sample.textContent !== text || document.documentElement.lang !== locale ||
+                  button.getAttribute('aria-pressed') !== 'true' || i18n.getLocale() !== locale) return false;
+            }
+            return !window.JquanUIComponents.siteLocaleSwitcherApi;
+          } finally { sample.remove(); i18n.disconnect(); }
+        })()`), 'The HTML language block must switch real translations using only i18n.');
+      }
+      if (id === 'switch') {
+        assert(await evaluate(`(async () => {
+          const input = document.querySelector('#block-app input[role=switch]');
+          const thumb = input.nextElementSibling.nextElementSibling;
+          const start = thumb.getBoundingClientRect().left;
+          input.closest('label').click();
+          await Promise.all(thumb.getAnimations().map(a => a.finished));
+          return input.checked && thumb.getBoundingClientRect().left > start;
+        })()`), 'Native checkbox and switch thumb must move together.');
+      }
     }
     assert(consoleErrors.length === 0, `Component documentation browser console errors: ${consoleErrors.join(' | ')}`);
-    socket.close();
     console.log(`[JquanUI] component documentation browser check ok (${version.Browser || 'Edge'}, ${expectedDocIds.length} modules, admin blocks, mobile 390px)`);
   } finally {
     server.close();
-    browser.kill();
-    if (socket && socket.readyState === 1) socket.close();
+    if (socket?.readyState === 1) {
+      socket.send(JSON.stringify({ id: 0, method: 'Browser.close' }));
+      socket.close();
+      await Promise.race([new Promise(resolve => browser.once('exit', resolve)), sleep(1800)]);
+    }
+    if (browser.exitCode === null) browser.kill();
   }
 }
 

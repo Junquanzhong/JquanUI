@@ -42,6 +42,7 @@ async function main(){
     // Wait for the documented component transition before checking the final rendered surface.
     for(let i=0;i<30&&await evaluate('getComputedStyle(document.querySelector("[jq-tag-input-control]")).backgroundColor')!=='rgb(15, 23, 42)';i++)await delay(25);
     assert(await evaluate('getComputedStyle(document.querySelector("[jq-tag-input-control]")).backgroundColor==="rgb(15, 23, 42)"&&document.documentElement.scrollWidth<=innerWidth'),'dark layout');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('Enter');assert(await evaluate('tagTheme.handle.tags().join(",")==="Docs,Review,Draft"'),'commit translated draft');
     await evaluate('dispatchEvent(new Event("pagehide"));window.oldPlaceholder=tagTheme.handle.control()?.placeholder');assert(await evaluate('tagTheme.handle.control()===null&&!tagTheme.source.hidden&&!tagTheme.view.isConnected'),'cleanup');

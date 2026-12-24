@@ -10,6 +10,56 @@ export default class ModernCssDoc {
                 <li class="font-medium text-slate-800">现代 CSS 与迁移</li>
             </ul>
 
+            <section class="mb-8 grid gap-5 rounded-2xl border border-slate-200 bg-white p-6" id="css-475">
+                <h2 class="text-xl font-bold">中文排版与条件样式 · 4.75</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article lang="zh-CN" class="rounded-2xl corner-squircle bg-slate-50 p-5">
+                        <h3 class="headline-cn text-2xl font-bold">「山水之间」一段会呼吸的中文标题</h3>
+                        <p class="prose-cn mt-3 leading-7">用 JquanUI 4.75 编排中西文混排段落。prose-cn 调整自动间距、首行标点与字框，headline-cn 平衡标题，支持时增强悬挂标点。</p>
+                    </article>
+                    <div lang="zh-CN" class="flex items-center justify-center gap-6 rounded-2xl corner-bevel bg-indigo-50 p-5">
+                        <p class="vertical-cn h-40 text-xl tracking-widest text-indigo-900"><ruby>春<rt>chūn</rt></ruby>水初生，春林初盛。</p>
+                        <code class="text-sm">vertical-cn</code>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <label>切换令牌 <select id="css-variant" class="rounded-lg border p-2 supports-base-select:appearance-base-select picker-select:appearance-base-select picker-select:rounded-xl">
+                        <option value="primary">主要操作</option><option value="danger">危险操作</option>
+                    </select></label>
+                    <div id="css-token-host" class="variant-primary [--density:compact]">
+                        <span class="inline-block rounded-lg bg-variant p-4 text-white @style-[--density:compact]:p-2">操作预览</span>
+                    </div>
+                    <output id="css-variant-status" class="text-sm text-slate-600" aria-live="polite"></output>
+                </div>
+                <pre><code class="language-html bg-transparent">&lt;div class="variant-danger [--density:compact]"&gt;
+  &lt;span class="bg-variant p-4 text-white @style-[--density:compact]:p-2"&gt;操作预览&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                <p>variant-primary / variant-danger 同时写入 --variant 和回退色，bg-variant / text-variant 读取它们。浏览器按 CSS.supports 选择 if() 或变量；静态提取输出回退与 @supports。自定义颜色用 --jq-primary / --jq-danger。样式查询只影响后代，条件限定为一个 --属性名:标识符或数字。</p>
+                <details open class="rounded-xl border p-4 details-content:opacity-0 details-open:details-content:opacity-100 motion-safe:details-content:transition-all motion-safe:details-content:duration-300 details-content:transition-discrete">
+                    <summary class="cursor-pointer font-bold">原生折叠与更多增强（点击开合）</summary>
+                    <div class="mt-4 grid gap-4 text-sm leading-7">
+                        <p>原生 select 同时给控件和 ::picker(select) 设置 appearance。浏览器不支持时仍使用原生菜单。折叠区用 ::details-content 做淡入淡出，保留 summary 键盘操作。</p>
+                        <pre><code class="language-html bg-transparent">&lt;select class="supports-base-select:appearance-base-select picker-select:appearance-base-select picker-select:rounded-xl"&gt;…&lt;/select&gt;
+&lt;details class="details-content:opacity-0 details-open:details-content:opacity-100 motion-safe:details-content:transition-all motion-safe:details-content:duration-300 details-content:transition-discrete"&gt;
+  &lt;summary&gt;说明&lt;/summary&gt;正文
+&lt;/details&gt;</code></pre>
+                        <p>瀑布流：grid grid-cols-2 supports-grid-lanes:grid-lanes。圆角：rounded-2xl 配 corner-squircle / corner-scoop / corner-bevel / corner-notch；自定义边界用 border-shape-[circle(50%)]。定位浮层用 supports-anchor-size:w-anchor 或 h-anchor，须先建立锚点关联。</p>
+                        <p>吸顶元素、吸附项或滚动容器用 container-type-scroll-state，其后代用 stuck-top:shadow-md、snapped-x:opacity-100、scrollable-bottom:block。滚动入场用 reveal-on-scroll；阅读条用 reading-progress，默认按根滚动区，减少动态偏好下停用动画。</p>
+                        <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-marker-group-after scroll-marker-group:flex scroll-marker-group:gap-2 scroll-button-left:content-['←'] scroll-button-right:content-['→']" tabindex="0" aria-label="横向滚动示例">
+                            <div class="w-full shrink-0 snap-start rounded-lg bg-emerald-50 p-6 scroll-marker:content-empty scroll-marker:size-3 scroll-marker:rounded-full scroll-marker:bg-slate-300 scroll-marker-active:bg-indigo-600">01 · 山野</div>
+                            <div class="w-full shrink-0 snap-start rounded-lg bg-sky-50 p-6 scroll-marker:content-empty scroll-marker:size-3 scroll-marker:rounded-full scroll-marker:bg-slate-300 scroll-marker-active:bg-indigo-600">02 · 湖畔</div>
+                        </div>
+                        <pre><code class="language-html bg-transparent">&lt;div class="flex overflow-x-auto snap-x snap-mandatory scroll-marker-group-after scroll-marker-group:flex scroll-button-left:content-['←'] scroll-button-right:content-['→']"&gt;
+  &lt;div class="w-full shrink-0 snap-start scroll-marker:content-empty scroll-marker:size-3 scroll-marker:bg-slate-300 scroll-marker-active:bg-indigo-600"&gt;01&lt;/div&gt;
+  &lt;!-- 重复添加滚动项 --&gt;
+&lt;/div&gt;</code></pre>
+                        <p>媒体选择器：playing:、paused:、muted:、seeking:、buffering: 写在媒体自身。浏览器支持程度不同，关键状态仍应使用原生控件或组件事件。</p>
+                        <p>同级元素可用 stagger-siblings 设置动画延迟（--jq-step 默认 60ms）、w-siblings 按兄弟元素数量等分宽度，不扣 gap。纯色对比示例：</p>
+                        <span class="rounded-lg p-4 [--jq-surface:#4338ca] bg-[var(--jq-surface)] text-white supports-contrast-color:text-contrast">contrast-color() 在黑白之间选择，不评估背景图片、透明叠层或整页 WCAG 合规性。</span>
+                        <p>scoped: 限制在 data-jq-scope 到 data-jq-scope-end 之前，仅隔离选择器匹配，不是安全沙箱。基线 CSS 导出 @property --jq-reading；自定义类型令牌用 jquan-tokens properties。流体排版继续输出 clamp()，无需 @function。</p>
+                    </div>
+                </details>
+            </section>
             <section class="mb-8 rounded-xl border border-slate-200 bg-white p-6" id="browser-capabilities">
                 <h2 class="text-lg font-bold text-slate-800">浏览器能力与偏好</h2>
                 <p class="mt-2 text-sm text-slate-600">加载 Core 后读取 <code class="inline-code">JquanUI.capabilities</code>。十个字段均为布尔值。前八项按浏览器语法或原生 API 探测，首次读取后缓存。减弱动效和强制配色每次读取时查询当前偏好。</p>
@@ -124,7 +174,7 @@ console.log(JquanUI.capabilities.reducedMotion, JquanUI.capabilities.forcedColor
                                 <button type="button" data-modern-action="dialog-close" class="w-full rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">关闭</button>
                             </div>
                         </dialog>
-                        <div id="modern-popover" popover class="w-[min(90vw,22rem)] rounded-xl border border-primary/20 bg-white p-5 text-slate-800 opacity-0 shadow-xl transition-opacity duration-300 starting:opacity-0 popover-open:opacity-100">
+                        <div id="modern-popover" popover class="w-[min(90vw,22rem)] rounded-xl border border-primary/20 bg-white p-5 text-slate-800 opacity-0 shadow-xl [transition-property:opacity,display,overlay] transition-discrete duration-300 popover-open:opacity-100 starting:popover-open:opacity-0 motion-reduce:transition-none">
                             <div class="flex items-start gap-3">
                                 <i class="ph ph-popover text-xl text-primary"></i>
                                 <div>
@@ -134,9 +184,21 @@ console.log(JquanUI.capabilities.reducedMotion, JquanUI.capabilities.forcedColor
                             </div>
                         </div>
                         <pre><code class="language-html">&lt;dialog class="opacity-0 starting:opacity-0 modal:opacity-100"&gt;...&lt;/dialog&gt;
-&lt;div popover class="opacity-0 starting:opacity-0 popover-open:opacity-100"&gt;...&lt;/div&gt;
+&lt;div popover class="opacity-0 [transition-property:opacity,display,overlay] transition-discrete duration-300 popover-open:opacity-100 starting:popover-open:opacity-0 motion-reduce:transition-none"&gt;...&lt;/div&gt;
 &lt;section inert class="inert:pointer-events-none inert:opacity-50"&gt;...&lt;/section&gt;
 &lt;span class="hidden pointer-fine:inline-flex hover-hover:inline-flex"&gt;设备能力&lt;/span&gt;</code></pre>
+                        <h4 class="mt-5 font-bold">圆角形状与吸顶阴影</h4>
+                        <p class="my-2 text-sm">圆角提供基础形状，支持 corner-shape 的浏览器可叠加 squircle 或 bevel。滚动状态查询只改变吸顶容器的后代，保留底部边框作为回退。将下面的原生 CSS 放入项目样式表。</p>
+                        <pre><code class="language-html bg-transparent">&lt;div class="rounded-2xl [corner-shape:squircle] bg-indigo-100 p-4"&gt;连续圆角&lt;/div&gt;
+&lt;div class="h-48 overflow-auto"&gt;
+  &lt;header class="sticky top-0 [container-type:scroll-state]"&gt;
+    &lt;div class="report-title border-b bg-white p-3"&gt;月度报表&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class="h-96"&gt;报表内容&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        <pre><code class="language-css bg-transparent">@container scroll-state(stuck: top) {
+  .report-title { box-shadow: 0 4px 8px rgb(15 23 42 / 0.12); }
+}</code></pre>
                     </section>
                 </div>
             </section>
@@ -315,6 +377,16 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
 
     static mount(container) {
         initCodeHighlighter({ showLineNumbers: true, langLabel: true });
+        const variant = container.querySelector('#css-variant');
+        const setVariant = () => {
+            const host = container.querySelector('#css-token-host');
+            host.classList.toggle('variant-danger', variant.value === 'danger');
+            host.classList.toggle('variant-primary', variant.value === 'primary');
+            container.querySelector('#css-variant-status').textContent = 'variant-' + variant.value + ' · ' +
+                (CSS.supports('(color: if(style(--variant: danger): red; else: blue))') ? '原生 if()' : '变量回退');
+        };
+        variant.addEventListener('change', setVariant);
+        setVariant();
 
         const details = container.querySelector('#modern-details');
         const languageCopy = container.querySelector('#modern-language-copy');
@@ -400,6 +472,9 @@ console.log(migrate.formatMigrationReport(report));</code></pre>
 
     static async onSearch(keyword) {
         const items = [
+            ['prose-cn / headline-cn / vertical-cn', '中文排版与注音'],
+            ['variant-danger / bg-variant / scoped:', 'if()、容器样式查询与 @scope'],
+            ['grid-lanes / scroll-marker / picker-select / details-content', '瀑布流、原生滚动、选择与折叠'],
             ['open:', '原生 details/dialog/popover 状态变体'],
             ['modal: / popover-open:', 'Dialog 与 Popover 原生弹层状态'],
             ['starting: / inert:', '进入动画与不可交互状态'],

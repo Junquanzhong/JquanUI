@@ -99,15 +99,68 @@ async function probe(real) {
   h=api.mount(root,{...options,visibleCount:2});
   check(!h.state().hasVideo&&!root.querySelector('video[src]')&&!root.querySelector('[data-carousel-clone]'),'multi poster');
   h.destroy();
+  root.style.marginTop='200vh';
+  h=api.mount(root,{...options,startIndex:1,pauseOnOffscreen:true});
+  check(h.state().offscreen&&!h.state().isPlaying,'offscreen video waits');
+  root.scrollIntoView();
+  await until(()=>h.state().isPlaying);
+  scrollTo(0,0);
+  await until(()=>h.state().offscreen&&!h.state().isPlaying);
+  h.destroy();
+  root.style.marginTop='';
   root.innerHTML='<div jq-carousel-item>A</div><div jq-carousel-item>B</div>';
   h=api.mount(root,options);
   check(!h.state().hasVideo && root.querySelectorAll('[data-carousel-clone]').length===2,'plain carousel');
+  h.pause();
+  root.dispatchEvent(new Event('mouseleave'));
+  document.dispatchEvent(new Event('visibilitychange'));
+  check(!h.state().isPlaying,'plain manual pause survives visibility and hover');
   h.destroy();
+  root.style.marginTop='200vh';
+  root.setAttribute('data-carousel-pause-offscreen','true');
+  const NativeObserver=window.IntersectionObserver;
+  let disconnected=0;
+  try {
+   window.IntersectionObserver=class extends NativeObserver {
+    disconnect(){disconnected++;super.disconnect();}
+   };
+   h=api.mount(root,{...options,pauseOnHover:false});
+   check(h.state().offscreen&&!h.state().isPlaying,'no playback before first intersection');
+   root.scrollIntoView();
+   await until(()=>h.state().isPlaying);
+   scrollTo(0,0);
+   await until(()=>h.state().offscreen&&!h.state().isPlaying);
+   document.dispatchEvent(new Event('visibilitychange'));
+   check(!h.state().isPlaying,'hidden carousel remains paused');
+   root.scrollIntoView();
+   await until(()=>h.state().isPlaying);
+   scrollTo(0,0);
+   await until(()=>h.state().offscreen);
+   h.pause();
+   h.update({pauseOnHover:true});
+   check(disconnected===1,'update disconnects old observer');
+   root.scrollIntoView();
+   await until(()=>!h.state().offscreen);
+   check(!h.state().isPlaying,'manual pause survives reentry and update');
+   root.dispatchEvent(new Event('mouseleave'));
+   h.play();
+   root.dispatchEvent(new Event('mouseenter'));
+   document.dispatchEvent(new Event('visibilitychange'));
+   check(!h.state().isPlaying,'hover and visibility compose');
+   root.dispatchEvent(new Event('mouseleave'));
+   check(h.state().isPlaying,'resume after hover');
+   h.destroy();
+   check(disconnected===2,'destroy disconnects observer');
+   window.IntersectionObserver=undefined;
+   h=api.mount(root,options);
+   check(!h.state().offscreen&&h.state().isPlaying,'unsupported browser fallback');
+   h.destroy();
+  }finally{window.IntersectionObserver=NativeObserver;}
  }finally{
   Object.defineProperty(proto,'src',src);proto.play=play;proto.load=load;
  }
  root.remove();
- return real?'real playback, timeout and controls':'controls and cleanup';
+ return real?'real playback, timeout, controls and offscreen':'controls, offscreen and cleanup';
 }
 async function main(){
  const server=http.createServer((req,res)=>{

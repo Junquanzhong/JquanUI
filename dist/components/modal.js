@@ -33,14 +33,14 @@
     };
 
     const defaultClasses = {
-        root: 'jq-modal-root fixed inset-0 flex p-4 opacity-0 transition-opacity duration-200',
+        root: 'jq-modal-root fixed inset-0 flex p-4',
         rootModal: 'items-center justify-center',
         rootDrawerLeft: 'items-stretch justify-start p-0',
         rootDrawerRight: 'items-stretch justify-end p-0',
         rootDrawerTop: 'items-start justify-center p-0',
         rootDrawerBottom: 'items-end justify-center p-0',
         backdrop: `jq-modal-backdrop ${"absolute inset-0 bg-slate-950/60 backdrop-blur-sm"}`,
-        panel: `jq-modal-panel relative flex flex-col max-w-full overflow-hidden ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} opacity-0 transition duration-200`,
+        panel: `jq-modal-panel relative flex flex-col max-w-full overflow-hidden ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")}`,
         panelModal: `${"rounded-3xl"} max-h-[92vh]`,
         panelDrawer: 'min-h-screen',
         panelDrawerLeft: 'rounded-r-3xl',
@@ -280,23 +280,53 @@
         return mergeClasses(options.classes.root, options.classes.rootModal, options.backdropClassName);
     }
 
-    function getAnimationStyles(instance, phase) {
+    function getRestingTransform(instance) {
         const animation = instance.options.animation;
         if (instance.options.surface === 'drawer') {
             const placement = instance.options.placement;
-            if (phase === 'enter') return { opacity: '1', transform: 'translate3d(0,0,0)' };
-            if (placement === 'left') return { opacity: '1', transform: 'translate3d(-24px,0,0)' };
-            if (placement === 'top') return { opacity: '1', transform: 'translate3d(0,-24px,0)' };
-            if (placement === 'bottom') return { opacity: '1', transform: 'translate3d(0,24px,0)' };
-            return { opacity: '1', transform: 'translate3d(24px,0,0)' };
+            if (placement === 'left') return 'translateX(-24px)';
+            if (placement === 'top') return 'translateY(-24px)';
+            if (placement === 'bottom') return 'translateY(24px)';
+            return 'translateX(24px)';
         }
-        if (animation === 'fade') {
-            return phase === 'enter' ? { opacity: '1', transform: 'translate3d(0,0,0) scale(1)' } : { opacity: '0', transform: 'translate3d(0,0,0) scale(.98)' };
+        if (animation === 'fade') return 'none';
+        if (animation === 'slide') return 'translateY(16px)';
+        return 'translateY(8px) scale(.97)';
+    }
+
+    function stopMotion(instance) {
+        const active = instance.motion;
+        if (!active) return;
+        instance.motion = null;
+        active.preference?.removeEventListener?.('change', active.onPreference);
+        active.effects.forEach(effect => effect.cancel());
+    }
+
+    function playMotion(instance, leaving, finish) {
+        const { root, panel } = instance;
+        const preference = global.matchMedia?.('(prefers-reduced-motion: reduce)');
+        const canAnimate = !preference?.matches && root.isConnected && typeof root.animate === 'function';
+        const fromOpacity = leaving && canAnimate ? Number(global.getComputedStyle(root).opacity) : 0;
+        const fromTransform = leaving && canAnimate ? global.getComputedStyle(panel).transform : getRestingTransform(instance);
+        stopMotion(instance);
+        if (!canAnimate || (leaving && fromOpacity === 0)) { finish?.(); return; }
+        const end = getRestingTransform(instance);
+        const timing = leaving
+            ? { duration: 200, easing: 'cubic-bezier(.4,0,.75,1)', fill: 'both' }
+            : { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' };
+        const effects = [root.animate([{ opacity: fromOpacity }, { opacity: leaving ? 0 : 1 }], timing)];
+        if (fromTransform !== 'none' || end !== 'none') {
+            effects.push(panel.animate([{ transform: fromTransform }, { transform: leaving ? end : 'none' }], timing));
         }
-        if (animation === 'slide') {
-            return phase === 'enter' ? { opacity: '1', transform: 'translate3d(0,0,0) scale(1)' } : { opacity: '0', transform: 'translate3d(0,16px,0) scale(1)' };
-        }
-        return phase === 'enter' ? { opacity: '1', transform: 'translate3d(0,0,0) scale(1)' } : { opacity: '0', transform: 'translate3d(0,8px,0) scale(.96)' };
+        const complete = () => {
+            if (instance.motion !== active) return;
+            stopMotion(instance);
+            finish?.();
+        };
+        const active = { effects, preference, onPreference: event => { if (event.matches) complete(); } };
+        instance.motion = active;
+        preference?.addEventListener?.('change', active.onPreference);
+        Promise.allSettled(effects.map(effect => effect.finished)).then(complete);
     }
 
     function applyStructureStyles(instance) {
@@ -312,12 +342,10 @@
         root.dataset.modalSurface = options.surface;
         root.dataset.modalPlacement = options.placement || 'center';
         root.dataset.modalSize = options.size || 'md';
-        root.style.opacity = root.style.opacity || '0';
 
         backdrop.className = options.classes.backdrop;
 
         panel.style.width = getSurfaceWidth(options);
-        panel.style.opacity = panel.style.opacity || '0';
         panel.style.maxWidth = '';
         panel.style.maxHeight = '';
         panel.style.height = '';
@@ -327,7 +355,6 @@
             const vertical = options.placement === 'top' || options.placement === 'bottom';
             panel.style.height = vertical ? 'min(72vh, 48rem)' : '100vh';
             panel.style.maxHeight = '100vh';
-            panel.style.transform = panel.style.transform || `translate3d(${options.placement === 'left' ? '-24px' : options.placement === 'right' ? '24px' : '0'},${options.placement === 'top' ? '-24px' : options.placement === 'bottom' ? '24px' : '0'},0)`;
             if (vertical) {
                 panel.style.width = '100%';
                 panel.style.maxWidth = 'none';
@@ -336,7 +363,6 @@
             }
         } else {
             panel.style.maxHeight = 'min(92vh, 100%)';
-            panel.style.transform = panel.style.transform || 'translate3d(0,8px,0) scale(.96)';
         }
 
         panel.className = mergeClasses(getSurfaceClass(options), 'motion-reduce:transition-none');
@@ -1046,12 +1072,9 @@
         } catch (error) { finalizeDestroy(instance, 'invalid'); throw error; }
         updateStackState();
 
-        const enter = getAnimationStyles(instance, 'enter');
+        playMotion(instance, false);
         instance.enterFrame = requestAnimationFrame(() => {
             if (!runtime.instances.has(instance.id) || instance.isClosing) return;
-            instance.root.style.opacity = '1';
-            instance.panel.style.opacity = enter.opacity;
-            instance.panel.style.transform = enter.transform;
             focusFirst(instance);
             if (typeof instance.options.onOpen === 'function') {
                 instance.options.onOpen(createHandle(instance.id));
@@ -1126,8 +1149,7 @@
         if (runtime.instances.get(instance.id) !== instance) return;
         runtime.instances.delete(instance.id);
         cancelAnimationFrame(instance.enterFrame);
-        clearTimeout(instance.closeTimer);
-        instance.cleanupCloseMotion?.();
+        stopMotion(instance);
         if (instance.cleanupEvents) instance.cleanupEvents();
         if (instance.imageCleanup) instance.imageCleanup();
         if (instance.root.parentNode) instance.root.parentNode.removeChild(instance.root);
@@ -1147,22 +1169,7 @@
         if (!instance || instance.isClosing) return false;
         instance.isClosing = true;
         const finish = () => finalizeDestroy(instance, reason || 'api');
-        const motion = global.matchMedia?.('(prefers-reduced-motion: reduce)');
-        if (motion?.matches) {
-            finish();
-            return true;
-        }
-
-        const leave = getAnimationStyles(instance, 'leave');
-        instance.root.style.opacity = '0';
-        instance.panel.style.opacity = leave.opacity;
-        instance.panel.style.transform = leave.transform;
-
-        const onMotionChange = event => { if (event.matches) finish(); };
-        motion?.addEventListener?.('change', onMotionChange);
-        instance.cleanupCloseMotion = () => motion?.removeEventListener?.('change', onMotionChange);
-        instance.closeTimer = window.setTimeout(finish, 180);
-
+        playMotion(instance, true, finish);
         return true;
     }
 
@@ -1306,7 +1313,7 @@
 
     JquanUIComponents.modal = {
         name: 'jquanui-modal',
-        version: '2.3.1',
+        version: '2.3.2',
         requires: ['jquanui-overlay-manager'],
         install(api) {
             api.addBehaviors({

@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),delay=ms=>new Promise(r=>setTimeout(r,ms));
 const entries={core:'dist/core/JquanUI@Core.js',min:'js/JquanUI@core.min.js',full:'dist/full/JquanUI@full.js',components:'dist/core/JquanUI@Core.js'};
+const checkMediaPlayers = require('./media-player-checks.cjs');
 async function probe(real) {
  const check=(ok,msg)=>{if(!ok)throw Error(msg);};
  const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -110,7 +111,7 @@ async function main(){
     const entry=url.searchParams.get('entry');assert(entries[entry]);
     res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'+(url.searchParams.has("md")?'<script>window.JQUAN_CONFIG={theme:{extend:{breakpoints:{md:"960px"}}}}</script>':"")+'<script src="/'+entries[entry]+'"></script>'+(entry==='components'?'<script src="/dist/components/JquanUI@components.js"></script>':'')+'</head><body><script>window.ready=true</script></body></html>');return;
    }
-   if(['/examples/video-bg.html','/examples/video-bg-lake.webp','/examples/video-bg-lake.webm'].includes(url.pathname)){
+   if(['/examples/component-interaction.html','/examples/video-bg.html','/examples/video-bg-lake.webp','/examples/video-bg-lake.webm'].includes(url.pathname)){
     if(url.pathname.endsWith('.webm'))res.setHeader('Content-Type','video/webm');
     if(url.pathname.endsWith('.webp'))res.setHeader('Content-Type','image/webp');
     fs.createReadStream(path.join(root,url.pathname)).pipe(res);return;
@@ -129,7 +130,7 @@ async function main(){
   socket=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
   socket.onmessage=e=>{const message=JSON.parse(e.data);const task=pending.get(message.id);if(task){pending.delete(message.id);clearTimeout(task.timer);message.error?task.reject(Error(JSON.stringify(message.error))):task.resolve(message.result);}};
   const command=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},20000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}));});
-  const evaluate=async expression=>{const r=await command('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const evaluate=async (expression,userGesture=false)=>{const r=await command('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
   for(const entry of Object.keys(entries)){
    await evaluate('window.ready=false');
    await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/fixture?entry='+entry});
@@ -142,6 +143,7 @@ async function main(){
    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
    await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
    console.log(entry,await evaluate('('+probe.toString()+')('+(entry==='core')+')'));
+   console.log('[JquanUI] media player '+entry, await evaluate('('+checkMediaPlayers.toString()+')()',true));
    for(const [width,value,reason] of [[390,'no-preference','mobile'],[1280,'reduce','reduced-motion']]){
     await command('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:width<600});
     await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value}]});
@@ -197,6 +199,20 @@ async function main(){
     assert(await evaluate('!document.querySelector("#lake video").paused'),'resume');
    }
    console.log('videoBg example',width,ready);
+   await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/examples/component-interaction.html'});
+   let preview;
+   for(let i=0;i<100&&!preview;i++){
+    preview=await evaluate('location.pathname.endsWith("component-interaction.html")&&!!document.querySelector("[jq-dropdown-trigger][aria-expanded]")&&!!JquanUIComponents.selectApi?.get("#preview-select")&&!!JquanUIComponents.tabsApi?.getHandle("#preview-tabs")&&document.querySelectorAll("#preview-modal:enabled,#preview-drawer:enabled").length===2&&document.querySelectorAll("[data-preview-notice]:enabled").length===2&&[...document.querySelectorAll("video,audio")].filter(el=>el.controls&&el.readyState>=1).length===2');
+    if(!preview)await delay(50);
+   }
+   assert(preview,'interaction preview loaded at '+width);
+   assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'), 'interaction preview overflow at '+width);
+   assert(await evaluate(`(async () => {
+     for (const name of ['msg', 'toast']) document.querySelector('[data-preview-notice="'+name+'"]').click();
+     await JquanUI.flush();
+     return ['msg', 'toast'].every(name => [...document.querySelectorAll('[data-'+name+'-id]')].length === 3);
+   })()`), 'preview notification controls at '+width);
+   console.log('component interaction example',width,'ready, controls visible, no overflow');
   }
  }finally{
   for(const task of pending.values()) clearTimeout(task.timer);

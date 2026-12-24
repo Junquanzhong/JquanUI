@@ -94,6 +94,20 @@ export default class TransitionDoc {
                 </div>
             </div>
 
+            <section class="mb-8 rounded-xl border border-slate-200 p-6 dark:border-slate-700">
+                <h3 class="font-bold">离散属性过渡（4.75.0）</h3>
+                <p class="my-3 text-sm leading-relaxed">用 <code>transition-discrete</code> 开启 transition-behavior 的 allow-discrete 模式。<code>transition-normal</code> 恢复默认行为。属性列表仍由 transition-property 决定。下面的原生弹层在淡出结束前保留 display 和 overlay。</p>
+                <button type="button" popovertarget="transition-demo" class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">打开提示</button>
+                <div id="transition-demo" popover class="m-auto rounded-xl bg-white p-6 text-slate-900 opacity-0 shadow-xl [transition-property:opacity,display,overlay] transition-discrete duration-300 popover-open:opacity-100 starting:popover-open:opacity-0 motion-reduce:transition-none">
+                    <p>按 Esc 或点击外部关闭。</p>
+                </div>
+                <pre><code class="language-html bg-transparent">&lt;button type="button" popovertarget="notice"&gt;打开提示&lt;/button&gt;
+&lt;div id="notice" popover class="opacity-0 [transition-property:opacity,display,overlay] transition-discrete duration-300 popover-open:opacity-100 starting:popover-open:opacity-0 motion-reduce:transition-none"&gt;
+  按 Esc 关闭
+&lt;/div&gt;</code></pre>
+                <p class="text-sm">需要浏览器支持原生 Popover。缺少离散过渡或起始样式支持时，弹层仍可直接显示和关闭。系统要求减少动效时关闭过渡。该示例使用原生按钮，无需挂载或销毁组件。</p>
+            </section>
+
             <!-- 模块 2：持续时间 (Duration) -->
             <div class="mb-8 bg-primary/5 border border-primary/20 rounded-xl overflow-hidden relative group cursor-crosshair">
                 <div class="px-6 py-5 border-b border-primary/10 flex items-center justify-between">

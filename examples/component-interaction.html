@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JquanUI · 组件交互预览</title>
+<script src="../dist/core/JquanUI@Core.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
+<main class="mx-auto max-w-4xl space-y-6">
+<header class="space-y-2">
+  <p class="text-sm font-semibold text-indigo-600">JquanUI · 本地开发预览</p>
+  <h1 class="text-3xl font-bold">组件交互与媒体控制</h1>
+  <p class="text-sm text-slate-600">试试快速开合、键盘操作，以及浏览器的减弱动效设置。</p>
+</header>
+<section class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="motion-title">
+  <h2 id="motion-title" class="text-xl font-semibold">展开、折叠和提示</h2>
+  <div class="flex flex-wrap gap-4">
+    <div jq-dropdown>
+      <button type="button" jq-dropdown-trigger class="rounded-lg bg-indigo-600 px-4 py-2 text-white">打开菜单</button>
+      <div jq-dropdown-menu hidden><button type="button" jq-dropdown-item>复制</button><button type="button" jq-dropdown-item>分享</button></div>
+    </div>
+    <div jq-popover>
+      <button type="button" jq-popover-trigger class="rounded-lg border border-slate-300 px-4 py-2">查看浮层</button>
+      <div jq-popover-panel hidden>滚动页面时，位置直接跟随触发按钮。</div>
+    </div>
+    <button type="button" data-tips="用鼠标悬停或键盘聚焦。按 Escape 立即关闭。" class="rounded-lg border border-slate-300 px-4 py-2">查看提示</button>
+  </div>
+  <div jq-accordion>
+    <article jq-accordion-item><button type="button" jq-accordion-trigger>折叠这个面板</button><div jq-accordion-panel><div class="space-y-2 pt-3"><p>收起时文字不会先淡出，而是和外框一起从下往上收起。试试收到一半再打开。</p><a href="#media-title" class="text-indigo-700 underline">跳到播放器</a></div></div></article>
+    <article jq-accordion-item><button type="button" jq-accordion-trigger>打开另一个面板</button><div jq-accordion-panel><div class="pt-3">也可以用方向键切换标题。</div></div></article>
+  </div>
+</section>
+<section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="feedback-title">
+  <div class="space-y-1">
+    <h2 id="feedback-title" class="text-xl font-semibold">选项与通知</h2>
+    <p class="text-sm text-slate-600">打开 Select 看面板原地淡入；关闭中间一条通知，看其他卡片如何补位。</p>
+  </div>
+  <div class="flex flex-wrap items-end gap-3">
+    <div class="grid min-w-48 gap-1">
+      <label for="preview-select" class="text-sm font-medium">选择显示模式</label>
+      <select id="preview-select">
+        <option value="compact">紧凑</option>
+        <option value="comfortable">舒展</option>
+        <option value="system">跟随系统</option>
+      </select>
+    </div>
+    <button type="button" data-preview-notice="msg" disabled class="rounded-lg bg-indigo-600 px-4 py-2 text-white disabled:opacity-50">显示三条 Msg</button>
+    <button type="button" data-preview-notice="toast" disabled class="rounded-lg border border-slate-300 px-4 py-2 disabled:opacity-50">显示三条 Toast</button>
+  </div>
+</section>
+<section class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="media-title">
+  <h2 id="media-title" class="text-xl font-semibold">原生媒体控制</h2>
+  <div jq-video class="overflow-hidden rounded-xl bg-black">
+    <video class="block aspect-video w-full object-contain" controls playsinline preload="metadata" src="./video-bg-lake.webm" poster="./video-bg-lake.webp" aria-label="湖景视频"></video>
+  </div>
+  <div jq-audio class="max-w-lg">
+    <audio class="block w-full" controls preload="metadata" aria-label="两秒试听音"></audio>
+  </div>
+  <p class="text-sm text-slate-600">控制栏的布局和菜单由浏览器决定。音频为本页生成的两秒试听音。</p>
+</section>
+<section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="surface-title">
+  <h2 id="surface-title" class="text-xl font-semibold">弹窗、抽屉与标签页</h2>
+  <p class="text-sm text-slate-600">弹窗打开后按 Escape，或快速往返切换标签，观察动画如何从当前画面接续。</p>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" id="preview-modal" disabled class="rounded-lg bg-indigo-600 px-4 py-2 text-white disabled:opacity-50">打开弹窗</button>
+    <button type="button" id="preview-drawer" disabled class="rounded-lg border border-slate-300 px-4 py-2 disabled:opacity-50">打开右侧抽屉</button>
+  </div>
+  <div id="preview-tabs">
+    <div jq-tab-list><button type="button" jq-tab>概览</button><button type="button" jq-tab>动效</button><button type="button" jq-tab>键盘</button></div>
+    <div jq-tab-content>
+      <section jq-tab-panel>快速点击不同标签，轨道会从当前位置转向。</section>
+      <section jq-tab-panel>组件跟随系统的减弱动效设置。</section>
+      <section jq-tab-panel>聚焦任一标签后，可用方向键切换。</section>
+    </div>
+  </div>
+</section>
+<section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="carousel-title">
+  <h2 id="carousel-title" class="text-xl font-semibold">轮播拖动</h2>
+  <p class="text-sm text-slate-600">试着往右拖第一张，再松手；切到最后一张时也会回弹，不会停在半路。</p>
+  <div id="preview-carousel" jq-carousel data-carousel-autoplay="false" data-carousel-infinite="false" class="h-40 overflow-hidden rounded-xl" aria-label="非循环轮播示例">
+    <article jq-carousel-item class="grid h-full place-items-center bg-indigo-100 text-indigo-900">第一张 · 向左拖动切换</article>
+    <article jq-carousel-item class="grid h-full place-items-center bg-emerald-100 text-emerald-900">第二张 · 轻拖后松手</article>
+    <article jq-carousel-item class="grid h-full place-items-center bg-amber-100 text-amber-900">最后一张 · 继续向左拖试试</article>
+  </div>
+</section>
+<section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="form-motion-title">
+  <h2 id="form-motion-title" class="text-xl font-semibold">表单反馈与持续滚动</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><label for="preview-motion-date" class="text-sm font-medium">选择日期</label><input id="preview-motion-date" type="date" value="2026-07-10"></div>
+    <div><label for="preview-motion-tags" class="text-sm font-medium">输入标签（例如「设」）</label><input id="preview-motion-tags"></div>
+  </div>
+  <div id="preview-motion-strip" class="h-12 rounded-xl bg-slate-100" aria-label="连续滚动示例">
+    <ul jq-infinite-scroll-content><li class="grid place-items-center rounded-lg bg-indigo-100">设计</li><li class="grid place-items-center rounded-lg bg-emerald-100">开发</li><li class="grid place-items-center rounded-lg bg-amber-100">测试</li><li class="grid place-items-center rounded-lg bg-sky-100">交付</li></ul>
+  </div>
+  <button type="button" id="preview-motion-play" class="rounded-lg border border-slate-300 px-4 py-2">播放／暂停滚动</button>
+</section>
+</main>
+<script type="module">
+  const wav = new Uint8Array(32044);
+  const header = new DataView(wav.buffer);
+  for (const [offset, text] of [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']]) {
+    wav.set(new TextEncoder().encode(text), offset);
+  }
+  for (const [offset, value] of [[4, 32036], [16, 16], [24, 8000], [28, 16000], [40, 32000]]) header.setUint32(offset, value, true);
+  for (const [offset, value] of [[20, 1], [22, 1], [32, 2], [34, 16]]) header.setUint16(offset, value, true);
+  for (let i = 0; i < 16000; i++) {
+    const envelope = Math.min(1, i / 800, (16000 - i) / 1600);
+    header.setInt16(44 + i * 2, Math.round(2800 * envelope * Math.sin(2 * Math.PI * 440 * i / 8000)), true);
+  }
+  const source = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+  document.querySelector('audio').src = source;
+  window.addEventListener('pagehide', event => { if (!event.persisted) URL.revokeObjectURL(source); });
+  await JquanUI.import(['dropdown', 'accordion', 'tooltip', 'popover', 'video', 'audio', 'carousel']);
+  const [select, msg, toast] = await Promise.all(['select', 'msg', 'toast'].map(name => JquanUI.import(name)));
+  select.mount('#preview-select');
+  const [modal, drawer, tabs] = await Promise.all(['modal', 'drawer', 'tabs'].map(name => JquanUI.import(name)));
+  tabs.mount('#preview-tabs', { mode: 'slide' });
+  const [date, tags, strip] = await JquanUI.import(['dateTimePicker', 'tagInput', 'infiniteScroll']);
+  date.mount('#preview-motion-date');
+  tags.mount('#preview-motion-tags', { suggestions: ['设计', '开发', '测试', '交付'] });
+  const marquee = strip.mount('#preview-motion-strip', { autoScroll: true, pauseOnHover: false, speed: 1 });
+  document.querySelector('#preview-motion-play').addEventListener('click', () => {
+    if (marquee.state().isPlaying) marquee.pause();
+    else marquee.play();
+  });
+  for (const [name, api, title] of [['modal', modal, '弹窗预览'], ['drawer', drawer, '抽屉预览']]) {
+    const button = document.querySelector('#preview-' + name);
+    button.disabled = false;
+    button.addEventListener('click', () => api.open({
+      title, content: '按 Escape 关闭。面板内容与外框一起退场，关闭后焦点回到触发按钮。'
+    }));
+  }
+  for (const [name, api, placement] of [['msg', msg, 'top-center'], ['toast', toast, 'bottom-right']]) {
+    const button = document.querySelector('[data-preview-notice="' + name + '"]');
+    button.disabled = false;
+    let group = [];
+    button.addEventListener('click', () => {
+      group.forEach(handle => handle.close());
+      group = ['设置已保存', '试试关闭这一条', '同步已完成'].map(text => api.show({
+        content: text, title: text, placement, showClose: true, autoClose: false
+      }));
+    });
+  }
+</script>
+</body>
+</html>

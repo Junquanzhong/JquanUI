@@ -4,7 +4,7 @@ export default {
   "title": "Accordion",
   "chinese": "折叠面板",
   "category": "基础交互",
-  "version": "2.1.1",
+  "version": "2.1.4",
   "file": "dist/components/accordion.js",
   "api": "JquanUIComponents.accordionApi",
   "summary": "支持单开、多开、批量展开/收起和状态读取，适合 FAQ、设置分组、侧栏区块。",
@@ -81,9 +81,10 @@ export default {
     "打开禁用项先拒绝，不会关闭当前项。禁用由data-disabled=true、原生disabled/:disabled或aria-disabled=true读取；结构初始化会同步原生disabled及data-disabled标记，重新启用需同时清掉两处。单开切换可关闭后来被业务禁用的已开旧项，保证新操作后仍单开；closeAll在可折叠时也会收起这些旧项。openAll在单开模式选第一个启用项，多开模式打开所有启用项；全禁用openAll为false。",
     "保留原初始策略：defaultOpen、data-open=true、已有aria-expanded=true共同候选，单开仅首个；没有合法候选时默认展开第一个启用项，即使collapsible=true也如此。全部禁用则不展开。collapsible=false禁止关闭最后一个已开项和closeAll。update合并选项、重新收集当前结构/初始候选并重绑监听，无有效条目则退休实例返回null；不是无损保状态的局部patch。",
     "只收集属于当前jq-accordion根的有效item/trigger/panel，嵌套Accordion可独立mount且事件不误触父项；无效条目不占最终索引。键盘上下循环及Home/End只选启用触发器，Enter/Space切换一次；keyboard=false取消增强键盘监听，原生button行为保留。已取消/IME/Alt/Ctrl/Meta组合键不接管。非button触发器补tabindex=0；推荐button自带名称。关闭面板增加inert，隐藏链接不进入Tab顺序。",
-    "duration/data-duration是既有兼容参数，默认面板过渡为 220ms，系统启用减弱动效时面板和展开图标立即切换。选项不控制过渡，调用成功表示状态已更新。destroy只退休实例和解绑监听，保留最终DOM/生成id/ARIA/inert/样式，不还原首次快照、不删根、不发onChange；局部卸载移除根后销毁原句柄，Core自动清理也绑定原句柄。",
+    "destroy只退休实例和解绑监听，保留最终DOM/生成id/ARIA/inert/样式，不还原首次快照、不删根、不发onChange；局部卸载移除根后销毁原句柄，Core自动清理也绑定原句柄。",
     "无新依赖，Core保持CSS职责。精确消费者类型已补AccordionOptions/State/Handle/Api；完整stable-lifecycle示例及npm run check:accordion-lifecycle验证稳定句柄、通知重入、禁用与嵌套键盘。",
-    "全局api.destroy(target)的字符串沿用裸实例id查找（不是CSS选择器）；CSS定位先取得root再传节点，或直接调用保存的handle.destroy()。其他全局状态/操作解析支持实例id、根CSS及最近根后代。defaultOpen只接受索引/id，不按HTMLElement或CSS解析；单项操作item才支持节点/CSS。"
+    "全局api.destroy(target)的字符串沿用裸实例id查找（不是CSS选择器）；CSS定位先取得root再传节点，或直接调用保存的handle.destroy()。其他全局状态/操作解析支持实例id、根CSS及最近根后代。defaultOpen只接受索引/id，不按HTMLElement或CSS解析；单项操作item才支持节点/CSS。",
+    "面板默认展开 260ms、收起 330ms；可用 duration / data-duration 同时覆盖两向时间，0 表示即时切换；不支持 Web Animations API 时直接切换。折叠时立即更新 ARIA 并禁用内容交互，内容随面板的单一高度动画从下往上裁切，不另外淡出；动画结束后加上 hidden，退出布局但保留 DOM；减弱动效或时长为 0 时立即隐藏。"
   ],
   "kind": "ui",
   "examples": [
@@ -134,8 +135,8 @@ export default {
         [
           "duration",
           "number",
-          "220",
-          "兼容值，实际CSS固定220ms。"
+          "展开 260ms / 收起 330ms",
+          "两方向统一覆盖（毫秒）；0 禁用面板过渡，减弱动效优先。"
         ],
         [
           "onChange",

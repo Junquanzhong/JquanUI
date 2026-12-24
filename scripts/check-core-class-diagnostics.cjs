@@ -167,6 +167,7 @@ async function main(){
       const sample=await evaluate(`(()=>{const preview=document.getElementById('preview'),item=preview.firstElementChild;return {count:preview.children.length,hidden:preview.hidden,gap:getComputedStyle(item).gap,expected:item.className.match(/\\[(\\d+)px/)[1]+'px',overflow:document.documentElement.scrollWidth>innerWidth,ready:JquanUI.isReady()}})()`);
       assert.equal(sample.count,41);assert.equal(sample.hidden,false);assert.equal(sample.gap,sample.expected);assert.equal(sample.overflow,false);assert.equal(sample.ready,true);
     }
+    fs.mkdirSync(fixture, { recursive: true });
     fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
     console.log('[JquanUI] class diagnostics example ok (query, 41 dynamic classes, real computed CSS, 1280/390px)');
     const architecture=await evaluate(`(async()=>{const Doc=(await import('/content/architecture.js')).default;const host=document.createElement('div');host.innerHTML=Doc.render();document.body.replaceChildren(host);Doc.mount(host);host.querySelector('#btn-check-classes').click();const report=JSON.parse(host.querySelector('#class-check-output').textContent);Doc.unmount();return {statuses:report.results.map(x=>x.status),cleanup:Doc.cacheMonitor===null&&Doc.diagnosticMonitor===null}})()`);

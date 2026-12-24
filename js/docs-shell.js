@@ -2,7 +2,7 @@
 (function (global) {
     'use strict';
 
-    const VERSION = '4.73.0';
+    const VERSION = '4.75.0';
     const TEMPLATE_PATH = 'docs/templates/';
     const NAV_ITEMS = [
         { key: 'css', href: 'index.html', icon: 'ph-text-aa', label: 'CSS 文档' },

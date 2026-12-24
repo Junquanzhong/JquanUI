@@ -38,7 +38,7 @@ import 默认安装；组件没有兄弟依赖，脚本注册后也暴露 JquanU
 
 最初目标解析/toArray 形成 4 组相同 AST 候选，最大组覆盖 34 个组件。现已接入全部 34 个，保留兼容分支的助手单独成组；其余原解析组仍待语义核对；相同 AST 候选不等同于可无条件互换。dom.toArray 和 formValidator.toArray 的函数体不同，后者保留一般业务值，前者识别节点集合，不归为等价重复。
 
-DOM 1.3 新增 resolveElement，RecentActivityFeed / QuickActionLauncher / SiteLocaleSwitcher / ReviewQueuePanel / AssetFolderTree 1.0.1 优先调用它。JquanUI.import 的 operational 配置先加载/安装 DOM；既有手动 script 没加载 DOM、旧 DOM 没有新方法时，原解析分支保持可用，后续加载 DOM 后自动使用新入口。组件 requires 保持原值，避免旧手动 use 接法因新增前置而失效。
+DOM 1.3 新增 resolveElement，RecentActivityFeed / QuickActionLauncher / ReviewQueuePanel / AssetFolderTree 1.0.1 优先调用它。JquanUI.import 的 operational 配置先加载/安装 DOM；既有手动 script 没加载 DOM、旧 DOM 没有新方法时，原解析分支保持可用，后续加载 DOM 后自动使用新入口。组件 requires 保持原值，避免旧手动 use 接法因新增前置而失效。
 
 第二批 TaskInbox / NotificationCenterPanel / WorkspaceSwitcher / DataFilterPresetBar / RoleMemberAssigner 1.0.1 接入同一路径。`npm run check:dom-workflow` 运行第二批专项（也已接入完整 check），覆盖四入口及按需/手动/旧 DOM/晚到 DOM、任务完成/稍后处理、通知已读、工作区与预设切换、角色/成员分配、状态事件、更新/销毁/重挂与跨文档。组件文档第三个示例提供完整按需生命周期；参数化 mount 根节点不带 jq 属性。销毁释放监听和标记、保留已渲染内容，原状态和事件契约不变。工具依赖/退出状态/资源清理与首批一致；`--batch workflow --snapshot baseline|rollback-copy` 仅用于本轮证据。见 [第二批验证](../../verification/dom-resolver-workflow-2026-11-18/VERIFICATION.txt)。
 

@@ -229,7 +229,7 @@
         instance.list.scrollTo({ left: nextLeft, behavior: instance.motion?.matches ? 'instant' : 'smooth' });
     }
 
-    function applyState(instance, index, animate) {
+    function applyState(instance, index) {
         instance.tabs.forEach((tab, tabIndex) => {
             const active = tabIndex === index;
             tab.setAttribute('data-state', active ? 'active' : 'inactive');
@@ -248,7 +248,7 @@
         });
 
         if (instance.options.mode === 'slide' && instance.track) {
-            instance.track.style.transition = animate ? `transform ${instance.options.duration}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none';
+            instance.track.style.transition = 'none';
             instance.track.style.transform = `translate3d(${-index * 100}%,0,0)`;
         }
 
@@ -262,11 +262,6 @@
             } else {
                 panel.hidden = !active;
                 panel.classList.toggle('hidden', !active);
-            }
-            if (instance.options.mode === 'fade') {
-                panel.classList.toggle('opacity-0', !active);
-                panel.classList.toggle('opacity-100', active);
-                panel.classList.add('transition-opacity', 'duration-300', 'motion-reduce:transition-none');
             }
         });
 
@@ -299,36 +294,50 @@
     }
 
     function clearTransition(instance) {
-        clearTimeout(instance.transition?.timer);
+        const transition = instance.transition;
         instance.transition = null;
         instance.state.animating = false;
+        transition?.effect.cancel();
     }
 
     function activate(id, nextIndex, options) {
         const instance = runtime.instances.get(id);
-        if (!instance || instance.destroyed || instance.state.animating) return false;
+        if (!instance || instance.destroyed) return false;
         const opts = Object.assign({ animate: true, focus: false }, options || {});
         const total = instance.panels.length;
         let index = Number(nextIndex);
-        if (!Number.isFinite(index)) return false;
+        if (!Number.isFinite(index) || total === 0) return false;
+        index = Math.trunc(index);
         if (instance.options.loop) index = ((index % total) + total) % total;
         else index = Math.max(0, Math.min(index, total - 1));
-        if (index === instance.state.currentIndex && !opts.force) return true;
-        const animate = opts.animate !== false && instance.options.duration > 0 && !instance.motion?.matches;
-        instance.state.animating = true;
-        applyState(instance, index, animate);
+        const same = index === instance.state.currentIndex;
+        if (same && !opts.force && opts.animate !== false) {
+            if (opts.focus) instance.tabs[index]?.focus();
+            return true;
+        }
+        if (same && !opts.force && !instance.transition) return true;
+        const track = instance.options.mode === 'slide' ? instance.track : null;
+        const target = track || (instance.options.mode === 'fade' && !same ? instance.panels[index] : null);
+        const animate = opts.animate !== false && instance.options.duration > 0 && !instance.motion?.matches && typeof target?.animate === 'function';
+        const fromTransform = animate && track ? global.getComputedStyle(track).transform : null;
+        clearTransition(instance);
+        applyState(instance, index);
         const generation = instance.generation;
         const finalize = () => {
             if (runtime.instances.get(id) !== instance || instance.destroyed || generation !== instance.generation) return;
             clearTransition(instance);
-            if (opts.focus) instance.tabs[index].focus();
             emitChange(instance);
         };
+        let transition;
         if (animate) {
-            instance.transition = { finalize, timer: global.setTimeout(finalize, instance.options.duration) };
-        } else {
-            finalize();
+            const frames = track ? [{ transform: fromTransform }, { transform: track.style.transform }] : [{ opacity: .72 }, { opacity: 1 }];
+            const effect = target.animate(frames, { duration: instance.options.duration, easing: 'cubic-bezier(.2,.7,.2,1)' });
+            transition = instance.transition = { effect, finalize };
+            instance.state.animating = true;
+            effect.finished.then(() => { if (instance.transition === transition) finalize(); }, () => { if (instance.transition === transition) finalize(); });
         }
+        if (opts.focus) instance.tabs[index]?.focus();
+        if (!transition && instance.state.currentIndex === index && !instance.transition) finalize();
         return true;
     }
 
@@ -354,7 +363,7 @@
     function startAutoplay(target) {
         const instance = resolveInstance(target);
         if (!instance || !instance.options.autoplay || instance.state.timer) return false;
-        instance.state.timer = window.setInterval(() => next(instance.id), instance.options.interval);
+        instance.state.timer = window.setInterval(() => { if (!instance.state.animating) next(instance.id); }, instance.options.interval);
         instance.root.setAttribute('data-tabs-playing', 'true');
         return true;
     }
@@ -439,6 +448,7 @@
         if (instance.options.swipeable) {
             const touch = { startX: 0, startY: 0, dragging: false };
             const onTouchStart = event => {
+                if (instance.state.animating) return;
                 const point = event.touches[0];
                 touch.startX = point.clientX;
                 touch.startY = point.clientY;
@@ -468,18 +478,26 @@
                 const point = event.changedTouches[0];
                 const diffX = point.clientX - touch.startX;
                 if (Math.abs(diffX) > instance.options.swipeThreshold) {
-                    if (diffX < 0) next(instance.id);
-                    else prev(instance.id);
+                    const before = instance.state.currentIndex;
+                    if (diffX < 0) next(instance.id); else prev(instance.id);
+                    if (instance.state.currentIndex === before) activate(instance.id, before, { force: true });
                 } else {
                     activate(instance.id, instance.state.currentIndex, { force: true });
                 }
             };
+            const onTouchCancel = () => {
+                if (!touch.dragging) return;
+                touch.dragging = false;
+                activate(instance.id, instance.state.currentIndex, { force: true });
+            };
             instance.content.addEventListener('touchstart', onTouchStart, { passive: true });
             instance.content.addEventListener('touchmove', onTouchMove, { passive: false });
             instance.content.addEventListener('touchend', onTouchEnd);
+            instance.content.addEventListener('touchcancel', onTouchCancel);
             cleanups.push(() => instance.content.removeEventListener('touchstart', onTouchStart));
             cleanups.push(() => instance.content.removeEventListener('touchmove', onTouchMove));
             cleanups.push(() => instance.content.removeEventListener('touchend', onTouchEnd));
+            cleanups.push(() => instance.content.removeEventListener('touchcancel', onTouchCancel));
         }
 
         if (instance.options.autoplay && instance.options.pauseOnHover) {
@@ -609,7 +627,7 @@
 
     JquanUIComponents.tabs = {
         name: 'jquanui-tabs',
-        version: '2.7.0',
+        version: '2.7.1',
         requires: [],
         install(api) {
             api.addBehaviors({

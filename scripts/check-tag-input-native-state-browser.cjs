@@ -38,6 +38,7 @@ async function main(){
     await command('Input.insertText',{text:'Draft'});await evaluate('document.querySelector("#toggle-readonly").focus()');await key('Enter');await evaluate('new Promise(r=>setTimeout(r,0))');
     await evaluate('tagNative.handle.focus()');await command('Input.insertText',{text:'Wrong'});assert(await evaluate('tagNative.handle.control().readOnly&&tagNative.handle.control().value==="Draft"&&!tagNative.handle.state().expanded'),'readonly draft');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('document.querySelector("#toggle-disabled").focus()');await key('Enter');await evaluate('new Promise(r=>setTimeout(r,0))');
     assert(await evaluate('tagNative.handle.control().disabled&&!new FormData(tagNative.form).has("tags")'),'disabled form data');

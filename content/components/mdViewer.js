@@ -45,6 +45,7 @@ export default {
     ]
   ],
   "notes": [
+    "标题锚点仅过渡透明度；系统减弱动效时立即出现。",
     "交互目录完整示例见 examples/md-viewer-outline.html。静态链接沿用 toc:true 和 tocSelector。交互目录由 mountToc 按需导入 contentOutlinePanel，无需再手动挂载。",
     "如果组件文档后续想支持 md 源文件渲染，这个组件很合适。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",

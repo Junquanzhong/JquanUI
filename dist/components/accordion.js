@@ -9,7 +9,7 @@
     const defaults = {
         multiple: false,
         collapsible: true,
-        duration: 220,
+        duration: null,
         defaultOpen: [],
         keyboard: true,
         onChange: null
@@ -34,7 +34,8 @@
         merged.multiple = merged.multiple === true;
         merged.collapsible = merged.collapsible !== false;
         merged.keyboard = merged.keyboard !== false;
-        merged.duration = Math.max(0, Number(merged.duration) || 220);
+        const duration = Number(merged.duration);
+        merged.duration = merged.duration == null || merged.duration === '' || !Number.isFinite(duration) ? null : Math.max(0, duration);
         if (!Array.isArray(merged.defaultOpen)) {
             if (merged.defaultOpen === '' || merged.defaultOpen == null) merged.defaultOpen = [];
             else merged.defaultOpen = [merged.defaultOpen];
@@ -139,17 +140,17 @@
         item.panel.inert = !expanded;
     }
 
-    function animateOpen(instance, item) {
-        const panel = item.panel;
-        panel.removeAttribute('hidden');
-        panel.setAttribute('aria-hidden', 'false');
-        panel.classList.remove('hidden');
+    function stopMotion(item) {
+        const motion = item.motion;
+        if (!motion) return;
+        item.motion = null;
+        motion.preference?.removeEventListener?.('change', motion.onPreference);
+        motion.animation.cancel();
     }
 
-    function animateClose(instance, item) {
-        const panel = item.panel;
-        panel.setAttribute('aria-hidden', 'true');
-        panel.classList.add('hidden');
+    function settlePanel(item) {
+        item.panel.hidden = item.panel.getAttribute('data-state') === 'closed';
+        stopMotion(item);
     }
 
     function applyExpanded(instance, item, expanded, emit) {
@@ -157,9 +158,29 @@
         const isOpen = item.trigger.getAttribute('aria-expanded') === 'true';
         if (isOpen === expanded) return true;
 
+        const panel = item.panel;
+        const preference = global.matchMedia?.('(prefers-reduced-motion: reduce)');
+        const duration = instance.options.duration ?? (expanded ? 260 : 330);
+        const canAnimate = duration > 0 && !preference?.matches && typeof panel.animate === "function";
+        const from = canAnimate ? (panel.hidden ? '0px' : global.getComputedStyle(panel).height) : null;
+        stopMotion(item);
         syncAria(item, expanded);
-        if (expanded) animateOpen(instance, item);
-        else animateClose(instance, item);
+        panel.setAttribute('aria-hidden', String(!expanded));
+        panel.hidden = false;
+        const to = canAnimate ? (expanded ? global.getComputedStyle(panel).height : '0px') : null;
+
+        if (canAnimate && from !== to && Number.isFinite(parseFloat(from)) && Number.isFinite(parseFloat(to))) {
+            // Normal-flow content is clipped by the same animated box, with no separate fade.
+            const animation = panel.animate([{ height: from }, { height: to }], {
+                duration, easing: 'cubic-bezier(.35,0,.25,1)', fill: 'both'
+            });
+            const motion = { animation, preference, onPreference: null };
+            const finish = () => { if (item.motion === motion) settlePanel(item); };
+            motion.onPreference = event => { if (event.matches) finish(); };
+            item.motion = motion;
+            preference?.addEventListener?.('change', motion.onPreference);
+            animation.finished.then(finish, finish);
+        } else settlePanel(item);
 
         return emit === false ? true : emitChange(instance);
     }
@@ -298,16 +319,17 @@
 
             const expanded = !disabled(item) && shouldOpen && (instance.options.multiple || !openedAny);
             syncAria(item, expanded);
-            item.panel.removeAttribute('hidden');
+            settlePanel(item);
             item.panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
-            item.panel.classList.toggle('hidden', !expanded);
+            item.panel.classList.remove('hidden');
             if (expanded) openedAny = true;
         });
 
         const first = instance.items.find(item => !disabled(item));
         if (!openedAny && first) {
             syncAria(first, true);
-            animateOpen(instance, first);
+            settlePanel(first);
+            first.panel.setAttribute('aria-hidden', 'false');
         }
     }
 
@@ -387,6 +409,7 @@
         if (!live(instance)) return null;
         instance.revision += 1;
         if (instance.cleanup) instance.cleanup();
+        instance.items.forEach(settlePanel);
         instance.options = normalizeOptions(Object.assign({}, instance.options, options || {}));
         if (!setupStructure(instance)) { destroyInstance(instance); return null; }
         applyInitialState(instance);
@@ -399,6 +422,7 @@
         if (!live(instance)) return false;
         instance.destroyed = true; instance.revision += 1;
         runtime.instances.delete(instance.id);
+        instance.items.forEach(settlePanel);
         if (instance.cleanup) instance.cleanup();
         return true;
     }
@@ -448,7 +472,7 @@
 
     JquanUIComponents.accordion = {
         name: 'jquanui-accordion',
-        version: '2.1.1',
+        version: '2.1.4',
         requires: [],
         install(api) {
             api.addComponents([
@@ -502,29 +526,22 @@
 }
 [jq-accordion-panel]{
   display:grid;
-  grid-template-rows:1fr;
-  overflow:hidden;
-  border-top:1px solid rgb(var(--color-border, 226 232 240) / 1);
-  opacity:1;
-  padding:0 1.125rem 1rem;
-  transition:grid-template-rows .22s ease, opacity .22s ease, border-color .22s ease, padding-bottom .22s ease;
-}
-@media (prefers-reduced-motion: reduce){
-  [jq-accordion-trigger]::after,
-  [jq-accordion-panel]{transition:none}
-}
-[jq-accordion-panel] > *{
+  grid-auto-rows:max-content;
+  align-content:start;
   min-height:0;
   overflow:hidden;
+  overflow:clip;
+  box-shadow:inset 0 1px rgb(var(--color-border, 226 232 240) / 1);
+  padding:0 1.125rem;
 }
-[jq-accordion-panel].hidden{
-  display:grid;
-  height:0;
-  grid-template-rows:0fr;
-  opacity:0;
-  border-top-color:transparent;
-  padding-bottom:0;
+[jq-accordion-panel]::after{
+  content:"";
+  height:1rem;
   pointer-events:none;
+}
+[jq-accordion-panel][hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){
+  [jq-accordion-trigger]::after{transition:none}
 }
                 `
             ]);

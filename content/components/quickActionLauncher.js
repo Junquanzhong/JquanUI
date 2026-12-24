@@ -44,6 +44,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "按需导入自动加载 DOM。手动 script 保留原生选择器回退，非法选择器抛 SyntaxError。声明式使用 jq-quick-action-launcher，参数化挂载使用 install:false。",
     "条目采用 JSON 可序列化数据。ID 转为字符串，空 ID 自动补齐，重复 ID 保留第一项。标题、备注和描述用纯文本渲染。搜索忽略首尾空白和大小写，空查询展示全部。",
     "search、execute 与 change 事件以 jquan:quick-action-launcher: 为前缀，均冒泡并携带独立状态快照。execute 另带 actionId，setItems 的 change 另带 action。应用监听 execute 后执行导航或其他业务操作。",

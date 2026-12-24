@@ -210,18 +210,21 @@
         }
     }
 
-    function tick(instance) {
+    function tick(instance, time) {
         if (instance.paused) return;
-        instance.offset += getAxisSign(instance) * instance.options.speed;
+        const elapsed = instance.lastFrame == null ? 0 : Math.min(50, Math.max(0, time - instance.lastFrame));
+        instance.lastFrame = time;
+        instance.offset += getAxisSign(instance) * instance.options.speed * elapsed * .06;
         applyTransform(instance);
-        instance.rafId = requestAnimationFrame(() => tick(instance));
+        instance.rafId = requestAnimationFrame(next => tick(instance, next));
     }
 
     function start(instance) {
-        if (!instance.options.autoScroll || !instance.paused) return false;
+        if (!instance.options.autoScroll || !instance.paused || instance.manualPause || instance.motion?.matches ||
+            instance.hovered || instance.dragging || (instance.options.pauseOnVisibilityHidden && document.hidden)) return false;
         instance.paused = false;
         instance.root.setAttribute('data-playing', 'true');
-        instance.rafId = requestAnimationFrame(() => tick(instance));
+        instance.rafId = requestAnimationFrame(time => tick(instance, time));
         return true;
     }
 
@@ -231,18 +234,23 @@
             instance.rafId = null;
         }
         instance.paused = true;
+        instance.lastFrame = null;
         instance.root.setAttribute('data-playing', 'false');
         return true;
     }
 
     function pause(target) {
         const instance = typeof target === 'string' ? runtime.instances.get(target) : resolveInstance(target);
-        return instance ? stop(instance) : false;
+        if (!instance) return false;
+        instance.manualPause = true;
+        return stop(instance);
     }
 
     function resume(target) {
         const instance = typeof target === 'string' ? runtime.instances.get(target) : resolveInstance(target);
-        return instance ? start(instance) : false;
+        if (!instance) return false;
+        instance.manualPause = false;
+        return start(instance);
     }
 
     function setSpeed(target, speed) {
@@ -254,10 +262,14 @@
 
     function bindEvents(instance) {
         const cleanups = [];
+        const onMotion = () => { if (instance.motion.matches) stop(instance); else start(instance); };
+        instance.motion?.addEventListener?.('change', onMotion);
+        cleanups.push(() => instance.motion?.removeEventListener?.('change', onMotion));
 
         if (instance.options.pauseOnHover) {
-            const onEnter = () => stop(instance);
+            const onEnter = () => { instance.hovered = true; stop(instance); };
             const onLeave = () => {
+                instance.hovered = false;
                 if (instance.options.autoScroll) start(instance);
             };
             instance.root.addEventListener('mouseenter', onEnter);
@@ -277,14 +289,16 @@
 
         if (instance.options.drag) {
             const drag = {
-                active: false,
+                id: null,
                 startX: 0,
                 startY: 0,
                 startOffset: 0
             };
 
             const onPointerDown = event => {
-                drag.active = true;
+                if (drag.id !== null || event.isPrimary === false || event.button !== 0) return;
+                drag.id = event.pointerId;
+                instance.dragging = true;
                 drag.startX = event.clientX;
                 drag.startY = event.clientY;
                 drag.startOffset = instance.offset;
@@ -293,7 +307,7 @@
             };
 
             const onPointerMove = event => {
-                if (!drag.active) return;
+                if (drag.id === null || drag.id !== event.pointerId) return;
                 const diff = instance.options.direction === 'horizontal'
                     ? event.clientX - drag.startX
                     : event.clientY - drag.startY;
@@ -301,9 +315,10 @@
                 applyTransform(instance);
             };
 
-            const onPointerUp = () => {
-                if (!drag.active) return;
-                drag.active = false;
+            const onPointerUp = event => {
+                if (drag.id === null || drag.id !== event.pointerId) return;
+                drag.id = null;
+                instance.dragging = false;
                 normalizeOffset(instance);
                 applyTransform(instance);
                 if (instance.options.autoScroll) start(instance);
@@ -356,6 +371,8 @@
             totalSpan: 0,
             offset: 0,
             paused: true,
+            manualPause: false,
+            motion: global.matchMedia?.('(prefers-reduced-motion: reduce)'),
             rafId: null,
             resizeObserver: null,
             cleanup: null
@@ -378,13 +395,12 @@
     function updateInstance(id, next) {
         const instance = runtime.instances.get(id);
         if (!instance) return null;
-        const wasPlaying = !instance.paused;
-        destroyStructure(instance, false);
+        destroyStructure(instance, true);
         instance.options = normalizeOptions(Object.assign({}, instance.options, next || {}));
         if (!createStructure(instance)) return createHandle(id);
         measure(instance);
         bindEvents(instance);
-        if (wasPlaying && instance.options.autoScroll) start(instance);
+        start(instance);
         return createHandle(id);
     }
 
@@ -394,6 +410,8 @@
             instance.cleanup();
             instance.cleanup = null;
         }
+        instance.dragging = false;
+        instance.hovered = false;
         if (restoreHtml !== false) {
             instance.root.innerHTML = instance.originalHtml;
             instance.root.removeAttribute('data-infinite-ready');
@@ -435,7 +453,7 @@
 
     JquanUIComponents.infiniteScroll = {
         name: 'jquanui-infinite-scroll',
-        version: '1.0.0',
+        version: '1.0.1',
         requires: [],
         install(api) {
             api.addBase(`

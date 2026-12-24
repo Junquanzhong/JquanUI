@@ -36,6 +36,7 @@ async function main(){
     await command('Page.bringToFront');await evaluate('tagExample.handle.focus();document.activeElement.value="Review"');await key('Enter');assert(await evaluate('tagExample.handle.tags().join(",")==="Docs,Review"&&document.querySelector("#status").textContent==="标签：Docs、Review"'),'keyboard commit and notification');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
     assert(await evaluate('tagExample.source.nextElementSibling.querySelector("[jq-tag-input-field]").getAttribute("aria-label")==="项目标签"'),'proxy name');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('window.exampleOld=tagExample.handle;document.querySelector("#recreate").focus()');await key('Enter');assert(await evaluate('tagExample.isolated&&exampleOld.state()===null&&tagExample.handle.tags().join(",")==="Docs,Review"'),'recreate isolates old handle');
     await evaluate('dispatchEvent(new Event("pagehide"))');assert(await evaluate('tagExample.handle.state()===null&&!tagExample.source.hidden&&!tagExample.source.isConnected&&!tagExample.view.isConnected'),'cleanup and source restoration');

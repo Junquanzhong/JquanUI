@@ -8,7 +8,7 @@
         active: '',
         classes: {
             root: 'grid gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm',
-            item: (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors duration-200"),
+            item: (semanticStyle ? "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-border bg-surface text-text hover:bg-surface-muted transition-colors motion-reduce:transition-none duration-200" : "inline-flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors motion-reduce:transition-none duration-200"),
             itemActive: 'border-primary/20 bg-primary/10 text-primary font-semibold ring-1 ring-current',
             meta: 'text-xs text-slate-500'
         }

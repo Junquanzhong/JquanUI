@@ -10,6 +10,122 @@ if(snapshot&&!['baseline','modified','rollback-copy'].includes(snapshot))throw E
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const entries={core:'/dist/core/JquanUI@Core.js',min:'/js/JquanUI@core.min.js',full:'/dist/full/JquanUI@full.js',components:'/dist/core/JquanUI@Core.js'};
 const template=fs.readFileSync(path.join(root,'scripts/select-browser-fixture.html'),'utf8');
+async function checkWindow() {
+  const api = JquanUIComponents.selectApi;
+  const options = Array.from({length:2500}, (_, i) => ({value:String(i), label:'Item '+i, disabled:i===2499}));
+  const result = {};
+  for (const virtual of [false, true]) {
+    const source = document.createElement('select');
+    source.id='large-select';
+    source.add(new Option('Item 2111','2111',true,true));
+    if (virtual) source.setAttribute('data-select-virtual','true');
+    document.body.prepend(source);
+    const h = api.mount(source,{options});
+    const start = performance.now();
+    h.open();
+    const list = document.getElementById(h.control().getAttribute('aria-controls'));
+    const count = () => list.querySelectorAll('[role=option]').length;
+    const active = () => document.getElementById(list.getAttribute('aria-activedescendant'));
+    const check = (value,label) => { if (!value) throw Error('Select: '+label); };
+    check(list.offsetHeight>0,'opened');
+    result[virtual?'virtual':'normal']={ms:Math.round(performance.now()-start),rows:count()};
+    if (!virtual) check(count()===2500,'full list baseline');
+    else {
+      check(count()<=17 && active()?.dataset.value==='2111' && list.scrollTop>0,'selected window');
+      check(active().getAttribute('aria-setsize')==='2500' && active().getAttribute('aria-posinset')==='2112','ARIA index');
+      list.scrollTop=4800;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      check(list.querySelector('[data-value="100"]') && active()?.dataset.value==='2111' && count()<=17,'scroll and active descendant');
+      const key = key => list.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+      key('End');
+      check(active()?.dataset.value==='2498' && active().getBoundingClientRect().bottom<=list.getBoundingClientRect().bottom+1,'End skips disabled');
+      key('Home');
+      check(active()?.dataset.value==='0' && list.scrollTop===0,'Home returns to start');
+      h.search('Item 2035');
+      check(count()===1 && h.state().filteredCount===1,'filtered result');
+      key('ArrowDown');key('Enter');
+      check(source.value==='2035' && !h.state().open,'Enter and native value');
+      h.open();
+      check(active()?.dataset.value==='2035','reopen selection');
+      h.update({virtual:false});
+      check(count()===2500,'disable window');
+      h.update({virtual:true});
+      check(count()<=17,'enable window');
+    }
+    h.destroy();
+    check(!list.isConnected && !source.hidden && h.state()===null,'teardown');
+    source.remove();
+  }
+  return result;
+}
+async function checkAccessibility(command, evaluate) {
+  await command('Accessibility.enable');
+  const tree = async () => (await command('Accessibility.getFullAXTree')).nodes.filter(n => !n.ignored);
+  const property = (node, key) => node?.properties?.find(p => p.name === key)?.value;
+  const key = async (key, code) => {
+    for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,
+      ...(type==='keyDown' && key==='Enter' ? {text:'\r'} : {})});
+  };
+  const frame = () => evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+  await evaluate(`(() => {
+    const host=document.createElement('section');
+    host.id='ax-select';
+    host.innerHTML='<span id="ax-label">Destination</span><span id="ax-help">Choose a city</span><select aria-labelledby="ax-label" aria-describedby="ax-help"><option value="1350" selected>City 1350</option></select>';
+    document.body.prepend(host);
+    const options=Array.from({length:2500},(_,i)=>({value:String(i),label:'City '+i,disabled:i===2499}));
+    window.axSelect=JquanUIComponents.selectApi.mount(host.querySelector('select'),{virtual:true,options});
+    axSelect.control().focus();
+  })()`);
+  try {
+    async function active(index, focusedRole='searchbox') {
+      await frame();
+      const nodes = await tree();
+      const box = nodes.find(n=>n.role.value==='combobox' && n.name.value==='Destination');
+      assert.equal(box?.value?.value, 'City 1350', 'Clear button must not leak into the value');
+      assert.equal(box.description?.value, 'Choose a city');
+      const list = nodes.find(n=>n.role.value==='listbox' && n.name.value==='Destination');
+      assert(list, 'List has a stable field label');
+      const focused = nodes.find(n=>n.role.value===focusedRole && property(n,'focused')?.value);
+      const options = nodes.filter(n=>n.role.value==='option' && n.parentId===list.nodeId);
+      assert(options.length>0 && options.length<=17, 'Bounded option window in accessibility tree');
+      const match = options.find(n=>n.name.value==='City '+index);
+      assert(match, 'Active option has a clean name: '+index);
+      assert.equal(property(match,'selected')?.value,index===1350);
+      assert.equal(property(focused,'activedescendant')?.relatedNodes?.[0]?.backendDOMNodeId,match.backendDOMNodeId,'Focused element owns active option');
+    }
+    await key('Enter',13);
+    await active(1350);
+    await key('End',35);
+    await active(2498);
+    await key('Home',36);
+    await active(0);
+    await evaluate('axSelect.search("no such city")');
+    await frame();
+    const empty = (await tree()).find(n=>n.role.value==='searchbox' && property(n,'focused')?.value);
+    assert(empty && !property(empty,'activedescendant')?.relatedNodes?.length,'Empty search clears the active descendant');
+    await evaluate('axSelect.close();axSelect.setSearchable(false);axSelect.open()');
+    await active(1350,'listbox');
+    await key('Escape',27);
+    await frame();
+    assert(await evaluate('document.activeElement===axSelect.control()'),'Escape restores focus');
+    await key('Enter',13);
+    await active(1350,'listbox');
+    await key('Home',36);
+    await key('Enter',13);
+    await frame();
+    assert(await evaluate('axSelect.value()==="0" && !axSelect.state().open && document.activeElement===axSelect.control()'),'Keyboard selection restores focus');
+    await key('Tab',9);
+    assert(await evaluate('document.activeElement.matches("#ax-select [jq-select-clear]")'),'Clear is a separate tab stop');
+    await key('Enter',13);
+    assert(await evaluate('!axSelect.values().length && document.activeElement===axSelect.control() && !axSelect.state().open'),'Clear restores focus without opening');
+    await evaluate('axSelect.destroy()');
+    await frame();
+    assert(!(await tree()).some(n=>n.role.value==='listbox' && n.name.value==='Destination'),'Destroy removes the custom list');
+  } finally {
+    await evaluate('axSelect.destroy();delete window.axSelect;document.getElementById("ax-select").remove()');
+    await command('Accessibility.disable');
+  }
+}
 async function main(){
   const server=http.createServer((request,response)=>{
     const url=new URL(request.url,'http://localhost');response.setHeader('Cache-Control','no-store');
@@ -46,6 +162,9 @@ async function main(){
         assert.equal(output,snapshot==='modified'?'stable=true; context=true; stack=1':'stable=false; context=false; stack=0');console.log(output);continue;
       }
       const motion = await checkSelectMotion({ command, evaluate });
+      console.log('[JquanUI] 2500 options '+entry,await evaluate('('+checkWindow.toString()+')()'));
+      await checkAccessibility(command,evaluate);
+      console.log('[JquanUI] Select accessibility tree and keyboard ok ('+entry+')');
       console.log('[JquanUI] select motion ' + entry + ' ' + JSON.stringify(motion));
       const result=await evaluate('runSelectChecks()');
       const added=await evaluate('runSelectLifecycleChecks()');

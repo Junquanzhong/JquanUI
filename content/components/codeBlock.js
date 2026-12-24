@@ -44,6 +44,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "按需 await JquanUI.import(\"codeBlock\",{install:false})；命令式 mount 无需 use 自动增强。mount(string,options) 返回 Promise<handle[]>，mount(HTMLElement,options) 返回 Promise<handle|null>。支持 pre 或其 code 后代，建议组合组件以 pre 为来源，保持其节点身份。空内容、已有 jq-code-rendered 的宿主或内部生成 code 返回 null。",
     "1.1 同一宿主并发 mount 共用在途任务，避免重复壳与登记；同 ID 新登记退休旧记录，旧句柄 state/element 返回 null、destroy 返回 false、refresh 返回 Promise<null>。onRender 内退休时原 mount 返回 null。getState 查询不自动挂载。",
     "destroy 删除登记、解绑本实例复制按钮并取消反馈复位计时器，晚到 clipboard Promise 不更新退休按钮；保留已渲染 HTML，业务负责决定移除或重建节点。不取消共享 highlight.js 模块或卸载其他代码块。",

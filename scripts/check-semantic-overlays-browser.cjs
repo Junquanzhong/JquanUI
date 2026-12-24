@@ -126,8 +126,14 @@ async function main() {
             assert.equal((await css('.jq-tooltip')).text, 'rgb(255, 255, 255)', 'Tooltip inverse contrast lost');
             if (overlaySemantic) assert.equal((await css('.jq-msg > span')).bg, 'rgb(20, 83, 45)', 'Success dark tone missing');
             await evaluate(`themePopover.destroy(); themeToast.close(); window.dispose()`);
-            await delay(250);
-            assert(await evaluate(`!document.querySelector('.jq-msg') && !document.querySelector('.jq-toast') && !document.querySelector('#pager').children.length`), 'Example teardown failed');
+            const gone = `!document.querySelector('.jq-msg') && !document.querySelector('.jq-toast') && !document.querySelector('#pager').children.length`;
+            const deadline = Date.now() + 2000;
+            let removed;
+            do {
+                removed = await evaluate(gone);
+                if (!removed) await delay(35);
+            } while (!removed && Date.now() < deadline);
+            assert(removed, 'Example teardown failed');
             console.log(`[JquanUI] semantic overlays ${entry}/${JSON.stringify(presets)} ok (colors, system/local/theme, nodes/focus/page, overrides, tooltip, teardown)`);
           }
         }

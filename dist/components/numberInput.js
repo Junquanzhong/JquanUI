@@ -88,6 +88,7 @@
 [jq-number-input-quick-button]{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 9px;border:1px solid ${color("border", "#e2e8f0")};border-radius:999px;background:${color("surface-muted", "#f8fafc")};color:${color("text-muted", "#475569")};font-size:12px;font-weight:800;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,color .18s ease}
 [jq-number-input-quick-button]:hover{border-color:${color("focus", "rgb(59 130 246 / .35)", 35)};background:${color("accent", "rgb(59 130 246 / .08)", 8)};color:${color("accent", "#2563eb")}}
 [jq-number-input-quick-button][disabled]{cursor:not-allowed;opacity:.45}
+@media(prefers-reduced-motion:reduce){[jq-number-input-wrap],[jq-number-input-button],[jq-number-input-quick-button]{transition:none}}
 `;document.head.appendChild(style);
   }
 

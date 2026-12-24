@@ -34,6 +34,8 @@ export interface SelectUpdateDetail {
 }
 
 export interface SelectOptions {
+  /** Render a fixed-height window for more than 16 results. Defaults to false. */
+  virtual?: boolean;
   multiple?: boolean;
   searchable?: boolean;
   clearable?: boolean;

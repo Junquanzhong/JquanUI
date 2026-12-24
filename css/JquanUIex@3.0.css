@@ -1,59 +1,12 @@
-/* 字体 */
-@font-face {
-    font-family: "MiSans Light";
-    src: url("../fonts/MiSans/woff2/MiSans-Light.woff2") format("woff2"),
-        url("../fonts/MiSans/woff/MiSans-Light.woff") format("woff");
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-    font-display: optional
-}
-@font-face {
-    font-family: "MiSans Regular";
-    src: url("../fonts/MiSans/woff2/MiSans-Regular.woff2") format("woff2"),
-        url("../fonts/MiSans/woff/MiSans-Regular.woff") format("woff");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-    font-display: optional
-}
-@font-face {
-    font-family: "MiSans Medium";
-    src: url("../fonts/MiSans/woff2/MiSans-Medium.woff2") format("woff2"),
-        url("../fonts/MiSans/woff/MiSans-Medium.woff") format("woff");
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-    font-display: optional
-}
-
-@font-face {
-    font-family: "MiSans SemiBold";
-    src: url("../fonts/MiSans/woff2/MiSans-Semibold.woff2") format("woff2"),
-        url("../fonts/MiSans/woff/MiSans-Semibold.woff") format("woff");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: "MiSans VF";
-    src: url("../fonts/MiSans/MiSansVF.ttf") format("truetype");
-    font-variation-settings: "wght" 400;
-    font-style: normal;
-    font-display: swap;
-}
+@import url("../fonts/ex-vf/faces.css");
+/* EX 字体：字重对应 MiSans VF 的命名实例 */
 @font-face {
   font-family: "阿里妈妈灵动体 VF Thin";src: url("../fonts/阿里妈妈灵动体/AlimamaAgileVF-Thin.woff2") format("woff2"),
   url("../fonts/阿里妈妈灵动体/AlimamaAgileVF-Thin.woff") format("woff"),url("../fonts/阿里妈妈灵动体/AlimamaAgileVF-Thin.ttf") format("truetype");
   font-variation-settings: "SRIF" 0, "slnt" 0, "wdth" 75, "wght" 100;
   font-display: swap;
 }
-@font-face{
-  font-family: "MonaSans VF";src:url("../fonts/mona-sans/MonaSansVF[wdth\,wght\,opsz\,ital].woff2") format("woff2"),
-  url("../fonts/mona-sans/MonaSansVF[wdth\,wght\,opsz\,ital].woff") format("woff");
-  font-variation-settings: "opsz" 12, "wdth" 100, "wght" 400, "ital" 0;
-  font-display: swap;
-}
+
 /* 特殊文字 */
 @font-face {
   font-family: "Monoton";
@@ -139,23 +92,27 @@
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 .font-misans-regular{
-  font-family: "MiSans Regular";
+  font-family: "MiSans VF", sans-serif;
+  font-weight: 330;
 }
 .font-misans-medium{
-  font-family: "MiSans Medium";
+  font-family: "MiSans VF", sans-serif;
+  font-weight: 380;
 }
 .font-misans-light{
-  font-family: "MiSans Light";
+  font-family: "MiSans VF", sans-serif;
+  font-weight: 250;
 }
 .font-misans-vf{
   font-family: "MiSans VF";
   font-variation-settings: "wght" var(--wght, 400);
 }
 .font-misans-semibold{
-  font-family: "MiSans SemiBold";
+  font-family: "MiSans VF", sans-serif;
+  font-weight: 520;
 }
 .font-ali-bold {
-  font-family: "阿里妈妈数黑体 Bold", "MiSans SemiBold", sans-serif;
+  font-family: "阿里妈妈数黑体 Bold", "MiSans VF", sans-serif;
   font-weight: 700;
 }
 .font-ali-agile {
@@ -1494,6 +1451,54 @@ input[type="range"]::-webkit-slider-thumb {
   width: 1rem;
   border-radius: 50%;
   margin-bottom: -0.6rem;
+}
+
+/* 变量字体页的四轴控制器：使用独立类恢复轨道高度与圆点的垂直居中。 */
+input[data-vf-axis] {
+  height: 1.5rem !important;
+  min-height: 1.5rem;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  outline: 0;
+}
+
+input[data-vf-axis]::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(var(--surface-border, 226 232 240));
+}
+
+input[data-vf-axis]::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin: -0.375rem 0 0;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+  background: rgb(var(--primary-hue-500, 99 102 241));
+}
+
+input[data-vf-axis]::-moz-range-track {
+  height: 0.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(var(--surface-border, 226 232 240));
+}
+
+input[data-vf-axis]::-moz-range-progress {
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: rgb(var(--primary-hue-500, 99 102 241));
+}
+
+input[data-vf-axis]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+  background: rgb(var(--primary-hue-500, 99 102 241));
 }
 
 /* 单选组件 */

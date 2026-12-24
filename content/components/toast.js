@@ -4,7 +4,7 @@ export default {
   "title": "Toast",
   "chinese": "通知条",
   "category": "反馈与浮层",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "file": "dist/components/toast.js",
   "api": "JquanUIComponents.toastApi",
   "summary": "适合偏“操作反馈”的短通知，有 info/success/warning/error/loading/promise。 ",
@@ -31,6 +31,7 @@ export default {
     ]
   ],
   "notes": [
+    "通知沿所在边缘轻移并淡入（220ms）、淡出（180ms）；同组卡片平滑补位。退场开始后即停止交互，onClose 在移除时触发一次。系统开启减弱动效时直接显示、移除。",
     "TypeScript 从 jquanui/components/toast 导入 ToastOptions 和 ToastHandle。toast.promise() 保留传入 Promise 的结果类型。",
     "Toast 是卡片式操作反馈，使用 title/description；Msg 是更轻量的系统消息，使用 content。show() 与 loading() 返回 { id, close(), update() }；promise() 保留原 Promise 的返回值和异常。"
   ],

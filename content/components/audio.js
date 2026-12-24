@@ -4,13 +4,13 @@ export default {
   "title": "Audio",
   "chinese": "音频播放器",
   "category": "内容与媒体",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "file": "dist/components/audio.js",
   "api": "JquanUIComponents.audioApi",
-  "summary": "基于原生 audio 的音频控件，支持播放/暂停、进度、音量和静音，适合播客和语音片段。",
+  "summary": "以原生音频控制栏为默认界面，提供倍速、播放控制及业务状态接口。文档演示提供本地音频、状态反馈与倍速切换。",
   "install": "// Core 之后，在 module 或 async 函数中：\nconst component = await JquanUI.import('audio');\n// 手动 script：加载组件脚本后 JquanUI.use(JquanUIComponents.audio);",
-  "declarative": "<section jq-audio class=\"grid gap-2\">\n  <audio jq-audio-media src=\"/media/demo.wav\" controls></audio>\n  <button type=\"button\" jq-audio-play>Play</button>\n  <input jq-audio-progress aria-label=\"播放进度\" type=\"range\" min=\"0\" max=\"100\" value=\"0\">\n  <button type=\"button\" jq-audio-mute>Mute</button>\n</section>",
-  "imperative": "const component = await JquanUI.import('audio');\nconst player = component.mount('#demo-audio', { autoplay: false, muted: false, loop: false });\nplayer?.seek(3.5);\nplayer?.setVolume(0.4);\n// 在用户操作中调用 play 并处理 Promise 拒绝；卸载前 pause，再 destroy。",
+  "declarative": "<section jq-audio class=\"w-full max-w-lg\">\n  <audio jq-audio-media class=\"block w-full\" src=\"/media/demo.wav\" controls preload=\"metadata\"></audio>\n</section>",
+  "imperative": "const component = await JquanUI.import('audio');\nconst player = component.mount('#demo-audio', { autoplay: false, muted: false, loop: false });\nplayer?.setPlaybackRate(1.25);\nplayer?.seek(3.5);\nplayer?.setVolume(0.4);\n// 在用户操作中调用 play 并处理 Promise 拒绝；卸载前 pause，再 destroy。",
   "attrs": [
     [
       "`jq-audio`",
@@ -64,20 +64,27 @@ export default {
     ],
     [
       "`handle.state()`",
-      "返回 { id, paused, muted, currentTime, duration, volume, src }；时间/音量为两位小数字符串，duration 非有限数为 null，src 可为 null。"
+      "返回 { id, paused, muted, currentTime, duration, volume, src }；时间/音量为两位小数字符串，duration 非有限数为 null，src 可为 null。 另有 playbackRate（数字）、nativeControls、ended（布尔值）、error（原生媒体错误码或 null）。"
     ],
     [
       "`destroy(target) / handle.destroy()`",
-      "移除根 click、媒体事件及进度/音量 input 监听，清理实例 id。成功 true，API 无实例 false；保留 DOM、状态属性、src 与媒体属性，不暂停媒体。"
+      "解绑组件监听并退休实例，恢复由组件接管的 controls，不会停止播放或清空资源。"
+    ],
+    [
+      "`handle.setPlaybackRate(rate)`",
+      "接受 0.25–4 内的有限数字；无效输入抛 RangeError，返回当前 state。"
     ]
   ],
   "notes": [
+    "可在 examples/component-interaction.html 本地试听或试看原生控制栏。",
     "1.0.1 优先复用 DOM 1.3 resolveElement；JquanUI.import 自动加载/安装 DOM。手动 script 未加载 DOM、旧 DOM 无该方法时保留原生回退，晚加载后复用；requires 不变。",
     "target 为 CSS 选择器或元素；未命中/falsy/非元素节点返回 null（destroy 为 false），非法选择器抛 SyntaxError，无 id/root 回退。参数化挂载根节点不要同时添加 jq 自动增强入口，以免提前采用默认配置。卸载时主动 destroy；业务数据/权限由调用方提供。",
-    "options：autoplay/muted/loop 默认 false，挂载时写入原生媒体属性；根本身是媒体节点不匹配，需包装根及媒体后代。控件必须在 mount 前存在，替换控件请销毁后重挂。",
+    "布尔选项 autoplay、muted、loop 仅显式传入时覆盖原生属性；video 的 playsInline 默认开启。包装根需含原生媒体节点；自定义控件需在挂载前存在。",
     "根冒泡 jquan:audio:play/pause/timeupdate/volumechange/ready/ended/durationchange，detail 为当前 state；loadedmetadata 映射 ready。",
-    "支持原生媒体和控件，不提供解码器、流媒体引擎或业务授权；play 受浏览器自动播放策略限制。destroy 不暂停、不清空 src，不恢复旧属性；业务离开页面时先 pause 再 destroy，旧句柄停用后不要再调用。",
-    "与 媒体列表/列表/Data 组合时由调用方选择资源、独立管理每个播放器；布局使用原子类。"
+    "支持原生媒体和控件，不提供解码器、流媒体引擎或业务授权；play 受浏览器自动播放策略限制。destroy 不暂停、不清空 src；业务离开页面时先 pause 再 destroy，旧句柄停用后不要再调用。",
+    "与 媒体列表/列表/Data 组合时由调用方选择资源、独立管理每个播放器；布局使用原子类。",
+    "默认保留已有的 controls；没有自定义控件时自动启用原生栏。通过 data-audio-controls=\"native|custom\" 或 mount({ nativeControls }) 选模式。自定义模式需宿主提供并标注控件；不要同时放两套控制栏。",
+    "新增冒泡事件 jquan:audio:ratechange/waiting/playing/error；自定义播放按钮失败时发送 playerror，detail 含 message。"
   ],
   "kind": "ui",
   "examples": [
@@ -85,14 +92,14 @@ export default {
       "id": "declarative",
       "title": "声明式用法",
       "language": "html",
-      "code": "<section jq-audio class=\"grid gap-2\">\n  <audio jq-audio-media src=\"/media/demo.wav\" controls></audio>\n  <button type=\"button\" jq-audio-play>Play</button>\n  <input jq-audio-progress aria-label=\"播放进度\" type=\"range\" min=\"0\" max=\"100\" value=\"0\">\n  <button type=\"button\" jq-audio-mute>Mute</button>\n</section>",
+      "code": "<section jq-audio class=\"w-full max-w-lg\">\n  <audio jq-audio-media class=\"block w-full\" src=\"/media/demo.wav\" controls preload=\"metadata\"></audio>\n</section>",
       "preview": true
     },
     {
       "id": "imperative",
       "title": "命令式 / API 用法",
       "language": "javascript",
-      "code": "const component = await JquanUI.import('audio');\nconst player = component.mount('#demo-audio', { autoplay: false, muted: false, loop: false });\nplayer?.seek(3.5);\nplayer?.setVolume(0.4);\n// 在用户操作中调用 play 并处理 Promise 拒绝；卸载前 pause，再 destroy。",
+      "code": "const component = await JquanUI.import('audio');\nconst player = component.mount('#demo-audio', { autoplay: false, muted: false, loop: false });\nplayer?.setPlaybackRate(1.25);\nplayer?.seek(3.5);\nplayer?.setVolume(0.4);\n// 在用户操作中调用 play 并处理 Promise 拒绝；卸载前 pause，再 destroy。",
       "preview": false
     },
     {

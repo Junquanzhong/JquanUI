@@ -14,6 +14,8 @@ const legacy = args.includes('--legacy');
 const checker = path.resolve(root, option('--checker') || 'scripts/check-version.cjs');
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'jquan-version-contract-'));
 const files = ['package.json', 'dist/core/JquanUI@Core.js', 'dist/full/JquanUI@full.js',
+    'package-lock.json', 'js/docs-shell.js', 'js/app.js', 'skills/jquanui/SKILL.md', 'ex.html',
+    'dist/core/JquanUI@Core.min.js', 'dist/full/JquanUI@full.min.js',
     'js/JquanUI@core.min.js', 'dist/cli/jquan-migrate.cjs', 'CHANGELOG.md',
     'dist/core/JquanUI@Core v4.5.js', 'dist/manifest.json', 'dist/release-summary.md',
     'content/intro.js', 'README.md', 'index.html', 'components.html', 'admin-blocks.html'];
@@ -48,6 +50,10 @@ try {
         write(file, originals.get(file));
     };
     const replaceVersion = text => text.replace(version, other);
+    mutate('docs-cache', 'js/app.js', text => text.replace('ASSET_VERSION = ' + "'" + version, 'ASSET_VERSION = ' + "'" + other));
+    mutate('newer-changelog', 'CHANGELOG.md', text => '## ' + other + ' (development)\n' + text);
+    for (const file of ['package-lock.json', 'js/docs-shell.js', 'skills/jquanui/SKILL.md', 'ex.html',
+        'dist/core/JquanUI@Core.min.js', 'dist/full/JquanUI@full.min.js']) mutate(file, file, replaceVersion);
     mutate('manifest', 'dist/manifest.json', replaceVersion);
     mutate('release-summary', 'dist/release-summary.md', replaceVersion);
     mutate('intro-label', 'content/intro.js', replaceVersion);

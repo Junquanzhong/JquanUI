@@ -4,12 +4,13 @@
 
 (function () {
 
-    const ENGINE_VERSION = '4.73.0';
+    const ENGINE_VERSION = '4.75.0';
     const ENGINE_LABEL = 'Enterprise Plugin Lifecycle';
     const CACHE_KEY = `jquan_runtime_cache_v${ENGINE_VERSION}`;
     const CACHE_FORMAT = 5;
     const MAX_RUNTIME_RULES = 3000;
     const MAX_CACHE_BYTES = 1500000;
+    const CORE_SCRIPT_TAG = document.currentScript;
 
     // ==========================================
     // §1. 工具函数
@@ -301,6 +302,11 @@
         if (!variant.startsWith('@')) return null;
         const source = variant.slice(1);
         if (!source) return { invalid: true };
+        // Deliberately narrow token grammar: one custom property and one identifier/number.
+        if (source.startsWith('style-[')) {
+            const match = /^style-\[(--[a-zA-Z][\w-]*):([\w-]+)\]$/.exec(source);
+            return match ? { container: `@container style(${match[1]}: ${match[2]})` } : { invalid: true };
+        }
         if (source.startsWith('[') && source.endsWith(']')) {
             const query = buildContainerQuery(source);
             return query ? { container: query } : { invalid: true };
@@ -473,6 +479,12 @@
         'user-valid': ':user-valid', 'user-invalid': ':user-invalid',
         'open': ':is([open], :popover-open)', 'details-open': '[open]',
         'popover-open': ':popover-open', 'modal': ':modal', 'inert': '[inert]',
+        'scoped': { atRule: '@scope ([data-jq-scope]) to ([data-jq-scope-end])' },
+        'stuck-top': { container: '@container scroll-state(stuck: top)' },
+        'snapped-x': { container: '@container scroll-state(snapped: x)' },
+        'snapped-y': { container: '@container scroll-state(snapped: y)' },
+        'scrollable-top': { container: '@container scroll-state(scrollable: top)' },
+        'scrollable-bottom': { container: '@container scroll-state(scrollable: bottom)' },
         // 伪元素
         'before': '::before', 'after': '::after',
         'placeholder': '::placeholder', 'selection': '::selection',
@@ -518,7 +530,26 @@
         'dark-class': '.dark &'
     };
     // Match named @supports variants and JS detection.
+    const nativeSelectors = {
+        'playing': ':playing', 'paused': ':paused', 'muted': ':muted',
+        'seeking': ':seeking', 'buffering': ':buffering',
+        'picker-select': '::picker(select)', 'details-content': '::details-content',
+        'scroll-marker': '::scroll-marker', 'scroll-marker-active': '::scroll-marker:target-current',
+        'scroll-marker-group': '::scroll-marker-group',
+        'scroll-button-left': '::scroll-button(left)', 'scroll-button-right': '::scroll-button(right)'
+    };
+    for (const [name, suffix] of Object.entries(nativeSelectors)) {
+        variants[name] = { selector: '&' + suffix, atRule: '@supports selector(*' + suffix + ')' };
+    }
     const featureConditions = {
+        'grid-lanes': '(display: grid-lanes)',
+        'base-select': '(appearance: base-select) and selector(::picker(select))',
+        'scroll-state': '(container-type: scroll-state)',
+        'corner-shape': '(corner-shape: squircle)',
+        'contrast-color': '(color: contrast-color(red))',
+        'sibling-index': '(animation-delay: calc(sibling-index() * 1ms))',
+        'anchor-size': '(width: anchor-size(width))',
+        'css-if': '(color: if(style(--variant: danger): red; else: blue))',
         'container-queries': '(container-type: inline-size)',
         'anchor-position': '(anchor-name: --jq-probe) and (position-area: top)',
         'light-dark': '(color: light-dark(white, black))'
@@ -1126,7 +1157,48 @@
     // ==========================================
     // §7. 核心字典 — 全量无删减，前缀全部改为 jquan
     // ==========================================
+    // Browsers choose one branch. Static extraction emits the baseline and a guarded upgrade.
+    const nativeIf = typeof window.CSS?.supports === 'function'
+        ? window.CSS.supports(featureConditions['css-if']) : null;
+    function variantPaint(property) {
+        return { raw(selector, value, { isImportant }) {
+            const end = isImportant ? ' !important;' : ';';
+            const normal = 'var(--jq-primary, #4f46e5)', danger = 'var(--jq-danger, #dc2626)';
+            const modern = `${selector} { ${property}: if(style(--variant: danger): ${danger}; else: ${normal})${end} }`;
+            if (nativeIf === true) return modern;
+            const fallback = `${selector} { ${property}: var(--jq-variant-paint, ${normal})${end} }`;
+            return nativeIf === false ? fallback : `${fallback}\n@supports ${featureConditions['css-if']} { ${modern} }`;
+        }};
+    }
     const dictionary = {
+        'variant-primary': { css: ['--variant','--jq-variant-paint'], val: 'primary; var(--jq-primary, #4f46e5)' },
+        'variant-danger': { css: ['--variant','--jq-variant-paint'], val: 'danger; var(--jq-danger, #dc2626)' },
+        'bg-variant': variantPaint('background-color'),
+        'text-variant': variantPaint('color'),
+        'prose-cn': { css: ['text-autospace','text-spacing-trim','text-box-trim','text-justify'], val: 'normal; space-first; trim-both; inter-character' },
+        'headline-cn': { raw: (sel, _, { isImportant }) => {
+            const end = isImportant ? ' !important;' : ';';
+            return `${sel} { text-wrap: balance${end} }\n@supports (hanging-punctuation: first last) { ${sel} { hanging-punctuation: first last${end} } }`;
+        }},
+        'vertical-cn': { css: ['writing-mode','text-orientation','ruby-position','ruby-align'], val: 'vertical-rl; mixed; over; space-around' },
+        'grid-lanes': { css: 'display', val: 'grid-lanes' },
+        'container-type-scroll-state': { css: 'container-type', val: 'scroll-state' },
+        'appearance-base-select': { css: 'appearance', val: 'base-select' },
+        'corner-squircle': { css: 'corner-shape', val: 'squircle' },
+        'corner-bevel': { css: 'corner-shape', val: 'bevel' },
+        'corner-scoop': { css: 'corner-shape', val: 'scoop' },
+        'corner-notch': { css: 'corner-shape', val: 'notch' },
+        'border-shape': { css: 'border-shape' },
+        'scroll-marker-group-before': { css: 'scroll-marker-group', val: 'before' },
+        'scroll-marker-group-after': { css: 'scroll-marker-group', val: 'after' },
+        'scroll-marker-group-none': { css: 'scroll-marker-group', val: 'none' },
+        'text-contrast': { css: 'color', val: 'contrast-color(var(--jq-surface, white))' },
+        'stagger-siblings': { css: 'animation-delay', val: 'calc((sibling-index() - 1) * var(--jq-step, 60ms))' },
+        'w-siblings': { css: 'width', val: 'calc(100% / sibling-count())' },
+        'w-anchor': { css: 'width', val: 'anchor-size(width)' },
+        'h-anchor': { css: 'height', val: 'anchor-size(height)' },
+        'reveal-on-scroll': { raw: sel => `@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) { @media (prefers-reduced-motion: no-preference) { ${sel} { animation: jq-reveal auto linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; } } }` },
+        'reading-progress': { raw: sel => `@supports (animation-timeline: scroll(root block)) { @media (prefers-reduced-motion: no-preference) { ${sel} { transform-origin: left; animation: jq-reading auto linear both; animation-timeline: scroll(root block); } } }` },
         // 7.1 容器与显示
         'block': { css: 'display', val: 'block' },
         'inline-block': { css: 'display', val: 'inline-block' },
@@ -1959,6 +2031,8 @@
         'transition-opacity': { css: 'transition-property', val: 'opacity' },
         'transition-shadow': { css: 'transition-property', val: 'box-shadow' },
         'transition-transform': { css: 'transition-property', val: 'transform' },
+        'transition-discrete': { css: 'transition-behavior', val: 'allow-discrete' },
+        'transition-normal': { css: 'transition-behavior', val: 'normal' },
         'duration': { css: 'transition-duration', scale: durations },
         'delay': { css: 'transition-delay', scale: durations },
         'ease-linear': { css: 'transition-timing-function', val: 'linear' },
@@ -2363,8 +2437,15 @@
         'page-break-after-avoid': { css: 'page-break-after', val: 'avoid' },
         'page-break-inside-auto': { css: 'page-break-inside', val: 'auto' },
         'page-break-inside-avoid': { css: 'page-break-inside', val: 'avoid' },
-        'orphans': { css: 'orphans' },
-        'widows': { css: 'widows' },
+        'orphans': { css: 'orphans', values: { 1:'1', 2:'2', 3:'3', 4:'4' } },
+        'widows': { css: 'widows', values: { 1:'1', 2:'2', 3:'3', 4:'4' } },
+        'break-before-recto': { css: 'break-before', val: 'recto' },
+        'break-before-verso': { css: 'break-before', val: 'verso' },
+        'break-after-recto': { css: 'break-after', val: 'recto' },
+        'break-after-verso': { css: 'break-after', val: 'verso' },
+        'page-auto': { css: 'page', val: 'auto' },
+        'page-name': { css: 'page' },
+        'print-color-adjust-economy': { css: ['-webkit-print-color-adjust', 'print-color-adjust'], val: 'economy' },
 
         // =============================================
         // 7.25 打印
@@ -3469,6 +3550,9 @@
     // 10. 全局 Keyframes（动画）[Jquan 品牌化 - 内置加载器帧]
     // =============================================
     const globalKeyframes = `
+@property --jq-reading { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes jq-reading { from { transform: scaleX(0); --jq-reading: 0; } to { transform: scaleX(1); --jq-reading: 1; } }
+@keyframes jq-reveal { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
 @keyframes jquan-spin { to { transform: rotate(360deg); } }
 @keyframes jquan-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
 @keyframes jquan-pulse { 50% { opacity: .5; } }
@@ -3721,7 +3805,7 @@ img, video { max-width: 100%; height: auto; }
     function getConfigHash() {
         const conf = window.JquanUI?.config || window.JQUAN_CONFIG || {};
         const str = JSON.stringify(conf, (key, val) => typeof val === 'function' ? val.toString() : val);
-        let hash = 0;
+        let hash = nativeIf === true ? 1 : 0;
         for (let i = 0; i < str.length; i++) hash = Math.imul(31, hash) + str.charCodeAt(i) | 0;
         return hash.toString(36);
     }
@@ -4064,6 +4148,7 @@ img, video { max-width: 100%; height: auto; }
         }
         try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
         initConfig();
+        loadConfiguredEx();
         themeStyleEl.textContent = renderThemeStyles();
         activeThemeName = 'default';
         refreshBaseStyles();
@@ -4638,6 +4723,38 @@ img, video { max-width: 100%; height: auto; }
     // =============================================
     // 15. 支持 <script> 标签上的 data 属性配置
     // =============================================
+    function resolveExStyleHref(config = {}) {
+        const setting = config.ex ?? config.extras;
+        if (!setting || (typeof setting === 'object' && setting.enabled === false)) return null;
+        const options = setting === true ? {} : typeof setting === 'object' ? setting : { href: setting };
+        if (typeof options.href === 'string' && options.href.trim()) return new URL(options.href, document.baseURI).href;
+        if (options.source === 'jsdelivr' || options.source === 'unpkg') {
+            const origin = options.source === 'jsdelivr' ? 'https://cdn.jsdelivr.net/npm' : 'https://unpkg.com';
+            return `${origin}/jquanui@${ENGINE_VERSION}/css/JquanUIex@3.0.css`;
+        }
+        const source = CORE_SCRIPT_TAG?.src;
+        if (source) {
+            const pathname = new URL(source, document.baseURI).pathname;
+            if (/\/dist\/(?:core|full)\//i.test(pathname)) return new URL('../../css/JquanUIex@3.0.css', source).href;
+            if (/\/js\/[^/]*core[^/]*\.js$/i.test(pathname)) return new URL('../css/JquanUIex@3.0.css', source).href;
+        }
+        return new URL('./css/JquanUIex@3.0.css', document.baseURI).href;
+    }
+
+    function loadConfiguredEx(config = window.JquanUI?.config || window.JQUAN_CONFIG || {}) {
+        const href = resolveExStyleHref(config);
+        if (!href) return null;
+        const existing = document.querySelector('link[data-jquan-ex]');
+        if (existing && existing.href === href) return existing;
+        const link = existing || document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.setAttribute('data-jquan-ex', '');
+        if (typeof config.ex === 'object' && typeof config.ex.media === 'string' && config.ex.media.trim()) link.media = config.ex.media.trim();
+        if (!link.parentNode) (document.head || document.documentElement).appendChild(link);
+        return link;
+    }
+
     function autoConfig() {
         const scriptTag = document.currentScript || document.querySelector('script[data-jquan-css]');
         if (!scriptTag) return;
@@ -4680,6 +4797,7 @@ img, video { max-width: 100%; height: auto; }
 
     installLateConfigBridge();
     autoConfig();
+    loadConfiguredEx();
     injectBase();
     startObserver();
     if (document.readyState === 'loading') {
@@ -4756,6 +4874,7 @@ img, video { max-width: 100%; height: auto; }
         diagnose(options) { return buildDebugReport(options); },
         getMetrics() { return buildMetricsSnapshot(); },
         prefetch,
+        loadEx() { return loadConfiguredEx(window.JquanUI?.config || window.JQUAN_CONFIG || {}); },
         stop: stopObserver,
         start: startObserver,
         resolve: resolveUtility,
@@ -4851,12 +4970,13 @@ img, video { max-width: 100%; height: auto; }
 })();
 
 /*! JquanUI component importer: generated start */
-/*! JquanUI local component importer. Embedded in Core by build-component-import.cjs. */
+/*! JquanUI component importer. Embedded in Core by build-component-import.cjs. */
 (function (global) {
-    const catalog = {"filePreview":[],"videoBg":[],"mdBlocks":[],"overlayManager":[],"template":[],"button":[],"cookie":[],"copy":[],"reviewMode":["copy"],"codeBlock":[],"dialog":["overlayManager"],"drawer":["modal"],"dropdown":[],"formValidator":[],"http":[],"i18n":[],"localStorage":[],"map":[],"mdViewer":[],"modal":["overlayManager"],"msg":[],"select":["overlayManager"],"pagination":[],"permission":[],"popover":["overlayManager"],"router":[],"sessionStorage":[],"storage":["localStorage","sessionStorage","cookie"],"table":["pagination"],"tabs":[],"tagInput":["dom"],"dateTimePicker":[],"toast":[],"tooltip":[],"upload":[],"accordion":[],"carousel":[],"infiniteScroll":[],"crud":["modal","formValidator","table","http"],"dom":[],"quickActionLauncher":["dom"],"siteLocaleSwitcher":["dom"],"assetFolderTree":["dom"],"notificationCenterPanel":["dom"],"contentOutlinePanel":["dom"],"watermark":["dom"],"export":["dom"],"print":[],"iframeBridge":[],"favicon":[],"video":["dom"],"audio":["dom"],"tree":["dom"],"schemaForm":["dom","formValidator"],"numberInput":[]};
+    const catalog = {"filePreview":[],"videoBg":[],"mdBlocks":[],"overlayManager":[],"template":[],"button":[],"cookie":[],"copy":[],"reviewMode":["copy"],"codeBlock":[],"dialog":["overlayManager"],"drawer":["modal"],"dropdown":[],"formValidator":[],"http":[],"i18n":[],"localStorage":[],"map":[],"mdViewer":[],"modal":["overlayManager"],"msg":[],"select":["overlayManager"],"pagination":[],"permission":[],"popover":["overlayManager"],"router":[],"sessionStorage":[],"storage":["localStorage","sessionStorage","cookie"],"table":["pagination"],"tabs":[],"tagInput":["dom"],"dateTimePicker":[],"toast":[],"tooltip":[],"upload":[],"accordion":[],"carousel":[],"infiniteScroll":[],"crud":["modal","formValidator","table","http"],"dom":[],"quickActionLauncher":["dom"],"assetFolderTree":["dom"],"notificationCenterPanel":["dom"],"contentOutlinePanel":["dom"],"watermark":["dom"],"export":["dom"],"print":[],"iframeBridge":[],"favicon":[],"video":["dom"],"audio":["dom"],"tree":["dom"],"schemaForm":["dom","formValidator"],"numberInput":[]};
     const coreScript = document.currentScript;
     const coreSource = coreScript && coreScript.src;
-    const scriptPromises = new Map();
+    const engineVersion = global.JquanUI.engineVersion;
+    const pendingScripts = new Map();
     const failedScripts = new WeakSet();
 
     function failure(code, name, url, message, cause) {
@@ -4878,6 +4998,26 @@ img, video { max-width: 100%; height: auto; }
         return name;
     }
 
+    function componentDirectory(config, options) {
+        // Pick a layer before choosing its directory so a one-off source overrides a global baseURL.
+        const location = options.baseURL !== undefined || options.source !== undefined ? options : config;
+        if (location.baseURL !== undefined) return location.baseURL;
+        const { source = 'auto' } = location;
+        if (source === 'jsdelivr' || source === 'unpkg') {
+            const origin = source === 'jsdelivr' ? 'https://cdn.jsdelivr.net/npm' : 'https://unpkg.com';
+            return `${origin}/jquanui@${engineVersion}/dist/components/`;
+        }
+        if (source !== 'auto' && source !== 'local') {
+            throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'source must be auto, local, jsdelivr or unpkg.');
+        }
+        if (source === 'auto' && coreSource) {
+            const pathname = new URL(coreSource, document.baseURI).pathname;
+            if (/\/dist\/(?:core|full)\//i.test(pathname)) return new URL('../components/', coreSource).href;
+            if (/\/js\/[^/]*core[^/]*\.js$/i.test(pathname)) return new URL('../dist/components/', coreSource).href;
+        }
+        return './dist/components/';
+    }
+
     function resolveSettings(options) {
         if (!options || typeof options !== 'object' || Array.isArray(options)) {
             throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'Options must be an object.');
@@ -4887,13 +5027,7 @@ img, video { max-width: 100%; height: auto; }
         if (!Number.isFinite(settings.timeout) || settings.timeout <= 0 || typeof settings.install !== 'boolean') {
             throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'timeout must be positive milliseconds and install must be boolean.');
         }
-        let inferred = './dist/components/';
-        if (coreSource) {
-            const pathname = new URL(coreSource, document.baseURI).pathname;
-            if (/\/dist\/(?:core|full)\//i.test(pathname)) inferred = new URL('../components/', coreSource).href;
-            else if (/\/js\/[^/]*core[^/]*\.js$/i.test(pathname)) inferred = new URL('../dist/components/', coreSource).href;
-        }
-        const baseURL = settings.baseURL === undefined ? inferred : settings.baseURL;
+        const baseURL = componentDirectory(config, options);
         if (typeof baseURL !== 'string' || !baseURL) throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'baseURL must be a non-empty directory URL.');
         try {
             settings.baseURL = new URL(baseURL.endsWith('/') ? baseURL : `${baseURL}/`, document.baseURI).href;
@@ -4906,7 +5040,8 @@ img, video { max-width: 100%; height: auto; }
     }
 
     function loadScript(name, url, settings) {
-        if (scriptPromises.has(url)) return scriptPromises.get(url);
+        // All sources register under one name. Share the first download, not the caller's install policy.
+        if (pendingScripts.has(name)) return pendingScripts.get(name);
         const promise = new Promise((resolve, reject) => {
             const existing = Array.from(document.scripts || []).find(script => script.src === url && !failedScripts.has(script));
             const script = existing || document.createElement('script');
@@ -4943,9 +5078,9 @@ img, video { max-width: 100%; height: auto; }
                 catch (error) { finish(failure('COMPONENT_LOAD_FAILED', name, url, `Failed to append script for "${name}".`, error)); }
             }
         });
-        scriptPromises.set(url, promise);
-        // Failed downloads can be retried; successful scripts never execute twice.
-        promise.catch(() => { if (scriptPromises.get(url) === promise) scriptPromises.delete(url); });
+        pendingScripts.set(name, promise);
+        const release = () => pendingScripts.delete(name);
+        promise.then(release, release);
         return promise;
     }
 

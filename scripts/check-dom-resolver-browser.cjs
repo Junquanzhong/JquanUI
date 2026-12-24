@@ -16,7 +16,7 @@ const batches={
 };
 const batch=option('--batch');assert(!batch||Object.hasOwn(batches,batch),'Unknown resolver batch');
 const specialized=!!batch,evidence=path.join(root,batch?`verification/dom-resolver-${batch}-${batch==='remaining'?'2026-11-19':'2026-11-18'}`:'verification/dom-resolver-2026-11-18');
-const consumers=batch?batches[batch]:['quickActionLauncher','siteLocaleSwitcher','assetFolderTree'];
+const consumers=batch?batches[batch]:['quickActionLauncher','assetFolderTree'];
 const batchChecks=batch?fs.readFileSync(path.join(root,`scripts/dom-resolver-${batch}-checks.js`),'utf8').trim().replace(/;$/,''):null;
 const serviceMethod=['input','controls','shell','remaining'].includes(batch)?'query':'resolveElement';
 const snapshot = option('--snapshot'); assert(!snapshot || ['baseline','rollback-copy'].includes(snapshot));
@@ -105,7 +105,7 @@ async function main() {
      if(original)dom[${JSON.stringify(serviceMethod)}]=original;
      return {assertions,api:typeof original,autoDom,sharedCalls,review:!!window.JquanUIComponents?.reviewMode,...(${batch==='selection'}?{schemaLifecycle:window.schemaResolverProbe}:{}),...(${batch==='input'}?{numberInputLifecycle:window.numberInputResolverProbe}:{}),...(${batch==='controls'}?{paginationLifecycle:window.paginationResolverProbe}:{}),...(${batch==='shell'}?{shellRouting:window.shellResolverProbe}:{})};
     })()`);
-    assert.equal(result.review,false);assert(result.assertions >= (batch==='workflow'?20:batch==='content'?28:!batch?51:65),batch+' '+result.assertions);
+    assert.equal(result.review,false);assert(result.assertions >= (batch==='workflow'?20:batch==='content'?28:!batch?17*consumers.length:65),batch+' '+result.assertions);
     if(!snapshot){
      const optional=['controls','shell','remaining'].includes(batch),aggregate=entry==='components';
      assert.equal(result.autoDom,optional?aggregate||mode==='older-dom':mode==='import'||mode==='older-dom');

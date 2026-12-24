@@ -6,12 +6,8 @@
         instances: new Map()
     };
 
-    const defaults = {
-        autoplay: false,
-        muted: false,
-        loop: false,
-        playsInline: true
-    };
+    const owners = new WeakMap();
+    const controlSelector = '[jq-video-play],[jq-video-mute],[jq-video-progress],[jq-video-volume],[jq-video-fullscreen],[jq-video-pip]';
 
     function nextId() {
         runtime.seed += 1;
@@ -109,12 +105,16 @@
             sync(instance);
             dispatch(instance, 'ended');
         });
+        for (const type of ['ratechange', 'waiting', 'playing', 'error']) {
+            on(type, media, function () { dispatch(instance, type); });
+        }
+
         on('click', root, function (event) {
             const trigger = event.target.closest('[jq-video-play],[jq-video-mute],[jq-video-fullscreen],[jq-video-pip]');
-            if (!trigger || !root.contains(trigger)) return;
+            if (!trigger || !root.contains(trigger) || trigger.closest('[jq-video]') !== root.closest('[jq-video]')) return;
             event.preventDefault();
             if (trigger.hasAttribute('jq-video-play')) {
-                if (media.paused) media.play().catch(function () {});
+                if (media.paused) media.play().catch(function (error) { dispatch(instance, 'playerror', { message: error.message }); });
                 else media.pause();
                 return;
             }
@@ -167,18 +167,25 @@
     function mount(target, options) {
         const root = resolveTarget(target);
         if (!root) return null;
+        const current = owners.get(root);
+        if (current) return current.handle;
         const existingId = root.getAttribute('data-video-id');
-        if (existingId && runtime.instances.has(existingId)) return runtime.instances.get(existingId).handle;
 
-        const media = root.querySelector('video,[jq-video-media]');
+        const media = Array.from(root.querySelectorAll('video')).find(node => node.closest('[jq-video]') === root.closest('[jq-video]'));
         if (!media) return null;
-        const id = existingId || root.id || nextId();
-        const merged = Object.assign({}, defaults, options || {});
-        media.autoplay = !!merged.autoplay;
-        media.muted = !!merged.muted;
-        media.loop = !!merged.loop;
-        media.playsInline = merged.playsInline !== false;
-
+        let id = existingId || root.id || nextId();
+        while (runtime.instances.has(id)) id = nextId();
+        const config = options || {};
+        const hadControls = media.hasAttribute('controls');
+        const custom = Array.from(root.querySelectorAll(controlSelector)).some(node => node.closest('[jq-video]') === root.closest('[jq-video]'));
+        const native = typeof config.nativeControls === 'boolean' ? config.nativeControls :
+            root.getAttribute('data-video-controls') === 'native' ? true :
+            root.getAttribute('data-video-controls') === 'custom' ? false : hadControls || !custom;
+        media.controls = native;
+        for (const key of ['autoplay', 'muted', 'loop', 'playsInline']) {
+            if (typeof config[key] === 'boolean') media[key] = config[key];
+        }
+        if (!media.hasAttribute('playsinline') && config.playsInline !== false) media.playsInline = true;
         const instance = {
             id: id,
             root: root,
@@ -187,6 +194,10 @@
                 return {
                     id: id,
                     paused: media.paused,
+                    ended: media.ended,
+                    playbackRate: media.playbackRate,
+                    nativeControls: media.controls,
+                    error: media.error?.code ?? null,
                     muted: media.muted,
                     currentTime: Number(media.currentTime || 0).toFixed(2),
                     duration: Number.isFinite(media.duration) ? Number(media.duration).toFixed(2) : null,
@@ -216,6 +227,11 @@
                 sync(instance);
                 return instance.state();
             },
+            setPlaybackRate(value) {
+                if (!Number.isFinite(value) || value < 0.25 || value > 4) throw new RangeError('playbackRate must be between 0.25 and 4');
+                media.playbackRate = value;
+                return instance.state();
+            },
             setSource(src) {
                 media.src = src || '';
                 media.load();
@@ -229,8 +245,14 @@
             },
             state() { return instance.state(); },
             destroy() {
+                if (owners.get(root) !== instance) return false;
                 instance.cleanup?.();
-                root.removeAttribute('data-video-id');
+                owners.delete(root);
+                if (media.controls === native) media.controls = hadControls;
+                if (root.getAttribute('data-video-id') === id) {
+                    if (existingId === null) root.removeAttribute('data-video-id');
+                    else root.setAttribute('data-video-id', existingId);
+                }
                 runtime.instances.delete(id);
                 return true;
             }
@@ -239,6 +261,7 @@
         instance.handle = handle;
         root.setAttribute('data-video-id', id);
         runtime.instances.set(id, instance);
+        owners.set(root, instance);
         bind(instance);
         sync(instance);
         return handle;
@@ -249,8 +272,7 @@
         destroy(target) {
             const root = resolveTarget(target);
             if (!root) return false;
-            const id = root.getAttribute('data-video-id');
-            const instance = id ? runtime.instances.get(id) : null;
+            const instance = owners.get(root);
             return instance ? instance.handle.destroy() : false;
         }
     };
@@ -258,9 +280,38 @@
     JquanUIComponents.videoApi = videoApi;
     JquanUIComponents.video = {
         name: 'jquanui-video',
-        version: '1.0.1',
+        version: '1.1.1',
         requires: [],
         install(api) {
+            // Fullscreen alone owns the layout; exiting restores the author's grid.
+            api.addComponents?.([`
+[data-video-id]:fullscreen {
+  display:flex!important;
+  flex-direction:column;
+  gap:0!important;
+  padding:0!important;
+  background:black;
+  overflow:auto;
+}
+[data-video-id]:fullscreen > * { flex:none; }
+[data-video-id]:fullscreen > :is(video, :has(video)) {
+  flex:1 1 0!important;
+  min-height:0;
+  height:auto!important;
+  width:100%;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+  background:black;
+}
+[data-video-id]:fullscreen > :has(video) video { height:100%!important; }
+[data-video-id]:fullscreen video {
+  display:block;
+  width:100%!important;
+  max-height:none;
+  object-fit:contain!important;
+}
+`]);
             api.addBehaviors({
                 selector: '[jq-video]',
                 setup(node) {

@@ -7,7 +7,7 @@ export default {
   "version": "1.1.0",
   "file": "dist/components/notificationCenterPanel.js",
   "api": "JquanUIComponents.notificationCenterPanelApi",
-  "summary": "用于展示系统通知、工作流提醒和消息列表。",
+  "summary": "只需展开通知列表可复制 admin-blocks.html#notificationCenterPanel。需要追加消息、标记已读、统计未读数时使用本组件。",
   "install": "const api = await JquanUI.import('notificationCenterPanel', {install:false});",
   "declarative": "<section jq-notification-center-panel id=\"demo-notification-center-panel\"></section>",
   "imperative": "const center = JquanUIComponents.notificationCenterPanelApi.mount('#demo-notification-center-panel', { items });\ncenter.markRead('notice-1');\ncenter.prepend({ title: 'New notice' });",
@@ -48,6 +48,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "按需导入自动加载 DOM。手动 script 保留原生选择器回退，非法选择器抛 SyntaxError。声明式用 jq-notification-center-panel，参数化挂载用 install:false。",
     "条目支持 JSON 可序列化的业务字段。ID 归一为字符串，缺失 ID 自动补齐，setItems 中重复 ID 保留第一项。title、meta 和 body 用纯文本展示。",
     "实际更新会发出可冒泡的 jquan:notification-center-panel:change。detail 包含状态快照和 action，markRead 另带 noticeId。可在应用中联动未读计数或持久化标记。",

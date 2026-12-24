@@ -406,22 +406,22 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 258
+          "line": 259
         },
         {
           "target": "mdBlocks",
           "key": "mdBlocks",
-          "line": 422
+          "line": 423
         },
         {
           "target": "codeBlock",
           "key": "codeBlockApi",
-          "line": 473
+          "line": 474
         },
         {
           "target": "contentOutlinePanel",
           "key": "contentOutlinePanel",
-          "line": 728
+          "line": 729
         }
       ]
     },
@@ -449,12 +449,12 @@
         {
           "target": "formValidator",
           "key": "formValidatorApi",
-          "line": 886
+          "line": 912
         },
         {
           "target": "overlayManager",
           "key": "overlayManagerApi",
-          "line": 1004
+          "line": 1030
         }
       ]
     },
@@ -496,12 +496,12 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 139
+          "line": 148
         },
         {
           "target": "overlayManager",
           "key": "overlayManagerApi",
-          "line": 438
+          "line": 493
         }
       ]
     },
@@ -733,37 +733,37 @@
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 98
+          "line": 101
         },
         {
           "target": "dom",
           "key": "domApi",
-          "line": 119
+          "line": 130
         },
         {
           "target": "permission",
           "key": "permissionApi",
-          "line": 212
+          "line": 314
         },
         {
           "target": "permission",
           "key": "permissionApi",
-          "line": 280
+          "line": 948
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 656
+          "line": 1514
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 657
+          "line": 1515
         },
         {
           "target": "pagination",
           "key": "paginationApi",
-          "line": 659
+          "line": 1517
         }
       ]
     },
@@ -800,7 +800,7 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 226
+          "line": 227
         }
       ]
     },
@@ -1055,29 +1055,6 @@
       ]
     },
     {
-      "name": "siteLocaleSwitcher",
-      "file": "dist/components/siteLocaleSwitcher.js",
-      "plugin": "jquanui-site-locale-switcher",
-      "requiredPlugins": [],
-      "load": [
-        "dom"
-      ],
-      "optional": [],
-      "transitiveLoad": [
-        "dom"
-      ],
-      "profiles": [
-        "components"
-      ],
-      "references": [
-        {
-          "target": "dom",
-          "key": "domApi",
-          "line": 18
-        }
-      ]
-    },
-    {
       "name": "assetFolderTree",
       "file": "dist/components/assetFolderTree.js",
       "plugin": "jquanui-asset-folder-tree",
@@ -1252,7 +1229,7 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 22
+          "line": 18
         }
       ]
     },
@@ -1275,7 +1252,7 @@
         {
           "target": "dom",
           "key": "domApi",
-          "line": 21
+          "line": 18
         }
       ]
     },
@@ -1382,7 +1359,7 @@
         {
           "target": "i18n",
           "key": "i18nApi",
-          "line": 135
+          "line": 136
         }
       ]
     }

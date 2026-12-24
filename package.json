@@ -1,23 +1,39 @@
 {
   "name": "jquanui",
-  "version": "4.73.0",
+  "version": "4.75.0",
   "description": "JquanUI runtime atomic CSS engine with build-time extraction tools.",
+  "homepage": "https://cssui.jquan.win",
+  "author": {
+    "name": "Jquan",
+    "email": "junquanzhong@vip.qq.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Junquanzhong/JquanUI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Junquanzhong/JquanUI/issues"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "browser": "./dist/core/JquanUI@Core.js",
-  "unpkg": "./dist/full/JquanUI@full.js",
-  "jsdelivr": "./dist/full/JquanUI@full.js",
+  "unpkg": "./dist/core/JquanUI@Core.min.js",
+  "jsdelivr": "./dist/core/JquanUI@Core.min.js",
   "sideEffects": [
     "./dist/core/*.js",
-    "./dist/full/*.js",
     "./dist/components/*.js",
     "./dist/prose.css",
-    "./dist/materials.css"
+    "./dist/print.css",
+    "./dist/materials.css",
+    "./css/JquanUIex@3.0.css"
   ],
   "files": [
     "dist",
+    "!dist/full/**",
     "skills",
+    "css/JquanUIex@3.0.css",
+    "fonts/ex-vf",
     "!dist/**/*DESKTOP*",
     "!skills/**/*DESKTOP*",
     "!dist/demo.html",
@@ -36,6 +52,8 @@
     "jquan-migrate": "dist/cli/jquan-migrate.cjs"
   },
   "exports": {
+    "./print.css": "./dist/print.css",
+    "./ex.css": "./css/JquanUIex@3.0.css",
     "./prose.css": "./dist/prose.css",
     "./materials.css": "./dist/materials.css",
     "./components/reviewMode": {
@@ -61,12 +79,6 @@
       "browser": "./dist/core/JquanUI@Core v4.5.js",
       "node": "./dist/browser-noop.cjs",
       "default": "./dist/core/JquanUI@Core v4.5.js"
-    },
-    "./full": {
-      "types": "./dist/browser-globals.d.ts",
-      "browser": "./dist/full/JquanUI@full.js",
-      "node": "./dist/browser-noop.cjs",
-      "default": "./dist/full/JquanUI@full.js"
     },
     "./components": {
       "types": "./dist/browser-globals.d.ts",
@@ -273,20 +285,18 @@
       "browser": "./dist/components/JquanUI@components.min.js",
       "node": "./dist/browser-noop.cjs",
       "default": "./dist/components/JquanUI@components.min.js"
-    },
-    "./full.min": {
-      "types": "./dist/browser-globals.d.ts",
-      "browser": "./dist/full/JquanUI@full.min.js",
-      "node": "./dist/browser-noop.cjs",
-      "default": "./dist/full/JquanUI@full.min.js"
     }
   },
   "scripts": {
     "build:core": "node scripts/build-core.cjs",
-    "build:components": "node scripts/build-component-bundles.cjs",
+    "build:components": "node scripts/build-component-bundles.cjs && node scripts/build-load-plan.cjs",
     "build:full": "node scripts/build-component-bundles.cjs",
     "build:bundles": "node scripts/build-component-bundles.cjs",
     "check:styles": "node scripts/check-style-stack.cjs && node scripts/check-style-stack-contract.cjs && node scripts/check-style-stack-browser.cjs",
+    "build:ex-fonts": "node scripts/build-ex-fonts.cjs",
+    "check:fonts": "node scripts/check-fonts.cjs",
+    "check:size": "node scripts/check-size.cjs",
+    "check:css-475": "node scripts/check-css-475.cjs && node scripts/check-core-distribution.cjs --probe --probe-script scripts/css-475-probe.js",
     "check:version": "node scripts/check-version.cjs",
     "check:version-contract": "node scripts/check-version-contract.cjs",
     "check:bundles": "node scripts/build-component-bundles.cjs --check",
@@ -389,10 +399,9 @@
     "check:quick-action-launcher": "node scripts/check-quick-action-launcher-browser.cjs",
     "check:notification-center": "node scripts/check-notification-center-browser.cjs",
     "check:copy-lifecycle": "node scripts/check-copy-lifecycle-browser.cjs",
-    "check:site-locale-switcher": "node scripts/check-site-locale-switcher-browser.cjs",
     "check:schema-form-controls": "node scripts/check-core-distribution.cjs --probe --probe-script scripts/schema-form-controls-probe.js",
     "check:pagination-lifecycle": "node scripts/check-pagination-lifecycle-browser.cjs && node scripts/check-pagination-lifecycle-browser.cjs --interaction",
-    "check:dist": "node scripts/build-component-import.cjs --check && node scripts/build-core.cjs --check && node scripts/build-component-bundles.cjs --check",
+    "check:dist": "node scripts/build-component-import.cjs --check && node scripts/build-core.cjs --check && node scripts/build-component-bundles.cjs --check && node scripts/build-load-plan.cjs --check",
     "check:component-contract": "node scripts/check-component-contract.cjs",
     "check:delivery": "node scripts/check-delivery.cjs"
   },
@@ -413,7 +422,9 @@
     "acorn": "8.19.0",
     "css.escape": "1.5.1",
     "fake-indexeddb": "^6.2.5",
+    "fontkit": "3.1.1",
     "parse5": "7.3.0",
+    "subset-font": "2.10.0",
     "terser": "5.44.0",
     "typescript": "5.9.3"
   }

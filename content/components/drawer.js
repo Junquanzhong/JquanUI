@@ -4,7 +4,7 @@ export default {
   "title": "Drawer",
   "chinese": "抽屉",
   "category": "反馈与浮层",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "file": "dist/components/drawer.js",
   "api": "JquanUIComponents.drawerApi",
   "summary": "对 modal 的抽屉模式封装，适合侧边编辑、详情预览、过滤面板。",
@@ -65,7 +65,7 @@ export default {
     "closeOnBackdropClick、closeOnEscape、lockScroll 默认 true，trapFocus 默认 true；关闭仅释放自身共享层，下层锁保留。beforeClose 返回 false 或抛错否决关闭；setBusy(true) 阻止普通关闭。",
     "onOpen(handle)、onClose(handle,reason)、onDestroy(handle,reason) 接收稳定 Drawer 句柄。更新回调时仍保留内部注册清理；旧实例关闭回调不能删除同 id 新实例。",
     "update 与 patch 累积已有参数；修改 target 且未给 content 时重新读取模板。服务目标支持业务 id、当前句柄、根节点或其后代；旧句柄返回 null/false。",
-    "Drawer 复用 Modal 2.3 的减弱动效处理。开启偏好时立即完成关闭，退出动画中启用也会立即释放浮层并恢复焦点。常规动画期间通过 state().isClosing/destroyed 区分进度。路由卸载用 destroy()；节点移除由 Modal/OverlayManager 自动清理。",
+    "Drawer 复用 Modal 的 260ms 入场和 200ms 退场；面板按 placement 从对应边缘轻移，与遮罩同步过渡。入场中关闭从当前帧接续。减弱动效下立即切换，退场中启用也会立即释放浮层并恢复焦点。常规动画期间通过 state().isClosing/destroyed 区分进度。路由卸载用 destroy()。",
     "不新增定位、portal 或跨 ShadowRoot/iframe 能力。内容字符串按 HTML 使用，请先处理业务数据。类型可从 jquanui/components/drawer 导入。"
   ],
   "kind": "ui",

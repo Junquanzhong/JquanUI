@@ -39,6 +39,7 @@ async function main(){
     await evaluate('document.querySelector("#disable").focus()');await key('Enter');for(let i=0;i<100&&!await evaluate('tagForm.handle.control().disabled');i++)await delay(10);
     assert(await evaluate('tagForm.group.disabled&&tagForm.handle.control().disabled&&!tagForm.source.disabled&&!new FormData(tagForm.form).has("tags")'),'inherited disabled and form exclusion');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('document.querySelector("#native-reset").focus()');await key('Enter');for(let i=0;i<100&&!await evaluate('tagForm.handle.tags().join(",")==="Docs"');i++)await delay(10);
     assert(await evaluate('tagForm.handle.tags().join(",")==="Docs"&&tagForm.source.defaultValue==="Docs"&&tagForm.handle.control().disabled'),'trusted native reset default');

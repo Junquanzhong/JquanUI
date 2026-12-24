@@ -24,7 +24,7 @@
         containerStart: 'items-start',
         containerCenter: 'items-center',
         containerEnd: 'items-end',
-        item: `jq-msg ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} flex items-start gap-2.5 min-w-65 max-w-[min(92vw,420px)] px-3.5 py-3 ${"rounded-2xl"} opacity-0 transition duration-200`,
+        item: `jq-msg ${(semanticStyle ? "pointer-events-auto border border-border bg-surface text-text shadow-2xl" : "pointer-events-auto border border-slate-200 bg-white text-slate-900 shadow-2xl")} flex items-start gap-2.5 min-w-65 max-w-[min(92vw,420px)] px-3.5 py-3 ${"rounded-2xl"}`,
         icon: `${"inline-flex items-center justify-center rounded-full text-[11px] font-bold"} min-w-5 h-5 mt-0.5`,
         body: "grid gap-1 min-w-0 flex-1",
         content: "text-sm font-semibold leading-5 break-words",
@@ -142,8 +142,34 @@
         return el;
     }
 
+    const stackAnimations = new WeakMap();
+    const motionPreference = () => global.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+    function mutateStack(container, change) {
+        if (!container || motionPreference()?.matches) { change(); return; }
+        const before = Array.from(container.children, node => [node, node.getBoundingClientRect().top]);
+        for (const [node] of before) stackAnimations.get(node)?.cancel();
+        change();
+        // Read all destination positions before starting the compositor animations.
+        const moved = before.filter(([node]) => node.parentElement === container)
+            .map(([node, top]) => [node, top - node.getBoundingClientRect().top]);
+        for (const [node, dy] of moved) {
+            if (Math.abs(dy) < .5 || typeof node.animate !== 'function') continue;
+            stackAnimations.set(node, node.animate([{ translate: '0 ' + dy + 'px' }, { translate: '0 0' }], {
+                duration: 210, easing: 'cubic-bezier(.2,.7,.2,1)'
+            }));
+        }
+    }
+
+    function enter(item) {
+        if (motionPreference()?.matches || typeof item.element.animate !== 'function') return;
+        item.enter = item.element.animate([
+            { opacity: 0, transform: 'translateY(' + item.offset + 'px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
     function enforceMaxCount(placement, maxCount) {
-        const list = Array.from(runtime.instances.values()).filter(item => item.options.placement === placement);
+        const list = Array.from(runtime.instances.values()).filter(item => !item.closing && item.options.placement === placement);
         if (list.length < maxCount) return;
         const removable = list.find(item => item.options.type !== 'loading') || list[0];
         if (removable) closeMessage(removable.id);
@@ -153,7 +179,7 @@
         const incoming = normalizeOptions(input, typeFallback);
         const options = Object.assign({}, runtime.config, incoming);
         const id = incoming.id || nextId();
-        const placement = options.placement || runtime.config.placement;
+        const placement = options.placement = options.placement || runtime.config.placement;
 
         if (runtime.instances.has(id)) {
             updateMessage(id, options);
@@ -163,27 +189,27 @@
         const container = ensureContainer(placement);
         enforceMaxCount(placement, options.maxCount);
         const element = buildMessageElement(id, options);
-        element.style.marginTop = container.children.length > 0 ? `${options.gap}px` : '0';
-        element.style.transform = 'translateY(-12px)';
-        container.appendChild(element);
-        void element.offsetHeight;
-        requestAnimationFrame(() => {
-            element.style.opacity = '1';
-            element.style.transform = 'translateY(0)';
+        const item = { id, element, options, timer: null, offset: placement.startsWith('bottom') ? 8 : -8 };
+        element.style.setProperty('--jq-notice-gap', options.gap + 'px');
+        mutateStack(container, () => {
+            if (container.lastElementChild) element.style.marginTop = element.style.getPropertyValue('--jq-notice-gap');
+            container.appendChild(element);
         });
+        enter(item);
 
         let timer = null;
         if (options.autoClose !== false && options.type !== 'loading' && options.duration > 0) {
             timer = window.setTimeout(() => closeMessage(id), options.duration);
         }
 
-        runtime.instances.set(id, { id, element, options, timer });
+        item.timer = timer;
+        runtime.instances.set(id, item);
         return { id, close: () => closeMessage(id), update: next => updateMessage(id, next) };
     }
 
     function updateMessage(id, next) {
         const instance = runtime.instances.get(id);
-        if (!instance) return null;
+        if (!instance || instance.closing) return null;
         const nextOptions = Object.assign({}, instance.options, normalizeOptions(next, instance.options.type));
         instance.options = nextOptions;
 
@@ -222,17 +248,38 @@
     }
 
     function closeMessage(id) {
-        const instance = runtime.instances.get(id);
-        if (!instance) return;
-        if (instance.timer) clearTimeout(instance.timer);
-        const { element, options } = instance;
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(-12px)';
-        window.setTimeout(() => {
-            if (element.parentNode) element.parentNode.removeChild(element);
+        const item = runtime.instances.get(id);
+        if (!item || item.closing) return;
+        item.closing = true;
+        if (item.timer != null) global.clearTimeout(item.timer);
+        const { element } = item;
+        const container = element.parentElement;
+        const preference = motionPreference();
+        const finish = () => {
+            if (runtime.instances.get(id) !== item) return;
+            preference?.removeEventListener?.('change', onPreference);
             runtime.instances.delete(id);
-            if (typeof options.onClose === 'function') options.onClose();
-        }, 180);
+            mutateStack(container, () => {
+                element.remove();
+                if (container?.firstElementChild) container.firstElementChild.style.marginTop = '0';
+            });
+            item.leave?.cancel();
+            if (typeof item.options.onClose === 'function') item.options.onClose();
+        };
+        const onPreference = event => { if (event.matches) finish(); };
+        const canAnimate = !preference?.matches && typeof element.animate === 'function' && element.isConnected;
+        const from = canAnimate ? { opacity: getComputedStyle(element).opacity, transform: getComputedStyle(element).transform } : null;
+        item.enter?.cancel();
+        element.inert = true;
+        element.setAttribute('aria-hidden', 'true');
+        if (!canAnimate) finish();
+        else {
+            item.leave = element.animate([from, { opacity: 0, transform: 'translateY(' + item.offset + 'px)' }], {
+                duration: 180, easing: 'cubic-bezier(.4,0,.8,1)', fill: 'both'
+            });
+            preference?.addEventListener?.('change', onPreference);
+            item.leave.finished.then(finish, finish);
+        }
     }
 
     function closeAll(placement) {
@@ -275,7 +322,7 @@
 
     JquanUIComponents.msg = {
         name: 'jquanui-msg',
-        version: '1.2.0',
+        version: '1.2.1',
         requires: [],
         install() {}
     };

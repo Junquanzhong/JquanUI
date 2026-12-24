@@ -1,3 +1,20 @@
+export interface MediaPlayerState {
+  id: string; paused: boolean; muted: boolean; ended: boolean;
+  currentTime: string; duration: string | null; volume: string; src: string | null;
+  playbackRate: number; nativeControls: boolean; error: number | null;
+}
+export interface AudioOptions { autoplay?: boolean; muted?: boolean; loop?: boolean; nativeControls?: boolean; }
+export interface VideoOptions extends AudioOptions { playsInline?: boolean; }
+export interface MediaPlayerHandle {
+  readonly id: string;
+  play(): Promise<void>; pause(): true; toggle(): Promise<void> | true;
+  seek(seconds: number): MediaPlayerState; setVolume(value: number): MediaPlayerState;
+  setPlaybackRate(rate: number): MediaPlayerState; setSource(src: string): MediaPlayerState;
+  mute(force?: boolean): MediaPlayerState; state(): MediaPlayerState; destroy(): boolean;
+}
+export interface AudioApi { mount(target: string | Element, options?: AudioOptions): MediaPlayerHandle | null; destroy(target: string | Element): boolean; }
+export interface VideoApi { mount(target: string | Element, options?: VideoOptions): MediaPlayerHandle | null; destroy(target: string | Element): boolean; }
+
 import type { FilePreviewApi } from "./components/filePreview";
 export type { FilePreviewApi, FilePreviewOptions, FilePreviewSource, FilePreviewHandle, FilePreviewState } from "./components/filePreview";
 import type { VideoBgApi } from "./components/videoBg";
@@ -28,12 +45,11 @@ import type { TableApi } from './components/table';
 export type { TableApi } from './components/table';
 import type { I18nApi } from './components/i18n';
 export type { I18nApi } from './components/i18n';
-import type { AssetFolderTreeApi, CopyApi, NotificationCenterPanelApi, PaginationApi, QuickActionLauncherApi, SiteLocaleSwitcherApi, } from './browser-globals';
+import type { AssetFolderTreeApi, CopyApi, NotificationCenterPanelApi, PaginationApi, QuickActionLauncherApi } from './browser-globals';
 export type { AssetFolderTreeApi, AssetFolderTreeHandle, AssetFolderTreeState, AssetFolderTreeChange, AssetFolderItem, AssetFolderEntry } from './browser-globals';
 export type { QuickActionLauncherApi, QuickActionLauncherHandle, QuickActionLauncherState, QuickActionItem } from './browser-globals';
 export type { NotificationCenterPanelApi, NotificationCenterPanelHandle, NotificationItem, NotificationPanelState, NotificationPanelChange } from './browser-globals';
 export type { CopyApi, CopyOptions, CopyResult } from './browser-globals';
-export type { SiteLocaleSwitcherApi, SiteLocaleSwitcherHandle, SiteLocaleItem, SiteLocaleState, SiteLocaleChange } from './browser-globals';
 export type { PaginationApi, PaginationOptions, PaginationState, PaginationHandle, PaginationTarget, PaginationLabels, PaginationClassName, PaginationChange, PaginationPageResult } from './browser-globals';
 import type { DrawerApi } from './components/drawer';
 import type { DomApi } from './components/dom';
@@ -98,6 +114,9 @@ export interface DarkMappingConfig {
 }
 
 export interface JquanConfig {
+  /** Load the separately distributed CSS Extras stylesheet. Core derives its sibling distribution path by default. */
+  ex?: boolean | string | { enabled?: boolean; source?: 'auto' | 'jsdelivr' | 'unpkg'; href?: string; media?: string };
+  componentLoader?: ComponentImportOptions;
   reviewMode?: ReviewModeOptions;
   /** Select before loading components; overlay inherits ui when omitted. */
   componentPresets?: { ui?: 'legacy' | 'semantic'; overlay?: 'legacy' | 'semantic' };
@@ -204,6 +223,8 @@ export interface JquanCapabilities {
 }
 
 export interface JquanRuntimeApi {
+  /** Load CSS Extras using the current `JQUAN_CONFIG.ex` settings. Returns the stylesheet link, or null when disabled. */
+  loadEx(): HTMLLinkElement | null;
   import(name: 'filePreview' | 'filePreview.js', options?: ComponentImportOptions): Promise<FilePreviewApi>;
   import(name: 'videoBg' | 'videoBg.js', options?: ComponentImportOptions): Promise<VideoBgApi>;
   import(name: 'mdBlocks' | 'mdBlocks.js', options?: ComponentImportOptions): Promise<MdBlocksApi>;
@@ -217,7 +238,6 @@ export interface JquanRuntimeApi {
   /** Descriptive label without the version or parentheses. */
   versionLabel: string;
   import(name: 'pagination' | 'pagination.js', options?: ComponentImportOptions): Promise<PaginationApi>;
-  import(name: 'siteLocaleSwitcher' | 'siteLocaleSwitcher.js', options?: ComponentImportOptions): Promise<SiteLocaleSwitcherApi>;
   import(name: 'notificationCenterPanel' | 'notificationCenterPanel.js', options?: ComponentImportOptions): Promise<NotificationCenterPanelApi>;
   import(name: 'assetFolderTree' | 'assetFolderTree.js', options?: ComponentImportOptions): Promise<AssetFolderTreeApi>;
   import(name: 'quickActionLauncher' | 'quickActionLauncher.js', options?: ComponentImportOptions): Promise<QuickActionLauncherApi>;
@@ -241,6 +261,8 @@ export interface JquanRuntimeApi {
   import(name: 'crud' | 'crud.js', options?: ComponentImportOptions): Promise<CrudApi>;
   import(name: 'table' | 'table.js', options?: ComponentImportOptions): Promise<TableApi>;
   import(name: 'i18n' | 'i18n.js', options?: ComponentImportOptions): Promise<I18nApi>;
+  import(name: 'audio' | 'audio.js', options?: ComponentImportOptions): Promise<AudioApi>;
+  import(name: 'video' | 'video.js', options?: ComponentImportOptions): Promise<VideoApi>;
   import(name: 'dropdown' | 'dropdown.js', options?: ComponentImportOptions): Promise<DropdownPlugin>;
   import(name: 'upload' | 'upload.js', options?: ComponentImportOptions): Promise<UploadApi>;
   import(name: 'schemaForm' | 'schemaForm.js', options?: ComponentImportOptions): Promise<SchemaFormApi>;
@@ -311,8 +333,12 @@ export interface ClassCheckReport {
   durationMs: number;
 }
 
+export type ComponentSource = 'auto' | 'local' | 'jsdelivr' | 'unpkg';
+
 export interface ComponentImportOptions {
-  /** Component directory; inferred from the Core script when omitted. */
+  /** Defaults to auto (infer from Core/Full). Local uses document.baseURI. CDNs pin the engine version. */
+  source?: ComponentSource;
+  /** Custom directory. Per-call settings override global settings. Within either layer baseURL wins. */
   baseURL?: string;
   /** Script load timeout in milliseconds. Defaults to 15000. */
   timeout?: number;
@@ -419,6 +445,8 @@ export interface ExtractionReport {
   failedRules: DebugItem[];
   conflicts: DebugItem[];
   configWarnings: ConfigWarning[];
+  /** Rules omitted by the experimental PostCSS WXSS target. */
+  wxssSkippedRules?: Array<{ selector: string; reason: string }>;
 }
 
 export interface ExtractResult {
@@ -581,6 +609,12 @@ export interface VitePluginOptions extends ExtractOptions {
 }
 
 export interface PostCSSPluginOptions extends ExtractOptions {
+  /** Defaults to CSS; WXSS emits only standalone utility rules from WXML. */
+  target?: 'css' | 'wxss';
+  /** Output units per rem for WXSS; defaults to 16. Existing px values are unchanged. */
+  wxssRemBase?: number;
+  /** Defaults to px. Set rpx explicitly for responsive spacing. */
+  wxssRemUnit?: 'px' | 'rpx';
   input?: string | string[];
   split?: boolean;
   baselineOutput?: string | false;
@@ -623,7 +657,7 @@ export function normalizeSafelistEntries(safelist?: SafelistEntry, expandSyntax?
 export function normalizeStyleAttributes(options?: CriticalStyleOptions): Record<string, string | number | boolean | null | undefined>;
 export function readJsonFile(file: string, options?: { root?: string }): Record<string, unknown>;
 export function renderStyleAttributes(attributes: Record<string, string | number | boolean | null | undefined>): string;
-export function resolveGlobFiles(entries: ContentEntry, options?: { root?: string }): string[];
+export function resolveGlobFiles(entries: ContentEntry, options?: { root?: string; extensions?: ReadonlySet<string> }): string[];
 export function resolveConfig(options?: ExtractOptions): JquanConfig;
 export function resolveConfigFile(options?: ExtractOptions): string | null;
 export function renderCriticalCss(html: string, options?: ExtractOptions): ExtractResult;
@@ -637,7 +671,7 @@ export function writeTemplateBundle(inputs: string | string[], options: Template
 export function writeTemplateBundleReport(result: TemplateBundleResult, reportFile: string, root?: string): string | null;
 export * as ssr from './ssr/jquan-ssr';
 export function splitTokens(value: string, expandSyntax?: ((classString: string) => string) | null): string[];
-export function walkInput(target: string, files?: string[]): string[];
+export function walkInput(target: string, files?: string[], extensions?: ReadonlySet<string>): string[];
 
 export function vitePlugin(options?: VitePluginOptions): unknown;
 export const jquanUIVitePlugin: typeof vitePlugin;

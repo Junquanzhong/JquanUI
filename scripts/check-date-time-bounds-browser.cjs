@@ -36,6 +36,7 @@ async function main(){
     await command('Page.bringToFront');await evaluate('document.querySelector("[jq-dtp-trigger]").focus()');await key('ArrowDown');await key('ArrowRight');await key('End');
     assert(await evaluate('dateBoundExample.handle.state().draftValue==="09:14"&&dateBoundExample.handle.value()==="09:13"&&document.activeElement.dataset.value==="14"&&Array.from(document.querySelectorAll("[data-part=hour]")).find(n=>n.dataset.value==="8").disabled&&Array.from(document.querySelectorAll("[data-part=minute]")).find(n=>n.dataset.value==="0").disabled'),'narrow legal candidates and draft');
     assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('window.boundEvents=0;for(const type of ["input","change","jquan:date-time-picker:change"])dateBoundExample.source.addEventListener(type,()=>boundEvents++);document.querySelector("[data-action=apply]").focus()');await key('Enter');
     assert(await evaluate('new FormData(document.querySelector("#window-form")).get("windowTime")==="09:14"&&dateBoundExample.changes===1&&boundEvents===3&&document.activeElement.matches("[jq-dtp-trigger]")'),'Apply once and focus');

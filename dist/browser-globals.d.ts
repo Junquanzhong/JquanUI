@@ -24,7 +24,7 @@ export type { SelectApi, SelectHandle, SelectOptions, SelectRemoteContext, Selec
 export type { ModalApi, ModalHandle, ModalState } from './components/modal';
 export type { DrawerApi, DrawerHandle, DrawerOptions } from './components/drawer';
 export type { PopoverApi, PopoverHandle, PopoverOptions } from './components/popover';
-export type { ComponentImportOptions } from './index';
+export type { ComponentImportOptions, ComponentSource } from './index';
 export type { CarouselApi, CarouselHandle, CarouselOptions, CarouselState, CarouselTarget, CarouselChangeDetail, CarouselPlayDetail, CarouselPauseDetail, CarouselMediaDetail, CarouselUpdateDetail } from './components/carousel';
 export type { TabsApi, TabsHandle, TabsOptions, TabsClassOptions, TabsState, TabsTarget, TabsGoToOptions, TabsChangeDetail } from './components/tabs';
 
@@ -472,35 +472,6 @@ export interface PaginationApi {
   destroy(target: PaginationTarget): boolean;
 }
 
-export interface SiteLocaleItem {
-  id?: string | number;
-  title?: string;
-  meta?: string;
-  status?: string;
-  [key: string]: unknown;
-}
-export interface SiteLocaleState {
-  id: string;
-  active: string;
-  items: (SiteLocaleItem & {id: string})[];
-}
-export type SiteLocaleChange = SiteLocaleState & ({action: 'activate'; itemId: string} | {action: 'setItems'});
-export interface SiteLocaleSwitcherHandle {
-  readonly id: string;
-  activate(id: string | number): SiteLocaleState | null;
-  setItems(items: SiteLocaleItem[]): SiteLocaleState | null;
-  state(): SiteLocaleState | null;
-  destroy(): boolean;
-}
-export interface SiteLocaleSwitcherApi {
-  mount(target: string | Element, options?: {
-    items?: SiteLocaleItem[];
-    active?: string | number;
-    classes?: Partial<Record<'root' | 'item' | 'itemActive' | 'title' | 'meta' | 'status', string>>;
-  }): SiteLocaleSwitcherHandle | null;
-  destroy(target: string | Element): boolean;
-}
-
 export interface CopyOptions {
   trigger?: HTMLElement;
   documentRef?: Document;
@@ -625,12 +596,13 @@ declare const JquanUIComponents: {
   quickActionLauncherApi: QuickActionLauncherApi;
   notificationCenterPanelApi: NotificationCenterPanelApi;
   copyApi: CopyApi;
-  siteLocaleSwitcherApi: SiteLocaleSwitcherApi;
   paginationApi: PaginationApi;
   tagInputApi: TagInputApi;
   numberInputApi: NumberInputApi;
   treeApi: TreeApi;
   accordionApi: AccordionApi;
+  audioApi: import('./index').AudioApi;
+  videoApi: import('./index').VideoApi;
   dateTimePickerApi: DateTimePickerApi;
   mdBlocksApi: import('./components/mdBlocks').MdBlocksApi;
   templateApi: TemplateApi;
@@ -676,7 +648,6 @@ declare global {
     'jquan:quick-action-launcher:execute': CustomEvent<QuickActionLauncherState & { actionId: string }>;
     'jquan:quick-action-launcher:change': CustomEvent<QuickActionLauncherState & { action: 'setItems' }>;
     'jquan:notification-center-panel:change': CustomEvent<NotificationPanelChange>;
-    'jquan:site-locale-switcher:change': CustomEvent<SiteLocaleChange>;
     'jquan:tag-input:change': CustomEvent<TagInputChangeDetail>;
     'jquan:number-input:change': CustomEvent<NumberInputChangeDetail>;
     'jquan:carousel:change': CustomEvent<CarouselChangeDetail>;
@@ -697,6 +668,7 @@ declare global {
     'jquan:select:update': CustomEvent<SelectUpdateDetail>;
   }
   interface Window {
+    JQUAN_CONFIG?: import('./index').JquanConfig;
     JquanDOM?: DomApi;
     JquanUI?: JquanRuntimeApi;
     JquanUIComponents?: typeof JquanUIComponents;

@@ -7,7 +7,7 @@ export default {
   "version": "1.1.0",
   "file": "dist/components/assetFolderTree.js",
   "api": "JquanUIComponents.assetFolderTreeApi",
-  "summary": "用于素材库和文件中心的嵌套目录。目录按钮负责选中，独立按钮负责展开或折叠分支。",
+  "summary": "只需折叠目录可复制 admin-blocks.html#assetFolderTree。需要激活节点、展开祖先路径和更新数据时使用本组件。目录按钮负责选中，独立按钮负责展开或折叠分支。",
   "install": "const api = await JquanUI.import('assetFolderTree', { install: false });",
   "declarative": "<aside jq-asset-folder-tree id=\"asset-folders\" aria-label=\"素材目录\"></aside>\n<script type=\"module\">\n  const api = await JquanUI.import('assetFolderTree');\n  api.mount('#asset-folders')?.setItems([{ id: 'images', title: '图片' }]);\n</script>",
   "imperative": "const api = await JquanUI.import('assetFolderTree', { install: false });\nconst tree = api.mount('#asset-folders', {\n  items: [{ id: 'root', title: '素材', children: [{ id: 'images', title: '图片' }] }],\n  labels: { expand: '展开', collapse: '折叠' }\n});\ntree?.activate('images'); // 自动展开 root\n// 卸载时调用 tree?.destroy()。",

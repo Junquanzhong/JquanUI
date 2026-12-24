@@ -20,7 +20,7 @@ function run(file, ...args) {
 }
 const scripts = ['check-file-preview.cjs','check-video-bg.cjs','check-md-blocks.cjs','check-component-contract.cjs','build-component-import.cjs','build-component-bundles.cjs','update-manifest.cjs','check-manifest.cjs',
     'check-component-documentation.cjs','check-package.cjs','check-core-distribution.cjs','check-dom-boundary.cjs','check-component-deps.cjs','lib'];
-for (const file of ['dist','skills','content/components','config/component-contract.json','config/component-dependencies.json','config/dom-boundary.json','src/runtime/component-import.js','js/components-docs.js','README.md',
+for (const file of ['dist','skills','content/components','css/JquanUIex@3.0.css','fonts/ex-vf','config/component-contract.json','config/component-dependencies.json','config/dom-boundary.json','src/runtime/component-import.js','js/components-docs.js','README.md',
     'CHANGELOG.md','LICENSE','package.json', ...scripts.map(file => 'scripts/' + file)]) copy(file);
 const skill = path.join(fixture, 'skills/jquanui/SKILL.md');
 const originalSkill = fs.readFileSync(skill, 'utf8');

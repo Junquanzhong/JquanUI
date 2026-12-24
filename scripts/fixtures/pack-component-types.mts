@@ -1,4 +1,11 @@
 import type { FilePreviewApi } from 'jquanui/components/filePreview';
+import type { ComponentSource, JquanConfig } from 'jquanui';
+const componentSource: ComponentSource = 'jsdelivr';
+const loaderConfig: JquanConfig = { componentLoader: { source: componentSource } };
+window.JQUAN_CONFIG = loaderConfig;
+void JquanUI.import('dom', { source: 'local' });
+// @ts-expect-error Custom directories use baseURL, not source.
+void JquanUI.import('dom', { source: 'https://example.test/' });
 import type { VideoBgApi } from 'jquanui/components/videoBg';
 import type { MdBlocksApi } from 'jquanui/components/mdBlocks';
 import type { SelectApi } from 'jquanui/components/select';
@@ -44,7 +51,8 @@ async function verifyHighFrequencyTypes() {
   // @ts-expect-error Mobile choices are play and poster.
   background.mount('#lake', {mobile:'auto'});
   const carousel = await JquanUI.import('carousel');
-  const hero = carousel.mount('#hero',{videoAdvance:'end',videoTimeout:5000,videoAutoplayDelay:80,videoResetOnLeave:true});
+  const hero = carousel.mount('#hero',{videoAdvance:'end',videoTimeout:5000,videoAutoplayDelay:80,videoResetOnLeave:true,pauseOnOffscreen:true});
+  const offscreen: boolean | undefined = hero?.state()?.offscreen;
   hero?.state()?.videoIndex satisfies number | undefined;
   // @ts-expect-error Video advance must be end or interval.
   hero?.update({videoAdvance:'instant'});
@@ -66,6 +74,7 @@ async function verifyHighFrequencyTypes() {
   await md.parse(blocks.serialize(nodes), { blocks: true });
   const select = await JquanUI.import('select');
   type SelectApiCheck = Assert<Same<typeof select, SelectApi>>;
+  select.mount('#large-list', { virtual: true });
   const table = await JquanUI.import('table.js');
   type TableApiCheck = Assert<Same<typeof table, TableApi>>;
   const modal = await JquanUI.import('modal');
@@ -98,6 +107,40 @@ async function verifyHighFrequencyTypes() {
   type I18nApiCheck = Assert<Same<typeof i18n, I18nApi>>;
   const windowed = await table.mount('#table', { data: [{ id: 1 }], virtual: { height: 360, rowHeight: 48, overscan: 4 } });
   windowed?.update({ virtual: false });
+  const tasks = await table.mount('#tasks', {
+    data: [{ id: 1, owner: 'p1', labels: ['qa'], file: './notes.txt' }],
+    columns: [
+      { key: 'owner', type: 'person', editable: true, options: [{ value: 'p1', avatar: './user.webp' }] },
+      { key: 'name', width: 180, resizable: true, pinned: 'left' },
+      { key: 'labels', type: 'tags', editable: true, options: [{ value: 'qa', label: 'QA' }] },
+      { key: 'file', type: 'attachment', editable: true }
+    ],
+    cellEditorLabels: { editAttachment: 'Change file', invalidAttachment: 'Invalid path' },
+    clipboard: true,
+    onPaste(edits, handle, signal) {
+      signal satisfies AbortSignal;
+      handle.state();
+      for (const edit of edits) {
+        if (edit.type === 'tags') edit.value satisfies string[];
+        if (edit.type === 'boolean') edit.value satisfies boolean;
+        if (edit.type === 'number') edit.value satisfies number | null;
+      }
+    },
+    onPasteError(error, handle) {
+      error.row satisfies number | undefined;
+      error.column satisfies number | undefined;
+      error.code satisfies 'format' | 'limit' | 'bounds' | 'readonly' | 'busy' | 'value' | 'save';
+      handle.state();
+    },
+    onCellEdit(edit) {
+      if (edit.type === 'tags') {
+        type TagValues = Assert<Same<typeof edit.value, string[]>>;
+      } else if (edit.type === 'person' || edit.type === 'attachment') {
+        type SingleValue = Assert<Same<typeof edit.value, string | null>>;
+      }
+    }
+  });
+  tasks?.destroy();
   dropdown.name satisfies 'jquanui-dropdown';
   document.body.addEventListener('jquan:dropdown:select', event => {
     event.detail.action satisfies string;

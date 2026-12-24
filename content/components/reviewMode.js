@@ -88,6 +88,8 @@ export default {
     ]
   ],
   "notes": [
+    "效果预览仅在点击进入审阅时按需调用 JquanUI.import('reviewMode')；客户可选中目标、编辑文案或原子类，再复制合并去重后的修改方案。重新运行预览会销毁编辑实例并恢复原页面状态。",
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "TypeScript 可从 jquanui/components/reviewMode 导入 ReviewModeApi。JquanUI.import(组件名) 会推断该类型。",
     "reviewMode 是独立按需组件；Core、压缩 Core、Full 和 Components 均不嵌入其实现。JquanUI.import(\"reviewMode\") 才加载运行时，自动安装 Copy；已在 Full/Components 注册的 Copy 会复用。仅配置 JQUAN_CONFIG.reviewMode 或在 URL 加参数，不会使 Core 自动下载组件。",
     "客户用文字片段输入、字号/颜色/字重/对齐/圆角下拉项、属性输入和底部撤销/重做/复制按钮；高级原始信息折叠保留。面板外观复用 Core 原子类，位置/叠层使用测量所需的内联 style。",

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JquanUI Table · 布尔类型列</title>
+  <script src="../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto grid max-w-3xl gap-4 p-4 sm:p-8">
+    <h1 class="text-2xl font-bold">布尔类型列</h1>
+    <p>可切换「启用」，「已审核」只读。第三行的空值不是关闭状态。</p>
+    <label class="flex items-center gap-2"><input id="fail" type="checkbox">模拟保存失败</label>
+    <div id="records" class="min-w-0"></div>
+    <p id="status" role="status">等待操作</p>
+  </main>
+  <script type="module">
+    let rows = [
+      { id: 'A1', name: '首页', enabled: true, reviewed: true },
+      { id: 'A2', name: '活动页', enabled: false, reviewed: false },
+      { id: 'A3', name: '归档页', enabled: null, reviewed: null }
+    ];
+    const status = document.querySelector('#status');
+    const api = await JquanUI.import('table', { install: false });
+    const handle = await api.mount('#records', {
+      columns: [
+        { key: 'name', title: '页面' },
+        { key: 'enabled', title: '启用', type: 'boolean', editable: true,
+          booleanLabels: { true: '开启', false: '关闭' } },
+        { key: 'reviewed', title: '已审核', type: 'boolean',
+          booleanLabels: { true: '是', false: '否' } }
+      ],
+      data: rows,
+      async onCellEdit({ rowId, key, value }, table, signal) {
+        const shouldFail = document.querySelector('#fail').checked;
+        status.textContent = '正在保存 ' + rowId + '…';
+        await new Promise(resolve => setTimeout(resolve, 350)); // 模拟请求
+        if (signal.aborted) return;
+        if (shouldFail) throw new Error('保存失败，原值未变。');
+        rows = rows.map(row => row.id === rowId ? { ...row, [key]: value } : row);
+        table.update({ data: rows });
+        status.textContent = '已保存 ' + rowId;
+      },
+      onCellEditError(error) { status.textContent = error.message; }
+    });
+    addEventListener('pagehide', () => handle?.destroy(), { once: true });
+  </script>
+</body>
+</html>

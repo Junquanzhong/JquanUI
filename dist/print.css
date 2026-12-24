@@ -1,0 +1,29 @@
+/* Opt-in print presets. Named pages do not change unrelated documents. */
+@page jq-a4 { size: A4 portrait; margin: 16mm 14mm; }
+@page jq-a4-wide { size: A4 landscape; margin: 12mm; }
+@page jq-letter { size: letter portrait; margin: 0.65in; }
+@media screen {
+  .print-only { display: none !important; }
+}
+@media print {
+  .print-a4 { page: jq-a4; }
+  .print-a4-landscape { page: jq-a4-wide; }
+  .print-letter { page: jq-letter; }
+  .no-print, [data-print-ignore="true"] { display: none !important; }
+  .print-new-page { break-before: page; }
+  .print-keep { break-inside: avoid-page; }
+  .print-keep-next { break-after: avoid-page; }
+  .print-document { color: #111; background: white; font-size: 11pt; line-height: 1.55; }
+  .print-document :where(h1, h2, h3, caption) { break-after: avoid-page; }
+  .print-document :where(p, li) { orphans: 3; widows: 3; }
+  .print-document :where(figure, tr, img) { break-inside: avoid-page; }
+  .print-document :where(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .print-document :where(img, svg) { max-width: 100%; }
+  .print-report { border-collapse: collapse; width: 100%; }
+  .print-report thead { display: table-header-group; }
+  .print-report tfoot { display: table-footer-group; }
+  .print-report tr { break-inside: avoid-page; }
+  .print-report :where(th, td) { padding: 2mm; border: .25mm solid #aaa; }
+  .print-links a[href^="https://"]::after,
+  .print-links a[href^="http://"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
+}

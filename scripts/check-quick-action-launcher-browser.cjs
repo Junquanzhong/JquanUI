@@ -43,6 +43,7 @@ async function main(){
     await command('Input.insertText',{text:'文档'});
     assert(await evaluate("launcherDemo.handle.state().keyword==='文档'&&launcherDemo.handle.state().visible.join(',')==='docs'&&document.activeElement===searchBox&&document.documentElement.scrollWidth<=innerWidth"));
     const shot=await command('Page.captureScreenshot',{format:'png'});
+    fs.mkdirSync(evidence, { recursive: true });
     fs.writeFileSync(path.join(evidence,'launcher-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))");
     assert(await evaluate('launcherDemo.handle.state()===null&&launcherDemo.root.children.length===2'));

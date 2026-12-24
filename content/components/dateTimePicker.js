@@ -57,6 +57,9 @@ export default {
     ]
   ],
   "notes": [
+    "效果预览可打开日期日历、切换简体中文与英文、清空日期并查看格式化后的原生值；语言在当前句柄上即时切换。",
+    "日期面板在支持 @starting-style 的浏览器中原地轻微淡入 150ms，焦点立即到位；关闭和减弱动效下均直接切换。",
+    "日期区间可组合两个 type=date 输入。示例使用相互包含的 min / max，允许同日，清空一端解除对应限制。组件在挂载时读取边界，因此变化时只重挂另一端。表单 reset 默认动作完成后同步两端，SPA 卸载调用示例中的 destroy()。请从项目根目录通过 HTTP 运行。",
     "TypeScript 可从 jquanui/components/dateTimePicker 导入 DateTimePickerApi。JquanUI.import(组件名) 会推断该类型。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",
     "仅支持当前realm原生HTMLInputElement；空串提前按未找到处理，其余非法CSS抛SyntaxError。mount/get返回同一存活句柄，重复mount同source不合并新配置；同id不同source先退休旧实例并恢复原source。",
@@ -99,6 +102,13 @@ export default {
       "title": "命令式 / API 用法",
       "language": "javascript",
       "code": "const api = await JquanUI.import('dateTimePicker', {install:false});\nconst picker = api.mount('#delivery', {locale:'zh-CN'});\npicker.setValue('2026-11-20');\npicker.open();\n// 页面卸载：picker.destroy();",
+      "preview": false
+    },
+    {
+      "id": "date-range",
+      "title": "日期区间筛选、清空与表单重置",
+      "language": "html",
+      "code": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>日期区间筛选</title>\n  <script src=\"./dist/core/JquanUI@Core.min.js\"></script>\n</head>\n<body class=\"bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100\">\n  <form id=\"period\" class=\"mx-auto mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900\">\n    <h1 class=\"text-xl font-bold\">审计日志</h1>\n    <p class=\"mt-2 text-sm text-slate-500 dark:text-slate-300\">含起止当天。清空任一端即可取消该端限制。</p>\n    <div class=\"my-5 grid gap-4 md:grid-cols-2\">\n      <div class=\"min-w-0 space-y-2\">\n        <label for=\"from\">开始日期</label>\n        <input id=\"from\" name=\"from\" type=\"date\" value=\"2026-01-31\">\n      </div>\n      <div class=\"min-w-0 space-y-2\">\n        <label for=\"to\">结束日期</label>\n        <input id=\"to\" name=\"to\" type=\"date\" value=\"2026-02-02\">\n      </div>\n    </div>\n    <div class=\"flex flex-wrap items-center gap-3\">\n      <button class=\"rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700\">筛选</button>\n      <button type=\"reset\" class=\"rounded-lg border border-slate-300 px-4 py-2\">重置</button>\n      <output class=\"text-sm\" aria-live=\"polite\"></output>\n    </div>\n  </form>\n  <script type=\"module\">\n    const api = await JquanUI.import('dateTimePicker', { install: false });\n    const form = document.querySelector('#period');\n    const { from, to } = form.elements;\n    const result = form.querySelector('output');\n    const controller = new AbortController();\n    const { signal } = controller;\n    function bind(input) {\n      api.get(input)?.destroy();\n      if (input === from) from.max = to.value;\n      else to.min = from.value;\n      api.mount(input, { locale: 'zh-CN', onChange() {\n        result.value = '';\n        bind(input === from ? to : from);\n      } });\n    }\n    function sync() {\n      bind(from);\n      bind(to);\n      result.value = '';\n    }\n    sync();\n    form.addEventListener('submit', event => {\n      event.preventDefault();\n      const data = new FormData(form);\n      result.value = (data.get('from') || '不限') + ' 至 ' + (data.get('to') || '不限');\n    }, { signal });\n    form.addEventListener('reset', event => {\n      setTimeout(() => {\n        if (!event.defaultPrevented && !signal.aborted) sync();\n      }, 0);\n    }, { signal });\n    function destroy() {\n      controller.abort();\n      api.destroy(from);\n      api.destroy(to);\n      from.removeAttribute('max');\n      to.removeAttribute('min');\n    }\n    window.addEventListener('pagehide', event => {\n      if (!event.persisted) destroy();\n    }, { signal });\n  </script>\n</body>\n</html>",
       "preview": false
     },
     {

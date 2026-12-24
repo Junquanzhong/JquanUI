@@ -36,6 +36,7 @@ async function main(){
     await command('Page.bringToFront');await evaluate('tagKeyboard.handle.focus()');await command('Input.insertText',{text:'Re'});await key('ArrowDown');
     assert(await evaluate('tagKeyboard.handle.state().expanded&&tagKeyboard.handle.state().activeSuggestion==="Review"'),'candidate highlight');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('Enter');assert(await evaluate('tagKeyboard.handle.tags().join(",")==="Docs,Review"&&document.querySelector("#status").textContent==="标签：Docs、Review"'),'candidate commit and notification');
     await command('Input.insertText',{text:'Re'});await key('Escape');assert(await evaluate('tagKeyboard.handle.control().value==="Re"&&!tagKeyboard.handle.state().expanded'),'Escape keeps draft');

@@ -2,12 +2,21 @@
 
 [样式登记](../../config/docs-style-stack.json) 统一管理 index.html、components.html、admin-blocks.html 和 ex.html。四个入口依次加载 assets/phosphor/regular/style.css、css/app.css 和当前 Core。共享 CSS 只处理滚动条、代码块和导航过渡。
 
-只有 [CSS Extras](../../ex.html) 在 Core 前显式引入额外样式。业务页面需要文字特效或加载环时，按实际路径选用以下代码。
+只有 [CSS Extras](../../ex.html) 默认按需加载额外样式。业务页面需要文字特效或加载环时，可以显式引入，也可以在 Core 前通过配置让 Core 注入同源 EX。
 
 ```html
 <style>@import url("css/JquanUIex@3.0.css") layer(extras);</style>
 <span class="text-chromatic">Spectrum</span>
 ```
+
+```html
+<script>window.JQUAN_CONFIG = { ex: true };</script>
+<script src="./dist/core/JquanUI@Core.js"></script>
+```
+
+`ex: true` 会按 Core 的发行路径推导 `css/JquanUIex@3.0.css`；也可以写成
+`ex: { source: 'jsdelivr' }`、`ex: { source: 'unpkg' }` 或 `ex: { href: './css/JquanUIex@3.0.css', media: 'screen' }`。
+EX 仍然是独立样式表，不会进入 Core 的原子提取结果。需要动态启用时调用 `JquanUI.loadEx()`。
 
 保持字体相对路径，保留旧文件中已有的全局规则。普通未分层规则可覆盖普通分层规则，带 !important 的声明需要单独核对。使用 Tooltip 时由组件接管 data-tips。仅使用原子类或 JS 组件的页面无需引入 EX。
 
@@ -39,7 +48,7 @@
 
 ### 效果与字体
 
-[字体](../../ex.html#fonts) 独立列出 20 个字体类。旧版 `text-monoton`、`text-iceland`、`text-pacifico`、`text-pressstart`、`text-audiowide`、`text-vampiroone`、`text-fredokaone`、`text-dawning`、`text-sniglet` 继续使用原类名。它们使用拉丁字形，中文会回退到系统字体。后三款使用 Fontsource 5.3.1 的 Latin 400 WOFF2，许可随字体保存在对应子目录。部署时保留与 css 同级的 fonts 目录。项目未附带阿里妈妈数黑体，`font-ali-bold` 优先使用本机字体，随后回退到 MiSans SemiBold 和系统无衬线体。[文字特效](../../ex.html#type) 仅展示文字效果。
+[字体](../../ex.html#fonts) 独立列出 20 个字体类。旧版 `text-monoton`、`text-iceland`、`text-pacifico`、`text-pressstart`、`text-audiowide`、`text-vampiroone`、`text-fredokaone`、`text-dawning`、`text-sniglet` 继续使用原类名。它们使用拉丁字形，中文会回退到系统字体。后三款使用 Fontsource 5.3.1 的 Latin 400 WOFF2，许可随字体保存在对应子目录。部署时保留与 css 同级的 fonts 目录。项目未附带阿里妈妈数黑体，`font-ali-bold` 优先使用本机字体，随后回退到 MiSans VF 和系统无衬线体。4.75 将 MiSans、Mona Sans 迁到 fonts/ex-vf/faces.css，保留 EX 类名，按 unicode-range 分片；构建与路径迁移见[4.75 CSS](../4.75-css.md)。[文字特效](../../ex.html#type) 仅展示文字效果。
 
 [经典渐变 V1.3](../../ex.html#classic) 提供 11 组配色和对应的发光效果。保留基础类 `bg-gradient`，在同一元素上追加 `glowing` 启用光晕。请给外侧阴影留出空间。Core 的方向渐变仍在 CSS 文档。[按钮](../../ex.html#buttons) 同样需要基础类 `btn`，可叠加颜色、描边和尺寸。
 

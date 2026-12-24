@@ -10,7 +10,7 @@
         root: 'jq-pagination flex flex-wrap items-center gap-3 text-sm text-slate-700',
         total: 'jq-pagination-total text-slate-500',
         pages: 'jq-pagination-pages flex flex-wrap items-center gap-1',
-        button: 'jq-pagination-button inline-flex items-center justify-center min-w-9 h-9 px-3 rounded-lg border transition-colors duration-200',
+        button: 'jq-pagination-button inline-flex items-center justify-center min-w-9 h-9 px-3 rounded-lg border transition-colors motion-reduce:transition-none duration-200',
         buttonDefault: 'border-slate-200 bg-white text-slate-700',
         buttonHover: 'hover:bg-slate-50',
         buttonActive: 'bg-blue-500 border-blue-500 text-white',

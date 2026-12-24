@@ -337,13 +337,6 @@
         "querySelector": 1
       }
     },
-    "siteLocaleSwitcher": {
-      "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
-      "maximum": {
-        "createElement": 1,
-        "querySelector": 1
-      }
-    },
     "assetFolderTree": {
       "reason": "当前组件内部渲染、目标解析或文档生命周期基线；仅冻结增长，逐项迁移前核对原生语义。",
       "maximum": {

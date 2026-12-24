@@ -48,7 +48,7 @@ module.exports = async function checkTabsMotion({ command, evaluate, baseline = 
                 track: track.style.transition === 'none' &&
                     new DOMMatrixReadOnly(getComputedStyle(track).transform).m41 === -track.getBoundingClientRect().width,
                 scroll: slide.scrolls.at(-1) === 'instant' && fade.scrolls.at(-1) === 'instant',
-                css: Array.from([panel, fade.tabs[1]]).every(el => getComputedStyle(el).transitionProperty === 'none')
+                css: panel.getAnimations().length === 0 && getComputedStyle(fade.tabs[1]).transitionProperty === 'none'
             };
         }).toString() + ')()');
         if (baseline) {
@@ -64,8 +64,16 @@ module.exports = async function checkTabsMotion({ command, evaluate, baseline = 
             slide.tabs[1].focus();
             slide.key('ArrowLeft');
             fade.key('ArrowLeft');
+            const track = slide.root.querySelector('.jq-tab-track');
+            const panel = fade.root.querySelector('[jq-tab-panel][data-state=active]');
+            const slideEffect = track.getAnimations()[0];
+            const fadeEffect = panel.getAnimations()[0];
+            for (const effect of [slideEffect, fadeEffect]) if (effect) { effect.pause(); effect.currentTime = 150; }
             return !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-                slide.root.querySelector('.jq-tab-track').style.transition !== 'none' &&
+                slideEffect?.effect.getTiming().duration === 1200 &&
+                fadeEffect?.effect.getTiming().duration === 1200 &&
+                fadeEffect.effect.getKeyframes().every(frame => 'opacity' in frame && !('transform' in frame)) &&
+                document.activeElement === fade.tabs[0] &&
                 slide.scrolls.at(-1) === 'smooth' && slide.callbacks.join() === '1' && fade.callbacks.join() === '1';
         }).toString() + ')()');
         assert(normal, 'Normal motion and deferred completion must resume');
@@ -85,18 +93,43 @@ module.exports = async function checkTabsMotion({ command, evaluate, baseline = 
         assert(switched, 'Enabling reduced motion must finish the active slide and fade once');
 
         await setMotion('no-preference');
+        const interrupted = await evaluate('(' + (async () => {
+            const { slide, fade } = motionTabs;
+            const track = slide.root.querySelector('.jq-tab-track');
+            slide.key('ArrowRight');
+            const first = track.getAnimations()[0];
+            first.pause(); first.currentTime = 280;
+            const read = () => new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+            const from = read();
+            slide.key('ArrowLeft');
+            const second = track.getAnimations()[0];
+            second.pause(); second.currentTime = 0;
+            const noJump = first.playState === 'idle' && Math.abs(from - read()) < .5 && document.activeElement === slide.tabs[0];
+            fade.key('ArrowRight');
+            const oldFade = fade.root.querySelector('[jq-tab-panel][data-state=active]').getAnimations()[0];
+            fade.key('ArrowLeft');
+            const active = fade.root.querySelector('[jq-tab-panel][data-state=active]');
+            const newFade = active.getAnimations()[0];
+            const oneVisible = oldFade.playState === 'idle' && [...fade.root.querySelectorAll('[jq-tab-panel]')].filter(panel => !panel.hidden).length === 1;
+            second.finish(); newFade.finish();
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            return noJump && oneVisible && slide.callbacks.join() === '1,0,0' && slide.events.join() === '1,0,0' &&
+                fade.callbacks.join() === '1,0,0' && fade.events.join() === '1,0,0' &&
+                !slide.handle.state().animating && !fade.handle.state().animating;
+        }).toString() + ')()');
+        assert(interrupted, 'Rapid Tabs switching must be continuous and only report the completed target');
         await evaluate('motionTabs.fade.key("ArrowRight"); motionTabs.fade.handle.destroy()');
         await setMotion('reduce');
         const teardown = await evaluate('(' + (async () => {
             const { slide, fade } = motionTabs;
             const before = fade.scrolls.length;
             await new Promise(resolve => setTimeout(resolve, 1250));
-            return slide.callbacks.join() === '1,0' && slide.events.join() === '1,0' &&
-                fade.callbacks.join() === '1,0' && fade.events.join() === '1,0' &&
+            return slide.callbacks.join() === '1,0,0' && slide.events.join() === '1,0,0' &&
+                fade.callbacks.join() === '1,0,0' && fade.events.join() === '1,0,0' &&
                 fade.scrolls.length === before && fade.handle.state() === null;
         }).toString() + ')()');
         assert(teardown, 'Completion timers and preference listeners must be cleared on teardown');
-        return { ...initial, normal, switched, teardown };
+        return { ...initial, normal, switched, interrupted, teardown };
     } finally {
         await evaluate('if (window.motionTabs) { for (const {root, handle} of Object.values(motionTabs)) { handle.destroy(); root.remove(); } delete window.motionTabs; }');
         await setMotion('no-preference');

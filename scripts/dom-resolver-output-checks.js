@@ -99,12 +99,16 @@ async ({name,api,node,foreign,listeners,check}) => {
    return {media,progress,volume,owned,get loads(){return loads;},get plays(){return plays;},get pauses(){return pauses;},set duration(value){duration=value;}};
   };
   const f=fixture(node),events=[],observe=e=>events.push(e.type.split(':').pop());
-  for(const type of ['play','pause','timeupdate','durationchange','volumechange','ready','ended'])EventTarget.prototype.addEventListener.call(node,`jquan:${name}:`+type,observe);
+  const extraEvents=['ratechange','waiting','playing','error'];
+  const mediaEvents=['play','pause','timeupdate','durationchange','volumechange','loadedmetadata','ended',...extraEvents];
+  for(const type of mediaEvents.map(type=>type==='loadedmetadata'?'ready':type))EventTarget.prototype.addEventListener.call(node,`jquan:${name}:`+type,observe);
   const h=api.mount('#'+node.id,{muted:true,loop:true});test(!!h&&api.mount(node)===h,'stable repeated mount');
   test(f.media.loop===true&&f.media.autoplay===false&&h.state().muted===true,'options');
   if(name==='video')test(f.media.playsInline===true,'inline playback option');
   test(h.state().duration==='120.00'&&h.state().currentTime==='0.00'&&h.state().volume==='1.00','formatted state');
-  test([...f.owned[0].values()].reduce((n,set)=>n+set.size,0)===7,'seven media listeners');
+  test(f.owned[0].size===mediaEvents.length && mediaEvents.every(type=>f.owned[0].get(type)?.size===1),'one listener per media event');
+  for(const type of extraEvents)f.media.dispatchEvent(new Event(type));
+  test(events.slice(-extraEvents.length).join(',')===extraEvents.join(','),'playback status event mapping');
   test(h.seek(200).currentTime==='120.00'&&h.seek(-2).currentTime==='0.00','seek clamps');
   h.seek(30);test(node.querySelector(`[jq-${name}-current]`).textContent==='00:30'&&f.progress.value==='25','time controls sync');
   f.progress.value='50';f.progress.dispatchEvent(new Event('input'));test(h.state().currentTime==='60.00','progress input');

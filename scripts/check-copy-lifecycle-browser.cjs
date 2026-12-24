@@ -40,6 +40,7 @@ async function main(){
     await key('Enter');
     assert(await evaluate(`writes[0]==='npm i jquanui'&&document.getElementById('feedback').textContent==='已复制'&&document.activeElement.id==='copy'&&document.documentElement.scrollWidth<=innerWidth`));
     const shot=await command('Page.captureScreenshot',{format:'png'});
+    fs.mkdirSync(evidence, { recursive: true });
     fs.writeFileSync(path.join(evidence,'copy-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate(`const button=document.getElementById('copy');window.removed=button;button.remove()`);
     await delay(85);

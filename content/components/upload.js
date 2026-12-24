@@ -48,6 +48,7 @@ export default {
     ]
   ],
   "notes": [
+    "文档演示仅使用本地模拟请求：添加 Markdown 与 CSV 后点击 upload()，CSV 首次失败，retry() 后成功。演示同时展示队列反馈和销毁，不发送文件。",
     "TypeScript 从 jquanui/components/upload 导入 UploadOptions 和 UploadHandle。自定义 request 接收 AbortSignal。upload() 结算队列调度并返回句柄，完成与错误通过回调读取。",
     "文档页示例一般建议关闭真实上传，只演示文件进入队列、读取状态、清空列表这些行为。",
     "目标字符串先做 CSS 查询，未命中再按裸 id 查找；直接节点仅接受当前 realm HTMLElement。DOM 为 optional：只导入本组件不下载 dom，显式 await JquanUI.import('dom') 后复用 dom.query，旧 DOM 缺少 query 时保留原生回退；Full 精选清单不变。",

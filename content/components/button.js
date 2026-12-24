@@ -31,6 +31,7 @@ export default {
   ],
   "methods": [],
   "notes": [
+    "悬停仅轻微过渡文字、背景和边框颜色，焦点提示立即出现；系统减弱动效时不做颜色过渡。",
     "系统强制配色时，ghost 按钮显示 ButtonText 边框，键盘焦点使用系统色描边。disabled 和 aria-disabled=\"true\" 使用 GrayText 与虚线边框，与普通按钮区分。",
     "适合统一项目中按钮基线风格，不负责业务事件本身。"
   ],

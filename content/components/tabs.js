@@ -4,7 +4,7 @@ export default {
   "title": "Tabs",
   "chinese": "标签页",
   "category": "基础交互",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "file": "dist/components/tabs.js",
   "api": "JquanUIComponents.tabsApi",
   "summary": "支持 static / fade / slide 三种切换模式，键盘操作、滑动切换、自动播放、hash 同步。 稳定句柄与过渡任务取消支持视图更新和卸载。",
@@ -157,7 +157,7 @@ export default {
           "duration",
           "number",
           "320",
-          "切换完成回调延时，缺失、null 或空字符串使用 320；显式 0 有效，立即完成且不等待计时器。slide 的 CSS transition 使用该值，fade 的 CSS 固定 duration-300。系统启用减弱动效时，切换、焦点和回调立即完成。"
+          "slide 与 fade 的实际动画时长（毫秒），缺失、null 或空字符串使用 320。显式 0、static、animate:false 或减弱动效时立即完成。"
         ],
         [
           "classes",
@@ -240,7 +240,7 @@ export default {
     "依赖当前 Core；tabs 没有强制组件依赖。外观已内置。最小 HTML 保存到项目根目录即可运行。",
     "纯声明式只需在节点之后加载脚本并 use。需要 options / 回调时先 mount(options)，再 use；若节点已经增强，用 update(options)，重复 mount 不覆盖配置。",
     "每个 tab 的 jq-target 指向唯一的 panel id。命令式和 data-tabs-* 配置作用于同一实例，显式 options 优先。动态插入的声明式根节点可调用 JquanUI.enhance(root)。",
-    "跟随 prefers-reduced-motion 的初始值与运行时变化。减弱动效下立即到达目标面板，淡入与导航滚动动画停止。若切换正在运行，立即完成焦点、onChange 与 jquan:tabs:change，各执行一次。更新和销毁会清理旧监听与计时器。",
+    "键盘焦点随选中项立即切换。slide 快速切换时从当前轨道位置转向；fade 只淡入新面板，旧面板立即隐藏。被下一次选择替换的动画不发完成回调；最终 onChange 与 jquan:tabs:change 各触发一次。开启减弱动效会立即完成当前切换；更新和销毁会取消旧动画。",
     "点击、键盘和触摸会停止自动播放；需要继续时调用 play()，前提是 autoplay 已启用，可用 update({ autoplay: true }) 启用。",
     "hashSync 读取初始 hash 并在切换时写入 URL，不是路由组件；路由内容由 router 负责。",
     "Tabs 2.3：update / destroy 取消旧过渡完成回调和待执行焦点，destroy 同时停止播放并解绑事件；不恢复已增加的 DOM 属性、class 或 slide 轨道。销毁视图仍应先移除 jq-tabs 标记与根节点，再 destroy；destroy 本身不禁止 Core 对保留声明式标记的节点再次增强。",

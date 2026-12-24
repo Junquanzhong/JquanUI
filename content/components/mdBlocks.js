@@ -8,7 +8,7 @@ export default {
   "file": "dist/components/mdBlocks.js",
   "api": "JquanUIComponents.mdBlocksApi",
   "kind": "service",
-  "summary": "在 Markdown 中编写提示、折叠区、步骤和卡片。可独立读写结构，也可以由 mdViewer 按需渲染。",
+  "summary": "在 Markdown 中编写提示、折叠区、步骤和卡片。效果预览并排显示可编辑的 Markdown 源文与 mdViewer 渲染结果；组件本身负责解析和序列化内容块，不额外引入 UI。",
   "install": "const api = await JquanUI.import('mdBlocks', {install:false});",
   "declarative": "<script src=\"./dist/core/JquanUI@Core.js\"></script>\n<article id=\"guide\"></article>\n<script type=\"module\">\nconst md = await JquanUI.import('mdViewer', {install:false});\nconst source = [\n  '::: warn 出发前', '先查看天气预报。', ':::',\n  '::: steps', '1. 下载地图', '2. 确认路线', ':::',\n  '::: details 装备清单 open', '雨衣和饮用水', ':::',\n  '::: cards cols=2', '::: card 东线', '沿溪走三公里。', ':::',\n  '::: card 西线', '经竹林到山顶。', ':::', ':::'\n].join('\\n');\nconst view = await md.mount('#guide', {source, blocks:true, highlight:false});\naddEventListener('pagehide', () => view?.destroy(), {once:true});\n</script>",
   "imperative": "const api = await JquanUI.import('mdBlocks', {install:false});\nconst nodes = api.parse('::: tip 提示\\n先保存。\\n:::');\nif (nodes[0].type === 'callout') nodes[0].attrs.title = '发布之前';\nconsole.log(api.serialize(nodes));",
@@ -45,6 +45,7 @@ export default {
     ]
   ],
   "notes": [
+    "效果预览左侧可直接修改 Markdown，右侧展示通过 mdViewer 的 blocks:true 渲染结果；标题、提示块、details、步骤和卡片会在同一份源文中保持对应。此演示依赖 mdViewer 使用的 Marked 与 DOMPurify CDN。",
     "标记从行首开始，使用单独一行 ::: 闭合。反斜杠转义和代码围栏内的标记按普通 Markdown 处理。最多解析三层，未知、未闭合和过深的块保留为原文。",
     "编辑时保存 Markdown。修改容器 attrs 或子节点 raw 后再序列化。外部传入的 source 为 html 的节点按 raw 原样保存。不要把未经清洗的原文直接注入 DOM。",
     "独立解析无第三方依赖、无实例和销毁步骤。mdViewer 1.4 启用 blocks 后才加载本组件，统一执行默认清洗，阅读器卸载调用 destroy()。"

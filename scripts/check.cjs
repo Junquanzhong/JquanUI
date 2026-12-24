@@ -8,11 +8,11 @@ const root = path.resolve(__dirname, '..');
 // lifecycle check between the resolver's remaining and default batches.
 const groups = {
     "component-lifecycle": [
+        ["scripts/check-component-import-browser.cjs"],
         ["scripts/check-asset-folder-tree-browser.cjs"],
         ["scripts/check-quick-action-launcher-browser.cjs"],
         ["scripts/check-notification-center-browser.cjs"],
         ["scripts/check-copy-lifecycle-browser.cjs"],
-        ["scripts/check-site-locale-switcher-browser.cjs"],
         ["scripts/check-pagination-lifecycle-browser.cjs"],
         ["scripts/check-pagination-lifecycle-browser.cjs", "--interaction"],
         ["scripts/check-tag-input-form-browser.cjs"],
@@ -40,6 +40,8 @@ const groups = {
         ["scripts/check-md-viewer-lifecycle-browser.cjs"],
         ["scripts/check-template-fragment-browser.cjs"],
         ["scripts/check-carousel-video-browser.cjs"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/component-motion-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/carousel-gesture-probe.js"],
         ["scripts/check-video-bg.cjs"],
         ["scripts/check-file-preview.cjs"],
         ["scripts/check-date-time-picker-lifecycle-browser.cjs"]
@@ -69,6 +71,9 @@ const groups = {
         ["scripts/check-style-stack.cjs"],
         ["scripts/check-style-stack-contract.cjs"],
         ["scripts/check-version.cjs"],
+        ["scripts/check-fonts.cjs"],
+        ["scripts/check-css-475.cjs"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/css-475-probe.js"],
         ["scripts/check-version-contract.cjs"],
         ["scripts/check-core-distribution.cjs"],
         ["scripts/check-package.cjs"],
@@ -91,6 +96,9 @@ const groups = {
         ["scripts/check-md-blocks.cjs"],
         ["scripts/check-delivery.cjs"],
         ["scripts/build-component-import.cjs", "--check"],
+        ["scripts/check-component-import.cjs"],
+        ["scripts/build-load-plan.cjs", "--check"],
+        ["scripts/check-load-plan.mjs"],
         ["scripts/build-core.cjs", "--check"],
         ["scripts/build-component-bundles.cjs", "--check"]
     ],
@@ -105,12 +113,14 @@ const groups = {
         ["scripts/check-core-config-tokens.cjs"],
         ["scripts/check-semantic-theme-browser.cjs"],
         ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/theme-notification-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/notification-motion-probe.js"],
         ["scripts/check-property-registration.cjs"],
         ["scripts/check-feature-fallbacks-browser.cjs"],
         ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/prose-typography-probe.js"],
         ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/material-tokens-probe.js"],
         ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/schema-form-controls-probe.js"],
         ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/browser-capabilities-probe.js"],
+        ["scripts/check-core-distribution.cjs", "--probe", "--probe-script", "scripts/discrete-transition-probe.js"],
         ["scripts/check-core-compile-contract.cjs"],
         ["scripts/check-core-class-diagnostics.cjs"],
         ["scripts/check-types-surface.cjs"]
@@ -149,6 +159,7 @@ const groups = {
         ["--check", "dist/cli/jquan-extract.cjs"],
         ["--check", "dist/cli/jquan-vite-plugin.cjs"],
         ["--check", "dist/cli/jquan-postcss-plugin.cjs"],
+        ["--check", "dist/cli/jquan-wxss.cjs"],
         ["--check", "dist/cli/jquan-tokens.cjs"],
         ["--check", "dist/cli/jquan-migrate.cjs"],
         ["--check", "dist/index.cjs"],
@@ -196,6 +207,7 @@ function plan(args) {
             || ['scripts/check-core-distribution.cjs', 'scripts/check-property-registration.cjs', 'scripts/check-scaffold.cjs', 'scripts/check-core-config-tokens.cjs',
                 'scripts/check-core-compile-contract.cjs', 'scripts/check-core-class-diagnostics.cjs'].includes(command[0]) })));
     const quick = new Set([
+        'scripts/check-version.cjs', 'scripts/check-fonts.cjs', 'scripts/check-css-475.cjs',
         'scripts/check-types-surface.cjs', 'scripts/check-manifest.cjs', 'scripts/check-documentation.cjs',
         'scripts/check-component-documentation.cjs', 'scripts/check-component-contract.cjs', 'scripts/check-md-blocks.cjs', 'scripts/check-baseline-output.cjs',
         'scripts/check-anti-patterns.cjs', 'scripts/check-anti-patterns-contract.cjs',

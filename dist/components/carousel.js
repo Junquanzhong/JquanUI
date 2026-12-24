@@ -19,6 +19,7 @@
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         pauseOnHover: true,
         pauseOnVisibilityHidden: true,
+        pauseOnOffscreen: false,
         arrows: true,
         indicators: true,
         keyboard: true,
@@ -64,6 +65,7 @@
         merged.direction = merged.direction === 'vertical' ? 'vertical' : 'horizontal';
         merged.infinite = merged.infinite !== false;
         merged.autoplay = merged.autoplay !== false;
+        merged.pauseOnOffscreen = merged.pauseOnOffscreen === true;
         return merged;
     }
 
@@ -108,6 +110,7 @@
             pageCount,
             total: instance.realCount,
             isPlaying: !!(instance.timer || instance.media),
+            offscreen: instance.offscreen,
             hasVideo: instance.hasVideo,
             videoIndex: instance.videos.has(getRealIndex(instance)) ? getRealIndex(instance) : -1,
             infiniteEffective: instance.hasClones || instance.wrap,
@@ -164,6 +167,7 @@
             speed: node.getAttribute('data-carousel-speed'),
             easing: node.getAttribute('data-carousel-easing') || defaults.easing,
             pauseOnHover: node.getAttribute('data-carousel-pause-hover') !== 'false',
+            pauseOnOffscreen: node.getAttribute('data-carousel-pause-offscreen') === 'true',
             arrows: node.getAttribute('data-carousel-arrows') !== 'false',
             indicators: node.getAttribute('data-carousel-indicators') !== 'false',
             keyboard: node.getAttribute('data-carousel-keyboard') !== 'false',
@@ -448,12 +452,24 @@
     }
 
     function renderPosition(instance, animate, dragOffset) {
-        if (instance.motion?.matches) {
+        if (instance.motion?.matches || instance.options.speed === 0) {
             animate = false;
-            if (instance.hasClones && !dragOffset) instance.state.current = instance.cloneOffset + getRealIndex(instance);
+            if (instance.motion?.matches) dragOffset = 0;
+            if (instance.hasClones && !instance.state.dragging) instance.state.current = instance.cloneOffset + getRealIndex(instance);
         }
         const horizontal = instance.options.direction === 'horizontal';
-        const offset = -(instance.state.current * instance.metrics.stepSize) + (dragOffset || 0);
+        let offset = -(instance.state.current * instance.metrics.stepSize) + (dragOffset || 0);
+        if (animate) {
+            // Commit the last drag frame before changing the destination. A
+            // full-width drag can already be at the destination: no transition
+            // event will be fired in that case.
+            const matrix = new DOMMatrixReadOnly(global.getComputedStyle(instance.track).transform);
+            if (Math.abs((horizontal ? matrix.m41 : matrix.m42) - offset) < .01) {
+                animate = false;
+                if (instance.hasClones) instance.state.current = instance.cloneOffset + getRealIndex(instance);
+                offset = -(instance.state.current * instance.metrics.stepSize);
+            }
+        }
         instance.track.style.transition = animate ? `transform ${instance.options.speed}ms ${instance.options.easing}` : 'none';
         instance.track.style.transform = horizontal
             ? `translate3d(${offset}px,0,0)`
@@ -802,7 +818,8 @@
         const instance = runtime.instances.get(id);
         if (!instance || !instance.options.autoplay || instance.timer || instance.media || instance.motion?.matches) return false;
         instance.manualPause = false;
-        if (instance.hasVideo && document.hidden) return false;
+        if (instance.offscreen || instance.hoverPaused || instance.state.dragging) return false;
+        if ((instance.options.pauseOnVisibilityHidden || instance.hasVideo) && document.hidden) return false;
         const video = instance.videos.get(getRealIndex(instance));
         if (video) startMedia(instance, video);
         else scheduleNextTick(instance, Math.max(1, instance.state.remainingMs || instance.options.interval));
@@ -812,7 +829,7 @@
 
     function pause(id, manual = false) {
         const instance = runtime.instances.get(id);
-        if (manual && instance?.hasVideo) instance.manualPause = true;
+        if (manual && instance) instance.manualPause = true;
         if (!instance || !(instance.timer || instance.media)) return false;
         stopMedia(instance);
         const elapsed = instance.timer ? Math.max(0, performance.now() - (instance.state.playStartedAt || performance.now())) : 0;
@@ -873,7 +890,7 @@
         const instance = runtime.instances.get(id);
         if (!instance) return null;
 
-        const wasPlaying = !!(instance.timer || instance.media);
+        const wasPlaying = !!(instance.timer || instance.media || instance.offscreen);
         pause(id);
         if (instance.destroyed || runtime.instances.get(id) !== instance) return null;
         instance.options = normalizeOptions(Object.assign({}, instance.options, next || {}));
@@ -883,7 +900,7 @@
         measure(instance);
         bindEvents(instance);
         syncUi(instance);
-        if (wasPlaying && instance.options.autoplay) play(id);
+        if (wasPlaying && instance.options.autoplay && !instance.manualPause) play(id);
         emit(instance, 'update', {
             interval: instance.options.interval,
             autoplay: instance.options.autoplay,
@@ -895,7 +912,9 @@
 
     function destroyStructure(instance, restoreHtml) {
         instance.generation += 1;
-        instance.manualPause = false;
+        instance.offscreen = false;
+        instance.hoverPaused = false;
+        instance.state.dragging = false;
         if (instance.progressFrame) {
             cancelAnimationFrame(instance.progressFrame);
             instance.progressFrame = null;
@@ -950,8 +969,8 @@
         instance.motion?.addEventListener('change', onMotionChange);
         cleanups.push(() => instance.motion?.removeEventListener('change', onMotionChange));
 
-        const onTransitionEnd = () => {
-            if (!instance.state.animating) return;
+        const onTransitionEnd = event => {
+            if (event.target !== track || event.propertyName !== 'transform' || !instance.state.animating) return;
             instance.state.animating = false;
             settleInfinitePosition(instance);
             syncUi(instance);
@@ -1035,9 +1054,30 @@
             cleanups.push(() => root.removeEventListener('keydown', onKeyDown));
         }
 
+        if (instance.options.pauseOnOffscreen && typeof global.IntersectionObserver === 'function') {
+            // Wait for the first intersection before starting a timer or loading video.
+            instance.offscreen = true;
+            const generation = instance.generation;
+            const observer = new global.IntersectionObserver(entries => {
+                if (instance.destroyed || generation !== instance.generation || !entries.length) return;
+                const offscreen = !entries[entries.length - 1].isIntersecting;
+                if (instance.offscreen === offscreen) return;
+                instance.offscreen = offscreen;
+                if (offscreen) pause(instance.id);
+                else if (!instance.manualPause) play(instance.id);
+            });
+            observer.observe(root);
+            cleanups.push(() => observer.disconnect());
+        }
+
         if (instance.options.pauseOnHover) {
-            const onEnter = () => { if (!instance.media) pause(instance.id); };
+            const onEnter = () => {
+                if (instance.media || instance.videos.has(getRealIndex(instance))) return;
+                instance.hoverPaused = true;
+                pause(instance.id);
+            };
             const onLeave = () => {
+                instance.hoverPaused = false;
                 if (instance.options.autoplay && !instance.manualPause) play(instance.id);
             };
             root.addEventListener('mouseenter', onEnter);
@@ -1057,16 +1097,24 @@
 
         if (instance.options.drag) {
             const pointer = {
-                active: false,
+                id: null,
                 startX: 0,
                 startY: 0,
                 diff: 0,
                 axisLocked: false
             };
+            let suppressClick = false;
+            const resume = () => {
+                if (!instance.destroyed && instance.generation === generation && instance.options.autoplay && !instance.manualPause) play(instance.id);
+            };
+            const generation = instance.generation;
 
             const onPointerDown = event => {
+                if (pointer.id !== null || event.isPrimary === false || event.button !== 0) return;
+                suppressClick = false;
                 if (instance.state.animating) return;
-                pointer.active = true;
+                pointer.id = event.pointerId;
+                instance.state.dragging = true;
                 pointer.axisLocked = false;
                 pointer.diff = 0;
                 pointer.startX = event.clientX;
@@ -1076,49 +1124,73 @@
             };
 
             const onPointerMove = event => {
-                if (!pointer.active) return;
+                if (pointer.id === null || pointer.id !== event.pointerId) return;
                 const diffX = event.clientX - pointer.startX;
                 const diffY = event.clientY - pointer.startY;
 
                 if (!pointer.axisLocked) {
-                    if (horizontal && Math.abs(diffY) > Math.abs(diffX)) {
-                        pointer.active = false;
-                        if (instance.hasVideo && !instance.manualPause) play(instance.id);
-                        return;
-                    }
-                    if (!horizontal && Math.abs(diffX) > Math.abs(diffY)) {
-                        pointer.active = false;
-                        if (instance.hasVideo && !instance.manualPause) play(instance.id);
+                    if (Math.max(Math.abs(diffX), Math.abs(diffY)) < 6) return;
+                    if (horizontal ? Math.abs(diffY) > Math.abs(diffX) : Math.abs(diffX) > Math.abs(diffY)) {
+                        pointer.id = null;
+                        instance.state.dragging = false;
+                        resume();
                         return;
                     }
                     pointer.axisLocked = true;
                 }
 
                 pointer.diff = horizontal ? diffX : diffY;
-                renderPosition(instance, false, pointer.diff);
+                const step = instance.metrics.stepSize;
+                const maxIndex = Math.max(0, instance.realCount - instance.options.visibleCount);
+                const beyondEdge = !instance.hasClones && !instance.wrap &&
+                    (instance.state.current === 0 && pointer.diff > 0 || instance.state.current >= maxIndex && pointer.diff < 0);
+                const offset = beyondEdge
+                    ? Math.sign(pointer.diff) * Math.min(Math.abs(pointer.diff) * .28, step * .14)
+                    : Math.max(-step, Math.min(step, pointer.diff));
+                renderPosition(instance, false, offset);
             };
 
-            const onPointerUp = () => {
-                if (!pointer.active) return;
-                pointer.active = false;
+            const endGesture = cancelled => {
+                if (pointer.id === null) return;
+                pointer.id = null;
+                instance.state.dragging = false;
+                suppressClick = pointer.axisLocked;
                 const threshold = instance.metrics.viewportSize * instance.options.dragThreshold;
-                if (Math.abs(pointer.diff) > threshold) {
-                    if (pointer.diff < 0) moveNext(instance.id);
-                    else movePrev(instance.id);
-                } else {
-                    renderPosition(instance, true);
+                let moved = false;
+                if (!cancelled && Math.abs(pointer.diff) > threshold) {
+                    const previous = getRealIndex(instance);
+                    moved = pointer.diff < 0 ? moveNext(instance.id) : movePrev(instance.id);
+                    if (instance.destroyed || instance.generation !== generation) return;
+                    if (moved && getRealIndex(instance) !== previous) instance.state.remainingMs = instance.options.interval;
                 }
-                if (instance.options.autoplay && !instance.manualPause) play(instance.id);
+                if (!moved && pointer.diff) renderPosition(instance, true);
+                resume();
             };
+            const onPointerUp = event => { if (pointer.id === event.pointerId) endGesture(false); };
+            const onPointerCancel = event => { if (pointer.id === event.pointerId) endGesture(true); };
+            const onBlur = () => endGesture(true);
+            const onClick = event => {
+                if (!suppressClick || event.detail === 0) return;
+                suppressClick = false;
+                event.preventDefault();
+                event.stopPropagation();
+            };
+            const onDragStart = event => { if (pointer.id !== null) event.preventDefault(); };
 
             track.addEventListener('pointerdown', onPointerDown);
+            track.addEventListener('click', onClick, true);
+            track.addEventListener('dragstart', onDragStart);
             window.addEventListener('pointermove', onPointerMove);
             window.addEventListener('pointerup', onPointerUp);
-            window.addEventListener('pointercancel', onPointerUp);
+            window.addEventListener('pointercancel', onPointerCancel);
+            window.addEventListener('blur', onBlur);
             cleanups.push(() => track.removeEventListener('pointerdown', onPointerDown));
+            cleanups.push(() => track.removeEventListener('click', onClick, true));
+            cleanups.push(() => track.removeEventListener('dragstart', onDragStart));
             cleanups.push(() => window.removeEventListener('pointermove', onPointerMove));
             cleanups.push(() => window.removeEventListener('pointerup', onPointerUp));
-            cleanups.push(() => window.removeEventListener('pointercancel', onPointerUp));
+            cleanups.push(() => window.removeEventListener('pointercancel', onPointerCancel));
+            cleanups.push(() => window.removeEventListener('blur', onBlur));
         }
 
         instance.resizeObserver = new ResizeObserver(() => measure(instance));
@@ -1167,6 +1239,9 @@
             motion: global.matchMedia?.('(prefers-reduced-motion: reduce)'),
             cleanup: null,
             destroyed: false,
+            manualPause: false,
+            offscreen: false,
+            hoverPaused: false,
             generation: 0,
             progressFrame: null,
             metrics: {
@@ -1279,11 +1354,11 @@
 
     JquanUIComponents.carousel = {
         name: 'jquanui-carousel',
-        version: '1.10.0',
+        version: '1.11.2',
         requires: [],
         install(api) {
             api.addBase(`
-[jq-carousel]{
+[jq-carousel], [data-carousel-ready]{
   position:relative;
   display:block;
   overflow:hidden;
@@ -1314,10 +1389,14 @@
 }
 [jq-carousel-slide]:has(> .jq-carousel-video){isolation:isolate;}
 .jq-carousel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;}
-[jq-carousel][data-carousel-sync-target] [jq-carousel-slide]{
+[data-carousel-ready][data-carousel-sync-target] [jq-carousel-slide]{
   cursor:pointer;
 }
 .jq-carousel-arrow{
+  display:grid;
+  place-items:center;
+  padding:0;
+  line-height:1;
   position:absolute;
   top:50%;
   transform:translateY(-50%);
@@ -1399,6 +1478,7 @@
   opacity:.92;
   transform:translateY(-1px);
 }
+@media(prefers-reduced-motion:reduce){.jq-carousel-indicator,.jq-carousel-thumb{transition:none}.jq-carousel-thumb:hover{transform:none}}
 .jq-carousel-thumb[data-active="true"]{
   opacity:1;
   border-color:rgb(79 70 229 / .7);

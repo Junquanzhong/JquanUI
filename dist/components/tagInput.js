@@ -155,6 +155,7 @@
 [jq-tag-input-panel][hidden]{
   display:none;
 }
+@media(prefers-reduced-motion:reduce){[jq-tag-input-control]{transition:none}}
 [jq-tag-input-suggestion]{
   display:flex;
   align-items:center;
@@ -308,15 +309,23 @@ ${semantic ? `[jq-tag-input-field]::placeholder{color:${color('text-muted', '#64
         record.panel.innerHTML = '';
         if (!current(record, revision)) return false;
         const closed = !record.options.suggest || !list.length || !record.focused || record.dismissed || record.composing || sourceBlocked(record) || record.input.disabled || record.input.readOnly || record.root.ownerDocument.activeElement !== record.input;
+        const wasHidden = record.panel.hidden;
         record.panel.hidden = closed;
         record.panel.inert = closed;
         record.input.setAttribute('aria-expanded', String(!closed));
         if (closed) {
+            record.panelMotion?.cancel();
+            record.panelMotion = null;
             record.activeSuggestion = -1;
             if (runtime.openId === record.id) runtime.openId = null;
             return true;
         }
         runtime.openId = record.id;
+        if (wasHidden && !global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+            record.panelMotion = record.panel.animate?.([{ opacity: .72 }, { opacity: 1 }], {
+                duration: 150, easing: 'cubic-bezier(.2,.7,.2,1)'
+            });
+        }
         list.forEach((item, index) => {
             const button = document.createElement('div');
             button.id = nextId();
@@ -341,7 +350,7 @@ ${semantic ? `[jq-tag-input-field]::placeholder{color:${color('text-muted', '#64
         const option = !record.panel.hidden && record.panel.children[record.activeSuggestion];
         if (option) {
             record.input.setAttribute('aria-activedescendant', option.id);
-            if (scroll) option.scrollIntoView({ block: 'nearest' });
+            if (scroll) option.scrollIntoView({ behavior: global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'auto', block: 'nearest' });
         } else record.input.removeAttribute('aria-activedescendant');
     }
 
@@ -632,6 +641,7 @@ ${semantic ? `[jq-tag-input-field]::placeholder{color:${color('text-muted', '#64
         if (!live(record)) return false;
         runtime.instances.delete(record.id);
         ++record.revision;
+        record.panelMotion?.cancel();
         if (runtime.openId === record.id) runtime.openId = null;
         record.cleanup?.();
         if (record.source.getAttribute('hidden') === '') {

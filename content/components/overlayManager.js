@@ -43,6 +43,7 @@ export default {
     ]
   ],
   "notes": [
+    "效果预览可打开一个可访问性浮层，并实际演示初始焦点、焦点约束、Esc、点遮罩关闭和关闭后焦点归还。浮层通过 overlayManager.open() 管理，演示结束或页面切换时销毁句柄。",
     "element 是当前 document 内已连接的 HTMLElement；panel 默认 element，必须位于 element 内。调用方先显示 DOM，并在 onClose 中隐藏 DOM；服务不创建、不移动或移除节点。无依赖，插件名为 jquanui-overlay-manager，手动安装后再安装依赖它的 Dialog。",
     "默认 trapFocus=true、lockScroll=true、closeOnEscape=true、closeOnOutside=false。initialFocus 支持 panel 内的元素或选择器；returnFocus 默认打开前的活动元素，false 禁用返回。只管理最上层 Escape、Tab 和外部点击；关闭开关设为 false 会阻止下层响应同一操作。IME composing 的 Escape 不会关闭。",
     "焦点候选排除隐藏、visibility:hidden、disabled/禁用 fieldset、inert、aria-hidden 及负 tabindex。空面板临时增加 tabindex=-1，释放时清理；当前版本服务面板使用普通 DOM，不跨 iframe 或 ShadowRoot 管理焦点。",

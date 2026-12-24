@@ -164,7 +164,7 @@
 
     JquanUIComponents.drawer = {
         name: 'jquanui-drawer',
-        version: '1.2.0',
+        version: '1.2.1',
         requires: ['jquanui-modal'],
         install(api) {
             api.addBehaviors({

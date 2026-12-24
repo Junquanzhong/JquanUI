@@ -36,7 +36,8 @@ module.exports = async function checkOverlayMotion({ command, evaluate, baseline
             const panel = root.querySelector('[data-modal-panel]');
             await JquanUI.compile(root.className + ' ' + panel.className);
             await paint();
-            const instantCss = [root, panel].every(node => getComputedStyle(node).transitionProperty === 'none');
+            const instantCss = [root, panel].every(node => node.getAnimations().length === 0 &&
+                (getComputedStyle(node).transitionProperty === 'none' || parseFloat(getComputedStyle(node).transitionDuration) === 0));
             const focusOpened = root.contains(document.activeElement) && events.join() === 'open';
             const allow = await handle.close('reduced');
             return {
@@ -58,18 +59,20 @@ module.exports = async function checkOverlayMotion({ command, evaluate, baseline
         const normal = await run(async () => {
             const { open, paint } = overlayMotion;
             const { handle, root } = overlayMotion.fixture = open('drawer');
+            const panel = root.querySelector('[data-modal-panel]');
+            const read = () => [getComputedStyle(root).opacity, getComputedStyle(panel).transform];
+            const seek = (effects, time) => effects.forEach(effect => { effect.pause(); effect.currentTime = time; });
+            const enter = root.getAnimations({ subtree: true });
+            if (enter.length !== 2 || enter.some(effect => effect.effect.getTiming().duration !== 260)) return false;
+            seek(enter, 65);
             await paint();
-            const css = getComputedStyle(root).transitionProperty !== 'none';
-            // Hold the normal leave timer long enough to exercise the media change path on busy CI hosts.
-            const original = window.setTimeout;
-            window.setTimeout = function (callback, delay, ...args) {
-                return original(callback, delay === 180 ? 1500 : delay, ...args);
-            };
-            try {
-                return css && await handle.close('drawer') && root.isConnected && handle.state().isClosing;
-            } finally {
-                window.setTimeout = original;
-            }
+            const from = read();
+            const accepted = await handle.close('drawer');
+            const leave = root.getAnimations({ subtree: true });
+            seek(leave, 0);
+            if (!accepted || leave.length !== 2 || read().join() !== from.join()) return false;
+            seek(leave, 199);
+            return leave.every(effect => effect.effect.getTiming().duration === 200) && root.isConnected && handle.state().isClosing;
         });
         assert(normal, 'Normal motion should defer Drawer teardown');
 
@@ -94,7 +97,22 @@ module.exports = async function checkOverlayMotion({ command, evaluate, baseline
             return kept && events.join() === 'open,close:destroy,destroy:destroy';
         });
         assert(veto, 'Close guards and explicit destroy should work with reduced motion');
-        return { ...initial, normal, switched, veto };
+        await preference('no-preference');
+        const completion = await run(async () => {
+            const { open, paint, overlay } = overlayMotion;
+            const { handle, root, events } = overlayMotion.fixture = open('modal');
+            await paint();
+            const accepted = await handle.close('sampled');
+            const effects = root.getAnimations({ subtree: true });
+            effects.forEach(effect => { effect.pause(); effect.currentTime = 199; });
+            const held = root.isConnected && events.join() === 'open' && overlay.stack().length === 1;
+            effects.forEach(effect => effect.finish());
+            await paint();
+            return accepted && effects.length === 2 && held && !root.isConnected &&
+                overlay.stack().length === 0 && events.join() === 'open,close:sampled,destroy:sampled';
+        });
+        assert(completion, 'Modal must not remove its panel until the actual exit completes');
+        return { ...initial, normal, switched, veto, completion };
     } finally {
         await evaluate('if (window.overlayMotion) { overlayMotion.fixture?.handle.destroy(); overlayMotion.trigger.remove(); delete window.overlayMotion; }');
         await preference('no-preference');

@@ -47,6 +47,7 @@ export default {
     ]
   ],
   "notes": [
+    "组件自带的颜色或状态反馈过渡跟随系统减弱动效；聚焦与操作结果不等待动画。",
     "目录项也接受 mdViewer 的 text 字段。点击跳转保留按钮焦点，当前项带 aria-current。滚动导致的 change 事件使用 action=scroll，点击为 activate，更新条目为 setItems。请勿在 scroll 事件里重复跳转。",
     "独立使用时调用 handle.observe({content:document.querySelector('#post'), levels:[2,3], offset:80})。正文布局建议让目录独立滚动。销毁释放监听并保留已有 DOM。",
     "适合文档编辑、长文章编辑器、知识库详情页。",

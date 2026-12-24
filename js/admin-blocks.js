@@ -9,6 +9,11 @@
     };
 
     const BLOCK_META = {
+        switch: { chinese:'开关', category:'基础样式', summary:'原生复选框，点击文字或聚焦后按空格切换。用 checked 设置初值、disabled 禁用。', icon:'ph-toggle-right' },
+        stepper: { chinese:'步骤条', category:'基础样式', summary:'用有序列表标识已完成、当前和待处理步骤，切换时同步 aria-current。', icon:'ph-list-numbers' },
+        segmentedControl: { chinese:'分段选择器', category:'基础样式', summary:'原生单选表单，方向键切换。复制多组时分别设置 name。', icon:'ph-columns' },
+        emptyState: { chinese:'空状态', category:'基础样式', summary:'筛选无结果时提供清除条件的入口，可按业务替换链接。', icon:'ph-tray' },
+        skeleton: { chinese:'加载骨架', category:'基础样式', summary:'保留列表空间并尊重减少动效偏好，加载结束后移除骨架、清除忙碌状态。', icon:'ph-hourglass' },
         card: { chinese:'卡片', category:'基础样式', summary:'带标题和正文的基础卡片，以及悬停或聚焦时翻面的图文卡片。', icon:'ph-cards' },
         imghover: { chinese:'图片条纹遮罩', category:'基础样式', summary:'悬停或用 Tab 聚焦图片，查看菱形裁切、斜纹遮罩和标题动画。', icon:'ph-image' },
         breadcrumb: { chinese:'面包屑', category:'基础样式', summary:'用有序列表展示导航层级和当前页面。', icon:'ph-path' },
@@ -21,11 +26,11 @@
         mediaPicker: {"chinese":"媒体选择","summary":"使用原生复选框选择多个文件。","icon":"ph-image","category":"业务组件"},
         appShell: { chinese: '应用外壳', category: '应用框架', summary: '语义导航、页头与自适应内容区。链接请替换为业务地址。', icon: 'ph-layout' },
         taskInbox: { chinese: '任务收件箱', category: '数据展示', summary: '用于展示待处理任务、提醒和跟进事项。', icon: 'ph-check-square-offset' },
-        notificationCenterPanel: { chinese: '通知中心面板', category: '反馈与浮层', summary: '基于 group-hover 纯 CSS 实现的下拉通知悬浮面板。', icon: 'ph-bell-ringing' },
+        notificationCenterPanel: { chinese: '通知中心面板', category: '反馈与浮层', summary: '用原生 details 展开通知，不维护已读状态。需要计数和增量更新时使用 notificationCenterPanel。', icon: 'ph-bell-ringing' },
         workspaceSwitcher: { chinese: '工作区切换器', category: '应用框架', summary: '纯 CSS 实现的下拉选择器，用于多空间快速切换。', icon: 'ph-squares-four' },
         recentActivityFeed: { chinese: '最近动态流', category: '数据展示', summary: '使用 border-l 和绝对定位构建的精美垂直时间线。', icon: 'ph-clock-counter-clockwise' },
         quickActionLauncher: { chinese: '快捷动作面板', category: '应用框架', summary: '卡片化呈现的操作入口面板。', icon: 'ph-rocket-launch' },
-        siteLocaleSwitcher: { chinese: '站点语言切换器', category: '内容展示', summary: '支持 hover 悬浮动画的纯 CSS 多语言下拉栏。', icon: 'ph-translate' },
+        siteLocaleSwitcher: { chinese: '站点语言切换器', category: '内容展示', summary: '用 HTML 和原子类排版。接入已初始化的 i18n 后，点击按钮切换语言；单独复制外观不会翻译页面。', icon: 'ph-translate' },
         reviewQueuePanel: { chinese: '审核队列面板', category: '数据展示', summary: '带行动按钮的列表卡片组合。', icon: 'ph-list-checks' },
         assetFolderTree: { chinese: '素材目录树', category: '业务组件', summary: '利用 HTML5 <details> 和 <summary> 标签实现原生树状折叠。', icon: 'ph-tree-structure' },
         dataFilterPresetBar: { chinese: '筛选预设条', category: '业务组件', summary: '横向排列的状态切换胶囊按钮组。', icon: 'ph-funnel-simple' },
@@ -57,6 +62,15 @@
     };
 
     const blocks = [
+        { id:'switch', variants:[{ name:'表单开关 · 支持键盘与减少动效', template:`
+<label class="inline-flex items-center gap-3 cursor-pointer text-sm font-medium text-slate-800">
+  <span class="relative inline-flex shrink-0">
+    <input type="checkbox" role="switch" name="notifications" class="peer sr-only">
+    <span aria-hidden="true" class="block w-10 h-6 rounded-full bg-slate-500 peer-checked:bg-indigo-600 peer-focus:ring-2 peer-focus:ring-indigo-400 peer-focus:ring-offset-2 peer-disabled:opacity-50 transition-colors duration-200 motion-reduce:transition-none"></span>
+    <span aria-hidden="true" class="absolute top-1 left-1 size-4 rounded-full bg-white shadow-sm peer-checked:translate-x-4 transition-transform duration-200 ease-out motion-reduce:transition-none"></span>
+  </span>
+  接收通知
+</label>` }] },
         { id:'card', variants:[
             { name:'标题与正文', template:`<article class="w-full max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
   <header class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
@@ -89,6 +103,56 @@
     <span class="text-sm">查看原图 →</span>
   </span>
 </a>` }] },
+        { id:'stepper', variants:[{ name:'发布流程', template:`<ol aria-label="发布进度" class="grid gap-3 text-sm sm:grid-cols-3">
+  <li class="border-t-4 border-emerald-500 pt-3 text-emerald-700 dark:text-emerald-300">
+    <span class="block text-xs">01 · 已完成</span><strong>填写内容</strong>
+  </li>
+  <li aria-current="step" class="border-t-4 border-indigo-500 pt-3 text-indigo-700 dark:text-indigo-300">
+    <span class="block text-xs">02 · 进行中</span><strong>检查预览</strong>
+  </li>
+  <li class="border-t-4 border-slate-200 pt-3 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+    <span class="block text-xs">03 · 待处理</span><strong>确认发布</strong>
+  </li>
+</ol>` }] },
+        { id:'segmentedControl', variants:[{ name:'视图选择', template:`<fieldset class="min-w-0">
+  <legend class="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">显示方式</legend>
+  <div class="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+    <label class="cursor-pointer">
+      <input type="radio" class="peer sr-only" name="view" value="list" checked>
+      <span class="block rounded-lg px-3 py-2 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus:ring-2 peer-focus:ring-indigo-400">列表</span>
+    </label>
+    <label class="cursor-pointer">
+      <input type="radio" class="peer sr-only" name="view" value="grid">
+      <span class="block rounded-lg px-3 py-2 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus:ring-2 peer-focus:ring-indigo-400">卡片</span>
+    </label>
+    <label class="cursor-pointer">
+      <input type="radio" class="peer sr-only" name="view" value="board">
+      <span class="block rounded-lg px-3 py-2 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus:ring-2 peer-focus:ring-indigo-400">看板</span>
+    </label>
+  </div>
+</fieldset>` }] },
+        { id:'emptyState', variants:[{ name:'搜索无结果', template:`<section class="rounded-2xl border border-dashed border-slate-300 px-4 py-10 text-center dark:border-slate-700">
+  <svg aria-hidden="true" class="mx-auto size-10 text-indigo-500" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="17" cy="17" r="12"/><path d="M26 26l9 9M12 17h10"/>
+  </svg>
+  <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">没有匹配的记录</h3>
+  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">试试其他关键词，或移除日期限制。</p>
+  <a href="?" class="mt-5 inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">清除筛选</a>
+</section>` }] },
+        { id:'skeleton', variants:[{ name:'项目摘要', template:`<section aria-label="项目摘要" aria-busy="true" class="rounded-2xl border border-slate-200 p-5 dark:border-slate-700">
+  <span class="sr-only">正在加载项目摘要</span>
+  <div aria-hidden="true" class="animate-pulse motion-reduce:animate-none">
+    <div class="flex items-center gap-3">
+      <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+      <div class="flex-1 space-y-2">
+        <div class="h-3 w-1/2 rounded bg-slate-200 dark:bg-slate-700"></div>
+        <div class="h-2 w-1/3 rounded bg-slate-100 dark:bg-slate-800"></div>
+      </div>
+    </div>
+    <div class="mt-5 h-3 rounded bg-slate-200 dark:bg-slate-700"></div>
+    <div class="mt-2 h-3 w-3/4 rounded bg-slate-200 dark:bg-slate-700"></div>
+  </div>
+</section>` }] },
         { id:'breadcrumb', variants:[{ name:'层级导航', template:`<nav aria-label="面包屑">
   <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
     <li><a class="hover:text-indigo-700" href="/">首页</a></li>
@@ -554,18 +618,9 @@
                 {
                     name: '默认样式',
                     template: `
-<div class="relative inline-block text-left group z-50">
-  <button type="button" class="inline-flex items-center justify-center rounded-xl p-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none relative">
-    <i class="ph ph-bell text-xl"></i>
-    <span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full ring-2 ring-white"></span>
-  </button>
-  <div class="absolute right-0 mt-2 w-72 sm:w-80 origin-top-right rounded-2xl bg-white shadow-xl shadow-slate-200/50 ring-1 ring-slate-900/5 focus:outline-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
-    <div class="p-4 border-b border-slate-100 flex justify-between items-center">
-      <span class="font-semibold text-slate-800">Notifications</span>
-      <a href="#" class="text-xs text-primary hover:underline">Mark all read</a>
-    </div>
-    <div class="divide-y divide-slate-100 max-h-96 overflow-y-auto custom-scrollbar">
-      <a href="#" class="flex gap-3 p-4 hover:bg-slate-50 transition-colors bg-primary/5">
+<details open class="w-full max-w-sm rounded-2xl bg-white shadow-sm border border-slate-200">
+  <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800">通知中心</summary>
+  <div class="border-t border-slate-100">    <div class="divide-y divide-slate-100 max-h-96 overflow-y-auto">      <a href="#" class="flex gap-3 p-4 hover:bg-slate-50 transition-colors bg-primary/5">
         <div class="w-2 h-2 bg-primary rounded-full mt-1.5 shrink-0"></div>
         <div class="min-w-0">
           <p class="text-sm text-slate-800 font-medium truncate">Workflow updated</p>
@@ -582,7 +637,7 @@
       </a>
     </div>
   </div>
-</div>`
+</details>`
                 }
             ]
         },
@@ -685,30 +740,11 @@
         {
             id: 'siteLocaleSwitcher',
             variants: [{
-                name: '默认样式',
+                name: '语言选择 · 配合 i18n 使用',
                 template: `
-<div class="relative inline-block text-left group z-50">
-  <button type="button" class="inline-flex items-center gap-2 justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all focus:outline-none">
-    <i class="ph ph-globe text-slate-400 text-lg shrink-0"></i>
-    <span class="truncate">简体中文</span>
-    <i class="ph ph-caret-down text-slate-400 text-[10px] ml-1 shrink-0 transition-transform group-hover:rotate-180"></i>
-  </button>
-  <div class="absolute left-0 mt-2 w-44 origin-top-left rounded-xl bg-white shadow-xl shadow-slate-200/50 ring-1 ring-slate-900/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
-    <div class="p-1.5 grid gap-1">
-      <a href="#" class="flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg bg-primary/10 text-primary">
-        <span class="text-base leading-none shrink-0">🇨🇳</span> 
-        <span class="truncate">简体中文</span>
-      </a>
-      <a href="#" class="flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-        <span class="text-base leading-none shrink-0">🇺🇸</span> 
-        <span class="truncate">English (US)</span>
-      </a>
-      <a href="#" class="flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-        <span class="text-base leading-none shrink-0">🇯🇵</span> 
-        <span class="truncate">日本語</span>
-      </a>
-    </div>
-  </div>
+<div role="group" aria-label="站点语言" class="inline-flex gap-1 rounded-xl bg-slate-100 p-1">
+  <button type="button" lang="zh-CN" data-i18n-switcher="zh-CN" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white aria-pressed:bg-indigo-600 aria-pressed:text-white">简体中文</button>
+  <button type="button" lang="en-US" data-i18n-switcher="en-US" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white aria-pressed:bg-indigo-600 aria-pressed:text-white">English</button>
 </div>`
             }]
         },
@@ -746,7 +782,7 @@
             variants: [{
                 name: '默认样式',
                 template: `
-<aside class="w-72 max-w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-sm select-none overflow-x-auto custom-scrollbar">
+<aside class="w-72 max-w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-sm select-none overflow-x-auto">
   <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 px-2 truncate">Media Library</div>
   <ul class="space-y-0.5 min-w-max">
     <li>
@@ -1418,7 +1454,7 @@
     let currentCategory = UI_TEXT.all;
     let currentView = 'grid'; // 'grid' | 'detail'
     let currentBlockId = null;
-    const staticLayouts = new Set(["card","imghover","breadcrumb","pages","tags","stripedTable","starRating","appShell","kanbanBoard","taskInbox","recentActivityFeed","dashboardStats","auditTimeline","recordMetaPanel","navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]);
+    const staticLayouts = new Set(["siteLocaleSwitcher","switch","notificationCenterPanel","assetFolderTree","stepper","segmentedControl","emptyState","skeleton","card","imghover","breadcrumb","pages","tags","stripedTable","starRating","appShell","kanbanBoard","taskInbox","recentActivityFeed","dashboardStats","auditTimeline","recordMetaPanel","navigationBuilder","workspaceSwitcher","mediaPicker","commentThread","mediaLibraryPanel","revisionCompare","filterBuilder","transfer","queryToolbar","batchActions","collectionFieldDesigner","permissionMatrix","approvalFlow","publishScheduler","dataFilterPresetBar","roleMemberAssigner","reviewQueuePanel"]);
     function readLayout() {
         const id = location.hash.slice(1);
         if (!staticLayouts.has(id)) return;

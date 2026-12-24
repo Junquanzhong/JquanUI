@@ -8,9 +8,9 @@ const crypto = require('crypto');
 const root = path.resolve(__dirname, '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const manifestPath = path.join(root, 'dist/manifest.json');
-const MAX_UNPACKED_BYTES = (4.25 + 1.25) * 1024 * 1024; // includes three minified browser entries
-const MAX_PROJECTED_TARBALL_BYTES = (780 + 232) * 1024;
-const MAX_FILE_COUNT = 143;
+const MAX_UNPACKED_BYTES = 20 * 1024 * 1024; // includes sliced EX fonts and browser entries
+const MAX_PROJECTED_TARBALL_BYTES = 14 * 1024 * 1024;
+const MAX_FILE_COUNT = 260;
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -29,6 +29,7 @@ function isReleaseExcluded(file) {
   const normalized = file.replace(/\\/g, '/');
   return /(?:^|\/)[^/]*DESKTOP[^/]*$/.test(normalized)
     || /\/dist\/(?:demo\.html|manifest\.json|release-summary\.md)$/.test(normalized)
+    || normalized.startsWith(root.replace(/\\/g, '/') + '/dist/full/')
     || normalized.endsWith('/dist/cli/README.md')
     || normalized.endsWith('/dist/core/jquanui-core-4.5.3.min.js')
     || normalized.endsWith('/dist/data/data-api-surface.json')
@@ -54,6 +55,8 @@ function getPackageFiles() {
     path.join(root, 'CHANGELOG.md'),
     path.join(root, 'LICENSE'),
     path.join(root, 'package.json'),
+    path.join(root, 'css', 'JquanUIex@3.0.css'),
+    ...walk(path.join(root, 'fonts', 'ex-vf')),
     ...walk(path.join(root, 'dist')).filter(file => !isReleaseExcluded(file)),
     ...walk(path.join(root, 'skills')).filter(file => !isReleaseExcluded(file))
   ];
@@ -95,17 +98,21 @@ function createManifest(budgets) {
       'CHANGELOG.md',
       'LICENSE',
       'dist/index.cjs',
+      'dist/print.css',
       'dist/prose.css',
       'dist/materials.css',
+      'css/JquanUIex@3.0.css',
+      'fonts/ex-vf/faces.css',
       'dist/index.mjs',
       'dist/index.d.ts',
       'dist/core/JquanUI@Core.js',
       'dist/core/JquanUI@Core v4.5.js',
-      'dist/full/JquanUI@full.js',
+      'dist/core/JquanUI@Core.min.js',
       'dist/components/JquanUI@components.js',
       'dist/cli/jquan-extract.cjs',
       'dist/cli/jquan-vite-plugin.cjs',
       'dist/cli/jquan-postcss-plugin.cjs',
+      'dist/cli/jquan-wxss.cjs',
       'dist/cli/jquan-tokens.cjs',
       'dist/cli/jquan-migrate.cjs',
       'skills/jquanui/SKILL.md',

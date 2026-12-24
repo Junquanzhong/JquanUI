@@ -42,7 +42,7 @@ export default class FontDoc {
                                     <button data-type="family" data-class="font-sans" class="typo-btn px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-primary/5 text-slate-600 transition-all">sans (默认)</button>
                                     <button data-type="family" data-class="font-serif" class="typo-btn px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-primary/5 text-slate-600 transition-all">serif</button>
                                     <button data-type="family" data-class="font-mono" class="typo-btn px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-primary/5 text-slate-600 transition-all">mono</button>
-                                    <button data-type="family" data-class="font-misans-vf" class="typo-btn px-3 py-1.5 text-sm font-medium rounded-lg border border-primary bg-primary/10 text-primary ring-2 ring-primary/30 ring-offset-1 transition-all is-active">MiSans (需字体资源)</button>
+                                    <button data-type="family" data-class="font-misans-vf" class="typo-btn px-3 py-1.5 text-sm font-medium rounded-lg border border-primary bg-primary/10 text-primary ring-2 ring-primary/30 ring-offset-1 transition-all is-active">MiSans VF (EX)</button>
                                 </div>
                             </div>
                             

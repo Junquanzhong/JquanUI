@@ -1,9 +1,10 @@
-/*! JquanUI local component importer. Embedded in Core by build-component-import.cjs. */
+/*! JquanUI component importer. Embedded in Core by build-component-import.cjs. */
 (function (global) {
     const catalog = __JQUAN_COMPONENT_CATALOG__;
     const coreScript = document.currentScript;
     const coreSource = coreScript && coreScript.src;
-    const scriptPromises = new Map();
+    const engineVersion = global.JquanUI.engineVersion;
+    const pendingScripts = new Map();
     const failedScripts = new WeakSet();
 
     function failure(code, name, url, message, cause) {
@@ -25,6 +26,26 @@
         return name;
     }
 
+    function componentDirectory(config, options) {
+        // Pick a layer before choosing its directory so a one-off source overrides a global baseURL.
+        const location = options.baseURL !== undefined || options.source !== undefined ? options : config;
+        if (location.baseURL !== undefined) return location.baseURL;
+        const { source = 'auto' } = location;
+        if (source === 'jsdelivr' || source === 'unpkg') {
+            const origin = source === 'jsdelivr' ? 'https://cdn.jsdelivr.net/npm' : 'https://unpkg.com';
+            return `${origin}/jquanui@${engineVersion}/dist/components/`;
+        }
+        if (source !== 'auto' && source !== 'local') {
+            throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'source must be auto, local, jsdelivr or unpkg.');
+        }
+        if (source === 'auto' && coreSource) {
+            const pathname = new URL(coreSource, document.baseURI).pathname;
+            if (/\/dist\/(?:core|full)\//i.test(pathname)) return new URL('../components/', coreSource).href;
+            if (/\/js\/[^/]*core[^/]*\.js$/i.test(pathname)) return new URL('../dist/components/', coreSource).href;
+        }
+        return './dist/components/';
+    }
+
     function resolveSettings(options) {
         if (!options || typeof options !== 'object' || Array.isArray(options)) {
             throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'Options must be an object.');
@@ -34,13 +55,7 @@
         if (!Number.isFinite(settings.timeout) || settings.timeout <= 0 || typeof settings.install !== 'boolean') {
             throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'timeout must be positive milliseconds and install must be boolean.');
         }
-        let inferred = './dist/components/';
-        if (coreSource) {
-            const pathname = new URL(coreSource, document.baseURI).pathname;
-            if (/\/dist\/(?:core|full)\//i.test(pathname)) inferred = new URL('../components/', coreSource).href;
-            else if (/\/js\/[^/]*core[^/]*\.js$/i.test(pathname)) inferred = new URL('../dist/components/', coreSource).href;
-        }
-        const baseURL = settings.baseURL === undefined ? inferred : settings.baseURL;
+        const baseURL = componentDirectory(config, options);
         if (typeof baseURL !== 'string' || !baseURL) throw failure('COMPONENT_INVALID_OPTIONS', '', null, 'baseURL must be a non-empty directory URL.');
         try {
             settings.baseURL = new URL(baseURL.endsWith('/') ? baseURL : `${baseURL}/`, document.baseURI).href;
@@ -53,7 +68,8 @@
     }
 
     function loadScript(name, url, settings) {
-        if (scriptPromises.has(url)) return scriptPromises.get(url);
+        // All sources register under one name. Share the first download, not the caller's install policy.
+        if (pendingScripts.has(name)) return pendingScripts.get(name);
         const promise = new Promise((resolve, reject) => {
             const existing = Array.from(document.scripts || []).find(script => script.src === url && !failedScripts.has(script));
             const script = existing || document.createElement('script');
@@ -90,9 +106,9 @@
                 catch (error) { finish(failure('COMPONENT_LOAD_FAILED', name, url, `Failed to append script for "${name}".`, error)); }
             }
         });
-        scriptPromises.set(url, promise);
-        // Failed downloads can be retried; successful scripts never execute twice.
-        promise.catch(() => { if (scriptPromises.get(url) === promise) scriptPromises.delete(url); });
+        pendingScripts.set(name, promise);
+        const release = () => pendingScripts.delete(name);
+        promise.then(release, release);
         return promise;
     }
 

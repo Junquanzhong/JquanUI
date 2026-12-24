@@ -42,6 +42,7 @@ async function main(){
     for(const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,...(type==='keyDown'?{text:'\r'}:{})});
     assert(await evaluate("actionButton.getAttribute('aria-expanded')==='true'&&Boolean(folderDemo.root.querySelector('[data-folder-id=images]'))&&document.activeElement===actionButton&&document.querySelector('#outcome').textContent==='目录已展开'&&document.documentElement.scrollWidth<=innerWidth"));
     const shot=await command('Page.captureScreenshot',{format:'png'});
+    fs.mkdirSync(evidence, { recursive: true });
     fs.writeFileSync(path.join(evidence,'tree-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))");
     assert(await evaluate("folderDemo.handle.state()===null&&!folderDemo.root.querySelector('button')"));

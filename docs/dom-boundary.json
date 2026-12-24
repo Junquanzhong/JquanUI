@@ -527,14 +527,14 @@
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 106,
+          "line": 107,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 109,
+          "line": 110,
           "column": 25,
           "expression": "node.removeEventListener"
         }
@@ -1174,198 +1174,212 @@
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 39,
+          "line": 40,
           "column": 56,
           "expression": "node.querySelectorAll"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 82,
+          "line": 79,
           "column": 92,
           "expression": "document.getElementById"
         },
         {
           "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 121,
+          "column": 21,
+          "expression": "motion?.addEventListener"
+        },
+        {
+          "method": "addEventListener",
           "receiver": "window",
-          "line": 153,
+          "line": 167,
           "column": 25,
           "expression": "global.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 154,
+          "line": 168,
           "column": 25,
           "expression": "global.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 155,
+          "line": 169,
           "column": 25,
           "expression": "view?.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 156,
+          "line": 170,
           "column": 25,
           "expression": "view?.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 162,
+          "line": 176,
           "column": 29,
           "expression": "global.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 163,
+          "line": 177,
           "column": 29,
           "expression": "global.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 164,
+          "line": 178,
           "column": 29,
           "expression": "view?.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 165,
+          "line": 179,
           "column": 29,
           "expression": "view?.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 359,
+          "line": 373,
           "column": 21,
           "expression": "trigger.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 360,
+          "line": 374,
           "column": 21,
           "expression": "trigger.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 361,
+          "line": 375,
           "column": 21,
           "expression": "trigger.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 362,
+          "line": 376,
           "column": 21,
           "expression": "menu.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 363,
+          "line": 377,
           "column": 21,
           "expression": "menu.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 364,
+          "line": 378,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 366,
+          "line": 380,
           "column": 25,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 367,
+          "line": 381,
           "column": 25,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 369,
+          "line": 383,
           "column": 21,
           "expression": "document.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 375,
+          "line": 389,
           "column": 25,
           "expression": "trigger.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 376,
+          "line": 390,
           "column": 25,
           "expression": "trigger.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 377,
+          "line": 391,
           "column": 25,
           "expression": "trigger.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 378,
+          "line": 392,
           "column": 25,
           "expression": "menu.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 379,
+          "line": 393,
           "column": 25,
           "expression": "menu.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 380,
+          "line": 394,
           "column": 25,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 382,
+          "line": 396,
           "column": 29,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 383,
+          "line": 397,
           "column": 29,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 385,
+          "line": 399,
           "column": 25,
           "expression": "document.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 402,
+          "column": 25,
+          "expression": "motion?.removeEventListener"
         }
       ],
       "unresolved": [],
@@ -1680,37 +1694,30 @@
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 251,
+          "line": 252,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 259,
+          "line": 260,
           "column": 84,
           "expression": "document.querySelector"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 260,
+          "line": 261,
           "column": 31,
           "expression": "document.getElementById"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 334,
+          "line": 335,
           "column": 30,
           "expression": "document.createElement"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 339,
-          "column": 17,
-          "expression": "script.addEventListener"
         },
         {
           "method": "addEventListener",
@@ -1720,51 +1727,58 @@
           "expression": "script.addEventListener"
         },
         {
-          "method": "removeEventListener",
+          "method": "addEventListener",
           "receiver": "scoped-or-other",
           "line": 341,
+          "column": 17,
+          "expression": "script.addEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 342,
           "column": 35,
           "expression": "script.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 341,
+          "line": 342,
           "column": 78,
           "expression": "script.removeEventListener"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 439,
+          "line": 440,
           "column": 34,
           "expression": "container.querySelectorAll"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 476,
+          "line": 477,
           "column": 34,
           "expression": "container.querySelectorAll"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 509,
+          "line": 510,
           "column": 32,
           "expression": "document.getElementById"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 514,
+          "line": 515,
           "column": 36,
           "expression": "document.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 517,
+          "line": 518,
           "column": 28,
           "expression": "element.querySelector"
         }
@@ -1773,7 +1787,7 @@
       "helpers": [
         {
           "name": "resolveElement",
-          "line": 256,
+          "line": 257,
           "fingerprint": "a6a6d743fbf1ceae73e5680cb6ec6780742f1d2efa1f57948b2e856b928524ed"
         }
       ]
@@ -1796,143 +1810,122 @@
           "expression": "instance.footer.querySelectorAll"
         },
         {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 301,
+          "column": 9,
+          "expression": "active.preference?.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 328,
+          "column": 9,
+          "expression": "preference?.addEventListener"
+        },
+        {
           "method": "createElement",
           "receiver": "document",
-          "line": 347,
+          "line": 373,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 348,
+          "line": 374,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 349,
+          "line": 375,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 350,
+          "line": 376,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 351,
+          "line": 377,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 352,
+          "line": 378,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 385,
+          "line": 411,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 399,
+          "line": 425,
           "column": 9,
           "expression": "button.addEventListener"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 432,
+          "line": 458,
           "column": 31,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 443,
+          "line": 469,
           "column": 30,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 458,
+          "line": 484,
           "column": 33,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 463,
+          "line": 489,
           "column": 13,
           "expression": "closeButton.addEventListener"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 470,
+          "line": 496,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 480,
+          "line": 506,
           "column": 27,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 489,
+          "line": 515,
           "column": 21,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 493,
-          "column": 21,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 495,
-          "column": 30,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 508,
-          "column": 25,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 510,
-          "column": 21,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 514,
-          "column": 26,
           "expression": "document.createElement"
         },
         {
@@ -1945,217 +1938,238 @@
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 542,
-          "column": 26,
+          "line": 521,
+          "column": 30,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 547,
-          "column": 23,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 554,
-          "column": 22,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 650,
-          "column": 23,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 653,
-          "column": 23,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 660,
+          "line": 534,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 675,
+          "line": 536,
+          "column": 21,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 540,
           "column": 26,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 545,
+          "column": 21,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 568,
+          "column": 26,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 573,
+          "column": 23,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 580,
+          "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
           "line": 676,
+          "column": 23,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 679,
+          "column": 23,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 686,
+          "column": 25,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 701,
+          "column": 26,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 702,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 687,
+          "line": 713,
           "column": 13,
           "expression": "prev.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 688,
+          "line": 714,
           "column": 13,
           "expression": "next.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 739,
+          "line": 765,
           "column": 9,
           "expression": "stage.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 740,
+          "line": 766,
           "column": 9,
           "expression": "stage.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 741,
+          "line": 767,
           "column": 9,
           "expression": "window.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 742,
+          "line": 768,
           "column": 9,
           "expression": "window.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 745,
+          "line": 771,
           "column": 13,
           "expression": "stage.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 746,
+          "line": 772,
           "column": 13,
           "expression": "stage.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 747,
+          "line": 773,
           "column": 13,
           "expression": "window.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 748,
+          "line": 774,
           "column": 13,
           "expression": "window.removeEventListener"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 796,
+          "line": 822,
           "column": 34,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 879,
+          "line": 905,
           "column": 9,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 880,
+          "line": 906,
           "column": 9,
           "expression": "document.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 955,
+          "line": 981,
           "column": 13,
           "expression": "formRef.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 958,
+          "line": 984,
           "column": 17,
           "expression": "formRef.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 965,
+          "line": 991,
           "column": 13,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 966,
+          "line": 992,
           "column": 13,
           "expression": "document.removeEventListener"
         },
         {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 1162,
-          "column": 9,
-          "expression": "motion?.addEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 1163,
-          "column": 45,
-          "expression": "motion?.removeEventListener"
-        },
-        {
           "method": "querySelector",
           "receiver": "document",
-          "line": 1184,
+          "line": 1191,
           "column": 27,
           "expression": "document.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 1335,
+          "line": 1342,
           "column": 44,
           "expression": "document.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1350,
+          "line": 1357,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1351,
+          "line": 1358,
           "column": 34,
           "expression": "node.removeEventListener"
         }
@@ -2229,30 +2243,44 @@
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 190,
+          "line": 216,
           "column": 25,
           "expression": "instance.element.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 192,
+          "line": 218,
           "column": 27,
           "expression": "instance.element.querySelector"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 195,
+          "line": 221,
           "column": 31,
           "expression": "document.createElement"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 198,
+          "line": 224,
           "column": 17,
           "expression": "instance.element.querySelector"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 260,
+          "column": 13,
+          "expression": "preference?.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 280,
+          "column": 13,
+          "expression": "preference?.addEventListener"
         }
       ],
       "unresolved": [],
@@ -2270,301 +2298,315 @@
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 49,
+          "line": 50,
           "column": 19,
           "expression": "document.createElement"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 140,
+          "line": 149,
           "column": 61,
           "expression": "document.querySelector"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 140,
+          "line": 149,
           "column": 96,
           "expression": "document.getElementById"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 258,
+          "line": 268,
           "column": 27,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 265,
+          "line": 275,
           "column": 20,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 271,
+          "line": 281,
           "column": 20,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 273,
+          "line": 283,
           "column": 20,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 289,
+          "line": 322,
           "column": 21,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 298,
+          "line": 334,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 311,
+          "line": 352,
           "column": 21,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 315,
+          "line": 356,
           "column": 21,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 320,
+          "line": 361,
           "column": 20,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 395,
+          "line": 448,
           "column": 5,
           "expression": "global.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 396,
+          "line": 449,
           "column": 5,
           "expression": "global.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 397,
+          "line": 450,
           "column": 5,
           "expression": "view?.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 398,
+          "line": 451,
           "column": 5,
           "expression": "view?.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 403,
+          "line": 456,
           "column": 7,
           "expression": "global.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 404,
+          "line": 457,
           "column": 7,
           "expression": "global.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 405,
+          "line": 458,
           "column": 7,
           "expression": "view?.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 406,
+          "line": 459,
           "column": 7,
           "expression": "view?.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 685,
+          "line": 751,
           "column": 7,
           "expression": "record.listNode.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 709,
+          "line": 776,
           "column": 5,
           "expression": "record.trigger.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 710,
+          "line": 777,
           "column": 5,
           "expression": "record.clearButton.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 711,
+          "line": 778,
           "column": 5,
           "expression": "record.searchInput.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 712,
+          "line": 779,
           "column": 5,
           "expression": "record.panel.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 713,
+          "line": 780,
           "column": 5,
           "expression": "record.trigger.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 714,
+          "line": 781,
           "column": 5,
           "expression": "record.panel.addEventListener"
         },
         {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 786,
+          "column": 5,
+          "expression": "record.listNode.addEventListener"
+        },
+        {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 717,
+          "line": 789,
+          "column": 7,
+          "expression": "record.listNode.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 790,
           "column": 7,
           "expression": "record.trigger.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 718,
+          "line": 791,
           "column": 7,
           "expression": "record.clearButton.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 719,
+          "line": 792,
           "column": 7,
           "expression": "record.searchInput.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 720,
+          "line": 793,
           "column": 7,
           "expression": "record.panel.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 721,
+          "line": 794,
           "column": 7,
           "expression": "record.trigger.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 722,
+          "line": 795,
           "column": 7,
           "expression": "record.panel.removeEventListener"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 755,
+          "line": 829,
           "column": 18,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 758,
+          "line": 832,
           "column": 21,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 767,
+          "line": 848,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 770,
+          "line": 851,
           "column": 18,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 773,
+          "line": 854,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 779,
+          "line": 860,
           "column": 19,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 787,
+          "line": 867,
           "column": 19,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 793,
+          "line": 873,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 801,
+          "line": 881,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 808,
+          "line": 888,
           "column": 24,
           "expression": "document.createElement"
         }
@@ -2573,7 +2615,7 @@
       "helpers": [
         {
           "name": "resolveElement",
-          "line": 137,
+          "line": 146,
           "fingerprint": "9fbb111e519be8bcd5c3816b6f65fae1c89d36c7a1de9ed46e271ef23a88700c"
         }
       ]
@@ -2991,107 +3033,331 @@
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 97,
+          "line": 100,
           "column": 22,
           "expression": "record.element.querySelector"
         },
         {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 107,
+          "column": 9,
+          "expression": "record.element.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 108,
+          "column": 9,
+          "expression": "record.element.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 109,
+          "column": 9,
+          "expression": "record.element.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 111,
+          "column": 9,
+          "expression": "record.element.removeEventListener"
+        },
+        {
           "method": "querySelector",
           "receiver": "document",
-          "line": 120,
+          "line": 131,
           "column": 84,
           "expression": "document.querySelector"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 121,
+          "line": 132,
           "column": 31,
           "expression": "document.getElementById"
         },
         {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 553,
+          "column": 27,
+          "expression": "element.querySelectorAll"
+        },
+        {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 338,
+          "line": 566,
+          "column": 39,
+          "expression": "record.element.querySelector"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 567,
+          "column": 34,
+          "expression": "node?.querySelector"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 596,
+          "column": 30,
+          "expression": "record.element.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 609,
+          "column": 30,
+          "expression": "record.element.querySelectorAll"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 747,
+          "column": 13,
+          "expression": "record.element.querySelector"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 754,
+          "column": 34,
+          "expression": "record.element.querySelectorAll"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 782,
+          "column": 41,
+          "expression": "element.querySelector"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 841,
+          "column": 21,
+          "expression": "record.element.querySelector"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 894,
+          "column": 52,
+          "expression": "field.querySelectorAll"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 935,
+          "column": 35,
+          "expression": "field.querySelector"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 1045,
           "column": 26,
           "expression": "record.element.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 339,
+          "line": 1046,
           "column": 23,
           "expression": "viewport.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 396,
+          "line": 1103,
           "column": 9,
           "expression": "viewport.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 397,
+          "line": 1104,
           "column": 9,
           "expression": "viewport.addEventListener"
         },
         {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 1119,
+          "column": 24,
+          "expression": "body.querySelector(`tr[aria-rowindex=\"${i + 2}\"]`)?.cells[cellIndex]?.querySelector"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 1119,
+          "column": 24,
+          "expression": "body.querySelector"
+        },
+        {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 401,
+          "line": 1125,
           "column": 13,
           "expression": "viewport.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 402,
+          "line": 1126,
           "column": 13,
           "expression": "viewport.removeEventListener"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 582,
+          "line": 1291,
+          "column": 9,
+          "expression": "record.element.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1297,
+          "column": 9,
+          "expression": "record.element.querySelectorAll"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1323,
+          "column": 13,
+          "expression": "handle.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1324,
+          "column": 13,
+          "expression": "handle.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1325,
+          "column": 13,
+          "expression": "handle.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1330,
+          "column": 9,
+          "expression": "handle.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1331,
+          "column": 9,
+          "expression": "handle.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1332,
+          "column": 9,
+          "expression": "handle.addEventListener"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1407,
+          "column": 41,
+          "expression": "element.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1413,
+          "column": 9,
+          "expression": "element.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1420,
+          "column": 9,
+          "expression": "element.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1423,
           "column": 9,
           "expression": "element.querySelectorAll"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 600,
-          "column": 30,
-          "expression": "element.querySelector"
+          "line": 1424,
+          "column": 25,
+          "expression": "min.parentElement.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 611,
+          "line": 1445,
+          "column": 30,
+          "expression": "element.querySelector"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 1456,
+          "column": 9,
+          "expression": "element.querySelectorAll"
+        },
+        {
+          "method": "querySelector",
+          "receiver": "scoped-or-other",
+          "line": 1469,
           "column": 27,
           "expression": "element.querySelector"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 644,
+          "line": 1502,
           "column": 13,
           "expression": "element.querySelectorAll"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 655,
+          "line": 1513,
           "column": 36,
           "expression": "element.querySelector"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1562,
+          "column": 9,
+          "expression": "element.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1564,
+          "column": 9,
+          "expression": "element.addEventListener"
         }
       ],
       "unresolved": [],
       "helpers": [
         {
           "name": "resolveElement",
-          "line": 117,
+          "line": 128,
           "fingerprint": "a6a6d743fbf1ceae73e5680cb6ec6780742f1d2efa1f57948b2e856b928524ed"
         }
       ]
@@ -3184,133 +3450,147 @@
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 402,
+          "line": 411,
           "column": 9,
           "expression": "instance.motion?.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 403,
+          "line": 412,
           "column": 29,
           "expression": "instance.motion?.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 414,
+          "line": 423,
           "column": 13,
           "expression": "instance.list.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 415,
+          "line": 424,
           "column": 33,
           "expression": "instance.list.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 417,
+          "line": 426,
           "column": 13,
           "expression": "instance.list.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 418,
+          "line": 427,
           "column": 33,
           "expression": "instance.list.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 435,
+          "line": 444,
           "column": 13,
           "expression": "instance.list.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 436,
+          "line": 445,
           "column": 33,
           "expression": "instance.list.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 477,
+          "line": 493,
           "column": 13,
           "expression": "instance.content.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 478,
+          "line": 494,
           "column": 13,
           "expression": "instance.content.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 479,
+          "line": 495,
+          "column": 13,
+          "expression": "instance.content.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 496,
           "column": 13,
           "expression": "instance.content.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 480,
+          "line": 497,
           "column": 33,
           "expression": "instance.content.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 481,
+          "line": 498,
           "column": 33,
           "expression": "instance.content.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 482,
+          "line": 499,
+          "column": 33,
+          "expression": "instance.content.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 500,
           "column": 33,
           "expression": "instance.content.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 488,
+          "line": 506,
           "column": 13,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 489,
+          "line": 507,
           "column": 13,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 490,
+          "line": 508,
           "column": 33,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 491,
+          "line": 509,
           "column": 33,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 572,
+          "line": 590,
           "column": 30,
           "expression": "document.querySelector"
         }
@@ -3346,294 +3626,294 @@
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 227,
+          "line": 228,
           "column": 67,
           "expression": "document.querySelector"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 227,
+          "line": 228,
           "column": 102,
           "expression": "document.getElementById"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 254,
+          "line": 255,
           "column": 26,
           "expression": "document.getElementById"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 256,
+          "line": 257,
           "column": 27,
           "expression": "datalist.querySelectorAll"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 321,
+          "line": 330,
           "column": 28,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 381,
+          "line": 390,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 383,
+          "line": 392,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 386,
+          "line": 395,
           "column": 28,
           "expression": "document.createElement"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 794,
-          "column": 9,
-          "expression": "record.root.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 795,
-          "column": 9,
-          "expression": "record.root.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 796,
-          "column": 9,
-          "expression": "record.root.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 797,
-          "column": 9,
-          "expression": "record.input.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 798,
-          "column": 9,
-          "expression": "record.input.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 799,
-          "column": 9,
-          "expression": "record.input.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 800,
-          "column": 9,
-          "expression": "record.input.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 801,
-          "column": 9,
-          "expression": "record.panel.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 802,
-          "column": 9,
-          "expression": "record.root.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 803,
-          "column": 9,
-          "expression": "record.source.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
           "line": 804,
           "column": 9,
+          "expression": "record.root.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 805,
+          "column": 9,
+          "expression": "record.root.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 806,
+          "column": 9,
+          "expression": "record.root.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 807,
+          "column": 9,
+          "expression": "record.input.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 808,
+          "column": 9,
+          "expression": "record.input.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 809,
+          "column": 9,
+          "expression": "record.input.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 810,
+          "column": 9,
+          "expression": "record.input.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 811,
+          "column": 9,
+          "expression": "record.panel.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 812,
+          "column": 9,
+          "expression": "record.root.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 813,
+          "column": 9,
+          "expression": "record.source.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 814,
+          "column": 9,
           "expression": "record.source.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 805,
+          "line": 815,
           "column": 9,
           "expression": "document.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 806,
+          "line": 816,
           "column": 9,
           "expression": "document.addEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 812,
-          "column": 13,
-          "expression": "record.root.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 813,
-          "column": 13,
-          "expression": "record.root.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 814,
-          "column": 13,
-          "expression": "record.root.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 815,
-          "column": 13,
-          "expression": "record.input.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 816,
-          "column": 13,
-          "expression": "record.input.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 817,
-          "column": 13,
-          "expression": "record.input.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 818,
-          "column": 13,
-          "expression": "record.input.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 819,
-          "column": 13,
-          "expression": "record.panel.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 820,
-          "column": 13,
-          "expression": "record.root.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 821,
-          "column": 13,
-          "expression": "record.source.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
           "line": 822,
           "column": 13,
+          "expression": "record.root.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 823,
+          "column": 13,
+          "expression": "record.root.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 824,
+          "column": 13,
+          "expression": "record.root.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 825,
+          "column": 13,
+          "expression": "record.input.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 826,
+          "column": 13,
+          "expression": "record.input.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 827,
+          "column": 13,
+          "expression": "record.input.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 828,
+          "column": 13,
+          "expression": "record.input.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 829,
+          "column": 13,
+          "expression": "record.panel.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 830,
+          "column": 13,
+          "expression": "record.root.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 831,
+          "column": 13,
+          "expression": "record.source.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 832,
+          "column": 13,
           "expression": "record.source.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 823,
+          "line": 833,
           "column": 13,
           "expression": "document.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 824,
+          "line": 834,
           "column": 13,
           "expression": "document.removeEventListener"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 861,
+          "line": 871,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 864,
+          "line": 874,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 867,
+          "line": 877,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 870,
+          "line": 880,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 879,
+          "line": 889,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 882,
+          "line": 892,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 885,
+          "line": 895,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 891,
+          "line": 901,
           "column": 23,
           "expression": "document.createElement"
         }
@@ -3642,7 +3922,7 @@
       "helpers": [
         {
           "name": "resolveElement",
-          "line": 224,
+          "line": 225,
           "fingerprint": "9fbb111e519be8bcd5c3816b6f65fae1c89d36c7a1de9ed46e271ef23a88700c"
         }
       ]
@@ -3689,280 +3969,280 @@
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 264,
+          "line": 269,
           "column": 27,
           "expression": "container?.querySelector"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 299,
+          "line": 304,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 303,
+          "line": 308,
           "column": 28,
           "expression": "document.createElement"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 322,
+          "line": 327,
           "column": 33,
           "expression": "record.grid.querySelectorAll"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 346,
+          "line": 351,
           "column": 32,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 393,
+          "line": 398,
           "column": 33,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 559,
+          "line": 564,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 561,
+          "line": 566,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 565,
+          "line": 570,
           "column": 27,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 567,
+          "line": 572,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 569,
+          "line": 574,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 573,
+          "line": 578,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 575,
+          "line": 580,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 582,
+          "line": 587,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 587,
+          "line": 592,
           "column": 16,
           "expression": "document.getElementById"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 590,
+          "line": 595,
           "column": 24,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 592,
-          "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
           "line": 597,
-          "column": 25,
+          "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
           "line": 602,
-          "column": 22,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 613,
-          "column": 30,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 615,
-          "column": 24,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 619,
-          "column": 31,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 623,
-          "column": 20,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 635,
-          "column": 20,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 637,
-          "column": 21,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 639,
-          "column": 23,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 649,
-          "column": 24,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 651,
-          "column": 23,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 655,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 657,
+          "line": 607,
+          "column": 22,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 618,
+          "column": 30,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 620,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 661,
+          "line": 624,
+          "column": 31,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 628,
+          "column": 20,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 640,
+          "column": 20,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 642,
+          "column": 21,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 644,
+          "column": 23,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 654,
+          "column": 24,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 656,
+          "column": 23,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 660,
+          "column": 25,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 662,
+          "column": 24,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 666,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 753,
+          "line": 758,
           "column": 46,
           "expression": "event.target.parentElement.querySelectorAll"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 769,
+          "line": 774,
           "column": 9,
           "expression": "root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 770,
+          "line": 775,
           "column": 9,
           "expression": "root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 771,
+          "line": 776,
           "column": 9,
           "expression": "root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 772,
+          "line": 777,
           "column": 9,
           "expression": "document.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 774,
+          "line": 779,
           "column": 13,
           "expression": "root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 775,
+          "line": 780,
           "column": 13,
           "expression": "root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 776,
+          "line": 781,
           "column": 13,
           "expression": "root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 777,
+          "line": 782,
           "column": 13,
           "expression": "document.removeEventListener"
         }
@@ -4056,30 +4336,44 @@
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 201,
+          "line": 226,
           "column": 23,
           "expression": "item.element.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 204,
+          "line": 229,
           "column": 20,
           "expression": "item.element.querySelector"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 207,
+          "line": 232,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 210,
+          "line": 235,
           "column": 17,
           "expression": "item.element.querySelector"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 273,
+          "column": 13,
+          "expression": "preference?.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 293,
+          "column": 13,
+          "expression": "preference?.addEventListener"
         }
       ],
       "unresolved": [],
@@ -4096,91 +4390,91 @@
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 22,
+          "line": 24,
           "column": 27,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 23,
+          "line": 25,
           "column": 25,
           "expression": "document.createElement"
         },
         {
           "method": "getElementById",
           "receiver": "document",
-          "line": 26,
+          "line": 28,
           "column": 93,
           "expression": "document.getElementById"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 165,
+          "line": 189,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 166,
+          "line": 190,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 167,
+          "line": 191,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 168,
+          "line": 192,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 169,
+          "line": 193,
           "column": 21,
           "expression": "node.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 174,
+          "line": 198,
           "column": 25,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 175,
+          "line": 199,
           "column": 25,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 176,
+          "line": 200,
           "column": 25,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 177,
+          "line": 201,
           "column": 25,
           "expression": "node.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 178,
+          "line": 202,
           "column": 25,
           "expression": "node.removeEventListener"
         }
@@ -4274,63 +4568,77 @@
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 67,
+          "line": 68,
           "column": 27,
           "expression": "document.querySelector"
         },
         {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 147,
+          "column": 9,
+          "expression": "motion.preference?.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 181,
+          "column": 13,
+          "expression": "preference?.addEventListener"
+        },
+        {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 243,
+          "line": 264,
           "column": 38,
           "expression": "root.querySelectorAll"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 248,
+          "line": 269,
           "column": 29,
           "expression": "itemNode.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 249,
+          "line": 270,
           "column": 27,
           "expression": "itemNode.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 325,
+          "line": 347,
           "column": 9,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 326,
+          "line": 348,
           "column": 29,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 354,
+          "line": 376,
           "column": 13,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 355,
+          "line": 377,
           "column": 33,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 409,
+          "line": 433,
           "column": 30,
           "expression": "document.querySelector"
         }
@@ -4351,406 +4659,448 @@
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 147,
+          "line": 150,
           "column": 27,
           "expression": "document.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 188,
+          "line": 192,
           "column": 47,
           "expression": "document.querySelector"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 194,
+          "line": 198,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 196,
+          "line": 200,
           "column": 34,
           "expression": "template.content.querySelectorAll"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 207,
+          "line": 211,
           "column": 26,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 211,
+          "line": 215,
           "column": 23,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 227,
+          "line": 231,
           "column": 27,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 236,
+          "line": 240,
           "column": 31,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 288,
+          "line": 292,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 295,
+          "line": 299,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 309,
+          "line": 313,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 316,
+          "line": 320,
           "column": 28,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 338,
-          "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
           "line": 342,
-          "column": 21,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 353,
           "column": 22,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 359,
+          "line": 346,
+          "column": 21,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 357,
+          "column": 22,
+          "expression": "document.createElement"
+        },
+        {
+          "method": "createElement",
+          "receiver": "document",
+          "line": 363,
           "column": 28,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 370,
+          "line": 374,
           "column": 31,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 377,
+          "line": 381,
           "column": 30,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 382,
+          "line": 386,
           "column": 33,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 642,
+          "line": 658,
           "column": 9,
           "expression": "video.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 643,
+          "line": 659,
           "column": 9,
           "expression": "video.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 653,
+          "line": 669,
           "column": 9,
           "expression": "video.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 950,
+          "line": 969,
           "column": 9,
           "expression": "instance.motion?.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 951,
+          "line": 970,
           "column": 29,
           "expression": "instance.motion?.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 959,
+          "line": 978,
           "column": 9,
           "expression": "track.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 960,
+          "line": 979,
           "column": 29,
           "expression": "track.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 967,
+          "line": 986,
           "column": 13,
           "expression": "instance.prevButton.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 968,
+          "line": 987,
           "column": 33,
           "expression": "instance.prevButton.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 976,
+          "line": 995,
           "column": 13,
           "expression": "instance.nextButton.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 977,
+          "line": 996,
           "column": 33,
           "expression": "instance.nextButton.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 987,
+          "line": 1006,
           "column": 17,
           "expression": "button.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 988,
+          "line": 1007,
           "column": 37,
           "expression": "button.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 999,
+          "line": 1018,
           "column": 17,
           "expression": "button.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1000,
+          "line": 1019,
           "column": 37,
           "expression": "button.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1013,
+          "line": 1032,
           "column": 17,
           "expression": "slide.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1014,
+          "line": 1033,
           "column": 37,
           "expression": "slide.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1034,
+          "line": 1053,
           "column": 13,
           "expression": "root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1035,
+          "line": 1054,
           "column": 33,
           "expression": "root.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1043,
+          "line": 1083,
           "column": 13,
           "expression": "root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1044,
+          "line": 1084,
           "column": 13,
           "expression": "root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1045,
+          "line": 1085,
           "column": 33,
           "expression": "root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1046,
+          "line": 1086,
           "column": 33,
           "expression": "root.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 1054,
+          "line": 1094,
           "column": 13,
           "expression": "document.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 1055,
+          "line": 1095,
           "column": 33,
           "expression": "document.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1114,
+          "line": 1180,
+          "column": 13,
+          "expression": "track.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1181,
+          "column": 13,
+          "expression": "track.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1182,
           "column": 13,
           "expression": "track.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 1115,
+          "line": 1183,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 1116,
+          "line": 1184,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 1117,
+          "line": 1185,
+          "column": 13,
+          "expression": "window.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "window",
+          "line": 1186,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1118,
+          "line": 1187,
+          "column": 33,
+          "expression": "track.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1188,
+          "column": 33,
+          "expression": "track.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 1189,
           "column": 33,
           "expression": "track.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 1119,
+          "line": 1190,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 1120,
+          "line": 1191,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 1121,
+          "line": 1192,
+          "column": 33,
+          "expression": "window.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "window",
+          "line": 1193,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 1129,
+          "line": 1201,
           "column": 35,
           "expression": "instance.root.querySelectorAll"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1132,
+          "line": 1204,
           "column": 13,
           "expression": "image.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 1133,
+          "line": 1205,
           "column": 13,
           "expression": "image.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1134,
+          "line": 1206,
           "column": 33,
           "expression": "image.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 1135,
+          "line": 1207,
           "column": 33,
           "expression": "image.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 1220,
+          "line": 1295,
           "column": 30,
           "expression": "document.querySelector"
         }
@@ -4813,140 +5163,154 @@
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 263,
+          "line": 266,
+          "column": 9,
+          "expression": "instance.motion?.addEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 267,
+          "column": 29,
+          "expression": "instance.motion?.removeEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 275,
           "column": 13,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 264,
+          "line": 276,
           "column": 13,
           "expression": "instance.root.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 265,
+          "line": 277,
           "column": 33,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 266,
+          "line": 278,
           "column": 33,
           "expression": "instance.root.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "document",
-          "line": 274,
+          "line": 286,
           "column": 13,
           "expression": "document.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "document",
-          "line": 275,
+          "line": 287,
           "column": 33,
           "expression": "document.removeEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 312,
+          "line": 327,
           "column": 13,
           "expression": "instance.track.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 313,
+          "line": 328,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 314,
+          "line": 329,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "window",
-          "line": 315,
+          "line": 330,
           "column": 13,
           "expression": "window.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 317,
+          "line": 332,
           "column": 33,
           "expression": "instance.track.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 318,
+          "line": 333,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 319,
+          "line": 334,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "window",
-          "line": 320,
+          "line": 335,
           "column": 33,
           "expression": "window.removeEventListener"
         },
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 328,
+          "line": 343,
           "column": 35,
           "expression": "instance.root.querySelectorAll"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 331,
+          "line": 346,
           "column": 13,
           "expression": "image.addEventListener"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 332,
+          "line": 347,
           "column": 13,
           "expression": "image.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 333,
+          "line": 348,
           "column": 33,
           "expression": "image.removeEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 334,
+          "line": 349,
           "column": 33,
           "expression": "image.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 415,
+          "line": 433,
           "column": 30,
           "expression": "document.querySelector"
         }
@@ -5181,52 +5545,6 @@
         {
           "name": "resolveTarget",
           "line": 20,
-          "fingerprint": "587f5909b6cc904a8d6c38f7d3754f3b916d3101daf4f8023cd399caf176a4fe"
-        }
-      ]
-    },
-    {
-      "name": "siteLocaleSwitcher",
-      "file": "dist/components/siteLocaleSwitcher.js",
-      "counts": {
-        "createElement": 1,
-        "querySelector": 1
-      },
-      "calls": [
-        {
-          "method": "querySelector",
-          "receiver": "document",
-          "line": 22,
-          "column": 48,
-          "expression": "document.querySelector"
-        },
-        {
-          "method": "createElement",
-          "receiver": "document",
-          "line": 60,
-          "column": 26,
-          "expression": "document.createElement"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
-          "line": 130,
-          "column": 17,
-          "expression": "root.removeEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
-          "line": 143,
-          "column": 9,
-          "expression": "root.addEventListener"
-        }
-      ],
-      "unresolved": [],
-      "helpers": [
-        {
-          "name": "resolveTarget",
-          "line": 17,
           "fingerprint": "587f5909b6cc904a8d6c38f7d3754f3b916d3101daf4f8023cd399caf176a4fe"
         }
       ]
@@ -5714,63 +6032,63 @@
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 26,
+          "line": 22,
           "column": 48,
           "expression": "document.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 54,
+          "line": 50,
           "column": 26,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 55,
+          "line": 51,
           "column": 25,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 56,
+          "line": 52,
           "column": 26,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 57,
+          "line": 53,
           "column": 22,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 58,
+          "line": 54,
           "column": 22,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 59,
+          "line": 55,
           "column": 24,
           "expression": "instance.root.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 79,
+          "line": 75,
           "column": 13,
           "expression": "target.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 81,
+          "line": 77,
           "column": 17,
           "expression": "target.removeEventListener"
         },
@@ -5803,18 +6121,25 @@
           "expression": "root.querySelector"
         },
         {
-          "method": "querySelector",
+          "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 173,
-          "column": 23,
-          "expression": "root.querySelector"
+          "line": 174,
+          "column": 34,
+          "expression": "root.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 180,
+          "column": 35,
+          "expression": "root.querySelectorAll"
         }
       ],
       "unresolved": [],
       "helpers": [
         {
           "name": "resolveTarget",
-          "line": 21,
+          "line": 17,
           "fingerprint": "587f5909b6cc904a8d6c38f7d3754f3b916d3101daf4f8023cd399caf176a4fe"
         }
       ]
@@ -5829,93 +6154,100 @@
         {
           "method": "querySelector",
           "receiver": "document",
-          "line": 25,
+          "line": 22,
           "column": 48,
           "expression": "document.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 50,
+          "line": 47,
           "column": 26,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 51,
+          "line": 48,
           "column": 25,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 52,
+          "line": 49,
           "column": 26,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 53,
+          "line": 50,
           "column": 22,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 54,
+          "line": 51,
           "column": 22,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 55,
+          "line": 52,
           "column": 24,
           "expression": "root.querySelector"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 73,
+          "line": 70,
           "column": 13,
           "expression": "target.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 75,
+          "line": 72,
           "column": 17,
           "expression": "target.removeEventListener"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 101,
+          "line": 102,
           "column": 26,
           "expression": "root.querySelector"
         },
         {
           "method": "querySelector",
           "receiver": "scoped-or-other",
-          "line": 111,
+          "line": 112,
           "column": 24,
           "expression": "root.querySelector"
         },
         {
-          "method": "querySelector",
+          "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 131,
-          "column": 23,
-          "expression": "root.querySelector"
+          "line": 133,
+          "column": 34,
+          "expression": "root.querySelectorAll"
+        },
+        {
+          "method": "querySelectorAll",
+          "receiver": "scoped-or-other",
+          "line": 139,
+          "column": 35,
+          "expression": "root.querySelectorAll"
         }
       ],
       "unresolved": [],
       "helpers": [
         {
           "name": "resolveTarget",
-          "line": 20,
+          "line": 17,
           "fingerprint": "587f5909b6cc904a8d6c38f7d3754f3b916d3101daf4f8023cd399caf176a4fe"
         }
       ]
@@ -6299,23 +6631,16 @@
         {
           "method": "querySelectorAll",
           "receiver": "scoped-or-other",
-          "line": 224,
+          "line": 225,
           "column": 18,
           "expression": "record.quickRoot.querySelectorAll"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 231,
+          "line": 232,
           "column": 20,
           "expression": "document.createElement"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "document",
-          "line": 259,
-          "column": 7,
-          "expression": "document.removeEventListener"
         },
         {
           "method": "removeEventListener",
@@ -6325,11 +6650,11 @@
           "expression": "document.removeEventListener"
         },
         {
-          "method": "addEventListener",
+          "method": "removeEventListener",
           "receiver": "document",
-          "line": 264,
-          "column": 5,
-          "expression": "document.addEventListener"
+          "line": 261,
+          "column": 7,
+          "expression": "document.removeEventListener"
         },
         {
           "method": "addEventListener",
@@ -6339,39 +6664,39 @@
           "expression": "document.addEventListener"
         },
         {
+          "method": "addEventListener",
+          "receiver": "document",
+          "line": 266,
+          "column": 5,
+          "expression": "document.addEventListener"
+        },
+        {
           "method": "createElement",
           "receiver": "document",
-          "line": 297,
+          "line": 298,
           "column": 18,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 318,
+          "line": 319,
           "column": 19,
           "expression": "document.createElement"
         },
         {
           "method": "createElement",
           "receiver": "document",
-          "line": 322,
+          "line": 323,
           "column": 24,
           "expression": "document.createElement"
         },
         {
           "method": "addEventListener",
           "receiver": "scoped-or-other",
-          "line": 373,
-          "column": 5,
-          "expression": "root.addEventListener"
-        },
-        {
-          "method": "addEventListener",
-          "receiver": "scoped-or-other",
           "line": 374,
           "column": 5,
-          "expression": "source.addEventListener"
+          "expression": "root.addEventListener"
         },
         {
           "method": "addEventListener",
@@ -6391,22 +6716,22 @@
           "method": "addEventListener",
           "receiver": "scoped-or-other",
           "line": 377,
+          "column": 5,
+          "expression": "source.addEventListener"
+        },
+        {
+          "method": "addEventListener",
+          "receiver": "scoped-or-other",
+          "line": 378,
           "column": 20,
           "expression": "quickRoot.addEventListener"
         },
         {
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
-          "line": 380,
-          "column": 7,
-          "expression": "root.removeEventListener"
-        },
-        {
-          "method": "removeEventListener",
-          "receiver": "scoped-or-other",
           "line": 381,
           "column": 7,
-          "expression": "source.removeEventListener"
+          "expression": "root.removeEventListener"
         },
         {
           "method": "removeEventListener",
@@ -6426,6 +6751,13 @@
           "method": "removeEventListener",
           "receiver": "scoped-or-other",
           "line": 384,
+          "column": 7,
+          "expression": "source.removeEventListener"
+        },
+        {
+          "method": "removeEventListener",
+          "receiver": "scoped-or-other",
+          "line": 385,
           "column": 22,
           "expression": "quickRoot.removeEventListener"
         }
@@ -6445,12 +6777,12 @@
       {
         "component": "mdViewer",
         "name": "resolveElement",
-        "line": 256
+        "line": 257
       },
       {
         "component": "table",
         "name": "resolveElement",
-        "line": 117
+        "line": 128
       },
       {
         "component": "upload",
@@ -6467,7 +6799,7 @@
       {
         "component": "select",
         "name": "resolveElement",
-        "line": 137
+        "line": 146
       },
       {
         "component": "pagination",
@@ -6482,7 +6814,7 @@
       {
         "component": "tagInput",
         "name": "resolveElement",
-        "line": 224
+        "line": 225
       }
     ],
     [
@@ -6490,11 +6822,6 @@
         "component": "quickActionLauncher",
         "name": "resolveTarget",
         "line": 20
-      },
-      {
-        "component": "siteLocaleSwitcher",
-        "name": "resolveTarget",
-        "line": 17
       },
       {
         "component": "notificationCenterPanel",
@@ -6519,12 +6846,12 @@
       {
         "component": "video",
         "name": "resolveTarget",
-        "line": 21
+        "line": 17
       },
       {
         "component": "audio",
         "name": "resolveTarget",
-        "line": 20
+        "line": 17
       },
       {
         "component": "tree",
@@ -6539,10 +6866,10 @@
     ]
   ],
   "totals": {
-    "components": 55,
+    "components": 54,
     "publicApi": 44,
-    "documentCalls": 342,
-    "candidateCalls": 794,
+    "documentCalls": 340,
+    "candidateCalls": 844,
     "duplicateHelperGroups": 3
   }
 }

@@ -21,6 +21,7 @@
   const defaults = {
     multiple: false,
     searchable: true,
+    virtual: false,
     clearable: true,
     closeOnSelect: true,
     placeholder: 'Select option',
@@ -50,6 +51,10 @@
     style.id = 'jquanui-select-styles';
     style.textContent = `
 [jq-select-wrap]{position:relative;display:grid;gap:8px;}
+[jq-select-wrap]>[jq-select-trigger],[jq-select-wrap]>[jq-select-clear]{grid-area:1/1;}
+[jq-select-wrap]>[jq-select-clear]{align-self:center;justify-self:end;margin-inline-end:30px;z-index:1;}
+[jq-select-wrap]>[jq-select-clear][hidden]{display:none;}
+[jq-select-trigger][data-show-clear] [jq-select-meta]{padding-inline-start:34px;}
 ${semantic ? 'button' : ''}[jq-select-trigger]{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;padding:8px 12px;border:1px solid ${color("border", "#e2e8f0")};border-radius:14px;background:${color("surface", "#fff")};color:${color("text", "#0f172a")};cursor:pointer;box-shadow:0 1px 2px rgb(15 23 42 / .04);transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;}
 ${semantic ? 'button' : ''}[jq-select-trigger]:focus-visible{outline:none;border-color:${color("accent", "#3b82f6")};box-shadow:0 0 0 4px ${color("focus", "rgb(59 130 246 / .14)", 14)};}
 ${semantic ? 'button' : ''}[jq-select-trigger][disabled]{cursor:not-allowed;background:${color("surface-muted", "#f8fafc")};color:${color("text-muted", "#94a3b8")};}
@@ -63,14 +68,14 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"]{border-color:${
 [jq-select-clear]:hover{background:${color("surface-muted", "#f1f5f9")};}
 [jq-select-arrow]{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;color:${color("text-muted", "#64748b")};margin-top:-3px;}
 ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arrow]{transform:rotate(-135deg);margin-top:3px;}
-@media (prefers-reduced-motion: reduce){
-  [jq-select-arrow]{transition:none;}
-}
 [jq-select-panel]{position:fixed;top:0;left:0;right:auto;z-index:80;display:grid;gap:10px;padding:10px;box-sizing:border-box;width:220px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);border:1px solid ${color("border", "#e2e8f0")};border-radius:16px;background:${color("surface", "#fff")};${semantic ? `color:${color('text', '#0f172a')};` : ''}box-shadow:0 20px 40px rgb(15 23 42 / .12);overflow:hidden;}
 [jq-select-panel][hidden]{display:none;}
 [jq-select-search]{box-sizing:border-box;width:100%;height:38px;padding:0 12px;border:1px solid ${color("border", "#e2e8f0")};border-radius:12px;background:${color("surface", "#fff")};color:${color("text", "#0f172a")};}
 [jq-select-search]:focus{outline:none;border-color:${color("accent", "#3b82f6")};box-shadow:0 0 0 3px ${color("focus", "rgb(59 130 246 / .12)", 12)};}
 [jq-select-list]{min-width:0;display:grid;gap:6px;max-height:280px;overflow-x:hidden;overflow-y:auto;}
+[jq-select-list][data-virtual]{display:block;position:relative;overflow-anchor:none;}
+[jq-select-list][data-virtual]::before{content:"";display:block;height:var(--jq-select-height);}
+[jq-select-list][data-virtual] [jq-select-option]{position:absolute;left:0;box-sizing:border-box;height:42px;}
 [jq-select-option]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;width:100%;padding:0 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:${color("text", "#0f172a")};text-align:left;cursor:pointer;transition:background-color .16s ease, border-color .16s ease;}
 [jq-select-option]:hover,
 [jq-select-option][data-active="true"]{background:${color("surface-muted", "#f8fafc")};border-color:${color("border", "#e2e8f0")};}
@@ -83,13 +88,17 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 [jq-select-option-meta]{color:${color("accent", "#3b82f6")};font-size:12px;font-weight:700;}
 [jq-select-empty]{padding:14px 12px;border-radius:12px;background:${color("surface-muted", "#f8fafc")};color:${color("text-muted", "#64748b")};text-align:center;font-size:13px;}
 [jq-select-helper]{padding:0 2px;color:${color("text-muted", "#64748b")};font-size:12px;line-height:1.5;}
-[jq-select-helper][data-tone="warning"]{color:#d97706;font-weight:600;}`;document.head.appendChild(style);
+[jq-select-helper][data-tone="warning"]{color:#d97706;font-weight:600;}
+@media (prefers-reduced-motion: reduce){
+  [jq-select-arrow],${semantic ? 'button' : ''}[jq-select-trigger],[jq-select-option]{transition:none;}
+}`;document.head.appendChild(style);
   }
 
   function normalizeOptions(input) {
     const merged = Object.assign({}, defaults, input || {});
     merged.multiple = merged.multiple === true;
     merged.searchable = merged.searchable !== false;
+    merged.virtual = merged.virtual === true;
     merged.clearable = merged.clearable !== false;
     merged.closeOnSelect = merged.closeOnSelect !== false;
     merged.disabled = merged.disabled === true;
@@ -208,6 +217,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     record.search = String(keyword || '');
     record.searchInput.value = record.search;
     record.activeIndex = -1;
+    if (record.options.virtual) record.listNode.scrollTop = 0;
     const requestId = record.requestId;
     if (wait > 0) record.searchTimer = setTimeout(() => applySearch(record, requestId), wait);
     else applySearch(record, requestId);
@@ -278,9 +288,32 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     });
   }
 
-  function renderOptions(record) {
-    const filtered = getFilteredOptions(record);
-    record.filtered = filtered;
+  // Each single-line option is 42px high with a 6px gap. The panel caps its list at 280px.
+  const rowStep = 48;
+  function renderOptions(record, reveal = false) {
+    record.filtered = getFilteredOptions(record);
+    if (record.activeIndex >= record.filtered.length) record.activeIndex = record.filtered.length - 1;
+    record.windowed = record.options.virtual && record.filtered.length > 16;
+    record.listNode.toggleAttribute('data-virtual', record.windowed);
+    drawOptions(record, reveal);
+  }
+
+  function drawOptions(record, reveal = false, scrolling = false) {
+    const { filtered, listNode, activeIndex } = record;
+    let top = listNode.scrollTop;
+    let start = 0, end = filtered.length;
+    if (record.windowed) {
+      const height = listNode.clientHeight || 280;
+      if (reveal && activeIndex >= 0) {
+        const y = activeIndex * rowStep;
+        top = Math.max(y + 42 - height, Math.min(top, y));
+      }
+      top = Math.max(0, Math.min(top, filtered.length * rowStep - 6 - height));
+      start = Math.max(0, Math.floor(top / rowStep) - 4);
+      end = Math.min(filtered.length, start + 16);
+      if (start === record.windowStart && scrolling) return;
+    }
+    record.windowStart = start;
     record.listNode.innerHTML = '';
     record.trigger.removeAttribute('aria-activedescendant');
     record.searchInput.removeAttribute('aria-activedescendant');
@@ -293,13 +326,21 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       record.activeIndex = -1;
       return;
     }
-    if (record.activeIndex >= filtered.length) record.activeIndex = filtered.length - 1;
-    filtered.forEach((option, index) => {
+    if (record.windowed) {
+      listNode.style.setProperty('--jq-select-height', filtered.length * rowStep - 6 + 'px');
+    }
+    function appendOption(index) {
+      const option = filtered[index];
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('jq-select-option', '');
       button.id = record.listNode.id + '-option-' + index;
       button.setAttribute('role', 'option');
+      if (record.windowed) {
+        button.style.top = index * rowStep + 'px';
+        button.setAttribute('aria-posinset', String(index + 1));
+        button.setAttribute('aria-setsize', String(filtered.length));
+      }
       button.setAttribute('aria-selected', String(record.value.includes(option.value)));
       button.tabIndex = -1;
       button.dataset.value = option.value;
@@ -319,6 +360,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
       const meta = document.createElement('span');
       meta.setAttribute('jq-select-option-meta', '');
+      meta.setAttribute('aria-hidden', 'true');
       meta.textContent = record.value.includes(option.value) ? 'Selected' : '';
       button.appendChild(meta);
 
@@ -326,7 +368,18 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       if (index === record.activeIndex && !option.disabled) {
         [record.trigger, record.searchInput, record.listNode].forEach(node => node.setAttribute('aria-activedescendant', button.id));
       }
-    });
+    }
+    // Keep the active descendant present even when a wheel scroll moves it out of view.
+    if (activeIndex >= 0 && activeIndex < start) appendOption(activeIndex);
+    for (let index = start; index < end; index++) appendOption(index);
+    if (activeIndex >= end) appendOption(activeIndex);
+    if (record.windowed) listNode.scrollTop = top;
+  }
+
+  function syncClearButton(record) {
+    const visible = record.options.clearable && record.value.length > 0 && !record.options.disabled;
+    record.clearButton.hidden = !visible;
+    record.trigger.toggleAttribute('data-show-clear', visible);
   }
 
   function render(record) {
@@ -335,7 +388,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     record.panel.setAttribute('aria-hidden', String(!record.open));
     record.listNode.setAttribute('aria-multiselectable', String(record.options.multiple));
     record.trigger.setAttribute('data-open', record.open ? 'true' : 'false');
-    record.clearButton.hidden = !record.options.clearable || record.value.length === 0 || record.options.disabled;
+    syncClearButton(record);
     const atLimit = record.options.multiple && record.options.maxSelections > 0 && record.value.length >= record.options.maxSelections;
     const helperText = atLimit ? record.options.maxSelectionsText : record.options.helperText;
     record.helperNode.textContent = helperText || '';
@@ -413,6 +466,8 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   function close(record, restoreFocus) {
     cancelSearch(record);
+    record.panelMotion?.cancel();
+    record.panelMotion = null;
     if (!record.open) return false;
     record.open = false;
     record.releasePosition?.();
@@ -444,7 +499,12 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     record.open = true;
     record.panel.hidden = false;
     runtime.openId = record.id;
+    if (record.options.virtual) {
+      record.activeIndex = record.options.options.findIndex(option => !option.disabled && record.value.includes(option.value));
+      record.listNode.scrollTop = 0;
+    }
     render(record);
+    if (record.windowed && record.activeIndex >= 0) drawOptions(record, true);
     record.releasePosition = trackPanel(record);
     record.overlay = manager.open({
       element: record.panel, ownerElement: record.source,
@@ -457,6 +517,11 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
         else close(record, false);
       }
     });
+    if (record.open && runtime.instances.get(record.id) === record && !global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+      record.panelMotion = record.panel.animate?.([{ opacity: .72 }, { opacity: 1 }], {
+        duration: 150, easing: 'cubic-bezier(.2,.7,.2,1)'
+      });
+    }
     if (typeof record.options.onOpen === 'function') record.options.onOpen(record.handle);
     return true;
   }
@@ -480,14 +545,14 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       if (!value && document.activeElement === record.searchInput) record.listNode.focus();
       if (record.open) positionPanel(record);
     }
-    record.clearButton.hidden = !record.options.clearable || record.value.length === 0 || record.options.disabled;
+    syncClearButton(record);
     record.source.dispatchEvent(new CustomEvent('jquan:select:update', {
       bubbles: true, detail: { option, value, instance: record.handle }
     }));
     return runtime.instances.get(record.id) === record && !record.destroying && record.options[option] === value;
   }
 
-  function selectValue(record, nextValue, emit) {
+  function selectValue(record, nextValue, emit, restoreFocus = false) {
     const option = record.options.options.find(item => item.value === String(nextValue));
     if (!option || option.disabled) return false;
     const value = String(nextValue);
@@ -505,7 +570,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     render(record);
     syncNative(record, emit !== false);
     if (emit !== false) emitChange(record);
-    if (!record.options.multiple && record.options.closeOnSelect) close(record, false);
+    if (!record.options.multiple && record.options.closeOnSelect) close(record, restoreFocus);
     return true;
   }
 
@@ -662,6 +727,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       event.preventDefault();
       event.stopPropagation();
       clearValue(record, true);
+      if (runtime.instances.get(record.id) === record && !record.open) record.trigger.focus();
     };
 
     const onSearchInput = () => search(record, record.searchInput.value, record.options.searchDebounce);
@@ -681,14 +747,15 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
         : current < 0 ? (key === 'ArrowUp' ? enabled.length - 1 : 0)
         : (current + (key === 'ArrowUp' ? -1 : 1) + enabled.length) % enabled.length;
       record.activeIndex = enabled[next];
-      renderOptions(record);
-      record.listNode.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' });
+      drawOptions(record, true);
+      record.listNode.querySelector('[data-active="true"]')?.scrollIntoView({ behavior: global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'auto', block: 'nearest' });
     };
     const onTriggerKeyDown = event => {
       if (record.options.disabled || event.isComposing) return;
       if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
         event.preventDefault();
-        open(record);
+        if (!open(record)) return;
+        if ((event.key === 'Enter' || event.key === ' ') && record.options.virtual && record.activeIndex >= 0) return;
         navigate(event.key === 'ArrowUp' ? 'End' : 'Home');
       } else if (event.key === 'Backspace' && record.options.clearable) {
         clearValue(record, true);
@@ -702,7 +769,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       } else if (event.key === 'Enter') {
         event.preventDefault();
         const option = record.filtered[record.activeIndex];
-        if (option) selectValue(record, option.value, true);
+        if (option) selectValue(record, option.value, true, true);
       }
     };
 
@@ -712,8 +779,14 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     record.panel.addEventListener('keydown', onSearchKeyDown);
     record.trigger.addEventListener('keydown', onTriggerKeyDown);
     record.panel.addEventListener('click', onPanelClick);
+    const onScroll = () => {
+      if (!record.open || !record.windowed) return;
+      drawOptions(record, false, true);
+    };
+    record.listNode.addEventListener('scroll', onScroll);
 
     record.cleanup = () => {
+      record.listNode.removeEventListener('scroll', onScroll);
       record.trigger.removeEventListener('click', onTriggerClick);
       record.clearButton.removeEventListener('click', onClearClick);
       record.searchInput.removeEventListener('input', onSearchInput);
@@ -742,6 +815,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
       helperText: source.getAttribute('data-helper-text') || defaults.helperText,
       maxSelectionsText: source.getAttribute('data-select-max-text') || defaults.maxSelectionsText,
       searchable: source.getAttribute('data-select-searchable') !== 'false',
+      virtual: source.getAttribute('data-select-virtual') === 'true',
       clearable: source.getAttribute('data-select-clearable') !== 'false',
       closeOnSelect: source.getAttribute('data-select-close-on-select') !== 'false',
       maxSelections: source.getAttribute('data-select-max'),
@@ -762,7 +836,14 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     trigger.setAttribute('role', 'combobox');
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-controls', id + '-listbox');
-    trigger.setAttribute('aria-label', source.getAttribute('aria-label') || source.labels?.[0]?.textContent || options.placeholder);
+    const labelledBy = source.getAttribute('aria-labelledby')?.trim();
+    const fieldName = source.getAttribute('aria-label') || source.labels?.[0]?.textContent.trim() || options.placeholder;
+    function labelField(node) {
+      node.setAttribute('aria-label', fieldName);
+      if (labelledBy) node.setAttribute('aria-labelledby', labelledBy);
+    }
+    labelField(trigger);
+    if (source.hasAttribute('aria-describedby')) trigger.setAttribute('aria-describedby', source.getAttribute('aria-describedby'));
 
     const valueNode = document.createElement('div');
     valueNode.setAttribute('jq-select-value', '');
@@ -779,7 +860,6 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     const arrow = document.createElement('span');
     arrow.setAttribute('jq-select-arrow', '');
 
-    meta.appendChild(clearButton);
     meta.appendChild(arrow);
     trigger.appendChild(valueNode);
     trigger.appendChild(meta);
@@ -787,7 +867,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     const panel = document.createElement('div');
     panel.setAttribute('jq-select-panel', '');
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-labelledby', trigger.id);
+    labelField(panel);
     panel.hidden = true;
 
     const searchInput = document.createElement('input');
@@ -802,7 +882,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     listNode.setAttribute('jq-select-list', '');
     listNode.id = id + '-listbox';
     listNode.setAttribute('role', 'listbox');
-    listNode.setAttribute('aria-labelledby', trigger.id);
+    labelField(listNode);
     listNode.tabIndex = -1;
 
     const helperNode = document.createElement('div');
@@ -813,6 +893,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
     panel.appendChild(listNode);
     panel.appendChild(helperNode);
     root.appendChild(trigger);
+    root.appendChild(clearButton);
 
     source.insertAdjacentElement('afterend', root);
     document.body.appendChild(panel);
@@ -867,7 +948,7 @@ ${semantic ? 'button' : ''}[jq-select-trigger][data-open="true"] [jq-select-arro
 
   JquanUIComponents.select = {
     name: 'jquanui-select',
-    version: '1.6.1',
+    version: '1.7.2',
     requires: ['jquanui-overlay-manager'],
     install(api) {
       api.addBehaviors({

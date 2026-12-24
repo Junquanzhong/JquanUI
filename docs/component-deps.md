@@ -47,7 +47,6 @@
 | crud | — | modal, formValidator, table, http | dom, i18n | components, full |
 | dom | — | — | — | components |
 | quickActionLauncher | — | dom | — | components |
-| siteLocaleSwitcher | — | dom | — | components |
 | assetFolderTree | — | dom | — | components |
 | notificationCenterPanel | — | dom | — | components |
 | contentOutlinePanel | — | dom | — | components |

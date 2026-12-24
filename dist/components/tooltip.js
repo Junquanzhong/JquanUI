@@ -10,9 +10,11 @@
         owners: new Map(), frame: null, timer: null, revision: 0, seed: 0
     };
 
+    const enterMs = 260, leaveMs = 240;
+    const motion = global.matchMedia?.('(prefers-reduced-motion: reduce)');
     const defaultClasses = {
-        tooltip: `jq-tooltip fixed z-[2147483000] px-3 py-2 rounded-lg bg-slate-950 text-white ${(semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words")} shadow-xl opacity-0 pointer-events-none transition duration-200 hidden max-w-[min(280px,calc(100vw-24px))] whitespace-pre-wrap`.replace(/\btext-(?:slate-500|text-muted)\b/g, 'text-white'),
-        arrow: 'jq-tooltip-arrow fixed z-[2147483001] w-2.5 h-2.5 bg-slate-950 rotate-45 opacity-0 pointer-events-none transition duration-200 hidden'
+        tooltip: `jq-tooltip fixed z-[2147483000] px-3 py-2 rounded-lg bg-slate-950 text-white ${(semanticStyle ? "text-[13px] leading-5 text-text-muted break-words" : "text-[13px] leading-5 text-slate-500 break-words")} shadow-xl opacity-0 pointer-events-none hidden max-w-[min(280px,calc(100vw-24px))] whitespace-pre-wrap`.replace(/\btext-(?:slate-500|text-muted)\b/g, 'text-white'),
+        arrow: 'jq-tooltip-arrow text-slate-950 fixed z-[2147483001] opacity-0 pointer-events-none hidden'
     };
 
     function ensureTooltip() {
@@ -85,12 +87,18 @@
         const width = getWidth(node);
         ui.tooltip.style.width = width ? `${width}px` : '';
         global.JquanUI?.compile(ui.tooltip.className + ' ' + ui.arrow.className, { sync: true });
+        ui.tooltip.style.setProperty('--jq-tooltip-time', enterMs + 'ms');
+        ui.arrow.style.setProperty('--jq-tooltip-time', enterMs + 'ms');
+        // Commit the starting opacity before revealing on the next frame.
+        ui.tooltip.getBoundingClientRect();
+        ui.arrow.getBoundingClientRect();
 
         runtime.frame = requestAnimationFrame(() => {
             if (runtime.revision !== revision || runtime.active !== record || record.destroyed) return;
             runtime.frame = null;
             if (!node.isConnected) { hideTooltip(record, true); return; }
             const placement = getPlacement(node);
+            ui.arrow.dataset.placement = placement;
             const rect = node.getBoundingClientRect();
             const padding = 12;
             const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
@@ -99,14 +107,26 @@
             const side = right || placement === 'left';
             let top = side ? y - height / 2 : bottom ? rect.bottom + padding : rect.top - height - padding;
             let left = side ? right ? rect.right + padding : rect.left - width - padding : x - width / 2;
-            ui.arrow.style.top = (side ? y - 5 : bottom ? top - 6 : top + height - 1) + 'px';
-            ui.arrow.style.left = (side ? right ? left - 6 : left + width - 1 : x - 5) + 'px';
+            top = Math.round(Math.max(padding, Math.min(top, window.innerHeight - height - padding)));
+            left = Math.round(Math.max(padding, Math.min(left, window.innerWidth - width - padding)));
 
-            top = Math.max(padding, Math.min(top, window.innerHeight - height - padding));
-            left = Math.max(padding, Math.min(left, window.innerWidth - width - padding));
+            // The colored border runs from the outside of the box to its center.
+            // Overlap its base by one pixel, including on the negative (top/left) edges.
+            const caret = ui.arrow.getBoundingClientRect();
+            const overlap = 1;
+            const inset = Math.min((side ? height : width) / 2, 8 + (side ? caret.height : caret.width) / 2);
+            if (side) {
+                const anchor = Math.max(top + inset, Math.min(y, top + height - inset));
+                ui.arrow.style.top = (anchor - caret.height / 2) + 'px';
+                ui.arrow.style.left = (right ? left - caret.width + overlap : left + width - overlap) + 'px';
+            } else {
+                const anchor = Math.max(left + inset, Math.min(x, left + width - inset));
+                ui.arrow.style.top = (bottom ? top - caret.height + overlap : top + height - overlap) + 'px';
+                ui.arrow.style.left = (anchor - caret.width / 2) + 'px';
+            }
 
-            ui.tooltip.style.top = `${Math.round(top)}px`;
-            ui.tooltip.style.left = `${Math.round(left)}px`;
+            ui.tooltip.style.top = top + 'px';
+            ui.tooltip.style.left = left + 'px';
             ui.tooltip.style.opacity = '1';
             ui.arrow.style.opacity = '1';
         });
@@ -116,6 +136,8 @@
         if (runtime.active !== record) return;
         cancelTasks();
         describe(record, false);
+        runtime.tooltip.style.setProperty('--jq-tooltip-time', leaveMs + 'ms');
+        runtime.arrow.style.setProperty('--jq-tooltip-time', leaveMs + 'ms');
         runtime.tooltip.style.opacity = '0';
         runtime.arrow.style.opacity = '0';
         const revision = runtime.revision;
@@ -124,18 +146,20 @@
             runtime.timer = null;
             runtime.tooltip.className = defaultClasses.tooltip;
             runtime.arrow.className = defaultClasses.arrow;
+            delete runtime.arrow.dataset.placement;
             runtime.tooltip.hidden = true;
             runtime.arrow.hidden = true;
             runtime.active = null;
         };
-        if (immediate) finish(); else runtime.timer = window.setTimeout(finish, 180);
+        if (immediate || motion?.matches) finish(); else runtime.timer = window.setTimeout(finish, leaveMs + 20);
     }
 
     JquanUIComponents.tooltip = {
         name: 'jquanui-tooltip-lite',
-        version: '1.3.1',
+        version: '1.3.4',
         requires: [],
         install(api) {
+            api.addComponents?.([".jq-tooltip{transition:opacity var(--jq-tooltip-time,260ms) cubic-bezier(.2,.65,.3,1)}\n.jq-tooltip-arrow{width:0!important;height:0!important;padding:0!important;background:transparent!important;border:6px solid transparent;transform:none!important;transition:opacity var(--jq-tooltip-time,260ms) cubic-bezier(.2,.65,.3,1)}\n.jq-tooltip-arrow[data-placement=top]{border-top-color:currentColor}.jq-tooltip-arrow[data-placement=bottom]{border-bottom-color:currentColor}.jq-tooltip-arrow[data-placement=left]{border-left-color:currentColor}.jq-tooltip-arrow[data-placement=right]{border-right-color:currentColor}\n@media(prefers-reduced-motion:reduce){.jq-tooltip,.jq-tooltip-arrow{transition:none}}"]); 
             api.addBase?.('[jq-tooltip-ready][data-tips]:not([data-badge])::after{content:none!important}');
             api.addBehaviors({
                 selector: '[data-tips]',

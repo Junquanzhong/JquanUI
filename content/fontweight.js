@@ -85,8 +85,8 @@ export default class FontWeightDoc {
                 
                 <div class="p-6 md:p-8 z-10 relative">
                     <p class="text-slate-500 text-sm mb-6">
-                        得益于 <code class="inline-code">MiSans-VF</code> 的可变字体特性与 JquanUI 的 JIT 引擎，字重不再局限于 9 个固定档位。<br/>
-                        <strong>拖动下方滑块（支持 100-900 之间任意数字，如 653），感受文字重量“逐克”增加的丝滑体验！</strong>
+                        得益于 EX 中的 <code class="inline-code">MiSans-VF</code> 与 JquanUI 的 JIT 引擎，字重不再局限于 9 个固定档位。<br/>
+                        <strong>拖动下方滑块（MiSans 支持 150-700 之间任意数字，如 653），感受文字重量“逐克”增加的丝滑体验！</strong>
                     </p>
                     
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-slate-200 p-6 md:p-8 rounded-xl shadow-sm">
@@ -100,7 +100,7 @@ export default class FontWeightDoc {
                                     <span class="font-mono text-primary font-bold bg-white px-2 py-0.5 rounded shadow-sm border border-slate-100 w-12 text-center" id="fw-display">400</span>
                                 </label>
                                 <!-- 这里 step="1" 是核心灵魂，展现真正的可变字体 -->
-                                <input type="range" id="fw-slider" min="100" max="900" step="1" value="400" class="w-full form-control !p-0 !h-auto cursor-pointer">
+                                <input type="range" id="fw-slider" min="150" max="700" step="1" value="400" class="w-full form-control !p-0 !h-auto cursor-pointer">
                                 
                                 <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-mono uppercase tracking-wider">
                                     <span>Thin (100)</span>

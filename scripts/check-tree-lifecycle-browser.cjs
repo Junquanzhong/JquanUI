@@ -38,6 +38,7 @@ async function main(){
     await evaluate('treeExample.root.querySelector("[jq-tree-label][data-key=pages]").focus()');await key('Enter');
     assert(await evaluate('treeExample.handle.state().selectedKey==="pages"&&document.querySelector("#status").textContent==="已选：pages"'),'select event');
     await evaluate('JquanUI.compile({sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('document.querySelector("#recreate").focus()');await key('Enter');assert(await evaluate('treeExample.isolated&&treeExample.handle.state().selectedKey===null'),'recreate isolates old handle');
     await evaluate('dispatchEvent(new Event("pagehide"))');assert(await evaluate('treeExample.handle.state()===null&&!treeExample.root.isConnected'),'cleanup');

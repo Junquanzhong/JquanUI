@@ -1,310 +1,160 @@
-// 🚀 Jquan Optimized: Variable Fonts 组件文档 (font-vf.js)
+// JquanUI Variable Fonts 文档：EX 字体切片与轴控制
 import { initCodeHighlighter } from '../js/code-block.mjs';
 
 export default class FontVFDoc {
     static render() {
         return `
         <div class="container pb-10">
-            <!-- 面包屑 -->
             <ul class="flex items-center text-sm text-slate-500 mb-6 gap-2">
                 <li><a href="#" class="hover:text-primary transition-colors flex items-center gap-1"><i class="ph ph-house"></i>基础</a></li>
                 <li class="text-slate-300">/</li>
-                <li class="text-slate-800 font-medium">可变字体 (Variable Fonts)</li>
+                <li class="text-slate-800 font-medium">可变字体与字体切片 (Variable Fonts)</li>
             </ul>
 
-            <!-- 卡片 1：可变字体互动演示 -->
+            <section class="mb-6 rounded-xl border border-primary/20 bg-primary/5 p-5">
+                <h1 class="text-xl font-bold text-slate-900 flex items-center gap-2"><i class="ph ph-text-aa text-primary"></i>EX 可变字体</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">MiSans VF 和 Mona Sans VF 已从 Core 移到 EX。页面只需按需加载 <code class="bg-transparent">css/JquanUIex@3.0.css</code>，也可以在 Core 前设置 <code class="bg-transparent">window.JQUAN_CONFIG = { ex: true }</code> 自动注入；字体声明会通过 <code class="bg-transparent">fonts/ex-vf/faces.css</code> 的 <code class="bg-transparent">unicode-range</code> 自动请求对应切片，首屏不再下载整包。</p>
+                <div class="mt-3 grid grid-cols-1 gap-2 text-xs text-slate-600 md:grid-cols-3">
+                    <span class="rounded-lg bg-white px-3 py-2"><b>MiSans VF</b>：wght 150–700，中文常用字优先</span>
+                    <span class="rounded-lg bg-white px-3 py-2"><b>Mona Sans VF</b>：opsz / wdth / wght / ital 四轴</span>
+                    <span class="rounded-lg bg-white px-3 py-2"><b>font-display</b>：统一 swap，避免重复声明</span>
+                </div>
+            </section>
+
             <div class="mb-6 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2">
                     <i class="ph ph-sliders-horizontal text-primary text-lg"></i>
-                    <cite class="font-bold text-slate-800 not-italic">字轴动态控制</cite>
+                    <cite class="font-bold text-slate-800 not-italic">四轴实时控制</cite>
                 </div>
                 <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    
-                    <!-- 控制面板 -->
-                    <section class="flex flex-col space-y-6 bg-slate-50 p-6 rounded-xl border border-slate-100">
-                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="ph ph-faders"></i> 阿里灵动体参数调节
-                        </h2>
-
-                        <!-- 衬线 SRIF -->
+                    <section class="flex flex-col space-y-5 bg-slate-50 p-6 rounded-xl border border-slate-100">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i class="ph ph-faders"></i>Mona Sans VF</h2>
                         <div>
-                            <label for="srif" class="flex justify-between text-sm font-medium text-slate-700 mb-2">
-                                <span>衬线 (SRIF)</span>
-                                <span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="srif-value">0</span>
-                            </label>
-                            <input type="range" id="srif" name="srif" min="0" max="1" value="0" step="1" class="w-full form-control !p-0 !h-auto cursor-pointer">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
-                                <span>0 (无衬线)</span>
-                                <span>1 (有衬线)</span>
-                            </div>
+                            <label for="opsz" class="flex justify-between text-sm font-medium text-slate-700 mb-2"><span>光学尺寸 (opsz)</span><span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="opsz-value">14</span></label>
+                            <input type="range" id="opsz" data-vf-axis="opsz" min="0" max="100" value="14" step="1" class="w-full form-control cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5"><span>0</span><span>正文</span><span>100</span></div>
                         </div>
-
-                        <!-- 倾斜度 slnt -->
                         <div>
-                            <label for="slnt" class="flex justify-between text-sm font-medium text-slate-700 mb-2">
-                                <span>倾斜度 (slnt)</span>
-                                <span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="slnt-value">0</span>
-                            </label>
-                            <input type="range" id="slnt" name="slnt" min="-10" max="10" value="0" step="0.1" class="w-full form-control !p-0 !h-auto cursor-pointer">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
-                                <span>-10 (左倾)</span>
-                                <span>0 (垂直)</span>
-                                <span>10 (右倾)</span>
-                            </div>
+                            <label for="wdth" class="flex justify-between text-sm font-medium text-slate-700 mb-2"><span>字宽 (wdth)</span><span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="wdth-value">100</span></label>
+                            <input type="range" id="wdth" data-vf-axis="wdth" min="75" max="125" value="100" step="1" class="w-full form-control cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5"><span>75 窄</span><span>100 标准</span><span>125 宽</span></div>
                         </div>
-
-                        <!-- 字宽 wdth -->
                         <div>
-                            <label for="wdth" class="flex justify-between text-sm font-medium text-slate-700 mb-2">
-                                <span>字宽 (wdth)</span>
-                                <span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="wdth-value">75</span>
-                            </label>
-                            <input type="range" id="wdth" name="wdth" min="50" max="125" value="75" step="1" class="w-full form-control !p-0 !h-auto cursor-pointer">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
-                                <span>50 (极窄)</span>
-                                <span>75 (默认)</span>
-                                <span>125 (极宽)</span>
-                            </div>
+                            <label for="wght" class="flex justify-between text-sm font-medium text-slate-700 mb-2"><span>字重 (wght)</span><span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="wght-value">400</span></label>
+                            <input type="range" id="wght" data-vf-axis="wght" min="200" max="900" value="400" step="1" class="w-full form-control cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5"><span>200 细</span><span>400 常规</span><span>900 粗</span></div>
                         </div>
-
-                        <!-- 字重 wght -->
                         <div>
-                            <label for="wght" class="flex justify-between text-sm font-medium text-slate-700 mb-2">
-                                <span>字重 (wght)</span>
-                                <span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="wght-value">100</span>
-                            </label>
-                            <input type="range" id="wght" name="wght" min="100" max="900" value="100" step="1" class="w-full form-control !p-0 !h-auto cursor-pointer">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
-                                <span>100 (极细)</span>
-                                <span>400 (常规)</span>
-                                <span>900 (极粗)</span>
-                            </div>
+                            <label for="ital" class="flex justify-between text-sm font-medium text-slate-700 mb-2"><span>倾斜 (ital)</span><span class="font-mono bg-white border border-slate-200 text-primary px-2 py-0.5 rounded shadow-sm" id="ital-value">0</span></label>
+                            <input type="range" id="ital" data-vf-axis="ital" min="0" max="1" value="0" step="1" class="w-full form-control cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5"><span>0 直立</span><span>1 斜体</span></div>
                         </div>
                     </section>
-
-                    <!-- 文本预览区域 -->
                     <section class="flex flex-col">
-                        <div id="preview-section" class="flex-grow flex flex-col items-center justify-center font-ali-agile text-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-inner p-8 transition-all duration-300">
-                            <p class="mb-6 text-4xl sm:text-5xl text-slate-800 transition-all duration-200">探索，创造，改变</p>
-                            <p class="text-3xl sm:text-4xl text-primary transition-all duration-200">
-                                Explore, Create, Change
-                            </p>
+                        <div id="preview-section" class="flex-grow flex flex-col items-center justify-center text-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-inner p-8 transition-all duration-300">
+                            <p id="mi-preview" class="font-misans-vf [--wght:400] mb-5 text-4xl sm:text-5xl text-slate-800 transition-all duration-200">探索，创造，改变</p>
+                            <p id="mona-preview" class="font-mona text-3xl sm:text-4xl text-primary transition-all duration-200">Explore, Create, Change</p>
                         </div>
                         <div class="mt-4">
-                            <pre id="font-vf-code"><code class="language-html">
-&lt;section class="font-ali-agile"&gt;
-    &lt;p class="[font-variation-settings:&quot;SRIF&quot;_0,&quot;slnt&quot;_0,&quot;wdth&quot;_75,&quot;wght&quot;_100]"&gt;
-        探索，创造，改变
-    &lt;/p&gt;
-&lt;/section&gt;
-                            </code></pre>
+                            <pre id="font-vf-code"><code class="language-html bg-transparent">&lt;p class="font-misans-vf [--wght:400]"&gt;中文标题&lt;/p&gt;
+&lt;p class="font-mona [--opsz:14] [--wdth:100] [--wght:400] [--ital:0]"&gt;Variable type&lt;/p&gt;</code></pre>
                         </div>
                     </section>
                 </div>
             </div>
 
-            <!-- 卡片 2：系统预设可选字体 -->
             <div class="mb-6 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2">
-                    <i class="ph ph-text-a-underline text-primary text-lg"></i>
-                    <cite class="font-bold text-slate-800 not-italic">内置可变字体库</cite>
-                </div>
-                <div class="p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        
-                        <!-- 小米 VF -->
-                        <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow bg-white flex flex-col">
-                            <div class="flex items-center justify-between mb-4">
-                                <code class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-sm">font-misans-vf</code>
-                                <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">MiSans</span>
-                            </div>
-                            <div class="font-misans-vf text-slate-800 flex-col">
-                                <p class="text-2xl mb-2 font-bold">探索，创造，改变</p>
-                                <p class="text-xl text-slate-500 mb-2">0123456789</p>
-                                <p class="text-lg">Explore, Create, Change</p>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                                <span class="text-xs font-medium text-slate-500">支持轴:</span>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">wght</code>
-                            </div>
-                        </div>
-
-                        <!-- Mona VF -->
-                        <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow bg-white flex flex-col">
-                            <div class="flex items-center justify-between mb-4">
-                                <code class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-sm">font-mona</code>
-                                <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">MonaSans</span>
-                            </div>
-                            <div class="font-mona text-slate-800 flex-col">
-                                <p class="text-2xl mb-2 font-bold">探索，创造，改变</p>
-                                <p class="text-xl text-slate-500 mb-2">0123456789</p>
-                                <p class="text-lg">Explore, Create, Change</p>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                                <span class="text-xs font-medium text-slate-500">支持轴:</span>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">opsz</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">wdth</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">wght</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">ital</code>
-                            </div>
-                        </div>
-
-                        <!-- 阿里妈妈 VF -->
-                        <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow bg-white flex flex-col">
-                            <div class="flex items-center justify-between mb-4">
-                                <code class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-sm">font-ali-agile</code>
-                                <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">AliAgile</span>
-                            </div>
-                            <div class="font-ali-agile text-slate-800 flex-col">
-                                <p class="text-2xl mb-2 font-bold">探索，创造，改变</p>
-                                <p class="text-xl text-slate-500 mb-2">0123456789</p>
-                                <p class="text-lg">Explore, Create, Change</p>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                                <span class="text-xs font-medium text-slate-500">支持轴:</span>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">SRIF</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">slnt</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">wdth</code>
-                                <code class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">wght</code>
-                            </div>
-                        </div>
-
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2"><i class="ph ph-package text-primary text-lg"></i><cite class="font-bold text-slate-800 not-italic">按需引入与 unicode-range</cite></div>
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h2 class="font-semibold text-slate-800 mb-2">npm</h2>
+                        <pre><code class="language-js bg-transparent">import 'jquanui/core';
+import 'jquanui/ex.css';</code></pre>
+                        <p class="mt-2 text-sm text-slate-600">EX CSS 会保留字体相对路径。不要把所有 WOFF2 预加载到页面。</p>
+                    </div>
+                    <div>
+                        <h2 class="font-semibold text-slate-800 mb-2">本地或 CDN</h2>
+                        <pre><code class="language-html bg-transparent">&lt;link rel="stylesheet" href="./css/JquanUIex@3.0.css"&gt;
+&lt;!-- fonts/ex-vf/faces.css 由 EX 自动引入 --&gt;</code></pre>
+                        <p class="mt-2 text-sm text-slate-600">发布包包含 115 个 MiSans 切片和 2 个 Mona Sans 切片，单片不超过 300 KB。浏览器只请求页面实际使用的码位。</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 3：控制器类名 -->
-            <div class="mb-6 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2">
-                    <i class="ph ph-terminal-window text-primary text-lg"></i>
-                    <cite class="font-bold text-slate-800 not-italic">内置原子类控制器 (Atomic Utility)</cite>
-                </div>
+            <p class="mb-6 text-sm text-slate-500">四轴控制器是本页的交互演示，不是需要单独导入的组件；业务页面只需按需加载 EX 并使用 <code class="bg-transparent">font-mona</code> 与轴变量。</p>
+
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2"><i class="ph ph-terminal-window text-primary text-lg"></i><cite class="font-bold text-slate-800 not-italic">构建与门禁</cite></div>
                 <div class="p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="text-slate-600 font-medium">衬线 (SRIF)</span>
-                            <code class="text-primary bg-white px-2 py-1 rounded shadow-sm text-sm border border-slate-100">[font-variation-settings:&quot;SRIF&quot;_0|1]</code>
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="text-slate-600 font-medium">倾斜度 (slnt)</span>
-                            <code class="text-primary bg-white px-2 py-1 rounded shadow-sm text-sm border border-slate-100">[font-variation-settings:&quot;slnt&quot;_value]</code>
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="text-slate-600 font-medium">字宽 (wdth)</span>
-                            <code class="text-primary bg-white text-sm border border-slate-100 px-2 py-1 rounded shadow-sm">[font-variation-settings:&quot;wdth&quot;_50|75|100|125]</code>
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="text-slate-600 font-medium">字重 (wght)</span>
-                            <code class="text-primary bg-white px-2 py-1 rounded shadow-sm text-sm border border-slate-100">[font-variation-settings:&quot;wght&quot;_100|400|700|900]</code>
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="text-slate-600 font-medium">复合轴声明</span>
-                            <code class="text-primary bg-white px-2 py-1 rounded shadow-sm text-sm border border-slate-100">[font-variation-settings:&quot;slnt&quot;_-2,&quot;wdth&quot;_90]</code>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
-                        <p class="text-sm text-blue-800 font-bold mb-1 flex items-center gap-1">
-                            <i class="ph ph-info"></i> 光学调整 (opsz): <code class="ml-2 font-mono font-normal">font-opsz-{size}</code>
-                        </p>
-                        <p class="text-sm text-blue-700 leading-relaxed">
-                            支持尺寸：<code class="px-1 bg-white rounded">xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl</code>。<br>
-                            尺寸同字号，<span class="font-bold">opsz</span> 是可变字体中最“智能”的特性之一。它允许字体根据文字的显示尺寸自动调整其字重、字宽、衬线粗细、字间距等细节，以达到在不同尺寸下最佳的阅读体验（小字更清晰，大字更精美）。
-                        </p>
-                    </div>
+                    <pre><code class="language-bash bg-transparent">npm run build:ex-fonts -- D:/assets/source-fonts
+npm run check:fonts</code></pre>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600">构建器按常用字、基础标点和扩展码位拆分字体；<code class="bg-transparent">check:fonts</code> 会检查码表、unicode-range、重复声明和单片 300 KB 限制。替换字体前请确认授权与轴范围。</p>
                 </div>
             </div>
-        </div>
-        `;
+        </div>`;
     }
 
-    // ==========================================
-    // 挂载逻辑：安全获取 DOM 并绑定可变字体交互
-    // ==========================================
     static mount(container) {
-        // 获取所有控制元素
-        const srifSlider = container.querySelector('#srif');
-        const slntSlider = container.querySelector('#slnt');
+        let exLink = document.getElementById('font-vf-ex-styles');
+        if (!exLink) {
+            exLink = document.createElement('link');
+            exLink.id = 'font-vf-ex-styles';
+            exLink.rel = 'stylesheet';
+            exLink.href = './css/JquanUIex@3.0.css';
+            document.head.appendChild(exLink);
+        }
+        const opszSlider = container.querySelector('#opsz');
         const wdthSlider = container.querySelector('#wdth');
         const wghtSlider = container.querySelector('#wght');
+        const italSlider = container.querySelector('#ital');
+        const miPreview = container.querySelector('#mi-preview');
+        const monaPreview = container.querySelector('#mona-preview');
+        const codeHost = container.querySelector('#font-vf-code');
+        if (!opszSlider || !wdthSlider || !wghtSlider || !italSlider || !monaPreview) return;
 
-        const srifValue = container.querySelector('#srif-value');
-        const slntValue = container.querySelector('#slnt-value');
-        const wdthValue = container.querySelector('#wdth-value');
-        const wghtValue = container.querySelector('#wght-value');
-
-        const previewSection = container.querySelector('#preview-section');
-
-        // 如果元素不存在，直接返回（防止路由组件切换报错）
-        if (!srifSlider || !previewSection) return;
-
-        const escapeHtml = value => String(value)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-
-        const renderVariationCode = variationClass => {
-            const codeHost = container.querySelector('#font-vf-code');
-            if (!codeHost) return;
-            const source = `<section class="font-ali-agile">
-    <p class="${variationClass}">
-        探索，创造，改变
-    </p>
-</section>`;
-            codeHost.innerHTML = `<code class="language-html">${escapeHtml(source)}</code>`;
-            codeHost.classList.remove('hljs-done');
-            initCodeHighlighter({ selector: '#font-vf-code code', showLineNumbers: false, langLabel: false });
-        };
-
-        // 更新字体样式的核心函数
-        const updateFontVariation = () => {
-            const srif = srifSlider.value;
-            const slnt = slntSlider.value;
+        const update = () => {
+            const opsz = opszSlider.value;
             const wdth = wdthSlider.value;
             const wght = wghtSlider.value;
-
-            // 更新 UI 上的数字显示
-            srifValue.textContent = srif;
-            slntValue.textContent = slnt;
-            wdthValue.textContent = wdth;
-            wghtValue.textContent = wght;
-
-            // [Jquan 核心] 使用官方提供的 Variation 标签构建 CSS 字符串
-            const variationClass = `[font-variation-settings:"SRIF"_${srif},"slnt"_${slnt},"wdth"_${wdth},"wght"_${wght}]`;
-            previewSection.classList.remove(...Array.from(previewSection.classList).filter(name => name.startsWith('[font-variation-settings:')));
-            previewSection.classList.add(variationClass);
+            const ital = italSlider.value;
+            for (const [id, value] of [['opsz', opsz], ['wdth', wdth], ['wght', wght], ['ital', ital]]) {
+                const output = container.querySelector(`#${id}-value`);
+                if (output) output.textContent = value;
+            }
+            // font-variation-settings: is declared by .font-mona; these safe custom-property classes feed its four axes.
+            const axisClasses = [`[--opsz:${opsz}]`, `[--wdth:${wdth}]`, `[--wght:${wght}]`, `[--ital:${ital}]`];
+            const variationClass = axisClasses.join(' ');
+            const weightClass = `[--wght:${wght}]`;
+            monaPreview.classList.remove(...Array.from(monaPreview.classList).filter(name => /^\[--(?:opsz|wdth|wght|ital):/.test(name)));
+            monaPreview.classList.add(...axisClasses);
+            if (miPreview) {
+                miPreview.classList.remove(...Array.from(miPreview.classList).filter(name => name.startsWith('[--wght:')));
+                miPreview.classList.add(weightClass);
+            }
             window.JquanUI?.compile?.(variationClass);
-            renderVariationCode(variationClass);
+            window.JquanUI?.compile?.(weightClass);
+            if (codeHost) {
+                const source = `<p class="font-misans-vf ${weightClass}">中文标题</p>\n<p class="font-mona ${variationClass}">Variable type</p>`;
+                codeHost.innerHTML = `<code class="language-html bg-transparent">${source.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>`;
+                codeHost.classList.remove('hljs-done');
+                initCodeHighlighter({ selector: '#font-vf-code code', showLineNumbers: false, langLabel: false });
+            }
         };
-
-        // 绑定原生事件监听（使用 input 事件实现丝滑的拖拽预览）
-        srifSlider.addEventListener('input', updateFontVariation);
-        slntSlider.addEventListener('input', updateFontVariation);
-        wdthSlider.addEventListener('input', updateFontVariation);
-        wghtSlider.addEventListener('input', updateFontVariation);
-
-        // 组件挂载时立刻执行一次，赋予初始状态
-        updateFontVariation();
+        [opszSlider, wdthSlider, wghtSlider, italSlider].forEach(slider => slider.addEventListener('input', update));
+        update();
     }
 
-    // ==========================================
-    // 全局搜索 API
-    // ==========================================
+    static unmount() {
+        document.getElementById('font-vf-ex-styles')?.remove();
+    }
+
     static async onSearch(keyword) {
         const apiData = [
-            { class: 'font-misans-vf', desc: '小米可变字体 (MiSans)' },
-            { class: 'font-mona', desc: 'MonaSans 可变字体 (支持 opsz)' },
-            { class: 'font-ali-agile', desc: '阿里妈妈灵动体 (AliAgile)' },
-            { class: 'font-variation-settings', desc: '控制可变字体的 CSS 属性 (SRIF, slnt, wdth, wght)' }
+            { class: 'font-misans-vf', desc: 'MiSans 中文可变字体，wght 150–700，按 unicode-range 分片' },
+            { class: 'font-mona', desc: 'Mona Sans 可变字体，支持 opsz / wdth / wght / ital 四轴' },
+            { class: 'font-variation-settings', desc: '控制可变字体轴的 CSS 属性' },
+            { class: '[--opsz:14]', desc: '用 CSS 变量设置 Mona Sans 的光学尺寸轴' }
         ];
-        
-        return apiData.filter(item => 
-            item.class.toLowerCase().includes(keyword.toLowerCase()) || 
-            item.desc.toLowerCase().includes(keyword.toLowerCase())
-        ).map(item => ({
-            title: item.class,
-            desc: item.desc,
-            actionValue: 'font-vf' // 如果你路由用名字匹配，跳到这里
-        }));
+        return apiData.filter(item => item.class.toLowerCase().includes(keyword.toLowerCase()) || item.desc.toLowerCase().includes(keyword.toLowerCase())).map(item => ({ title: item.class, desc: item.desc, actionValue: 'font-vf' }));
     }
 }

@@ -41,6 +41,7 @@ async function main(){
      await evaluate("paginationDemo.source.querySelector('[data-action=next]').focus()");await key('Enter');
      assert(await evaluate("paginationDemo.handle.state().page===2&&document.activeElement===paginationDemo.source.querySelector('[data-action=next]')"));
      assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'Horizontal overflow after keyboard page advance');
+     fs.mkdirSync(evidence, { recursive: true });
      const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'keyboard-'+width+'.png'),Buffer.from(shot.data,'base64'));
      console.log('KEYBOARD width='+width+'; page=2; nextFocus=true; navigationName=true; overflow=false');
     }
@@ -49,6 +50,7 @@ async function main(){
     await evaluate("document.querySelector('#reset').focus()");await key('Enter');
     assert(await evaluate("paginationDemo.handle.state().page===1&&!paginationDemo.handle.state().showSizer&&!paginationDemo.business.isConnected"));
     assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'Horizontal overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate("document.querySelector('#unload').focus()");await key('Enter');
     assert(await evaluate("paginationDemo.handle===null&&paginationDemo.source.children.length===0&&!paginationDemo.source.hasAttribute('jq-pagination')"));

@@ -5,14 +5,14 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const MAX_UNPACKED_BYTES = (4.25 + 1.25) * 1024 * 1024; // includes three minified browser entries
-const MAX_PROJECTED_TARBALL_BYTES = (780 + 232) * 1024;
+const MAX_UNPACKED_BYTES = 20 * 1024 * 1024; // includes sliced EX fonts and browser entries
+const MAX_PROJECTED_TARBALL_BYTES = 14 * 1024 * 1024;
 // Includes the opt-in prose.css and materials.css exports.
 // mdBlocks standalone runtime and declarations.
 // videoBg standalone runtime and declarations.
 // filePreview standalone runtime and declarations.
 // One lazy document adapter, without third-party readers.
-const MAX_FILE_COUNT = 152;
+const MAX_FILE_COUNT = 260;
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -27,6 +27,7 @@ function isReleaseExcluded(file) {
   const normalized = file.replace(/\\/g, '/');
   return /(?:^|\/)[^/]*DESKTOP[^/]*$/.test(normalized)
     || /\/dist\/(?:demo\.html|manifest\.json|release-summary\.md)$/.test(normalized)
+    || normalized.startsWith(root.replace(/\\/g, '/') + '/dist/full/')
     || normalized.endsWith('/dist/cli/README.md')
     || normalized.endsWith('/dist/core/jquanui-core-4.5.3.min.js')
     || normalized.endsWith('/dist/data/data-api-surface.json')
@@ -46,6 +47,8 @@ const packageFiles = [
   path.join(root, 'CHANGELOG.md'),
   path.join(root, 'LICENSE'),
   path.join(root, 'package.json'),
+  path.join(root, 'css', 'JquanUIex@3.0.css'),
+  ...walk(path.join(root, 'fonts', 'ex-vf')),
   ...walk(path.join(root, 'dist')).filter(file => !isReleaseExcluded(file)),
   ...walk(path.join(root, 'skills')).filter(file => !isReleaseExcluded(file))
 ];

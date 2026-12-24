@@ -590,6 +590,72 @@ view.patch({
 
     function getDemoMarkup(id) {
         const map = {
+            overlayManager: `
+                <div class="grid gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="preview-overlay-open" jq-button data-variant="primary">打开确认浮层</button>
+                        <span id="preview-overlay-status" class="text-sm text-slate-500">焦点、Esc 和遮罩关闭均可交互</span>
+                    </div>
+                    <div id="preview-overlay" hidden class="fixed inset-0 bg-slate-950/45 p-4">
+                        <div class="grid h-full place-items-center">
+                        <section id="preview-overlay-panel" role="dialog" aria-modal="true" aria-labelledby="preview-overlay-title" class="grid w-full max-w-md gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+                            <div class="flex items-start justify-between gap-4"><div><div class="text-xs font-semibold uppercase tracking-wide text-primary">Overlay Manager</div><h2 id="preview-overlay-title" class="mt-1 text-xl font-bold text-slate-900">确认发布这次更新？</h2></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">待确认</span></div>
+                            <p class="text-sm leading-6 text-slate-600">此浮层演示初始焦点、焦点约束、Esc 关闭、遮罩关闭和关闭后焦点归还。</p>
+                            <div class="flex justify-end gap-2"><button id="preview-overlay-cancel" jq-button>再检查一下</button><button id="preview-overlay-confirm" jq-button data-variant="primary">确认发布</button></div>
+                        </section>
+                        </div>
+                    </div>
+                </div>
+            `,
+            mdBlocks: `
+                <div class="grid gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3"><div><div class="font-semibold text-slate-800">同一段内容：Markdown 源文与渲染结果</div><p class="mt-1 text-sm text-slate-500">修改源文即可预览。试试把 tip 换成 warn，或去掉 open。</p></div><button id="preview-md-blocks-render" jq-button data-variant="primary">重新渲染</button></div>
+                    <div class="grid min-w-0 gap-4 md:grid-cols-2">
+                        <label class="grid min-w-0 gap-2 text-sm"><span class="font-semibold text-slate-700">Markdown 源文</span><textarea id="preview-md-blocks-source" rows="25" maxlength="16000" spellcheck="false" class="min-h-96 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-800 focus-visible:ring-2 focus-visible:ring-primary"># 山野徒步准备
+
+::: tip 出发前
+先下载离线地图，并把集合时间发给队友。
+:::
+
+::: details 装备清单 open
+- 饮用水与能量棒
+- 轻便雨衣
+- 充电宝
+:::
+
+::: steps
+1. 查看天气和路线
+2. 确认队伍与交通
+3. 出发前检查装备
+:::
+
+::: cards cols=2
+::: card 沿溪路线
+路面平缓，沿溪行走约三公里。
+:::
+::: card 山脊路线
+经过竹林和观景台，适合晴天。
+:::
+:::</textarea></label>
+                        <div class="grid min-w-0 content-start gap-2"><span class="text-sm font-semibold text-slate-700">渲染预览</span><div id="preview-md-blocks-output" class="grid gap-3 content-start min-h-96 min-w-0 overflow-auto rounded-xl border border-slate-200 bg-white p-4"></div><output id="preview-md-blocks-status" class="text-xs text-slate-500" aria-live="polite"></output></div>
+                    </div>
+                </div>
+            `,
+            dateTimePicker: `
+                <div class="grid gap-4 sm:grid-cols-[minmax(15rem,24rem)_1fr] sm:items-start">
+                    <label class="grid gap-2 text-sm"><span class="font-semibold text-slate-700">交付日期</span><input aria-label="交付日期" id="preview-date-time" type="date" value="2026-12-22" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-slate-800"><span class="text-xs text-slate-500">点输入框打开日历；通过下方按钮动态切换语言。</span></label>
+                    <div class="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="flex flex-wrap gap-2"><button id="preview-date-locale-zh" jq-button data-size="sm" data-variant="primary">简体中文</button><button id="preview-date-locale-en" jq-button data-size="sm">English</button><button id="preview-date-clear" jq-button data-size="sm">清空日期</button></div><output id="preview-date-state" class="text-sm text-slate-600" aria-live="polite"></output><p class="text-xs leading-5 text-slate-500">日历、月份导航、选中态与键盘支持来自组件；日期值仍使用原生输入值格式。</p></div>
+                </div>
+            `,
+            videoBg: `
+                <div class="grid gap-4"><div class="relative isolate min-h-64 overflow-hidden rounded-2xl bg-slate-950"><div id="preview-video-bg" class="absolute inset-0" aria-hidden="true"></div><div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/25 to-transparent"></div><div class="relative z-10 flex min-h-64 max-w-lg flex-col justify-end gap-3 p-6 sm:p-8"><span class="text-xs font-semibold uppercase tracking-[.2em] text-sky-200">Video background</span><h2 class="text-3xl font-bold text-white">让内容留在风景之上</h2><p class="text-sm leading-6 text-slate-200">背景视频按可见区域、屏幕尺寸和减少动态偏好自动调整。</p></div></div><div class="flex flex-wrap items-center gap-2"><button id="preview-video-play" jq-button data-variant="primary">播放</button><button id="preview-video-pause" jq-button>暂停</button><output id="preview-video-state" class="ml-1 text-xs text-slate-500" aria-live="polite"></output></div></div>
+            `,
+            filePreview: `
+                <div class="grid gap-4"><div class="flex flex-wrap gap-2"><button id="preview-file-text" jq-button data-variant="primary">行前清单.txt</button><button id="preview-file-markdown" jq-button>路线说明.md</button><button id="preview-file-image" jq-button>湖景图片</button></div><div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_15rem]"><div id="preview-file-root" class="min-h-64 min-w-0 rounded-2xl border border-slate-200 bg-white p-4"></div><aside class="grid content-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-sm font-semibold text-slate-800">预览状态</div><output id="preview-file-state" class="break-all text-xs leading-5 text-slate-600" aria-live="polite"></output><p class="text-xs leading-5 text-slate-500">组件按文件类型选择文本、Markdown、图片、PDF 或下载预览。</p></aside></div></div>
+            `,
+            reviewMode: `
+                <div class="grid gap-4"><div class="flex flex-wrap items-center gap-2"><button id="preview-review-open" jq-button data-variant="primary">进入客户审阅</button><button id="preview-review-copy" jq-button>复制修改方案</button><button id="preview-review-reset" jq-button data-size="sm">重置示例</button><span id="preview-review-status" class="text-xs text-slate-500">点击按钮启动按需加载的 Review Mode</span></div><article id="preview-review-target" class="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-6 sm:p-8"><div class="flex items-center justify-between gap-4"><span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-indigo-700 shadow-sm">客户预览 · 首页</span><span class="text-xs text-slate-500">本周更新</span></div><h2 data-jq-review-key="preview-title" class="mt-6 max-w-2xl text-3xl font-bold leading-tight text-slate-900">把灵感整理成下一步行动</h2><p data-jq-review-key="preview-description" class="mt-3 max-w-xl text-sm leading-6 text-slate-600">选中页面内容即可修改文案、字号和展示属性，结束后复制成一份去重后的修改方案。</p><button id="preview-review-cta" type="button" class="mt-5 inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">审阅这张卡片</button></article></div>
+            `,
             favicon: `
                 <div class="grid gap-4">
                     <div class="flex flex-wrap gap-3">
@@ -815,10 +881,11 @@ view.patch({
             `,
             tooltip: `
                 <div class="grid gap-4">
-                    <div class="flex flex-wrap gap-3">
-                        <button jq-button data-tips="复制这段示例代码" data-tips-pos="top">顶部提示</button>
+                    <div class="flex flex-col xl:flex-row items-center justify-center gap-3 py-12">
+                        <button jq-button data-tips="返回上一步" data-tips-pos="left">左侧提示</button>
+                        <button jq-button class="order-first xl:order-none" data-tips="复制这段示例代码" data-tips-pos="top">顶部提示</button>
+                        <button jq-button class="order-last xl:order-none" data-tips="这里演示 bottom + large" data-tips-pos="bottom" data-tips-length="large">底部长提示</button>
                         <button jq-button data-variant="primary" data-tips="用于说明危险操作" data-tips-pos="right">右侧提示</button>
-                        <button jq-button data-tips="这里演示 bottom + large" data-tips-pos="bottom" data-tips-length="large">底部长提示</button>
                     </div>
                     <div id="preview-tooltip-state"></div>
                 </div>
@@ -902,7 +969,7 @@ view.patch({
             `,
             copy: `
                 <div class="grid gap-3">
-                    <pre id="copy-preview-source" class="!m-0"><code>npm i ./jquanui-4.73.0.tgz</code></pre>
+                    <pre id="copy-preview-source" class="!m-0"><code>npm i ./jquanui-4.75.0.tgz</code></pre>
                     <div class="flex gap-3 flex-wrap">
                         <button jq-copy-trigger data-copy-target="#copy-preview-source" data-copy-success="命令已复制" jq-button data-variant="primary">复制命令</button>
                         <button id="copy-api-btn" jq-button>copyText API</button>
@@ -1033,6 +1100,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <button id="preview-video-pause" jq-button data-size="sm">pause()</button>
                         <button id="preview-video-seek" jq-button data-size="sm">seek(2s)</button>
                         <button id="preview-video-mute" jq-button data-size="sm">mute()</button>
+                        <button id="preview-video-rate" jq-button data-size="sm">倍速 1×</button>
                     </div>
                     <div id="preview-video-state"></div>
                     <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -1057,7 +1125,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <aside class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                             <div class="text-sm font-semibold text-slate-800">支持能力</div>
                             <div class="mt-3 grid gap-2 text-xs text-slate-600">
-                                <div><span class="font-semibold text-slate-800">控制:</span> 播放、暂停、静音、Seek、音量</div>
+                                <div><span class="font-semibold text-slate-800">控制:</span> 播放、暂停、静音、Seek、音量、倍速</div>
                                 <div><span class="font-semibold text-slate-800">增强:</span> Fullscreen、Picture-in-Picture</div>
                                 <div><span class="font-semibold text-slate-800">API:</span> play、pause、toggle、setSource</div>
                                 <div><span class="font-semibold text-slate-800">事件:</span> ready、play、pause、timeupdate、ended</div>
@@ -1073,6 +1141,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <button id="preview-audio-pause" jq-button data-size="sm">pause()</button>
                         <button id="preview-audio-seek" jq-button data-size="sm">seek(1s)</button>
                         <button id="preview-audio-volume" jq-button data-size="sm">volume 30%</button>
+                        <button id="preview-audio-rate" jq-button data-size="sm">倍速 1×</button>
                     </div>
                     <div id="preview-audio-state"></div>
                     <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -1094,7 +1163,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <aside class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                             <div class="text-sm font-semibold text-slate-800">支持能力</div>
                             <div class="mt-3 grid gap-2 text-xs text-slate-600">
-                                <div><span class="font-semibold text-slate-800">控制:</span> 播放、暂停、Seek、音量、静音</div>
+                                <div><span class="font-semibold text-slate-800">控制:</span> 播放、暂停、Seek、音量、静音、倍速</div>
                                 <div><span class="font-semibold text-slate-800">资源:</span> 支持动态切换 src</div>
                                 <div><span class="font-semibold text-slate-800">API:</span> play、pause、toggle、setVolume</div>
                                 <div><span class="font-semibold text-slate-800">事件:</span> ready、play、pause、timeupdate、ended</div>
@@ -1140,19 +1209,27 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             `,
             table: `
                 <div class="grid gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3"><div><div class="font-semibold text-slate-800">产品团队任务台</div><p class="mt-1 text-xs text-slate-500">点击人员、阶段或进度直接编辑。横向滚动查看固定列，拖动表头边缘调宽。</p></div><span id="preview-table-mode" class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">7 条任务</span></div>
                     <div class="flex flex-wrap gap-3">
-                        <button id="preview-table-filter-overlay" jq-button data-variant="primary">筛选 overlay</button>
+                        <button id="preview-table-filter-design" jq-button data-variant="primary">筛选「设计」</button>
                         <button id="preview-table-filter-clear" jq-button>清空筛选</button>
-                        <button id="preview-table-refresh" jq-button data-size="sm">reload()</button>
-                        <button id="preview-table-clear-selection" jq-button data-size="sm">clearSelection()</button>
-                        <button id="preview-table-loading" jq-button data-size="sm">setLoading()</button>
+                        <button id="preview-table-dataset" jq-button data-size="sm">查看 2500 行</button>
+                        <a class="inline-flex items-center text-sm font-medium text-indigo-700 hover:underline" href="./admin-blocks.html#switch">原生表单开关 →</a>
+                        <button id="preview-table-refresh" jq-button data-size="sm">刷新表格</button>
+                        <button id="preview-table-clear-selection" jq-button data-size="sm">取消勾选</button>
+                        <button id="preview-table-loading" jq-button data-size="sm">模拟加载</button>
                     </div>
-                    <div id="preview-table-state"></div>
-                    <div id="preview-table"></div>
+                    <div id="preview-table-feedback" class="min-h-5 text-xs text-slate-500" aria-live="polite"></div>
+                    <div id="preview-table" class="min-w-0"></div>
+                    <details class="text-sm text-slate-600">
+                        <summary class="cursor-pointer">查看排序、筛选与选中项（最多列出 5 条）</summary>
+                        <output class="mt-3 block overflow-auto whitespace-pre rounded-xl bg-slate-50 p-4 font-mono text-xs" id="preview-table-state"></output>
+                    </details>
                 </div>
             `,
             upload: `
                 <div class="grid gap-4">
+                    <p class="text-sm leading-6 text-slate-600">添加示例后点击上传。CSV 首次请求会失败，点击 retry() 后成功；整个流程仅在本地模拟，不发送文件。</p>
                     <div class="flex flex-wrap gap-3">
                         <button id="preview-upload-add" jq-button data-variant="primary">添加示例文件</button>
                         <button id="preview-upload-files" jq-button>files()</button>
@@ -1163,7 +1240,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <button id="preview-upload-clear" jq-button data-size="sm">clear()</button>
                     </div>
                     <div id="preview-upload-state"></div>
-                    <div id="preview-upload"></div>
+                    <div id="preview-upload" jq-upload></div>
                 </div>
             `,
             formValidator: `
@@ -1479,6 +1556,11 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <button id="preview-role-editor" jq-button data-size="sm">设为 editor</button>
                         <button id="preview-role-admin" jq-button data-size="sm" data-variant="primary">设为 admin</button>
                     </div>
+                    <div class="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <button type="button" id="preview-permission-save" data-permission="component.write" data-permission-deny="disable" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white disabled:opacity-40 disabled:cursor-not-allowed">保存草稿</button>
+                        <span id="preview-permission-admin" data-role-permission="admin" class="text-sm font-medium text-indigo-700">管理员专属区域</span>
+                        <span id="preview-permission-status" role="status" class="text-sm text-slate-600"></span>
+                    </div>
                     <div id="preview-permission-output"></div>
                 </div>
             `,
@@ -1759,6 +1841,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                     <div class="flex flex-wrap gap-3">
                         <button id="preview-notice-read" jq-button data-variant="primary">markRead()</button>
                         <button id="preview-notice-prepend" jq-button data-size="sm">prepend()</button>
+                        <a class="inline-flex items-center text-sm font-medium text-indigo-700 hover:underline" href="./admin-blocks.html#notificationCenterPanel">纯 HTML 通知面板 →</a>
                     </div>
                     <div id="preview-notice-output"></div>
                     <section class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -1779,24 +1862,13 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                     </section>
                 </div>
             `,
-            siteLocaleSwitcher: `
-                <div class="grid gap-4">
-                    <div class="flex flex-wrap gap-3">
-                        <button id="preview-locale-activate" jq-button data-variant="primary">activate(en-US)</button>
-                        <button id="preview-locale-set" jq-button data-size="sm">setItems()</button>
-                    </div>
-                    <div id="preview-locale-output"></div>
-                    <section class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                        <div id="preview-site-locale-switcher"></div>
-                    </section>
-                </div>
-            `,
             assetFolderTree: `
                 <div class="grid gap-4">
                     <div class="flex flex-wrap gap-3">
                         <button id="preview-folder-toggle" jq-button data-variant="primary">toggle(images)</button>
                         <button id="preview-folder-activate" jq-button data-size="sm">activate(campaign)</button>
                         <button id="preview-folder-reset" jq-button data-size="sm">setItems()</button>
+                        <a class="inline-flex items-center text-sm font-medium text-indigo-700 hover:underline" href="./admin-blocks.html#assetFolderTree">原生折叠目录 →</a>
                     </div>
                     <div id="preview-folder-output"></div>
                     <section class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -1854,15 +1926,13 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             `,
         };
 
-        return map[id] || `
-            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
-                当前组件更偏向 API / 组合用途，建议参考下方的声明式示例和 API 用法。
-            </div>
-        `;
+        return map[id] || '';
     }
 
     function renderDoc() {
         const item = docs.find(entry => entry.id === state.activeId) || docs[0];
+        runDemoCleanups();
+        const demoMarkup = getDemoMarkup(item.id);
         const mount = document.getElementById('component-app');
         mount.innerHTML = `
             <div class="max-w-6xl pb-20">
@@ -1902,7 +1972,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                     </div>
                 </section>
 
-                <section class="mb-8 rounded-xl border border-slate-200 bg-white overflow-visible shadow-sm">
+                ${demoMarkup ? `<section class="mb-8 rounded-xl border border-slate-200 bg-white overflow-visible shadow-sm">
                     <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <i class="ph ph-sparkle text-primary text-lg"></i>
@@ -1914,9 +1984,9 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         </button>
                     </div>
                     <div id="component-demo" class="relative overflow-visible p-6 md:p-8 bg-[linear-gradient(180deg,rgba(248,250,252,0.6),rgba(255,255,255,1))]">
-                        ${getDemoMarkup(item.id)}
+                        ${demoMarkup}
                     </div>
-                </section>
+                </section>` : ''}
 
                 <section class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
                     <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
@@ -1924,9 +1994,13 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                         <div class="p-6">${renderDocCodeBlock(item.install, 'js')}</div>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 font-semibold text-slate-800">适用场景</div>
+                        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 font-semibold text-slate-800">使用要点</div>
                         <div class="p-6 text-sm text-slate-600 leading-7">
-                            ${item.notes.map(note => `<div class="mb-2 last:mb-0">${formatInlineCode(note)}</div>`).join('')}
+                            ${item.notes.slice(0, 3).map(note => `<div class="mb-2 last:mb-0">${formatInlineCode(note)}</div>`).join('')}
+                            ${item.notes.length > 3 ? `<details class="mt-3 border-t border-slate-200 pt-3">
+                                <summary class="cursor-pointer font-medium text-primary">展开其余 ${item.notes.length - 3} 条说明与限制</summary>
+                                ${item.notes.slice(3).map(note => `<div class="mt-3">${formatInlineCode(note)}</div>`).join('')}
+                            </details>` : ''}
                         </div>
                     </div>
                 </section>
@@ -2109,10 +2183,222 @@ const table = JquanUIComponents.tableApi.mount('#table', {
     function mountDemo(id) {
         const demo = document.getElementById('component-demo');
         if (!demo) return;
-        runDemoCleanups();
         ensurePlugins();
         if (window.JquanUI && typeof window.JquanUI.enhance === 'function') {
             window.JquanUI.enhance(demo);
+        }
+
+        if (id === 'overlayManager') {
+            const service = window.JquanUIComponents.overlayManagerApi;
+            const overlay = document.getElementById('preview-overlay');
+            const panel = document.getElementById('preview-overlay-panel');
+            let layer = null;
+            
+            const status = document.getElementById('preview-overlay-status');
+            const close = reason => {
+                layer = null;
+                overlay.hidden = true;
+                status.textContent = reason === 'escape' ? '已用 Esc 关闭；焦点回到打开按钮。' : reason === 'outside' ? '已点遮罩关闭；焦点回到打开按钮。' : reason === 'confirm' ? '已确认发布（演示），焦点已归还。' : '已取消，未发布。';
+            };
+            document.getElementById('preview-overlay-open')?.addEventListener('click', () => {
+                if (layer) return;
+                overlay.hidden = false;
+                layer = service.open({ element: overlay, panel, initialFocus: '#preview-overlay-cancel', closeOnOutside: true, onClose: close });
+                if (!layer) { overlay.hidden = true; status.textContent = '浮层未打开，请检查组件加载。'; }
+            });
+            document.getElementById('preview-overlay-cancel')?.addEventListener('click', () => layer?.close('cancel'));
+            document.getElementById('preview-overlay-confirm')?.addEventListener('click', () => layer?.close('confirm'));
+            addDemoCleanup(() => { layer?.destroy?.(); layer = null; overlay.hidden = true; });
+            return;
+        }
+
+        if (id === 'mdBlocks') {
+            const sourceNode = document.getElementById('preview-md-blocks-source');
+            const target = document.getElementById('preview-md-blocks-output');
+            const status = document.getElementById('preview-md-blocks-status');
+            let timer, revision = 0;
+            const viewer = window.JquanUIComponents.mdViewerApi.mount(target, {
+                autoRender: false, blocks: true, sanitize: true, highlight: false, mermaid: false, anchor: false
+            });
+            const appendMarkdown = (parent, raw) => {
+                const lines = String(raw || '').split(/\r?\n/);
+                let index = 0;
+                while (index < lines.length) {
+                    const line = lines[index];
+                    if (!line.trim()) { index++; continue; }
+                    const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+                    if (heading) {
+                        const node = document.createElement(`h${heading[1].length}`);
+                        node.className = 'mb-2 mt-2 font-bold text-slate-900';
+                        node.textContent = heading[2];
+                        parent.append(node); index++; continue;
+                    }
+                    const ordered = /^\s*\d+\.\s+/.test(line);
+                    const unordered = /^\s*[-*+]\s+/.test(line);
+                    if (ordered || unordered) {
+                        const list = document.createElement(ordered ? 'ol' : 'ul');
+                        list.className = ordered ? 'list-decimal space-y-1 pl-5 text-sm text-slate-700' : 'list-disc space-y-1 pl-5 text-sm text-slate-700';
+                        while (index < lines.length && (ordered ? /^\s*\d+\.\s+/.test(lines[index]) : /^\s*[-*+]\s+/.test(lines[index]))) {
+                            const item = document.createElement('li');
+                            item.textContent = lines[index++].replace(/^\s*(?:\d+\.|[-*+])\s+/, '');
+                            list.append(item);
+                        }
+                        parent.append(list); continue;
+                    }
+                    const paragraph = document.createElement('p');
+                    paragraph.className = 'my-2 text-sm leading-6 text-slate-700';
+                    paragraph.textContent = line;
+                    parent.append(paragraph); index++;
+                }
+            };
+            const appendNodes = (parent, nodes) => nodes.forEach(node => {
+                if (node.type === 'markdown') { appendMarkdown(parent, node.raw); return; }
+                if (node.type === 'literal') { const pre = document.createElement('pre'); pre.className = 'overflow-auto rounded-lg bg-slate-950 p-3 text-xs text-slate-100'; pre.textContent = node.raw; parent.append(pre); return; }
+                let block;
+                if (node.type === 'details') {
+                    block = document.createElement('details'); block.open = !!node.attrs.open; block.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4';
+                    const summary = document.createElement('summary'); summary.className = 'cursor-pointer font-semibold text-slate-800'; summary.textContent = node.attrs.title || '更多内容'; block.append(summary);
+                } else {
+                    block = document.createElement('section');
+                    block.className = node.type === 'cards' ? `grid grid-cols-1 gap-3 md:grid-cols-${node.attrs.cols || 2}`
+                        : node.type === 'steps' ? 'grid gap-2 rounded-xl border border-indigo-100 bg-indigo-50 p-4'
+                        : node.type === 'card' ? 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm'
+                        : `rounded-xl border p-4 ${node.attrs.tone === 'tip' ? 'border-emerald-200 bg-emerald-50' : node.attrs.tone === 'warn' ? 'border-amber-200 bg-amber-50' : node.attrs.tone === 'danger' ? 'border-red-200 bg-red-50' : 'border-blue-200 bg-blue-50'}`;
+                    if (node.attrs.title) { const title = document.createElement('div'); title.className = 'mb-1 font-semibold text-slate-800'; title.textContent = node.attrs.title; block.append(title); }
+                }
+                appendNodes(block, node.children || []);
+                parent.append(block);
+            });
+            const draw = async () => {
+                clearTimeout(timer);
+                const current = ++revision;
+                const source = sourceNode.value;
+                if (!source.trim()) {
+                    const handle = await viewer;
+                    if (current !== revision || !handle) return;
+                    await handle.render({ source: '' });
+                    if (current !== revision) return;
+                    target.replaceChildren();
+                    status.textContent = '输入 Markdown 开始预览。';
+                    return;
+                }
+                status.textContent = '正在解析…';
+                let parsed;
+                try {
+                    const api = await JquanUI.import('mdBlocks', { install: false });
+                    if (current !== revision) return;
+                    parsed = api.parse(source);
+                    const handle = await viewer;
+                    if (current !== revision || !handle) return;
+                    await handle.render({ source: source.replaceAll('<', '&lt;') });
+                    if (current !== revision) return;
+                    const content = target.querySelector('[jq-md-content]');
+                    content.classList.add('grid', 'gap-3', 'min-w-0');
+                    status.textContent = '解析得到 ' + parsed.length + ' 个顶层节点 · ' +
+                        content.querySelectorAll('[data-jq-block]').length + ' 个内容块（含嵌套）';
+                } catch (error) {
+                    if (current !== revision) return;
+                    target.replaceChildren();
+                    if (parsed) appendNodes(target, parsed);
+                    status.textContent = parsed ? '完整渲染不可用，显示本地结构预览（仅基础语法）。' : '内容块加载失败，请重新渲染。';
+                }
+                enhanceRenderedRoot(target);
+            };
+            sourceNode.addEventListener('input', () => {
+                revision++;
+                clearTimeout(timer);
+                timer = setTimeout(draw, 220);
+            });
+            document.getElementById('preview-md-blocks-render').addEventListener('click', draw);
+            addDemoCleanup(() => {
+                revision++;
+                clearTimeout(timer);
+                window.JquanUIComponents.mdViewerApi.destroy(target);
+            });
+            void draw();
+            return;
+        }
+
+        if (id === 'dateTimePicker') {
+            const api = window.JquanUIComponents.dateTimePickerApi;
+            const input = document.getElementById('preview-date-time');
+            const status = document.getElementById('preview-date-state');
+            let locale = 'zh-CN';
+            const picker = api.mount(input, { locale, onChange: value => { status.textContent = `值：${value || '（未选择）'} · 语言：${locale}`; } });
+            const sync = () => { status.textContent = `值：${picker.value() || '（未选择）'} · 语言：${locale}`; };
+            document.getElementById('preview-date-locale-zh')?.addEventListener('click', () => { if (picker.setLocale('zh-CN')) locale = 'zh-CN'; sync(); });
+            document.getElementById('preview-date-locale-en')?.addEventListener('click', () => { if (picker.setLocale('en-US')) locale = 'en-US'; sync(); });
+            document.getElementById('preview-date-clear')?.addEventListener('click', () => { picker.clear(); sync(); });
+            input?.addEventListener('change', sync);
+            addDemoCleanup(() => picker.destroy());
+            sync();
+            return;
+        }
+
+        if (id === 'videoBg' || id === 'filePreview') {
+            const isVideo = id === 'videoBg';
+            const host = demo.querySelector(isVideo ? '#preview-video-bg' : '#preview-file-root');
+            const output = demo.querySelector(isVideo ? '#preview-video-state' : '#preview-file-state');
+            const control = new AbortController();
+            const { signal } = control;
+            let handle;
+            addDemoCleanup(() => { control.abort(); handle?.destroy(); });
+            const show = ({ detail }) => {
+                output.textContent = isVideo
+                    ? detail.status + ' · ' + detail.mode + (detail.reason ? ' · ' + detail.reason : '')
+                    : detail.adapter + ' · ' + detail.status + ' · ' + detail.bytes + ' 字节' +
+                        (detail.fallbackReason ? ' · ' + detail.fallbackReason : '');
+            };
+            const events = isVideo ? ['idle','playing','paused','loading','ended','fallback'] : ['idle','loading','ready','fallback'];
+            for (const event of events) host.addEventListener(
+                (isVideo ? 'jquan:video-bg:' : 'jquan:file-preview:') + event, show, { signal });
+            output.textContent = '正在载入…';
+            JquanUI.import(id, { install: false }).then(api => {
+                if (signal.aborted) return;
+                if (isVideo) {
+                    handle = api.mount(host, { src: './examples/video-bg-lake.webm', poster: './examples/video-bg-lake.webp', autoplay: false });
+                    show({ detail: handle.state() });
+                    demo.querySelector('#preview-video-play').onclick = () => handle.play();
+                    demo.querySelector('#preview-video-pause').onclick = () => handle.pause();
+                } else {
+                    handle = api.mount(host, { src: './examples/trail-list.txt', mode: 'auto' });
+                    const files = { text: 'trail-list.txt', markdown: 'trail-notes.md', image: 'video-bg-lake.webp' };
+                    for (const [kind, file] of Object.entries(files)) {
+                        demo.querySelector('#preview-file-' + kind).onclick = () => handle.setSrc('./examples/' + file);
+                    }
+                }
+            }).catch(() => { if (!signal.aborted) output.textContent = '组件载入失败，请重新运行。'; });
+            return;
+        }
+
+        if (id === 'reviewMode') {
+            let review = null;
+            const status = document.getElementById('preview-review-status');
+            const open = async () => {
+                try {
+                    const api = await window.JquanUI.import('reviewMode');
+                    if (!demo.isConnected) return;
+                    if (!review && api.state().enabled) {
+                        status.textContent = '已有审阅会话，请先结束该会话。';
+                        return;
+                    }
+                    review = api;
+                    if (!review.state().enabled) review.configure({ enabled: true, root: '#preview-review-target' });
+                    if (!review.open()) throw new Error('未打开审阅面板');
+                    review.select(demo.querySelector('[data-jq-review-key="preview-title"]'));
+                    status.textContent = '审阅面板已打开：选中文字或元素，右侧面板提供内容与属性编辑。';
+                } catch (error) { status.textContent = 'Review Mode 加载失败：' + error.message; }
+            };
+            document.getElementById('preview-review-open')?.addEventListener('click', open);
+            document.querySelector('#preview-review-cta')?.addEventListener('click', open);
+            document.getElementById('preview-review-copy')?.addEventListener('click', async () => {
+                if (!review?.state().changeCount) { status.textContent = '请先进入审阅并修改内容。'; return; }
+                const result = await review?.copyPlan();
+                status.textContent = result ? `修改方案已复制 · ${review.changes().length} 条去重修改` : '自动复制失败，请在审阅面板中手动复制。';
+            });
+            document.getElementById('preview-review-reset')?.addEventListener('click', () => { review?.reset(); status.textContent = '已重置审阅修改；可再次打开。'; });
+            addDemoCleanup(() => review?.destroy());
+            return;
         }
 
         if (id === 'favicon') {
@@ -3627,35 +3913,63 @@ const table = JquanUIComponents.tableApi.mount('#table', {
         }
 
         if (id === 'table') {
-            const rows = [
-                { id: 1, name: 'Modal', category: '反馈与浮层', mode: 'API + Declarative' },
-                { id: 2, name: 'Tabs', category: '基础交互', mode: 'Declarative' },
-                { id: 3, name: 'Storage', category: '状态与存储', mode: 'API' },
-                { id: 4, name: 'Upload', category: '数据展示', mode: 'Declarative + API' }
+            const seedRows = [
+                { id: 1, name: '产品首页', owner: 'lin', category: '设计', progress: 82, enabled: true },
+                { id: 2, name: '移动端适配', owner: 'chen', category: '研发', progress: 64, enabled: true },
+                { id: 3, name: '动效规范', owner: 'wu', category: '设计', progress: 100, enabled: false },
+                { id: 4, name: '使用文档', owner: 'lin', category: '内容', progress: 38, enabled: true },
+                { id: 5, name: '登录流程', owner: 'zhou', category: '研发', progress: 91, enabled: true },
+                { id: 6, name: '图标整理', owner: 'chen', category: '设计', progress: 55, enabled: false },
+                { id: 7, name: '发布检查', owner: 'wu', category: '内容', progress: 20, enabled: true }
             ];
+            let smallRows = seedRows.map((row, i) => ({ ...row, rating: [4, 3, 5, 2, 4, 3, 1][i], due: '2026-12-' + (18 + i) }));
+            let bigRows;
+            let rows = smallRows;
+            let large = false;
             destroyDemoInstance(window.JquanUIComponents.tableApi, '#preview-table');
+            const feedback = demo.querySelector('#preview-table-feedback');
             const syncState = handle => {
-                renderPreviewCode('preview-table-state', {
-                    state: handle?.state ? handle.state() : {},
-                    selectedRows: handle?.selectedRows ? handle.selectedRows() : []
+                const snapshot = handle?.state();
+                if (!snapshot) return;
+                demo.querySelector('#preview-table-state').textContent = pretty({
+                    ...snapshot, selectedCount: snapshot.selection.length, selection: snapshot.selection.slice(0, 5)
                 });
             };
+            let loadingTimer;
             let demoActive = true;
             let tableHandle = null;
             addDemoCleanup(() => {
                 demoActive = false;
+                clearTimeout(loadingTimer);
                 tableHandle?.destroy?.();
             });
             window.JquanUIComponents.tableApi.mount('#preview-table', {
                 rowKey: 'id',
-                selectable: true,
+                keyboardNavigation: true,
+                cellEditorLabels: { save: '保存', cancel: '取消' },
                 columns: [
-                    { key: 'name', title: '组件', sortable: true },
-                    { key: 'category', title: '分类' },
-                    { key: 'mode', title: '模式' }
+                    { key: 'name', title: '项目任务', sortable: true, pinned: 'left', width: 168 },
+                    { key: 'owner', title: '负责人', type: 'person', width: 156, editable: true, filterAllLabel: '全部人员', options: [{ value: 'lin', label: '林晓' }, { value: 'chen', label: '陈雨' }, { value: 'wu', label: '吴越' }, { value: 'zhou', label: '周宁' }], filterable: true },
+                    { key: 'category', title: '项目阶段', type: 'select', width: 146, editable: true, filterAllLabel: '全部阶段', sortable: true, filterable: true, options: [{ value: '设计', label: '设计' }, { value: '研发', label: '研发' }, { value: '内容', label: '内容' }] },
+                    { key: 'progress', title: '进度', type: 'progress', editable: true, sortable: true, width: 176, progressLabel: '{value}%' },
+                    { key: 'rating', title: '优先级', type: 'rating', width: 158, editable: true },
+                    { key: 'due', title: '截止日', type: 'date', width: 170, editable: true, sortable: true },
+                    { key: 'enabled', title: '启用', type: 'boolean', editable: true, width: 112,
+                        pinned: demo.clientWidth > 560 ? 'right' : false, booleanLabels: { true: '是', false: '否' } }
                 ],
                 data: rows,
-                pagination: { page: 1, pageSize: 5, total: rows.length }
+                resizable: true,
+                selectable: true,
+                filterable: true,
+                pagination: { page: 1, pageSize: 6, total: rows.length },
+                onChange() { syncState(tableHandle); },
+                onCellEdit(edit, handle) {
+                    rows = rows.map(row => String(row.id) === edit.rowId ? { ...row, [edit.key]: edit.value } : row);
+                    if (large) bigRows = rows;
+                    else smallRows = rows;
+                    handle.update({ data: rows });
+                    feedback.textContent = '已更新「' + edit.row.name + '」，仅保留在本次演示中。';
+                }
             }).then(handle => {
                 if (!demoActive) {
                     handle?.destroy?.();
@@ -3663,29 +3977,38 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                 }
                 tableHandle = handle;
                 syncState(handle);
-                document.getElementById('preview-table-filter-overlay')?.addEventListener('click', () => {
-                    handle?.setFilter?.('category', '反馈与浮层');
+                document.getElementById('preview-table-filter-design')?.addEventListener('click', () => {
+                    handle.setFilter('category', '设计');
+                    if (!large) handle.update({ pagination: { page: 1 } });
                     syncState(handle);
                 });
-                document.getElementById('preview-table-filter-clear')?.addEventListener('click', () => {
-                    handle?.setFilter?.('category', '');
+                demo.querySelector('#preview-table-filter-clear').onclick = () => {
+                    handle.setFilter('owner', '').setFilter('category', '');
                     syncState(handle);
-                });
-                document.getElementById('preview-table-refresh')?.addEventListener('click', async () => {
-                    await handle?.reload?.('preview');
+                };
+                demo.querySelector('#preview-table-refresh').onclick = () => handle.reload();
+                demo.querySelector('#preview-table-clear-selection').onclick = () => syncState(handle.clearSelection());
+                demo.querySelector('#preview-table-loading').onclick = () => {
+                    clearTimeout(loadingTimer);
+                    handle.setLoading(true);
+                    loadingTimer = setTimeout(() => handle.setLoading(false), 900);
+                };
+                demo.querySelector('#preview-table-dataset').addEventListener('click', () => {
+                    clearTimeout(loadingTimer);
+                    handle.clearSelection().setFilter('owner', '').setFilter('category', '');
+                    large = !large;
+                    if (large && !bigRows) bigRows = Array.from({ length: 2500 }, (_, i) => {
+                        const task = smallRows[i % smallRows.length];
+                        return { ...task, id: i + 1, name: task.name + ' · ' + (i + 1) };
+                    });
+                    rows = large ? bigRows : smallRows;
+                    const button = document.getElementById('preview-table-dataset');
+                    const badge = document.getElementById('preview-table-mode');
+                    button.textContent = large ? '恢复 7 条任务' : '查看 2500 行';
+                    badge.textContent = large ? '2500 行 · 窗口化' : '7 条任务';
+                    handle.update({ data: rows, pagination: large ? null : { page: 1, pageSize: 6, total: rows.length }, virtual: large ? { height: 340, rowHeight: 48, overscan: 5, label: '2500 条任务' } : false });
+                    document.getElementById('preview-table-feedback').textContent = large ? '窗口化渲染已启用；滚动表格只创建视口附近的行。' : '已恢复分页视图。';
                     syncState(handle);
-                });
-                document.getElementById('preview-table-clear-selection')?.addEventListener('click', () => {
-                    handle?.clearSelection?.();
-                    syncState(handle);
-                });
-                document.getElementById('preview-table-loading')?.addEventListener('click', () => {
-                    handle?.setLoading?.(true);
-                    syncState(handle);
-                    window.setTimeout(() => {
-                        handle?.setLoading?.(false);
-                        syncState(handle);
-                    }, 900);
                 });
             });
             return;
@@ -3693,18 +4016,23 @@ const table = JquanUIComponents.tableApi.mount('#table', {
 
         if (id === 'upload') {
             destroyDemoInstance(window.JquanUIComponents.uploadApi, '#preview-upload');
-            const mockRequest = file => new Promise((resolve, reject) => {
+            const mockRequest = (item, record, signal) => new Promise((resolve, reject) => {
                 window.setTimeout(() => {
-                    if (/csv$/i.test(file.name)) {
-                        reject(new Error('Mock upload failed for preview'));
+                    if (signal?.aborted) {
+                        reject(new DOMException('Upload aborted', 'AbortError'));
                         return;
                     }
-                    resolve({ ok: true, url: `/mock/${file.name}` });
+                    if (/\.csv$/i.test(item.name) && item.retries === 0) {
+                        reject(new Error('模拟 CSV 上传失败，请重试'));
+                        return;
+                    }
+                    resolve({ ok: true, url: `/mock/${item.name}` });
                 }, 420);
             });
-            const syncState = handle => {
+            const syncState = (handle, detail = {}) => {
                 const files = handle?.files ? handle.files() : [];
                 renderPreviewCode('preview-upload-state', {
+                    ...detail,
                     total: files.length,
                     files: files.map(file => ({
                         id: file.id,
@@ -3717,20 +4045,25 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             const handle = window.JquanUIComponents.uploadApi.mount('#preview-upload', {
                 autoUpload: false,
                 preview: true,
-                accept: 'image/*,.txt,.md',
+                accept: 'image/*,.txt,.md,.csv',
                 request: mockRequest,
                 onChange() {
                     syncState(handle);
                 }
             });
+            addDemoCleanup(() => handle?.destroy());
             syncState(handle);
-            document.getElementById('preview-upload-add')?.addEventListener('click', () => {
+            document.getElementById('preview-upload-add')?.addEventListener('click', async () => {
                 const files = [
                     new File(['# JquanUI Components'], 'components.md', { type: 'text/markdown' }),
                     new File(['button,modal,tabs'], 'components.csv', { type: 'text/csv' })
                 ];
-                handle?.add?.(files);
-                syncState(handle);
+                try {
+                    await handle?.add?.(files);
+                    syncState(handle);
+                } catch (error) {
+                    syncState(handle, { action: 'add()', error: error?.message || String(error) });
+                }
             });
             document.getElementById('preview-upload-files')?.addEventListener('click', () => {
                 syncState(handle);
@@ -3738,7 +4071,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             document.getElementById('preview-upload-remove')?.addEventListener('click', () => {
                 const first = handle?.files?.()?.[0];
                 if (!first) {
-                    syncState({ action: 'remove()', error: '请先添加示例文件' });
+                    syncState(handle, { action: 'remove()', error: '请先添加示例文件' });
                     return;
                 }
                 handle?.remove?.(first.id);
@@ -3747,7 +4080,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             document.getElementById('preview-upload-retry')?.addEventListener('click', () => {
                 const failed = handle?.files?.()?.find(file => file.status === 'error');
                 if (!failed) {
-                    syncState({ action: 'retry()', error: '当前没有 error 状态文件' });
+                    syncState(handle, { action: 'retry()', error: '当前没有 error 状态文件' });
                     return;
                 }
                 handle?.retry?.(failed.id);
@@ -3756,18 +4089,18 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             document.getElementById('preview-upload-preview')?.addEventListener('click', () => {
                 const firstPreviewable = handle?.files?.()?.find(file => file.previewUrl);
                 if (!firstPreviewable) {
-                    syncState({ action: 'preview()', error: '当前没有可预览文件' });
+                    syncState(handle, { action: 'preview()', error: '当前没有可预览文件' });
                     return;
                 }
                 const previewed = handle?.preview?.(firstPreviewable.id);
-                syncState({
+                syncState(handle, {
                     action: 'preview()',
                     file: previewed ? { id: previewed.id, name: previewed.name, type: previewed.type } : null
                 });
             });
             document.getElementById('preview-upload-upload')?.addEventListener('click', async () => {
                 await handle?.upload?.();
-                syncState({
+                syncState(handle, {
                     action: 'upload()',
                     files: handle?.files?.()?.map(file => ({
                         id: file.id,
@@ -3917,11 +4250,14 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             const root = document.getElementById('preview-video');
             const media = root?.querySelector('video');
             let demoUrl = null;
+            let active = true;
             const syncState = payload => renderPreviewCode('preview-video-state', Object.assign({
                 state: handle?.state ? handle.state() : null
             }, payload || {}));
             const handle = window.JquanUIComponents.videoApi.mount('#preview-video');
             addDemoCleanup(() => {
+                active = false;
+                handle?.pause?.();
                 handle?.destroy?.();
                 if (demoUrl) URL.revokeObjectURL(demoUrl);
             });
@@ -3948,8 +4284,19 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                 handle?.mute?.(!(current?.muted));
                 syncState({ action: 'mute(toggle)' });
             });
+            document.getElementById('preview-video-rate')?.addEventListener('click', event => {
+                const current = Number(handle?.state?.()?.playbackRate) || 1;
+                const rate = current < 1.25 ? 1.25 : current < 1.75 ? 1.75 : 1;
+                handle?.setPlaybackRate?.(rate);
+                event.currentTarget.textContent = `倍速 ${rate}×`;
+                syncState({ action: `setPlaybackRate(${rate})` });
+            });
             syncState({ action: 'init', note: '正在生成本地 demo 视频...' });
             createVideoDemoUrl().then(url => {
+                if (!active) {
+                    if (url) URL.revokeObjectURL(url);
+                    return;
+                }
                 demoUrl = url;
                 if (!media) return;
                 if (url) media.src = url;
@@ -3992,7 +4339,14 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                 handle?.setVolume?.(0.3);
                 syncState({ action: 'setVolume(0.3)' });
             });
-            addDemoCleanup(() => handle?.destroy?.());
+            document.getElementById('preview-audio-rate')?.addEventListener('click', event => {
+                const current = Number(handle?.state?.()?.playbackRate) || 1;
+                const rate = current < 1.25 ? 1.25 : current < 1.75 ? 1.75 : 1;
+                handle?.setPlaybackRate?.(rate);
+                event.currentTarget.textContent = `倍速 ${rate}×`;
+                syncState({ action: `setPlaybackRate(${rate})` });
+            });
+            addDemoCleanup(() => { handle?.pause?.(); handle?.destroy?.(); });
             syncState({ action: 'init', localGenerated: true });
             return;
         }
@@ -4101,7 +4455,18 @@ const table = JquanUIComponents.tableApi.mount('#table', {
         }
 
         if (id === 'permission') {
+            const api = window.JquanUIComponents.permissionApi;
+            const previous = api.state();
+            const status = document.getElementById('preview-permission-status');
+            addDemoCleanup(() => {
+                api.setPermissions(previous.permissions);
+                api.setRoles(previous.roles);
+            });
+            document.getElementById('preview-permission-save').onclick = () => {
+                status.textContent = '演示：已保存草稿';
+            };
             const refresh = () => {
+                status.textContent = api.has('component.write') ? '允许写入' : '仅可读取';
                 renderPreviewCode('preview-permission-output', {
                     state: window.JquanUIComponents.permissionApi.state(),
                     canWrite: window.JquanUIComponents.permissionApi.has('component.write'),
@@ -4118,7 +4483,7 @@ const table = JquanUIComponents.tableApi.mount('#table', {
                 window.JquanUIComponents.permissionApi.setRoles(['admin']);
                 refresh();
             });
-            refresh();
+            document.getElementById('preview-role-editor').click();
             return;
         }
 
@@ -4561,34 +4926,6 @@ const table = JquanUIComponents.tableApi.mount('#table', {
             syncState({ action: 'ready', methods: ['search()', 'execute()', 'setItems()', 'state()'] });
             return;
         }
-
-        if (id === 'siteLocaleSwitcher') {
-            destroyDemoInstance(window.JquanUIComponents.siteLocaleSwitcherApi, '#preview-site-locale-switcher');
-            const handle = window.JquanUIComponents.siteLocaleSwitcherApi.mount('#preview-site-locale-switcher', {
-                items: [
-                    { id: 'zh-CN', title: 'Chinese (Simplified)', meta: 'Mainland', status: 'published' },
-                    { id: 'en-US', title: 'English (US)', meta: 'Global', status: 'review' },
-                    { id: 'ja-JP', title: 'Japanese', meta: 'Japan', status: 'draft' }
-                ],
-                active: 'zh-CN'
-            });
-            addDemoCleanup(() => handle?.destroy?.());
-            const syncState = payload => renderPreviewCode('preview-locale-output', Object.assign({ state: handle?.state ? handle.state() : null }, payload || {}));
-            document.getElementById('preview-locale-activate')?.addEventListener('click', () => {
-                handle?.activate?.('en-US');
-                syncState({ action: 'activate(en-US)' });
-            });
-            document.getElementById('preview-locale-set')?.addEventListener('click', () => {
-                handle?.setItems?.([
-                    { id: 'fr-FR', title: 'French', meta: 'France', status: 'draft' },
-                    { id: 'de-DE', title: 'German', meta: 'Germany', status: 'published' }
-                ]);
-                syncState({ action: 'setItems()' });
-            });
-            syncState({ action: 'ready', methods: ['activate()', 'setItems()', 'state()'] });
-            return;
-        }
-
 
         if (id === 'assetFolderTree') {
             destroyDemoInstance(window.JquanUIComponents.assetFolderTreeApi, '#preview-asset-folder-tree');

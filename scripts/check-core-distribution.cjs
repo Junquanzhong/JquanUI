@@ -20,9 +20,8 @@ const pkg = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'package.json')));
 const entries = { core: 'dist/core/JquanUI@Core.js', min: 'js/JquanUI@core.min.js', full: 'dist/full/JquanUI@full.js' };
 if (installed) {
   entries.core = pkg.browser.replace(/^\.\//, '');
-  entries.full = pkg.exports['./full'].browser.replace(/^\.\//, '');
+  delete entries.full;
   entries.min = pkg.exports['./core.min'].browser.slice(2);
-  entries.fullMin = pkg.exports['./full.min'].browser.slice(2);
   entries.componentsMin = entries.min;
 }
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -51,7 +50,7 @@ async function main() {
     if (relative.startsWith('assets/jquan-components/')) relative = 'dist/components/' + relative.slice(24);
     const file = path.resolve(sourceRoot, relative);
     if (!file.startsWith(sourceRoot + path.sep) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
-    const types = { '.css': 'text/css', '.html': 'text/html' };
+    const types = { '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2', '.woff': 'font/woff' };
     res.setHeader('Content-Type', (types[path.extname(file)] || 'text/javascript') + ';charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
@@ -99,7 +98,7 @@ async function main() {
       assert.equal(result.versionLabel, legacy ? null : 'Enterprise Plugin Lifecycle');
       for (const field of ['debug', 'metrics', 'ready']) assert.equal(result[field], pkg.version);
       assert.equal(result.grid, 'grid'); assert.equal(result.checkClasses, 'function'); assert.equal(result.review, false);
-      if (installed && (entry === 'componentsMin' || entry === 'fullMin')) {
+      if (installed && entry === 'componentsMin') {
         assert.equal(await evaluate("typeof window.JquanUIComponents?.tabsApi?.mount"), 'function', entry);
       }
       if (installed && entry === 'min') {
@@ -107,6 +106,18 @@ async function main() {
       }
       if (probeScript) {
         assert.equal(await evaluate(probeScript), true, 'Browser probe must return true');
+        if (path.basename(probeFile) === 'css-475-probe.js') {
+          await command('Emulation.setEmulatedMedia', { media:'print' });
+          try {
+            const paper = await evaluate(`(() => {
+              const root = document.getElementById('target');
+              root.className = 'print-a4-landscape';
+              return [getComputedStyle(root).page, getComputedStyle(root.querySelector('.print-only')).display,
+                getComputedStyle(root.querySelector('.no-print')).display];
+            })()`);
+            assert.deepEqual(paper, ['jq-a4-wide', 'block', 'none']);
+          } finally { await command('Emulation.setEmulatedMedia', { media:'screen' }); }
+        }
         console.log('[JquanUI] browser probe ok (' + entry + ')');
         if (shotDir && entry === 'core') {
           await command('Emulation.setDeviceMetricsOverride', { width: 1300, height: 1200, deviceScaleFactor: 1, mobile: false });
@@ -135,7 +146,7 @@ async function main() {
       }
       if (!installed) {
       // Exercise actual npm exports in Node: browser subpaths are intentional no-ops.
-      const node = spawnSync(process.execPath, ['-e', `const assert=require('node:assert/strict');for(const p of ['jquanui/core','jquanui/full','jquanui/components/dom'])require(p);assert.equal(global.JquanUI,undefined);assert.equal(typeof require('jquanui').extractFromSource,'function');console.log('NODE exports: browser no-op; root extraction available');`], { cwd: root, encoding: 'utf8', windowsHide: true });
+      const node = spawnSync(process.execPath, ['-e', `const assert=require('node:assert/strict');for(const p of ['jquanui/core','jquanui/core.min','jquanui/components/dom'])require(p);assert.equal(global.JquanUI,undefined);assert.equal(typeof require('jquanui').extractFromSource,'function');console.log('NODE exports: browser no-op; root extraction available');`], { cwd: root, encoding: 'utf8', windowsHide: true });
       assert.equal(node.status, 0, node.stderr); process.stdout.write(node.stdout);
       const esm = spawnSync(process.execPath, ['--input-type=module', '-e', `import 'jquanui/core';import {extractFromSource} from 'jquanui';if(globalThis.JquanUI!==undefined||typeof extractFromSource!=='function')throw Error('ESM export mismatch');console.log('NODE ESM: browser no-op; root extraction available');`], { cwd: root, encoding: 'utf8', windowsHide: true });
       assert.equal(esm.status, 0, esm.stderr); process.stdout.write(esm.stdout);

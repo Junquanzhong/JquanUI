@@ -98,7 +98,7 @@
         if (!active) return false;
         const node = navigationTarget(direction);
         if (!node || !selectNode(node)) return false;
-        visualTarget(node).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        visualTarget(node).scrollIntoView({ behavior: global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'auto', block: 'nearest', inline: 'nearest' });
         scheduleGeometry();
         return true;
     }
@@ -721,7 +721,7 @@
 
     function button(text, action, kind = 'neutral') {
         const styles = kind === 'primary' ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 shadow-sm' : kind === 'quiet' ? 'border-transparent bg-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
-        const node = element('button', `inline-flex items-center justify-center px-3 py-2 rounded-xl border text-sm font-medium transition-colors focus:ring-2 focus:ring-blue-500 disabled:opacity-40 disabled:cursor-not-allowed ${styles}`, text);
+        const node = element('button', `inline-flex items-center justify-center px-3 py-2 rounded-xl border text-sm font-medium transition-colors motion-reduce:transition-none focus:ring-2 focus:ring-blue-500 disabled:opacity-40 disabled:cursor-not-allowed ${styles}`, text);
         node.type = 'button';
         node.addEventListener('click', () => { if (owns(node)) action(); });
         return node;
@@ -1221,7 +1221,7 @@
         });
         const dialog = element('dialog', 'fixed m-auto p-4 rounded-2xl shadow-2xl border border-blue-200 bg-white w-96 max-w-[calc(100vw-2rem)]');
         if (!part || !dialog.showModal) {
-            panel.querySelector('[data-review-apply]')?.scrollIntoView({ block: 'nearest' });
+            panel.querySelector('[data-review-apply]')?.scrollIntoView({ behavior: global.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'auto', block: 'nearest' });
             status.textContent = '请在面板选择文字片段';
             return;
         }

@@ -18,7 +18,7 @@
         classes: {
             root: 'jq-tree grid gap-1 text-sm text-slate-700',
             node: 'jq-tree-node grid gap-1',
-            row: 'jq-tree-row flex items-center gap-2 min-h-10 rounded-xl px-2 py-1 transition-colors duration-150',
+            row: 'jq-tree-row flex items-center gap-2 min-h-10 rounded-xl px-2 py-1 transition-colors motion-reduce:transition-none duration-150',
             rowActive: 'bg-blue-50 text-blue-800',
             rowHover: 'hover:bg-slate-50',
             toggle: 'inline-flex h-7 w-7 items-center justify-center rounded-lg border border-transparent bg-transparent text-slate-500',

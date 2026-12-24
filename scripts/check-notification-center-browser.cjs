@@ -43,6 +43,7 @@ async function main(){
     await key('Enter');
     assert(await evaluate("noticeDemo.handle.state().unreadCount===1&&document.querySelector('#current').textContent==='1 条未读'&&document.activeElement===originalButton&&originalButton.textContent==='已读'&&document.documentElement.scrollWidth<=innerWidth"));
     const shot=await command('Page.captureScreenshot',{format:'png'});
+    fs.mkdirSync(evidence, { recursive: true });
     fs.writeFileSync(path.join(evidence,'notices-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))");
     assert(await evaluate('noticeDemo.handle.state()===null&&noticeDemo.root.children.length===2'));

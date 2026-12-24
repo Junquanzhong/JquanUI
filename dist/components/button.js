@@ -23,8 +23,9 @@
   line-height:1;
   cursor:pointer;
   user-select:none;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .12s ease;
+  transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out;
 }
+@media(prefers-reduced-motion:reduce){[jq-button]{transition:none}}
 [jq-button]:hover{
   background:rgb(var(--color-surface-hover, 248 250 252) / 1);
 }

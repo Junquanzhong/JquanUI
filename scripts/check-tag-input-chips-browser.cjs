@@ -38,6 +38,7 @@ async function main(){
     await key('ArrowLeft');await key('Delete');assert(await evaluate('tagChips.source.value==="Docs,Design"&&document.activeElement.dataset.value==="Design"&&document.querySelector("#status").textContent==="Docs、Design"'),'delete middle and keep next focus');
     await evaluate('tagChips.handle.update({labels:{remove:"移除 {{tag}}"}})');assert(await evaluate('document.activeElement.dataset.value==="Design"&&document.activeElement.getAttribute("aria-label")==="移除 Design"'),'label update preserves chip');
     await evaluate('JquanUI.compile([...document.querySelectorAll("[class]")].flatMap(n=>[...n.classList]),{sync:true})');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth&&getComputedStyle(document.activeElement).outlineWidth==="2px"'),'layout/focus outline');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('Home');await key('Delete');await key('Delete');assert(await evaluate('tagChips.source.value===""&&document.activeElement===tagChips.handle.control()&&!tagChips.handle.state().expanded'),'delete all returns to input');
     await command('Input.insertText',{text:'Draft'});await key('Enter');assert(await evaluate('tagChips.source.value==="Draft"'),'input still submits');

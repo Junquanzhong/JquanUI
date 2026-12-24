@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JquanUI Table · 多类型列</title>
+  <script src="../dist/core/JquanUI@Core.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto grid max-w-5xl gap-4 p-4 sm:p-8">
+    <h1 class="text-2xl font-bold">任务台 · 多类型列</h1>
+    <p>点击单元格编辑，使用表头筛选金额、日期或选项。聚焦编辑按钮后可用方向键移动，按 Enter 编辑、Esc 取消。窄屏可横向滚动。</p>
+    <p class="text-sm text-slate-600">选择负责人，勾选多个标签后按 Enter 或 ✓ 保存。附件点击文件名打开，点击「改地址」编辑；可试填 ./trail-list.txt。</p>
+    <p class="text-sm text-slate-600">封面和团队头像只编辑地址，不上传文件。可试填 ./video-bg-lake.webp；清空后保存可移除图片。</p>
+    <p class="text-sm text-slate-600">列宽可拖动表头右缘，或聚焦调整手柄后用方向键。任务列固定在左侧、状态列固定在右侧；窄屏可继续横向滚动。</p>
+    <section class="grid min-w-0 gap-2 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="paste-title">
+      <h2 id="paste-title" class="font-semibold">从 Excel 粘贴预算和截止日</h2>
+      <p class="text-sm">复制下方两行，或从表格软件复制两列。点击「定位首行预算」，再按 Ctrl / ⌘ + V。粘贴前请先清除筛选。</p>
+      <textarea class="w-full min-w-0 rounded-lg bg-slate-50 p-2 font-mono text-sm" id="sample" aria-label="预算和截止日示例" rows="2" readonly>420&#9;2026-12-23
+180&#9;2026-12-24</textarea>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="select-sample" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">选中示例</button>
+        <button type="button" id="focus-budget" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm text-white">定位首行预算</button>
+      </div>
+      <p class="text-sm text-slate-600">编辑按钮聚焦时可复制原值；打开输入框后只粘贴到输入框。批量保存前会检查整块数据。</p>
+    </section>
+    <label class="flex items-center gap-2"><input id="fail" type="checkbox">模拟保存失败</label>
+    <div id="records" class="min-w-0"></div>
+    <p id="status" role="status">等待操作</p>
+  </main>
+  <script type="module">
+    let data = [
+      { id: 'T1', title: '文档走查', owner: 'lin', file: './trail-notes.md', budget: 280, day: '2026-12-16', reminder: '2026-12-16T19:30', state: 'doing', tags: ['docs'], notes: '更新安装用法\n复查示例链接', url: 'https://cssui.jquan.win/', email: 'team@example.com', phone: '+86 138-0013-8000', rating: 5, progress: 65, color: '#6366f1', cover: './video-bg-lake.webp', team: '../images/info.svg' },
+      { id: 'T2', title: '组件回归', owner: 'chen', file: './trail-list.txt', budget: 90, day: '2026-12-18', reminder: null, state: 'todo', tags: ['ui', 'test'], notes: '覆盖键盘与窄屏', url: 'https://github.com/Junquanzhong/JquanUI/', email: 'qa@example.com', phone: '010-1234-5678', rating: 4, progress: 20, color: '#f59e0b', team: '../images/warning.svg' },
+      { id: 'T3', title: '同步示例', owner: null, file: null, budget: 0, day: null, reminder: null, state: 'done', tags: [], notes: null, url: null, email: null, phone: null, rating: 0, progress: 100, color: '#0f766e', team: '../images/success.svg' }
+    ];
+    const status = document.querySelector('#status');
+    document.querySelector('#select-sample').onclick = () => {
+      const sample = document.querySelector('#sample');
+      sample.focus();
+      sample.select();
+    };
+    document.querySelector('#focus-budget').onclick = () => {
+      const button = document.querySelector('#records tbody [data-column-key="budget"]');
+      if (!button) { status.textContent = '没有可编辑的预算，请先清除筛选。'; return; }
+      button.focus();
+      status.textContent = '已定位首行预算，请粘贴。';
+    };
+    async function save(edits, handle, signal) {
+      const shouldFail = document.querySelector('#fail').checked;
+      status.textContent = '正在保存 ' + edits.length + ' 个单元格';
+      await new Promise(resolve => setTimeout(resolve, 200));
+      if (signal.aborted) return;
+      if (shouldFail) throw new Error('保存失败，表格保留原值。');
+      const patches = new Map();
+      for (const { rowId, key, value } of edits) {
+        if (!patches.has(rowId)) patches.set(rowId, {});
+        patches.get(rowId)[key] = value;
+      }
+      data = data.map(row => patches.has(row.id) ? { ...row, ...patches.get(row.id) } : row);
+      handle.update({ data });
+      status.textContent = '已保存 ' + edits.length + ' 个单元格';
+    }
+    const api = await JquanUI.import('table', { install: false });
+    const table = await api.mount('#records', {
+      columns: [
+        { key: 'title', title: '任务', type: 'text', editable: true, width: 180, pinned: 'left' },
+        { key: 'owner', title: '负责人', type: 'person', editable: true, filterable: true, filterAllLabel: '全部人员', emptyText: '待分配',
+          options: [{ value: 'lin', label: '林晓', avatar: './video-bg-lake.webp' }, { value: 'chen', label: '陈雨' }] },
+        { key: 'tags', title: '标签', type: 'tags', editable: true, filterable: true, filterAllLabel: '全部标签',
+          options: [{ value: 'docs', label: '文档' }, { value: 'ui', label: '界面' }, { value: 'test', label: '测试' }] },
+        { key: 'file', title: '附件', type: 'attachment', editable: true, emptyText: '无附件' },
+        { key: 'cover', title: '封面', type: 'image', imageAlt: '任务封面', emptyText: '无封面', editable: true },
+        { key: 'team', title: '团队', type: 'avatar', imageAlt: '团队头像', editable: true },
+        { key: 'budget', title: '预算', type: 'number', editable: true, filterable: true,
+          locale: 'zh-CN', numberFormat: { style: 'currency', currency: 'CNY' } },
+        { key: 'day', title: '截止日', type: 'date', editable: true, filterable: true },
+        { key: 'reminder', title: '提醒时间', type: 'datetime', editable: true },
+        { key: 'state', title: '状态', type: 'select', editable: true, filterable: true, filterAllLabel: '全部状态', width: 132, pinned: 'right',
+          options: [{ value: 'todo', label: '待处理' }, { value: 'doing', label: '进行中' }, { value: 'done', label: '已完成' }] },
+        { key: 'notes', title: '备注', type: 'longText', editable: true },
+        { key: 'url', title: '资料', type: 'link', editable: true },
+        { key: 'email', title: '邮箱', type: 'email', editable: true },
+        { key: 'phone', title: '电话', type: 'phone', editable: true },
+        { key: 'rating', title: '评分', type: 'rating', ratingMax: 5, editable: true },
+        { key: 'progress', title: '进度', type: 'progress', progressLabel: '{value}%', editable: true },
+        { key: 'color', title: '颜色', type: 'color', editable: true }
+      ],
+      data,
+      resizable: true,
+      keyboardNavigation: true,
+      cellEditorLabels: { save: '保存', cancel: '取消', editLink: '编辑链接', invalidLink: '请输入完整的 HTTP 或 HTTPS 地址。',
+        editAttachment: '改地址', invalidAttachment: '请输入文件的相对路径或 HTTP(S) 地址。',
+        invalidMedia: '请输入图片的相对路径或 HTTP(S) 地址。', invalidContact: '请检查联系方式。', invalidColor: '请输入十六进制颜色。' },
+      clipboard: true,
+      onCellEdit(edit, handle, signal) { return save([edit], handle, signal); },
+      onPaste: save,
+      onPasteError({ code, row, column }) {
+        const messages = { value: '值不符合列类型', readonly: '目标不可编辑', bounds: '超出当前页',
+          format: '请检查引号与每行列数', limit: '粘贴内容过大', busy: '请先结束编辑或等待保存', save: '保存失败，表格保留原值' };
+        status.textContent = (row ? '粘贴区域第 ' + row + ' 行第 ' + column + ' 列：' : '') + messages[code];
+      },
+      onCellEditError(error) { status.textContent = error.message; }
+    });
+    addEventListener('pagehide', () => table?.destroy(), { once: true });
+  </script>
+</body>
+</html>

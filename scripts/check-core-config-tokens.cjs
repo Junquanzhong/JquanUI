@@ -98,12 +98,12 @@ async function browserChecks() {
     if (url.pathname === '/fixture') {
       const entry = entries[url.searchParams.get('entry')], test = url.searchParams.get('test');
       assert(entry);res.setHeader('Content-Type', 'text/html;charset=utf-8');
-      const config = test === 'invalid' ? invalid : valid;
+      const config = test === 'invalid' ? invalid : test === 'ex' ? { ex: true } : test === 'ex-cdn' ? { ex: { source: 'unpkg' } } : valid;
       res.end(`<!doctype html><html><head><script>${url.searchParams.has('keepCache') ? '' : 'localStorage.clear();'}window.testErrors=[];addEventListener('error',e=>testErrors.push(e.message));${test === 'late' ? '' : `window.JQUAN_CONFIG=${JSON.stringify(config)};`}</script><script src="/${entry}"></script></head><body><div id="target" class="rounded-card shadow-soft text-headline">Design tokens</div></body></html>`);return;
     }
     const relative = decodeURIComponent(url.pathname).slice(1), file = path.resolve(sourceRoot, relative);
     if (!file.startsWith(sourceRoot + path.sep) || !fs.existsSync(file)) { res.writeHead(404);res.end();return; }
-    res.setHeader('Content-Type', file.endsWith('.html') ? 'text/html;charset=utf-8' : 'text/javascript;charset=utf-8');fs.createReadStream(file).pipe(res);
+    res.setHeader('Content-Type', file.endsWith('.html') ? 'text/html;charset=utf-8' : file.endsWith('.css') ? 'text/css;charset=utf-8' : 'text/javascript;charset=utf-8');fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const port = 15500 + Math.floor(Math.random() * 700);
@@ -117,6 +117,7 @@ async function browserChecks() {
     socket.onmessage=event=>{const result=JSON.parse(event.data),item=pending.get(result.id);if(!item)return;clearTimeout(item.timer);pending.delete(result.id);result.error?item.reject(Error(JSON.stringify(result.error))):item.resolve(result.result);};
     const command=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},20000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}));});
     const evaluate=async expression=>{const result=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});assert(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));return result.result.value;};
+    await command('Network.enable');await command('Network.setBlockedURLs',{urls:['https://unpkg.com/*','https://cdn.jsdelivr.net/*']});
     const navigate=async(entry,test,keepCache=false)=>{
       const query=`?entry=${entry}&test=${test}${keepCache?'&keepCache=1':''}`;
       await command('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/fixture${query}`});
@@ -147,6 +148,13 @@ async function browserChecks() {
       console.log(`${label} ${entry} ${JSON.stringify({tokens,invalidReady,warnings})}`);
       assert.deepEqual({tokens,invalidReady,warnings},old?{tokens:false,invalidReady:false,warnings:false}:{tokens:true,invalidReady:true,warnings:true});
       if (!old && !probe) {
+        await navigate(entry,'ex');
+        assert.deepEqual(await evaluate(`(()=>{const link=document.querySelector('link[data-jquan-ex]');return {href:link?.href||null,loaded:!!link?.sheet?.cssRules?.length,api:typeof JquanUI.loadEx}})()`), {href:`http://127.0.0.1:${server.address().port}/css/JquanUIex@3.0.css`,loaded:true,api:'function'});
+        await navigate(entry,'ex-cdn');
+        assert.deepEqual(await evaluate(`(()=>{const link=document.querySelector('link[data-jquan-ex]');return {href:link?.href||null,api:typeof JquanUI.loadEx}})()`), {href:`https://unpkg.com/jquanui@4.75.0/css/JquanUIex@3.0.css`,api:'function'});
+        await navigate(entry,'invalid');
+      }
+      if (!old && !probe) {
         assert.deepEqual(await evaluate('testErrors'),[]);
         assert.equal(await evaluate('JquanUI.resolve("font-good").css.includes("Inter UI")'),true);
         await navigate(entry,'late');
@@ -165,6 +173,7 @@ async function browserChecks() {
       assert.equal(await evaluate('getComputedStyle(document.getElementById("token-title")).fontSize'),'37px');
       assert.equal(await evaluate('document.getElementById("diagnostics").textContent'),'配置校验通过，三个设计令牌已生效。');
       assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+      fs.mkdirSync(fixture, { recursive: true });
       fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
       console.log('[JquanUI] config tokens example ok (mobile, actual CSS, ready event, no overflow)');
     }

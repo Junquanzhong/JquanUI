@@ -39,6 +39,7 @@ async function main(){
     await command('Page.bringToFront');await evaluate('document.querySelector("[jq-dropdown-trigger]").focus()');await key('ArrowDown');await key('ArrowDown');
     assert(await evaluate('dropdownExample.root.dataset.state==="open"&&document.activeElement.dataset.action==="copy"&&getComputedStyle(document.querySelector("[jq-dropdown-menu]")).visibility==="visible"&&document.querySelector("[jq-dropdown-menu]").getBoundingClientRect().width>0'),'keyboard skips disabled and menu visible');
     assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('Enter');assert(await evaluate('dropdownExample.selected===1&&document.querySelector("#menu-status").textContent==="已选择：copy"&&dropdownExample.root.dataset.state==="closed"&&document.activeElement.matches("[jq-dropdown-trigger]")'),'activation once and focus');
     await key('ArrowUp');await key('Tab');assert(await evaluate('document.activeElement.id==="next-action"&&dropdownExample.root.dataset.state==="closed"'),'Tab leaves');
@@ -65,7 +66,7 @@ async function main(){
    assert(result.assertions>=9);results.push(result);console.log(label+' '+entry+' '+JSON.stringify(result));
   }
   if (placementOnly) return;
-  assert(results.every(r=>r.version===(snapshot?'1.4.0':'1.6.1')&&Object.keys(r.flags).length===9&&Object.values(r.flags).every(v=>v===!snapshot)));
+  assert(results.every(r=>r.version===(snapshot?'1.4.0':'1.6.2')&&Object.keys(r.flags).length===9&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'9')+'/9; Dropdown='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

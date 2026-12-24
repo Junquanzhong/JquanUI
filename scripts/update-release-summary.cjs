@@ -30,7 +30,7 @@ const content = `# JquanUI Release Summary
 - ESM: \`${manifest.entries.module}\`
 - Types: \`${manifest.entries.types}\`
 - Browser runtime: \`${manifest.entries.browser}\`
-- Full bundle: \`${manifest.entries.unpkg}\`
+- CDN default (Core): \`${manifest.entries.unpkg}\`
 
 ## CLI Binaries
 

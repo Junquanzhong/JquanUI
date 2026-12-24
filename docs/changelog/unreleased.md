@@ -24,7 +24,7 @@
 
 - Copy 1.1.0 keeps feedback with the latest request, cleans up declarative triggers and restores focus after legacy copy.
 
-- SiteLocaleSwitcher 1.1.0 binds instances to their host elements, keeps focus during selection, renders plain-text labels, and documents explicit i18n integration.
+- Removed the standalone siteLocaleSwitcher component. Use i18n with data-i18n-switcher or setLocale() for real locale changes.
 
 - Pagination1.3: finite integer bounds, selected size consistency, partial data-result updates, focus restoration and localizable navigation/control names. Keeps the 1.2 lifecycle contract.
 

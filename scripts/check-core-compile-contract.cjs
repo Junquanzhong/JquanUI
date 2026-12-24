@@ -168,6 +168,7 @@ async function main(){
       const example=await evaluate(`(()=>{const data=JSON.parse(document.getElementById('result').textContent),card=document.querySelector('#output article');return {count:data.completion.processed.length,complete:data.completion.complete,padding:getComputedStyle(card).padding,expected:card.className.match(/\\[(\\d+)px/)[1]+'px',partial:data.partial?.reason||null,overflow:document.documentElement.scrollWidth>innerWidth}})()`);
       assert.equal(example.count,41);assert.equal(example.complete,true);assert.equal(example.padding,example.expected);assert.equal(example.partial,button==='flush-button'?'budget':null);assert.equal(example.overflow,false);
     }
+    fs.mkdirSync(fixture, { recursive: true });
     fs.writeFileSync(path.join(fixture,'example-390.png'),Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
     console.log('[JquanUI] compile example ok (390px, both actions, actual computed CSS, no overflow)');
   }

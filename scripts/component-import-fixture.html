@@ -15,7 +15,7 @@
       function assert(condition, message) { if (!condition) throw new Error(message); }
       const before = document.querySelectorAll('script[data-jquan-component]').length;
       assert(before === 0, 'Importer started downloads before it was called');
-      const [dom, sameDom] = await Promise.all([JquanUI.import('dom'), JquanUI.import('dom.js')]);
+      const [dom, sameDom] = await Promise.all([JquanUI.import('dom', { source: 'local' }), JquanUI.import('dom.js')]);
       assert(dom === sameDom && dom === JquanUIComponents.domApi, 'DOM import identity');
       dom.text('#status', 'DOM loaded');
       assert(document.querySelector('#status').textContent === 'DOM loaded', 'DOM API executes');

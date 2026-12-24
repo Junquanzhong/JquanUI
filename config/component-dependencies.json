@@ -36,9 +36,6 @@
     "quickActionLauncher": [
       "dom"
     ],
-    "siteLocaleSwitcher": [
-      "dom"
-    ],
     "assetFolderTree": [
       "dom"
     ],
@@ -155,7 +152,6 @@
     ],
     "dom": [],
     "quickActionLauncher": [],
-    "siteLocaleSwitcher": [],
     "assetFolderTree": [],
     "notificationCenterPanel": [],
     "contentOutlinePanel": [],

@@ -261,26 +261,27 @@ function createGlobMatcher(pattern) {
     };
 }
 
-function collectAllSourceFiles(root, files = []) {
+function collectAllSourceFiles(root, files = [], extensions = DEFAULT_EXTENSIONS) {
     const resolved = path.resolve(root || process.cwd());
     if (!fs.existsSync(resolved)) return files;
     const stat = fs.statSync(resolved);
     if (stat.isFile()) {
-        if (DEFAULT_EXTENSIONS.has(path.extname(resolved).toLowerCase())) files.push(resolved);
+        if (extensions.has(path.extname(resolved).toLowerCase())) files.push(resolved);
         return files;
     }
     if (!stat.isDirectory()) return files;
     for (const item of fs.readdirSync(resolved, { withFileTypes: true })) {
         if (item.name === 'node_modules' || item.name === '.git') continue;
         const child = path.join(resolved, item.name);
-        if (item.isDirectory()) collectAllSourceFiles(child, files);
-        else if (DEFAULT_EXTENSIONS.has(path.extname(item.name).toLowerCase())) files.push(child);
+        if (item.isDirectory()) collectAllSourceFiles(child, files, extensions);
+        else if (extensions.has(path.extname(item.name).toLowerCase())) files.push(child);
     }
     return files;
 }
 
 function resolveGlobFiles(entries, options = {}) {
     const root = path.resolve(options.root || process.cwd());
+    const extensions = options.extensions || DEFAULT_EXTENSIONS;
     const includeMatchers = [];
     const excludeMatchers = [];
     const directInputs = [];
@@ -302,10 +303,10 @@ function resolveGlobFiles(entries, options = {}) {
 
     const files = new Set();
     for (const input of directInputs) {
-        for (const file of walkInput(path.resolve(root, input))) files.add(file);
+        for (const file of walkInput(path.resolve(root, input), [], extensions)) files.add(file);
     }
     if (includeMatchers.length > 0) {
-        for (const file of collectAllSourceFiles(root)) {
+        for (const file of collectAllSourceFiles(root, [], extensions)) {
             const normalized = normalizeSlash(file);
             if (includeMatchers.some(match => match(normalized))) files.add(file);
         }
@@ -358,20 +359,20 @@ function createBlocklistMatcher(blocklist) {
     return token => entries.some(entry => entry instanceof RegExp ? entry.test(token) : entry === token);
 }
 
-function walkInput(target, files = []) {
+function walkInput(target, files = [], extensions = DEFAULT_EXTENSIONS) {
     const resolved = path.resolve(target);
     if (!fs.existsSync(resolved)) throw new Error(`Input not found: ${target}`);
     const stat = fs.statSync(resolved);
     if (stat.isFile()) {
-        if (DEFAULT_EXTENSIONS.has(path.extname(resolved).toLowerCase())) files.push(resolved);
+        if (extensions.has(path.extname(resolved).toLowerCase())) files.push(resolved);
         return files;
     }
     if (!stat.isDirectory()) return files;
     for (const item of fs.readdirSync(resolved, { withFileTypes: true })) {
         if (item.name === 'node_modules' || item.name === '.git') continue;
         const child = path.join(resolved, item.name);
-        if (item.isDirectory()) walkInput(child, files);
-        else if (DEFAULT_EXTENSIONS.has(path.extname(item.name).toLowerCase())) files.push(child);
+        if (item.isDirectory()) walkInput(child, files, extensions);
+        else if (extensions.has(path.extname(item.name).toLowerCase())) files.push(child);
     }
     return files;
 }
@@ -487,7 +488,8 @@ function extractClassStrings(source) {
 function createRuntime(coreFile, options = {}) {
     const insertedRules = [];
     const styleElements = [];
-    const config = resolveConfig(options);
+    // EX is a browser stylesheet, not part of the CSS extraction VM.
+    const config = { ...resolveConfig(options), ex: false };
 
     function makeStyleElement() {
         const element = {

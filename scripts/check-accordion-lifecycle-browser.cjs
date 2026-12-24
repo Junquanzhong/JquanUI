@@ -38,6 +38,7 @@ async function main(){
     assert(await evaluate('document.activeElement.textContent==="如何清理？"'),'keyboard skips disabled');await key('Enter');
     assert(await evaluate('accordionExample.handle.state().openIndexes.join(",")==="2"&&accordionExample.root.querySelector("[jq-accordion-panel]").inert'),'single toggle and collapsed inert');
     await evaluate('new Promise(resolve=>setTimeout(resolve,240))');assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await evaluate('document.querySelector("#recreate").focus()');await key('Enter');assert(await evaluate('accordionExample.isolated&&accordionExample.old.state()===null&&accordionExample.handle.state()!==null'),'old handle isolated');
     await evaluate('dispatchEvent(new Event("pagehide"))');await evaluate('new Promise(resolve=>setTimeout(resolve,50))');assert(await evaluate('accordionExample.handle.state()===null&&!accordionExample.root.isConnected'),'cleanup retires original');
@@ -59,7 +60,7 @@ async function main(){
     console.log('[JquanUI] disclosure motion ' + entry + ' ' + JSON.stringify(motion));
    }
   }
-  assert(results.every(r=>r.version===(snapshot?'2.0.0':'2.1.1')&&Object.keys(r.flags).length===10&&Object.values(r.flags).every(v=>v===!snapshot)));
+  assert(results.every(r=>r.version===(snapshot?'2.0.0':'2.1.4')&&Object.keys(r.flags).length===10&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'10')+'/10; Accordion='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

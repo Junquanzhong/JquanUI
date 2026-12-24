@@ -4,7 +4,7 @@ export default {
   "title": "Popover",
   "chinese": "浮层卡片",
   "category": "基础交互",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "file": "dist/components/popover.js",
   "api": "JquanUIComponents.popoverApi",
   "summary": "比 tooltip 信息密度更高，可放表单、快捷操作、说明块。",
@@ -74,6 +74,7 @@ export default {
     ]
   ],
   "notes": [
+    "淡入与缩放只过渡显示状态；滚动、翻边、视口变化直接更新定位。",
     "默认面板过渡在 prefers-reduced-motion: reduce 时关闭。运行时切换系统偏好即生效，开关状态与焦点行为保持一致。",
     "比 dropdown 更适合承载自定义内容。",
     "semantic 浮层预设的面板与箭头共用 surface/border 角色，避免暗色面板配白色箭头；options.classes.arrow 可覆盖。",

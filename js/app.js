@@ -1,11 +1,11 @@
 /**
- * JquanUI CSS docs page controller (v4.73.0)
+ * JquanUI CSS docs page controller (v4.75.0)
  * - 引入可折叠侧边栏 (Accordion Menu)
  * - 树形路由数据结构重构
  * - [v1.3.1 更新] 全面拥抱 Phosphor Icons，剥离独立 JS/CSS
  */
 class DocApp {
-    static ASSET_VERSION = '4.73.0-2';
+    static ASSET_VERSION = '4.75.0-2';
 
     constructor() {
         // 树形路由表：按分类包裹子组件 (全部采用 Phosphor 图标类名)
@@ -122,6 +122,7 @@ class DocApp {
                 items: [
                     { path: 'jit-syntax', name: '语法糖与 JIT', icon: 'ph-cpu' },
                     { path: 'theme-darkmode', name: '主题切换', icon: 'ph-moon' },
+                    { path: 'print-layout', name: '打印与分页', icon: 'ph-printer' },
                     { path: 'modern-css', name: '现代 CSS 与迁移', icon: 'ph-sparkle' },
                     { path: 'build-toolchain', name: '构建工具链', icon: 'ph-package' },
                     { path: 'plugin-system', name: '插件系统', icon: 'ph-plug' },

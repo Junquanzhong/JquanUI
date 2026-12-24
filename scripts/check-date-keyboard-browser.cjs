@@ -9,6 +9,13 @@ const probe=require('./date-keyboard-checks.cjs');
 async function main(){
  const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
+  if(url.pathname==='/range'){
+   const source=fs.readFileSync(path.join(root,'content/components/dateTimePicker.js'),'utf8');
+   const doc=JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /,'').replace(/;\s*$/,''));
+   res.setHeader('Content-Type','text/html;charset=utf-8');
+   res.end(doc.examples.find(e=>e.id==='date-range').code);
+   return;
+  }
   if(url.pathname==='/example'){const source=fs.readFileSync(path.join(root,'content/components/dateTimePicker.js'),'utf8'),doc=JSON.parse(source.replace(/^\/\/[^\n]*\nexport default /,'').replace(/;\s*$/,''));res.setHeader('Content-Type','text/html;charset=utf-8');res.end(doc.examples.find(e=>e.id==='keyboard-navigation').code.replace('<head>','<head><base href="/">'));return;}
   if(url.pathname==='/fixture'){const entry=url.searchParams.get('entry');assert(entries[entry]);res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/'+entries[entry]+'"></script>'+(entry==='components'?'<script src="/dist/components/JquanUI@components.js"></script>':'')+'</head><body><script>window.fixtureReady=true;</script></body></html>');return;}
   const relative=decodeURIComponent(url.pathname).slice(1);let file=path.resolve(root,relative);if(path.relative(root,file).startsWith('..')){res.writeHead(404);res.end();return;}
@@ -35,6 +42,7 @@ async function main(){
     for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousExample&&!!window.dateKeyboardExample');if(!ready)await delay(20);}assert(ready,'example ready');
     await evaluate('document.querySelector("[jq-dtp-trigger]").focus()');await key('ArrowDown');
     assert(await evaluate('document.activeElement.dataset.date==="2026-11-24"&&dateKeyboardExample.handle.state().open&&document.documentElement.scrollWidth<=innerWidth'),'keyboard opening and overflow');
+    fs.mkdirSync(evidence, { recursive: true });
     const shot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(evidence,'example-'+width+'.png'),Buffer.from(shot.data,'base64'));
     await key('ArrowRight');await key('Enter');
     assert(await evaluate('dateKeyboardExample.handle.state().draftValue==="2026-11-25T09:15"&&dateKeyboardExample.handle.value()==="2026-11-24T09:15"'),'datetime draft');
@@ -47,6 +55,34 @@ async function main(){
     console.log('MODIFIED example/'+width+' {"keyboard":true,"draftOnly":true,"posted":"2026-11-25T09:15","cancelPreserves":true,"destroyed":true,"overflow":false}');
    }
    return;
+  }
+  if(!snapshot){
+   for(const width of [1280,390]){
+    await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await evaluate('window.previousExample=true');
+    await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/range'});
+    let ready=false;
+    for(let i=0;i<120&&!ready;i++){ready=await evaluate('!window.previousExample&&document.querySelectorAll("[jq-dtp-trigger]").length===2');if(!ready)await delay(30);}
+    assert(ready,'date range ready');
+    await evaluate(`window.rangeApi=JquanUIComponents.dateTimePickerApi;
+     window.rangeForm=document.querySelector('#period');
+     window.startField=rangeForm.elements.from;
+     window.endField=rangeForm.elements.to;
+     rangeApi.get(startField).open()`);
+    await key('ArrowRight');await key('Enter');
+    assert(await evaluate('startField.value==="2026-02-01"&&endField.min===startField.value&&document.activeElement.matches("[jq-dtp-trigger]")'),'cross month and focus');
+    assert(await evaluate('!rangeApi.get(endField).setValue("2026-01-31")&&rangeApi.get(endField).setValue("2026-02-01")&&startField.max===endField.value'),'same day and min');
+    assert(await evaluate('!rangeApi.get(startField).setValue("2026-02-02")&&rangeApi.get(endField).clear()&&!startField.max'),'max and open end');
+    assert(await evaluate('rangeApi.get(startField).clear()&&!endField.min'),'open start');
+    await evaluate('rangeForm.querySelector("[type=reset]").focus()');
+    await key('Enter');
+    await delay(40);
+    assert(await evaluate('startField.value==="2026-01-31"&&endField.value==="2026-02-02"&&startField.max===endField.value&&endField.min===startField.value'),'reset bounds');
+    assert(await evaluate('rangeForm.requestSubmit();rangeForm.querySelector("output").value==="2026-01-31 至 2026-02-02"&&document.documentElement.scrollWidth<=innerWidth'),'form submission and overflow');
+    assert(await evaluate('dispatchEvent(new PageTransitionEvent("pagehide")); !document.querySelector("[jq-dtp-trigger]")&&!startField.max&&!endField.min'),'range cleanup');
+    console.log('date range example ok '+width);
+   }
+   await command('Emulation.clearDeviceMetricsOverride');
   }
   const results=[];
   for(const entry of snapshot?['core']:Object.keys(entries)){

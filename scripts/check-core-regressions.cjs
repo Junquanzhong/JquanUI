@@ -168,6 +168,15 @@ assert(containerRule.includes('max-width: 1536px'), '.container should use the 2
 assert(!containerRule.includes('max-width: 24rem'), '.container must not use container-query thresholds');
 
 const modernLayoutRuntime = createRuntime();
+if (!isArchiveCore) {
+  const transitions = ['transition-discrete', 'transition-normal'];
+  const built = require('../dist/cli/jquan-extract.cjs').renderCssFromClasses(transitions).css;
+  transitions.forEach((name, i) => {
+    const declaration = 'transition-behavior: ' + (i ? 'normal' : 'allow-discrete');
+    assert(modernLayoutRuntime.api.resolve(name).css.includes(declaration), name + ' runtime');
+    assert(built.includes('.' + name + ' { ' + declaration + '; }'), name + ' extraction');
+  });
+}
 const modernLayoutCases = {
   'scrollbar-gutter-stable-both-edges': 'scrollbar-gutter: stable both-edges',
   'overflow-anchor-none': 'overflow-anchor: none',

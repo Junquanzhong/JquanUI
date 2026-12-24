@@ -70,13 +70,46 @@ async function main(){
     await delay(400);
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#mixed-tip"),"::after").content'),'none');
     assert.equal(await evaluate('document.querySelector(".jq-tooltip:not([hidden])")?.textContent'),'Mixed');
+    // The apex of a CSS border triangle is the center of its transparent border box.
+    for (const placement of ['top', 'right', 'bottom', 'left']) {
+      const geometry = await evaluate(`(async()=>{
+        const n = document.querySelector('#mixed-tip');
+        n.dataset.tipsPos = '${placement}';
+        n.dispatchEvent(new MouseEvent('mouseenter'));
+        await new Promise(requestAnimationFrame);
+        const arrow = document.querySelector('.jq-tooltip-arrow');
+        const a = arrow.getBoundingClientRect(), b = document.querySelector('.jq-tooltip').getBoundingClientRect();
+        const t = n.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2;
+        const side = ['left','right'].includes(n.dataset.tipsPos);
+        return {
+          placement: arrow.dataset.placement,
+          surface: getComputedStyle(document.querySelector('.jq-tooltip')).backgroundColor,
+          color: getComputedStyle(arrow).getPropertyValue('border-' + n.dataset.tipsPos + '-color'),
+          visible: {top:y-b.bottom, right:b.left-x, bottom:b.top-y, left:x-b.right}[n.dataset.tipsPos],
+          offset: side ? y-t.top-t.height/2 : x-t.left-t.width/2
+        };
+      })()`);
+      assert.equal(geometry.placement, placement);
+      assert.equal(geometry.color, geometry.surface, placement + ' caret matches surface');
+      assert.notEqual(geometry.color, 'rgba(0, 0, 0, 0)');
+      assert(Math.abs(geometry.visible - 5) < 0.1 && Math.abs(geometry.offset) < 0.1, JSON.stringify(geometry));
+    }
+    const fade = await evaluate(`(async()=>{
+      const n=document.querySelector("#mixed-tip"), tip=document.querySelector(".jq-tooltip"), arrow=document.querySelector(".jq-tooltip-arrow");
+      const show=[tip,arrow].every(x=>getComputedStyle(x).transitionDuration==="0.26s");
+      n.dispatchEvent(new MouseEvent("mouseleave"));
+      const leave=[tip,arrow].every(x=>getComputedStyle(x).transitionDuration==="0.24s"&&!x.hidden);
+      await new Promise(resolve=>setTimeout(resolve,290));
+      return show && leave && tip.hidden && arrow.hidden;
+    })()`);
+    assert(fade,"tooltip and arrow fade and hide together");
     await evaluate('window.mixedTip=document.querySelector("#mixed-tip");mixedTip.remove()');
     await delay(80);
     assert.equal(await evaluate('mixedTip.hasAttribute("jq-tooltip-ready")'),false);
    }
    assert(result.assertions>=10);results.push(result);console.log(label+' '+entry+' '+JSON.stringify(result));
   }
-  assert(results.every(r=>r.version===(snapshot?'1.2.0':'1.3.1')&&Object.keys(r.flags).length===11&&Object.values(r.flags).every(v=>v===!snapshot)));
+  assert(results.every(r=>r.version===(snapshot?'1.2.0':'1.3.4')&&Object.keys(r.flags).length===11&&Object.values(r.flags).every(v=>v===!snapshot)));
   console.log(label+' RESULT entries='+results.length+'; assertions='+results[0].assertions+'/entry; flags='+(snapshot?'0':'11')+'/11; Tooltip='+results[0].version);
  }finally{for(const task of pending.values())clearTimeout(task.timer);socket?.close();browser.kill();await new Promise(resolve=>server.close(resolve));}
 }

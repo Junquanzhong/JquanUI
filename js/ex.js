@@ -398,7 +398,7 @@
             texture:'本地纹路使用纯 CSS 图案。',
             mesh:'云渐变使用远程图片，离线时展示近似渐变。',
             reference:'部分旧样式需要配套结构。这里列出原始选择器和声明。',
-            fonts:'系统字体与本地字体。请保留 fonts 目录。font-ali-bold 优先使用本机阿里妈妈数黑体，缺少时回退到 MiSans。',
+            fonts:'MiSans VF 与 Mona Sans 按 unicode-range 分片加载；保留 fonts/ex-vf 及其他本地字体目录。font-ali-bold 优先使用本机阿里妈妈数黑体，缺少时回退到 MiSans。',
             classic:'复制完整组合。添加 glowing 后，卡片外侧会出现同色光晕。',
             buttons:'btn 提供基础样式。可组合颜色、尺寸和描边，复制按钮会保留完整类名。',
             code:'data-ex-code 提供亮色配色。用 data-code-source 读取原始 HTML，尖括号直接写。codeBlock 提供行号、复制和语法高亮。移除示例时调用 handle?.destroy()。',

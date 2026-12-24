@@ -235,7 +235,7 @@ for (const [name, source, codeId] of [
   assert(source.includes(`id="${codeId}"`), `${name} documentation is missing its shared code block`);
   assert(!source.includes('<style>') && !source.includes('style="'), `${name} documentation must not inject page CSS or inline CSS`);
 }
-assert(fontVfDocs.includes('font-variation-settings:') && fontVfDocs.includes('JquanUI?.compile?.(variationClass)'), 'Variable font documentation must use a supported full arbitrary property and precompile dynamic classes');
+assert(fontVfDocs.includes('font-variation-settings:') && fontVfDocs.includes('JquanUI?.compile?.(variationClass)'), 'Variable font documentation must explain the font-variation-settings axis and precompile dynamic classes');
 assert(!fontSizeDocs.includes('style="') && fontSizeDocs.includes('id="fs-pre-container"') && fontSizeDocs.includes('fs-[${pxVal}]') && fontSizeDocs.includes('JquanUI?.compile?.(`fs-[${pxVal}]`)'), 'Font-size documentation must use atomic JIT classes for the live preview');
 assert(!fontWeightDocs.includes('style="') && fontWeightDocs.includes('id="fw-pre-container"') && fontWeightDocs.includes('fw-[${weightVal}]') && fontWeightDocs.includes('JquanUI?.compile?.(weightClass)'), 'Font-weight documentation must use atomic JIT classes for the live preview');
 assert(!hyphensDocs.includes('.style.width') && hyphensDocs.includes('w-[${pixelVal}]') && hyphensDocs.includes('JquanUI?.compile?.(`w-[${pixelVal}]`)'), 'Hyphens documentation must use an atomic JIT width class for the compression sandbox');

@@ -194,6 +194,53 @@ jquanUI({
 });
 ```
 
+<a id="mini-program-wxss"></a>
+
+### 独立微信小程序：预生成 WXSS（4.75.0）
+
+继续使用 `jquanui/postcss`，在 Node 构建期运行，不在小程序内加载 Core 或组件。把 Web 已用的 `theme`（含 `theme.extend`）放在共享的 `jquan.config.cjs` 中。小程序可单独指定 WXML 扫描入口和动态类名：
+
+```js
+// postcss.config.cjs
+const jquanUI = require('jquanui/postcss');
+const shared = require('./jquan.config.cjs');
+
+module.exports = {
+  plugins: [jquanUI({
+    target: 'wxss',
+    root: __dirname,
+    input: ['miniprogram/**/*.wxml'],
+    config: { ...shared, safelist: ['text-white', 'text-slate-800'] },
+    failOnWarn: true
+  })]
+};
+```
+
+```css
+/* src/jquan.wxss */
+@jquanui utilities;
+```
+
+安装开发依赖 `npm i -D postcss postcss-cli` 后，运行 `npx postcss src/jquan.wxss -o miniprogram/jquan.wxss`。在 `miniprogram/app.wxss` 中写 `@import "./jquan.wxss";`。例如共享配置声明 `theme.extend.colors.brand = '#0f766e'` 后，可在页面中使用：
+
+```xml
+<view class="flex p-4 bg-brand">
+  <text class="{{active ? 'text-white' : 'text-slate-800'}}">你好，小程序</text>
+</view>
+```
+
+| 选项 | 行为 |
+| --- | --- |
+| `target: 'wxss'` | 只扫描 WXML，识别静态 `class`；不执行插值、WXS 或拼接表达式。动态类的每个完整值必须进入 `safelist`。默认 Web 目标不变。 |
+| `input` | 相对 `root` 的文件、目录或 glob；如未指定，取 `config.content`，未配置时扫描 `**/*.wxml`。没有匹配文件会报错。 |
+| `wxssRemBase` / `wxssRemUnit` | 默认每 `1rem` 输出 `16px`。例如设为 `32` 和 `'rpx'` 时输出 `32rpx`。原有 `px` 不转换。 |
+| `failOnWarn` | 设为 `true` 时，未知原子类、配置警告、生成失败、跳过规则会阻止输出。也可用 `import { buildExtraction } from 'jquanui/postcss'` 读取 `report.wxssSkippedRules`。 |
+| `utilitiesOutput` | 可选，直接写单独的 WXSS 文件。使用上面的 PostCSS CLI 命令时不需要同时设置。 |
+
+实验版只输出简单类选择器及一组基础声明，例如 Flex、间距、尺寸、边框和部分文本、颜色。没有 Web reset、主题变量、状态变体、复杂选择器、Grid 或依赖基线的阴影。暂不支持 `@jquanui baseline`、`split` 和 `templateBundle`。原生组件的跨组件样式隔离仍由宿主小程序管理。构建不持有运行时资源，无需销毁。
+
+本地用 `npm run check:postcss` 验证扫描、输出和诊断。发布前还需导入微信开发者工具，验证全局导入、自定义组件样式隔离，以及 iOS / Android 的实际渲染。浏览器和 Node 检查不能替代这一验收。
+
 ## Config
 
 ```js
@@ -286,7 +333,7 @@ npm run check:component-contract
 
 `--only` accepts a named group, `quick` or `browser`. `--shard INDEX/TOTAL` assigns checks in round-robin order to isolated CI jobs. `--jobs` accepts 1–32 and values above 1 apply to `quick` and `syntax`. `--retry-browser` retries each failed browser command once. Persistent failures retain the original check exit behavior. A plain `npm run check` stays serial and stops at the first failure. `check:dist` recomputes the importer catalog, compressed Core, Components and Full in memory and fails on drift.
 
-The CI workflow runs a quick job and three Edge shards on Windows. The release workflow runs `npm run verify` and uploads a tarball on `v*` tags or manual dispatch. Registry publication requires npm credentials.
+The CI workflow runs a quick job and three Edge shards on Windows. The release workflow runs `npm run verify` and uploads a tarball on `v*` tags or manual dispatch; it does not publish to npm or produce npm provenance. Before publishing, check the tarball's `homepage`, `author`, `repository` and `bugs` fields against the public project. These identifiers make it easier to verify the project and report bugs, but do not guarantee a third-party score. Evaluate npm Trusted Publishing and provenance separately when wiring up a publish workflow. A clean checkout does not need a pre-existing `verification/` directory; generated screenshots stay out of the repository.
 
 For typed browser components, load `jquanui/core` in browser code and use `await JquanUI.import('table')`. Types can be imported separately, for example `import type { TableApi } from 'jquanui/components/table'`. The 20 high-frequency component subpaths support type-only imports and inference for both bare names and names ending in .js.
 Select, Table, Modal, Tabs, Dropdown, TagInput, DateTimePicker, Upload, Tree, FormValidator, SchemaForm, CRUD, Pagination, Review Mode, MediaPicker, RelationPicker, FilterBuilder, QueryToolbar, Toast and i18n are covered.
@@ -351,7 +398,7 @@ The browser gate opens `components.html` in an isolated Edge session and verifie
 
 This README contains the detailed CLI, Vite, PostCSS, SSR, report, and token bridge documentation. The repository also keeps a modular copy at [dist/cli/README.md](../dist/cli/README.md); that duplicate developer file is excluded from the npm tarball.
 
-The repository keeps two public examples for visual checks, `examples/core-config-tokens.html` and `examples/materials.html`. They load the current Core and provide responsive atomic-class surfaces for `npm run check:visual`.
+The repository keeps two minimal visual QA fixtures, `qa-smoke.html` and `qa-regression-4.html`. They load the current Core and provide responsive atomic-class surfaces for `npm run check:visual`.
 
 ## CLI
 
@@ -452,9 +499,9 @@ Use `var(--jq-token-color-accent, #3070a0)` in CSS or JquanUI arbitrary values. 
 
 ## Browser component importer
 
-If a legacy page uses script tags and calls `JquanUI.use()` directly, load the component dependencies before their consumers and register the required plugins first. Tabs loads UiPreset before `tabs.js`. Select loads OverlayManager and UiPreset, and Popover loads OverlayManager and OverlayPreset. Register `JquanUIComponents.overlayManager` before registering Select or Popover. The Guanlan Settings and Clarity Articles demos show this order. To resolve the dependency order automatically, use the importer below.
+手动用 script 标签加载时，先加载并注册依赖，例如 Select 和 Popover 都需要 OverlayManager。使用导入器可以自动处理这些依赖。
 
-只引入 Core 后，可以按名称加载 `dist/components` 下的本地组件；导入器会去重并先装依赖：
+只引入 Core 后，即可按名称加载本地或 CDN 上的组件。默认从标准的 `dist/core/` 或 `dist/full/` 入口定位相邻的 `dist/components/`。旧版 `js/` 入口指向上一级的 `dist/components/`，其他路径回退到相对页面的 `./dist/components/`。
 
 ```html
 <script src="./dist/core/JquanUI@Core.js"></script>
@@ -465,7 +512,35 @@ If a legacy page uses script tags and calls `JquanUI.use()` directly, load the c
 </script>
 ```
 
-`JquanUI.import(name | names, { baseURL, timeout, install, nonce })` 接受组件名或数组，也接受带 `.js` 后缀的名称。`baseURL` 默认根据 Core/Full/压缩入口推导；成功脚本与并发请求只执行一次，批量结果保持输入顺序。失败会抛出带 `code`、`component`、`url` 的 `JquanComponentImportError`，修正路径或网络后可重试。组件 API 的 mount、句柄和 destroy 仍按各自文档使用。
+`JquanUI.import(name | names, { source, baseURL, timeout, install, nonce })` 接受组件名或数组，也接受带 `.js` 后缀的名称。Promise 返回 API 或插件，批量结果保持输入顺序。默认超时 15000 毫秒，自动安装并继承入口的 CSP nonce。失败抛出带 `code`、`component`、`url` 的 `JquanComponentImportError`。实例挂载与销毁按各组件文档执行。
+
+### 组件来源与加载方案（4.75.0）
+
+在 Core 前设置全局默认值。4.73.0 已支持自动推导和自定义 baseURL，显式 source 需使用新版入口。
+
+```html
+<script>
+  window.JQUAN_CONFIG = { componentLoader: { source: 'jsdelivr' } };
+</script>
+<script src="./dist/core/JquanUI@Core.min.js"></script>
+<script type="module">
+  const modal = await JquanUI.import('modal');
+  const tabs = await JquanUI.import('tabs', { source: 'local' });
+</script>
+```
+
+| source | 目录 |
+| --- | --- |
+| auto（默认） | 根据入口推导，单次指定可恢复自动模式 |
+| local | 相对 document.baseURI 的 ./dist/components/，受 HTML base 标签影响 |
+| jsdelivr | https://cdn.jsdelivr.net/npm/jquanui@{engineVersion}/dist/components/ |
+| unpkg | https://unpkg.com/jquanui@{engineVersion}/dist/components/ |
+
+优先级从高到低为单次 baseURL、单次 source、全局 baseURL、全局 source、auto。自建地址用 baseURL。内置 CDN 使用引擎版本，需对应 npm 包已发布。无效来源在请求前报 COMPONENT_INVALID_OPTIONS。必需依赖使用同一配置，Full 内置和已注册组件直接复用。同名并发共享第一个脚本请求的地址、nonce 和超时，各调用保留自己的 install 选项。下载失败不会自动访问其他源，可显式换源重试。
+
+在 CSS 文档的「介绍与安装 → 组件加载方案」搜索并勾选组件，选择 Core 后复制 HTML。npm 和 CDN 不提供 Full；仅使用 GitHub 本地文件时可选 Full。估算按本地构建的 gzip 字节数累加，包含入口、去重后的必需依赖及 Full 未内置的脚本，忽略缓存、可选协作和网络开销。混合部署示例的配置需合并到已有 JQUAN_CONFIG。页面卸载时自动移除监听。
+
+更新导入目录用 `node scripts/build-component-import.cjs`，再依次执行 `npm run build:core`、`npm run build:components`。后者读取依赖矩阵和发行脚本生成文档专用的 `content/load-sizes.mjs`。用 `npm run check:dist` 检查漂移，运行 `node scripts/check-load-plan.mjs` 校验计算及示例，退出 0 表示通过。
 
 ## Documentation conventions
 

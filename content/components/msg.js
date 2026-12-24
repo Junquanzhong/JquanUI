@@ -4,7 +4,7 @@ export default {
   "title": "Msg",
   "chinese": "消息提示",
   "category": "反馈与浮层",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "file": "dist/components/msg.js",
   "api": "JquanUIComponents.msgApi",
   "summary": "和 toast 类似，但视觉更轻、更像全局消息系统。",
@@ -31,6 +31,7 @@ export default {
     ]
   ],
   "notes": [
+    "通知沿所在边缘轻移并淡入（220ms）、淡出（180ms）；同组卡片平滑补位。退场开始后即停止交互，onClose 在移除时触发一次。系统开启减弱动效时直接显示、移除。",
     "消息容器挂在 document.body 上，使用 fixed 和 z-[2147483640] 显示在普通固定或吸顶页头之上。",
     "Msg 是轻量、短时的系统消息，内容字段使用 content；show() 返回 { id, close(), update() }。promise() 会更新同一条 loading 消息，并将原 Promise 的成功值或异常继续向外传递。"
   ],
