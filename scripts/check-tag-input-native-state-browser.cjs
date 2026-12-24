@@ -33,7 +33,8 @@ async function main(){
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});await evaluate('window.previousExample=true');
     await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/example'});let ready=false;
     for(let i=0;i<150&&!ready;i++){ready=await evaluate('!window.previousExample&&!!window.tagNative?.handle');if(!ready)await delay(20);}assert(ready,'example ready');
-    await command('Page.bringToFront');await evaluate('tagNative.handle.focus()');await command('Input.insertText',{text:'Re'});await key('ArrowDown');await key('Enter');
+    await command('Page.bringToFront');
+   await command('Emulation.setFocusEmulationEnabled',{enabled:true});await evaluate('tagNative.handle.focus()');await command('Input.insertText',{text:'Re'});await key('ArrowDown');await key('Enter');
     assert(await evaluate('tagNative.handle.tags().join(",")==="Docs,Review"'),'candidate commit');
     await command('Input.insertText',{text:'Draft'});await evaluate('document.querySelector("#toggle-readonly").focus()');await key('Enter');await evaluate('new Promise(r=>setTimeout(r,0))');
     await evaluate('tagNative.handle.focus()');await command('Input.insertText',{text:'Wrong'});assert(await evaluate('tagNative.handle.control().readOnly&&tagNative.handle.control().value==="Draft"&&!tagNative.handle.state().expanded'),'readonly draft');

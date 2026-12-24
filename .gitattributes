@@ -9,3 +9,9 @@ LICENSE -text
 package.json -text
 css/JquanUIex@3.0.css -text
 fonts/ex-vf/** -text
+
+# Keep the importer and generated contract reports byte-stable on Windows.
+src/runtime/component-import.js text eol=lf
+docs/component-reuse.md text eol=lf
+docs/component-deps.* text eol=lf
+docs/dom-boundary.* text eol=lf

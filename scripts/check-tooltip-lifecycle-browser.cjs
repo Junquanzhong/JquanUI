@@ -49,6 +49,7 @@ async function main(){
    }
    return;
   }
+  await command('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   const results=[];
   for(const entry of snapshot?['core']:Object.keys(entries)){
    await evaluate('window.previousRouterPage=true');await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/fixture?entry='+entry});

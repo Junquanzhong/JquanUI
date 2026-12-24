@@ -166,6 +166,8 @@ async function main(){
       await checkAccessibility(command,evaluate);
       console.log('[JquanUI] Select accessibility tree and keyboard ok ('+entry+')');
       console.log('[JquanUI] select motion ' + entry + ' ' + JSON.stringify(motion));
+      // The lifecycle assertions below exercise animated modal exit, even on reduced-motion hosts.
+      await command('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
       const result=await evaluate('runSelectChecks()');
       const added=await evaluate('runSelectLifecycleChecks()');
       await evaluate('prepareSelectKeyboard()');await key('Escape');await delay(260);
