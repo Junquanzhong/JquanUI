@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 登录</title>
+<meta name="description" content="脉冲 Pulse 登录：手机号验证码与第三方登录。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-center px-5 pb-2 pt-1">
+    <a href="index.html" class="pl-icon-btn" aria-label="返回">
+      <i class="ph ph-caret-left"></i>
+    </a>
+  </header>
+
+  <main class="pl-screen relative z-10 flex flex-col">
+
+    <div class="pl-rise pl-rise-1 mt-6 text-center">
+      <div class="relative mx-auto flex size-[118px] items-center justify-center">
+        <span class="pl-orb-halo" aria-hidden="true"></span>
+        <span class="pl-orb-ring" aria-hidden="true"></span>
+        <div class="pl-orb pl-orb-sm" aria-hidden="true"></div>
+      </div>
+      <h1 class="mt-5 text-[22px] font-semibold tracking-tight">登录脉冲</h1>
+      <p class="mt-1.5 text-[12px] text-muted">会话在多端同步，随时接着聊。</p>
+    </div>
+
+    <div class="pl-rise pl-rise-2 mt-7 flex flex-col gap-2.5">
+      <label class="sr-only" for="phone">手机号</label>
+      <div class="flex items-center gap-3 rounded-field border border-line bg-field px-4 py-3">
+        <span class="text-[13px] text-muted">+86</span>
+        <span class="h-4 w-px bg-line"></span>
+        <input id="phone" class="min-w-0 flex-1 bg-transparent text-[14px] tracking-wide text-ink outline-none placeholder:text-faint" type="tel" inputmode="numeric" placeholder="手机号" value="138 0000 6621">
+      </div>
+
+      <div class="flex items-center gap-3 rounded-field border border-line bg-field px-4 py-3">
+        <label class="sr-only" for="code">验证码</label>
+        <input id="code" class="min-w-0 flex-1 bg-transparent text-[14px] tracking-[0.3em] text-ink outline-none placeholder:text-faint" type="text" inputmode="numeric" placeholder="验证码" maxlength="6">
+        <span class="h-4 w-px bg-line"></span>
+        <button type="button" class="shrink-0 text-[12px] font-medium text-primary">获取验证码</button>
+      </div>
+
+      <a href="index.html" class="pl-btn mt-1.5">登录 / 注册</a>
+
+      <p class="mt-1 flex items-start gap-2 text-[10px] leading-relaxed text-faint">
+        <i class="ph ph-check-circle mt-0.5 text-[12px] text-primary"></i>
+        继续即表示同意《服务条款》与《隐私政策》，未注册手机号将自动创建账号。
+      </p>
+    </div>
+
+    <div class="pl-rise pl-rise-3 mt-8 flex items-center gap-3">
+      <span class="h-px flex-1 bg-line"></span>
+      <span class="text-[10px] text-faint">其他方式</span>
+      <span class="h-px flex-1 bg-line"></span>
+    </div>
+
+    <div class="pl-rise pl-rise-4 mt-4 grid grid-cols-2 gap-2.5">
+      <a href="index.html" class="pl-btn-ghost justify-center py-3">
+        <i class="ph ph-wechat-logo text-[15px]"></i> 微信
+      </a>
+      <a href="index.html" class="pl-btn-ghost justify-center py-3">
+        <i class="ph ph-apple-logo text-[15px]"></i> Apple
+      </a>
+    </div>
+
+    <p class="mt-auto pt-8 text-center text-[10px] text-faint">Pulse 1.6.0 · 已通过等保三级</p>
+  </main>
+</div>
+
+</body>
+</html>
+
+

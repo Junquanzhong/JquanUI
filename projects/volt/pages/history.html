@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 充电记录</title>
+<meta name="description" content="伏特 Volt 充电记录：月度汇总、周用电柱状图与逐笔账单明细。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="index.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">充电记录</h1>
+      <a href="invoice.html" class="vt-icon-btn" aria-label="开票"><i class="ph ph-receipt"></i></a>
+    </header>
+
+    <section class="vt-hero vt-rise vt-rise-2 mt-4 px-5 pb-5 pt-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="vt-eyebrow">12 月用电</p>
+          <p class="vt-num mt-1.5 text-[27px] font-semibold leading-none">268.4<span class="ml-1 text-[12px] font-normal text-muted">kWh</span></p>
+        </div>
+        <div class="text-right">
+          <p class="vt-eyebrow">支出</p>
+          <p class="vt-num mt-1.5 text-[19px] font-semibold leading-none text-primary">¥312.80</p>
+        </div>
+      </div>
+
+      <div class="vt-curve mt-4">
+        <svg viewBox="0 0 300 96" role="img" aria-label="本周每日充电量">
+          <defs>
+            <linearGradient id="vtBar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2FE6FF"/>
+              <stop offset="1" stop-color="#12B8D8" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="78" x2="300" y2="78" stroke="rgba(255,255,255,0.08)"/>
+          <g fill="rgba(47,230,255,0.2)">
+            <rect x="12" y="52" width="22" height="26" rx="5"/>
+            <rect x="54" y="38" width="22" height="40" rx="5"/>
+            <rect x="96" y="60" width="22" height="18" rx="5"/>
+            <rect x="138" y="30" width="22" height="48" rx="5"/>
+            <rect x="180" y="44" width="22" height="34" rx="5"/>
+            <rect x="222" y="64" width="22" height="14" rx="5"/>
+          </g>
+          <rect x="264" y="16" width="24" height="62" rx="5" fill="url(#vtBar)"/>
+          <g fill="#5A718E" font-size="8" text-anchor="middle" font-family="-apple-system,sans-serif">
+            <text x="23" y="90">一</text>
+            <text x="65" y="90">二</text>
+            <text x="107" y="90">三</text>
+            <text x="149" y="90">四</text>
+            <text x="191" y="90">五</text>
+            <text x="233" y="90">六</text>
+            <text x="276" y="90" fill="#7EF2FF">今天</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <div class="vt-stat">
+          <span class="vt-stat-k">充电次数</span>
+          <span class="vt-stat-v">8<span class="vt-stat-u">次</span></span>
+        </div>
+        <div class="vt-stat">
+          <span class="vt-stat-k">平均单价</span>
+          <span class="vt-stat-v">1.16<span class="vt-stat-u">元</span></span>
+        </div>
+        <div class="vt-stat">
+          <span class="vt-stat-k">累计省下</span>
+          <span class="vt-stat-v text-volt">96.4<span class="vt-stat-u">元</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="vt-rail vt-rise vt-rise-3 mt-4" data-filter-group="#recordList [data-rec]">
+      <button type="button" class="vt-chip vt-chip-on" data-filter="all">全部 8</button>
+      <button type="button" class="vt-chip vt-chip-off" data-filter="fast">直流快充</button>
+      <button type="button" class="vt-chip vt-chip-off" data-filter="slow">交流慢充</button>
+      <button type="button" class="vt-chip vt-chip-off" data-filter="bill">待开票</button>
+    </div>
+
+    <div id="recordList" class="mt-3 flex flex-col gap-2.5">
+
+      <p class="vt-eyebrow mt-1" data-rec data-tag="__none">今天</p>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="fast bill">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">观海路超充站 · A1</p>
+          <p class="mt-0.5 text-[10px] text-faint">21:08–21:46 · 41.28 kWh · 38 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥28.74</p>
+          <p class="mt-0.5 text-[9px] text-faint">会员价</p>
+        </div>
+      </a>
+
+      <p class="vt-eyebrow mt-2" data-rec data-tag="__none">本周</p>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="fast">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">江南路充电广场 · C3</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 25 日 22:40 · 28.60 kWh · 26 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥27.18</p>
+          <p class="mt-0.5 text-[9px] text-faint">夜充优惠</p>
+        </div>
+      </a>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="slow">
+        <span class="vt-gun-ico vt-gun-off"><i class="ph ph-plugs-connected"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">东部新城 B 区地库 · B2</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 24 日 09:12 · 18.20 kWh · 3 h 20 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥14.92</p>
+          <p class="mt-0.5 text-[9px] text-faint">公司车位</p>
+        </div>
+      </a>
+
+      <p class="vt-eyebrow mt-2" data-rec data-tag="__none">12 月</p>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="fast">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">鄞州万达 P2 停车场 · A4</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 21 日 18:30 · 33.40 kWh · 42 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥36.74</p>
+          <p class="mt-0.5 text-[9px] text-faint">已支付</p>
+        </div>
+      </a>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="fast bill">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">观海路超充站 · A2</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 18 日 20:05 · 39.80 kWh · 35 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥27.86</p>
+          <p class="mt-0.5 text-[9px] text-faint">会员价</p>
+        </div>
+      </a>
+
+      <a href="receipt.html" class="vt-card flex items-center gap-3" data-rec data-tag="slow">
+        <span class="vt-gun-ico vt-gun-off"><i class="ph ph-plugs-connected"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">东部新城 B 区地库 · B2</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 15 日 09:02 · 16.40 kWh · 3 h 05 min</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="vt-num text-[13px] font-semibold">¥13.45</p>
+          <p class="mt-0.5 text-[9px] text-faint">公司车位</p>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="mt-4 text-center text-[10px] text-faint">已显示最近 30 天 · 更早记录请在网页版导出</p>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab vt-tab-active" aria-current="page"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

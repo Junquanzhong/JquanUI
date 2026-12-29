@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登录 · 绿循 GreenLoop</title>
+<meta name="description" content="手机号验证码登录绿循，可选择居民端或回收员端。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="gl-screen px-6 pt-4">
+
+    <div class="gl-rise gl-rise-1 flex items-center gap-3">
+      <span class="grid size-12 place-items-center rounded-2xl bg-primary text-2xl text-white shadow-float">
+        <i class="ph ph-recycle"></i>
+      </span>
+      <div>
+        <p class="text-lg font-semibold tracking-tight">绿循 GreenLoop</p>
+        <p class="mt-0.5 text-[11px] text-muted dark:text-[#9BB0A4]">让每一克废品回到循环里</p>
+      </div>
+    </div>
+
+    <h1 class="gl-rise gl-rise-2 mt-8 text-[26px] font-semibold leading-snug tracking-tight">
+      回收这件事，<br>从一次上门开始
+    </h1>
+    <p class="gl-rise gl-rise-2 mt-2 text-[12px] leading-relaxed text-muted dark:text-[#9BB0A4]">
+      手机号登录即可预约上门回收，实时查价、积分兑换与环保账单都会同步。
+    </p>
+
+    <div class="gl-rise gl-rise-3 mt-6 flex gap-2" role="tablist" aria-label="选择身份">
+      <button type="button" class="gl-time" role="tab" aria-selected="true" aria-pressed="true">我是居民</button>
+      <button type="button" class="gl-time" role="tab" aria-selected="false" aria-pressed="false">我是回收员</button>
+    </div>
+
+    <div class="gl-rise gl-rise-3 mt-4 grid gap-2.5">
+      <label class="sr-only" for="phone">手机号</label>
+      <div class="flex items-center gap-2 rounded-field border border-line bg-surface px-3.5 dark:border-[#27392F] dark:bg-[#101C16]">
+        <span class="text-[12px] text-muted dark:text-[#9BB0A4]">+86</span>
+        <input id="phone" type="tel" inputmode="numeric" class="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint" placeholder="请输入手机号" value="138 0000 6621">
+      </div>
+
+      <div class="flex items-center gap-2 rounded-field border border-line bg-surface px-3.5 dark:border-[#27392F] dark:bg-[#101C16]">
+        <label class="sr-only" for="code">验证码</label>
+        <input id="code" type="text" inputmode="numeric" class="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint" placeholder="6 位验证码">
+        <button type="button" class="shrink-0 text-[12px] font-medium text-primary">获取验证码</button>
+      </div>
+    </div>
+
+    <a href="index.html" class="gl-btn gl-rise gl-rise-4 mt-4">登录 / 注册</a>
+
+    <div class="gl-rise gl-rise-4 mt-3 flex items-center justify-center gap-1.5 text-[10px] text-muted dark:text-[#9BB0A4]">
+      <i class="ph ph-check-square text-primary"></i>
+      已阅读并同意 <button type="button" class="text-primary">用户协议</button> 与 <button type="button" class="text-primary">隐私政策</button>
+    </div>
+
+    <div class="gl-rise gl-rise-5 mt-8 flex items-center gap-3">
+      <span class="h-px flex-1 bg-line dark:bg-[#27392F]"></span>
+      <span class="text-[10px] text-faint dark:text-[#6C8277]">其他方式</span>
+      <span class="h-px flex-1 bg-line dark:bg-[#27392F]"></span>
+    </div>
+
+    <div class="gl-rise gl-rise-5 mt-4 grid grid-cols-2 gap-2.5">
+      <button type="button" class="gl-btn-soft py-3"><i class="ph ph-chat-circle-dots"></i>微信登录</button>
+      <button type="button" class="gl-btn-soft py-3"><i class="ph ph-fingerprint"></i>面容登录</button>
+    </div>
+
+    <p class="mt-8 text-center text-[10px] text-faint dark:text-[#6C8277]">宁波江北 · 绿循环保科技</p>
+  </main>
+</div>
+
+</body>
+</html>

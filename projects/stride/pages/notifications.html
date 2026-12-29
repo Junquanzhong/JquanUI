@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride 步野 · 通知</title>
+<meta name="description" content="训练提醒、教练消息与系统通知。">
+<meta name="theme-color" content="#F1F7F5">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/sd-theme.css?v=20261228-b1">
+<link rel="stylesheet" href="../design-system/tokens/sd-ui.css?v=20261228-b1">
+<script src="../design-system/tokens/sd.config.js?v=20261228-b1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/sd-shell.js?v=20261228-b1" defer></script>
+</head>
+<body class="sd-app">
+
+<div class="sd-phone">
+  <div class="sd-notch" aria-hidden="true"></div>
+  <div class="sd-ambient" aria-hidden="true"></div>
+
+  <div class="sd-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="sd-screen relative z-10">
+
+    <header class="sd-top sd-rise sd-rise-1">
+      <a href="profile.html" class="sd-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">通知</p>
+      <button type="button" class="sd-icon-btn" aria-label="全部已读" data-read-all><i class="ph ph-checks"></i></button>
+    </header>
+
+    <div class="sd-seg sd-rise sd-rise-2 mt-4" role="tablist" aria-label="通知分类">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="coach">教练</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="plan">提醒</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="sys">系统</button>
+    </div>
+
+    <p class="sd-rise sd-rise-2 mt-4 text-xs font-semibold text-faint">今天</p>
+
+    <div class="mt-2 flex flex-col gap-2.5">
+      <a href="coach.html" class="sd-rise sd-rise-3 relative flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card transition-colors active:bg-soft" data-unread>
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><i class="ph ph-chat-circle-dots"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">教练 陈野</p>
+            <span class="text-xs font-semibold text-faint">08:52</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">今天改成恢复向核心，重量降一档，别加次数。</p>
+        </div>
+        <span class="sd-dot-unread" aria-hidden="true"></span>
+      </a>
+
+      <a href="plan.html" class="sd-rise sd-rise-3 relative flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card transition-colors active:bg-soft" data-unread>
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-amber/16 text-amber-deep"><i class="ph ph-alarm"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">训练提醒</p>
+            <span class="text-xs font-semibold text-faint">07:30</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">今天还差 1 次训练达标，18:00 前完成最合适。</p>
+        </div>
+        <span class="sd-dot-unread" aria-hidden="true"></span>
+      </a>
+
+      <a href="challenges.html" class="sd-rise sd-rise-4 flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card transition-colors active:bg-soft">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lime/20 text-lime-deep"><i class="ph ph-trophy"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">挑战进度</p>
+            <span class="text-xs font-semibold text-faint">昨天</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">12 月步数挑战已达成 300,000 步，排名升到 128。</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="sd-rise sd-rise-5 mt-4 text-xs font-semibold text-faint">更早</p>
+
+    <div class="mt-2 flex flex-col gap-2.5">
+      <a href="summary.html" class="sd-rise sd-rise-5 flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card transition-colors active:bg-soft">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-mint/15 text-mint-deep"><i class="ph ph-check-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">训练完成</p>
+            <span class="text-xs font-semibold text-faint">12 月 26 日</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">下肢力量 41 分钟，消耗 386 kcal，创本月新高。</p>
+        </div>
+      </a>
+
+      <div class="sd-rise sd-rise-5 flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-soft text-muted"><i class="ph ph-watch"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">设备已连接</p>
+            <span class="text-xs font-semibold text-faint">12 月 24 日</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Stride Band 2 已配对，步数与心率将自动同步。</p>
+        </div>
+      </div>
+
+      <div class="sd-rise sd-rise-6 flex items-start gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-soft text-muted"><i class="ph ph-sparkle"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">新版本已就绪</p>
+            <span class="text-xs font-semibold text-faint">12 月 20 日</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">v1.4.2 增加了呼吸放松课程与心率区间提醒。</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-5 text-center text-xs text-faint">只推送与你训练相关的消息，其它一律不发</p>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="sd-dock-fade" aria-hidden="true"></div>
+  <nav class="sd-dock" aria-label="主导航">
+    <a href="index.html" class="sd-tab"><i class="ph ph-house sd-tab-icon"></i>今日</a>
+    <a href="workouts.html" class="sd-tab"><i class="ph ph-barbell sd-tab-icon"></i>课程</a>
+    <a href="live.html" class="sd-dock-fab" aria-label="开始训练"><i class="ph-fill ph-play"></i></a>
+    <a href="stats.html" class="sd-tab"><i class="ph ph-chart-line-up sd-tab-icon"></i>数据</a>
+    <a href="profile.html" class="sd-tab sd-tab-active"><i class="ph-fill ph-user sd-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

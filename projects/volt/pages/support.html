@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 帮助与报障</title>
+<meta name="description" content="伏特 Volt 帮助中心：充电失败、扣费异常、桩体故障一键上报，7×24 客服在线。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10 pb-32">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="charging.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">帮助与报障</h1>
+      <a href="support.html" class="vt-icon-btn" aria-label="客服"><i class="ph ph-headset"></i></a>
+    </header>
+
+    <section class="vt-hero vt-rise vt-rise-2 mt-4 px-5 pb-5 pt-5">
+      <p class="vt-eyebrow">7×24 客服</p>
+      <p class="mt-1.5 text-[17px] font-semibold">遇到问题，先报障再离开</p>
+      <p class="mt-1.5 text-[10.5px] leading-relaxed text-muted">提交后 5 分钟内会有专员联系；若因桩体故障导致充电失败，占位费可全额减免。</p>
+      <div class="mt-3 flex items-center gap-2">
+        <a href="support.html" class="vt-chip vt-chip-on"><i class="ph ph-phone"></i> 400-828-1288</a>
+        <span class="vt-chip vt-chip-off">在线客服</span>
+      </div>
+    </section>
+
+    <div class="vt-rise vt-rise-3 mt-4 grid grid-cols-4 gap-2">
+      <a href="support.html" class="vt-action"><i class="ph ph-plugs"></i>充电失败</a>
+      <a href="wallet.html" class="vt-action"><i class="ph ph-receipt"></i>扣费异常</a>
+      <a href="support.html" class="vt-action"><i class="ph ph-wrench"></i>桩体故障</a>
+      <a href="invoice.html" class="vt-action"><i class="ph ph-file-text"></i>发票问题</a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">提交报障</h2>
+      <span class="vt-section-link">预计 5 分钟响应</span>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 flex flex-col gap-2.5">
+
+      <div class="rounded-card border border-line bg-surface px-4 py-1">
+        <div class="vt-row">
+          <i class="ph ph-map-pin w-5 text-[15px] text-primary"></i>
+          <div class="flex-1">
+            <p class="text-[11px] text-faint">站点</p>
+            <p class="mt-0.5 text-[12px] font-medium">观海路超充站 · A1 液冷桩</p>
+          </div>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </div>
+        <div class="vt-row">
+          <i class="ph ph-hash w-5 text-[15px] text-primary"></i>
+          <div class="flex-1">
+            <p class="text-[11px] text-faint">桩号</p>
+            <p class="vt-num mt-0.5 text-[12px] font-medium">8802 1145</p>
+          </div>
+          <button type="button" class="vt-copy text-faint" data-copy="8802 1145" aria-label="复制桩号"><i class="ph ph-copy text-[13px]"></i></button>
+        </div>
+      </div>
+
+      <div class="rounded-card border border-line bg-surface p-4">
+        <p class="text-[11px] text-faint">问题类型</p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          <button type="button" class="vt-chip vt-chip-on">无法启动</button>
+          <button type="button" class="vt-chip vt-chip-off">中途断电</button>
+          <button type="button" class="vt-chip vt-chip-off">功率偏低</button>
+          <button type="button" class="vt-chip vt-chip-off">枪头损坏</button>
+          <button type="button" class="vt-chip vt-chip-off">屏幕异常</button>
+          <button type="button" class="vt-chip vt-chip-off">其他</button>
+        </div>
+      </div>
+
+      <div class="rounded-card border border-line bg-surface p-4">
+        <p class="text-[11px] text-faint">补充照片（选填）</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <button type="button" class="vt-upload"><i class="ph ph-camera"></i>添加</button>
+          <div class="vt-upload vt-upload-file">
+            <i class="ph ph-image"></i>IMG_2045
+          </div>
+          <div class="vt-upload vt-upload-file">
+            <i class="ph ph-image"></i>IMG_2046
+          </div>
+        </div>
+      </div>
+
+      <label class="rounded-card border border-line bg-surface p-4">
+        <span class="text-[11px] text-faint">问题描述</span>
+        <textarea rows="3" placeholder="插枪后 App 一直显示「等待桩体响应」，等了 3 分钟没有电流……" class="mt-2 w-full resize-none bg-transparent text-[12px] leading-relaxed text-ink outline-none placeholder:text-faint"></textarea>
+      </label>
+
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">常见问题</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-1">
+      <details class="vt-faq" open>
+        <summary>为什么充电功率比标称低很多？<i class="ph ph-caret-down"></i></summary>
+        <p>常见原因有三个：电池温度低于 10℃ 或高于 45℃ 会自动降功率；电量超过 80% 后进入涓流保护；同站多车同时充电会动态分配功率。冬季建议提前开启「出发前电池预热」。</p>
+      </details>
+      <details class="vt-faq">
+        <summary>充电枪拔不下来怎么办？<i class="ph ph-caret-down"></i></summary>
+        <p>先在 App 点击「停止充电」并确认订单结束，听到桩体解锁声后再拔。若仍锁死，可在车机中控解锁充电口，或拉动后备箱内的机械应急拉索。切勿硬拽，避免损坏锁止机构。</p>
+      </details>
+      <details class="vt-faq">
+        <summary>占位费怎么算，能减免吗？<i class="ph ph-caret-down"></i></summary>
+        <p>充满后 15 分钟开始按 0.5 元/分钟计费，封顶 30 元/次。因桩体故障、App 无法停止等平台原因导致的占位费，可在 48 小时内提交报障申请全额减免。</p>
+      </details>
+      <details class="vt-faq">
+        <summary>发票多久能开出来？<i class="ph ph-caret-down"></i></summary>
+        <p>电子发票在工作日 1 分钟内自动出票并推送到预留邮箱；企业专票需 1–3 个工作日审核。已开票订单如需重开，请在 90 天内提交红冲申请。</p>
+      </details>
+    </div>
+
+  </main>
+
+  <div class="vt-bottom">
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="vt-btn-ghost flex-1"><i class="ph ph-headset"></i> 转人工</a>
+      <button type="button" class="vt-btn flex-1"><i class="ph ph-paper-plane-tilt"></i> 提交报障</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

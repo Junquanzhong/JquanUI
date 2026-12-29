@@ -1,0 +1,313 @@
+/* ---------- print ----------
+   Layered on top of JquanUI 4.75's opt-in preset (dist/print.css), which supplies
+   the page boxes (jq-a4), .print-only / .no-print, .print-document typography and
+   table header repetition. This file only carries what is specific to this site:
+   which chrome disappears, the letterhead, and the type scale that survives paper.
+
+   !important is deliberate here. The atom sheet is built into adoptedStyleSheets,
+   so a compiled class like .text-[clamp(38px,4.8vw,74px)] out-ranks any plain
+   element selector we could write. Print is a separate medium — overriding it
+   wholesale is the honest way to get a document instead of a screenshot. */
+
+@media print {
+  @page {
+    background: #fff;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  /* Chrome: none of it belongs on paper. */
+  .pd-header,
+  .pd-drawer,
+  .pd-drawer-veil,
+  .pd-progress,
+  .pd-cursor,
+  .pd-cursor-dot,
+  .pd-cursor-ring,
+  .pd-toast,
+  .pd-modal,
+  .pd-skip,
+  .pd-lang,
+  .pd-marquee,
+  canvas,
+  video,
+  [data-no-print],
+  [data-print-ignore="true"],
+  button:not(.print-keep),
+  .no-print {
+    display: none !important;
+  }
+
+  footer,
+  .pd-footer {
+    display: none !important;
+  }
+
+  /* Layout: the paper is narrower than any desktop breakpoint, so the atom
+     grid collapses to one column by itself. Just take the gutters down. */
+  .shell {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  main,
+  section,
+  .in-hero,
+  .in-band {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    background: #fff !important;
+  }
+
+  main > section + section {
+    margin-top: 7mm !important;
+  }
+
+  /* Type scale for paper — the display sizes are built for a 1440 screen. */
+  main h1,
+  main .in-h1 {
+    font-size: 23pt !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 3mm !important;
+  }
+
+  main h2,
+  main .in-h2 {
+    font-size: 14pt !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    margin-bottom: 2mm !important;
+  }
+
+  main h3 {
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  main p,
+  main li,
+  main dd,
+  main dt,
+  main td,
+  main th,
+  main blockquote,
+  main figcaption {
+    font-size: 9.8pt !important;
+    line-height: 1.55 !important;
+    color: #1b1f2b !important;
+  }
+
+  main .in-lede,
+  main .in-kicker {
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+
+  main .in-kicker {
+    color: #2b46ff !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+  }
+
+  /* Numbers that carry the story stay tabular and legible. */
+  main [data-count],
+  main .in-stat {
+    font-size: 18pt !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Panels, cards and image frames: hairline instead of shadow, no rounding
+     that a printer cannot reproduce. */
+  main [class*="rounded-"],
+  main [class*="shadow-"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  main [class*="bg-ink"],
+  main [class*="bg-navy"],
+  main [class*="bg-brand"] {
+    background: #fff !important;
+    color: #111 !important;
+    border: 0.25mm solid #c9cedd !important;
+  }
+
+  /* The featured plan is a solid brand surface with white type. Most printers
+     drop background ink by default, so the card is re-cut as a white box with a
+     brand rule and dark text instead of relying on toner. */
+  main .price-card--featured,
+  main .price-card--featured * {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #c9cedd !important;
+  }
+
+  main .price-card--featured {
+    box-shadow: inset 0 0 0 0.4mm #2b46ff !important;
+  }
+
+  /* the tick marks are border-drawn pseudo elements, so they need their own
+     ink once the card turns white */
+  main .price-card--featured .price-list li::before {
+    border-color: #2b46ff !important;
+  }
+
+  main .price-card--featured::before,
+  main .in-hero--band {
+    background: #fff !important;
+  }
+
+  main figure,
+  main blockquote,
+  main table,
+  main tr,
+  main .print-keep {
+    break-inside: avoid-page;
+  }
+
+  main figure img,
+  main img {
+    max-width: 100% !important;
+    max-height: 78mm;
+    object-fit: cover;
+  }
+
+  main a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Tables: repeat the head, keep the grid, no sticky first column. */
+  main table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 8.6pt !important;
+  }
+
+  main th,
+  main td {
+    padding: 1.6mm 2mm !important;
+    border-bottom: 0.2mm solid #d8dbe6 !important;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  main thead th {
+    border-bottom: 0.3mm solid #9aa1b8 !important;
+    color: #111 !important;
+    font-weight: 600;
+  }
+
+  main .cmp-table td:first-child,
+  main .cmp-table th:first-child {
+    position: static !important;
+    background: #fff !important;
+  }
+
+  /* Two-up strips (stat rows, card pairs) keep their base two columns — they
+     read as a table at A4 width. Only the wide breakpoint layouts, which no
+     longer apply on paper, would have been sharper; nothing to undo. */
+
+  /* Captions on hero art are overlaid on screen; on paper they sit under the
+     image so no text is ever printed on top of the artwork. */
+  main .in-art,
+  main figure[class*="aspect-"] {
+    display: block !important;
+    height: auto !important;
+    margin-bottom: 1mm !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  main .in-art img,
+  main figure[class*="aspect-"] img {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 46mm !important;
+    max-height: none !important;
+    object-fit: cover;
+    transform: none !important;
+  }
+
+  main .in-art figcaption,
+  main figure[class*="aspect-"] figcaption {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 2.4mm 0 0 !important;
+    background: none !important;
+    color: #5b6178 !important;
+    font-size: 8.2pt !important;
+    line-height: 1.45 !important;
+    transform: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* The letterhead is written by js/site.js at print time, so any page becomes a
+   document without a second template to maintain. */
+.print-head,
+.print-foot {
+  display: none;
+}
+
+@media print {
+  .print-head {
+    display: block !important;
+    margin: 0 0 6mm 0;
+    padding: 0 0 3mm 0;
+    border-bottom: 0.4mm solid #111;
+  }
+
+  .print-head__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+
+  .print-head__brand {
+    font-size: 8.6pt;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .print-head__meta {
+    font-size: 7.6pt;
+    color: #5b6178;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-head__title {
+    margin: 2.4mm 0 0 !important;
+    font-size: 13pt !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    font-weight: 600;
+  }
+
+  /* A quiet closing rule with the contact route, so a printed case study or
+     price sheet still tells someone how to reply. */
+  .print-foot {
+    display: block !important;
+    margin-top: 8mm;
+    padding-top: 2.5mm;
+    border-top: 0.25mm solid #c9cedd;
+    font-size: 7.6pt;
+    color: #5b6178;
+  }
+}
+

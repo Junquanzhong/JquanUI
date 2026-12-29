@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 午餐明细</title>
+<meta name="description" content="一餐的热量、三大营养素与食物分解，附 AI 餐后建议。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="diary.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">午餐</h1>
+      <a href="scan.html" class="ha-icon-btn" aria-label="重新识别"><i class="ph ph-arrows-clockwise"></i></a>
+    </header>
+
+    <section class="ha-hero ha-rise ha-rise-2 mt-3 px-5 py-5">
+      <div class="flex items-center gap-4">
+        <div class="ha-ring size-[104px]">
+          <svg viewBox="0 0 120 120" role="img" aria-label="本餐占今日目标 33%">
+            <circle class="ha-arc ha-arc-track-light" cx="60" cy="60" r="52" stroke-width="8" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-white" cx="60" cy="60" r="52" stroke-width="8" pathLength="100" data-arc="33"/>
+          </svg>
+          <div class="ha-ring-center">
+            <p class="ha-num text-[19px] font-semibold leading-none">33<span class="text-[9px] font-normal">%</span></p>
+            <p class="mt-0.5 text-[8.5px] text-white/70">今日目标</p>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs text-white/75">12:38 · 共 4 项食物</p>
+          <p class="ha-num mt-1 text-[32px] font-semibold leading-none">592<span class="ml-1 text-xs font-normal text-white/70">kcal</span></p>
+          <div class="mt-3 flex gap-1.5">
+            <span class="rounded-pill bg-white/18 px-2 py-0.5 text-[9.5px]">蛋白 42 g</span>
+            <span class="rounded-pill bg-white/18 px-2 py-0.5 text-[9.5px]">碳水 50 g</span>
+            <span class="rounded-pill bg-white/18 px-2 py-0.5 text-[9.5px]">脂肪 15 g</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ha-section ha-rise ha-rise-3">
+      <h2 class="ha-section-title">食物分解</h2>
+      <span class="text-xs text-faint">按克重估算</span>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+
+      <div class="ha-row">
+        <span class="ha-food ha-food-c"><i class="ph ph-bowl-food"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">糙米饭</p>
+          <div class="ha-bar ha-bar-thin mt-1.5"><i data-bar="78"></i></div>
+          <p class="mt-1.5 text-[9.5px] text-faint">210 g · 碳水 44 g · 蛋白 5 g</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">268</p>
+      </div>
+
+      <div class="ha-row">
+        <span class="ha-food ha-food-p"><i class="ph ph-fish"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">香煎鸡胸</p>
+          <div class="ha-bar ha-bar-mint ha-bar-thin mt-1.5"><i data-bar="64"></i></div>
+          <p class="mt-1.5 text-[9.5px] text-faint">120 g · 蛋白 34 g · 脂肪 8 g</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">246</p>
+      </div>
+
+      <div class="ha-row">
+        <span class="ha-food ha-food-v"><i class="ph ph-plant"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">西兰花</p>
+          <div class="ha-bar ha-bar-mint ha-bar-thin mt-1.5"><i data-bar="22"></i></div>
+          <p class="mt-1.5 text-[9.5px] text-faint">80 g · 碳水 6 g · 蛋白 3 g</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">34</p>
+      </div>
+
+      <div class="ha-row">
+        <span class="ha-food ha-food-f"><i class="ph ph-drop"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">橄榄油</p>
+          <div class="ha-bar ha-bar-coral ha-bar-thin mt-1.5"><i data-bar="18"></i></div>
+          <p class="mt-1.5 text-[9.5px] text-faint">5 g · 脂肪 5 g</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">44</p>
+      </div>
+
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">本餐营养占比</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end gap-1.5">
+        <div class="flex-1">
+          <div class="ha-bar"><i data-bar="72"></i></div>
+          <p class="mt-2 text-xs font-medium text-muted">蛋白质 <span class="ha-num text-ink">42 g</span></p>
+          <p class="text-[9px] text-faint">占今日 58%</p>
+        </div>
+        <div class="flex-1">
+          <div class="ha-bar ha-bar-amber"><i data-bar="42"></i></div>
+          <p class="mt-2 text-xs font-medium text-muted">碳水 <span class="ha-num text-ink">50 g</span></p>
+          <p class="text-[9px] text-faint">占今日 30%</p>
+        </div>
+        <div class="flex-1">
+          <div class="ha-bar ha-bar-coral"><i data-bar="48"></i></div>
+          <p class="mt-2 text-xs font-medium text-muted">脂肪 <span class="ha-num text-ink">15 g</span></p>
+          <p class="text-[9px] text-faint">占今日 39%</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">餐后建议</h2>
+      <a href="coach.html" class="ha-section-link">问营养师 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-primary/20 bg-primary-soft p-4">
+      <p class="flex items-start gap-2 text-xs leading-relaxed text-ink">
+        <i class="ph-fill ph-sparkle mt-0.5 shrink-0 text-primary"></i>
+        蛋白质已经吃够一半，晚餐可以把主食换成杂粮并补一份深色蔬菜；今天纤维还差 9 g。
+      </p>
+      <div class="mt-3 flex gap-2">
+        <a href="recipe.html" class="ha-chip ha-chip-on">推荐高纤晚餐</a>
+        <a href="meal.html" class="ha-chip ha-chip-off">改成小份</a>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">备注</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <p class="text-xs leading-relaxed text-muted">食堂二楼 · 少油 · 米饭只吃了三分之二</p>
+      <div class="mt-3 flex items-center gap-2">
+        <span class="ha-chip ha-chip-off"><i class="ph ph-camera"></i> 原图 1 张</span>
+        <span class="ha-chip ha-chip-off"><i class="ph ph-map-pin"></i> 公司食堂</span>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="ha-bottom">
+    <div class="flex items-center gap-3">
+      <button type="button" class="ha-icon-btn border border-line bg-surface" aria-label="删除"><i class="ph ph-trash"></i></button>
+      <button type="button" class="ha-btn flex-1" data-sheet-open="edit-sheet"><i class="ph ph-pencil-simple"></i> 编辑这餐</button>
+    </div>
+  </div>
+
+  <div class="ha-veil" data-open="false"></div>
+  <div class="ha-sheet" id="edit-sheet" data-open="false" role="dialog" aria-label="编辑这餐">
+    <div class="ha-sheet-bar" aria-hidden="true"></div>
+    <h3 class="text-sm font-semibold">编辑这餐</h3>
+    <div class="mt-3 flex flex-col gap-2">
+      <button type="button" class="ha-opt"><span class="ha-food ha-food-p"><i class="ph ph-clock"></i></span><span class="flex-1 text-left text-sm font-semibold">改用餐时间</span><span class="ha-num text-xs text-muted">12:38</span></button>
+      <button type="button" class="ha-opt"><span class="ha-food"><i class="ph ph-fork-knife"></i></span><span class="flex-1 text-left text-sm font-semibold">改为其他餐次</span><i class="ph ph-caret-right text-faint"></i></button>
+      <button type="button" class="ha-opt"><span class="ha-food ha-food-p"><i class="ph ph-arrows-left-right"></i></span><span class="flex-1 text-left text-sm font-semibold">复制到昨天</span><i class="ph ph-caret-right text-faint"></i></button>
+    </div>
+    <button type="button" class="ha-btn-ghost mt-3 w-full" data-sheet-close>取消</button>
+  </div>
+</div>
+
+</body>
+</html>

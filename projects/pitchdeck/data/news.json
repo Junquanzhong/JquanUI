@@ -1,0 +1,52 @@
+{
+  "posts": [
+    {
+      "date": "12 Mar 2026",
+      "category": "Product",
+      "cat": "product",
+      "title": "Why we delete the workflow instead of digitising it",
+      "excerpt": "Four questions we ask before a single screen gets designed — and the one that usually kills the project.",
+      "href": "news-story.html"
+    },
+    {
+      "date": "27 Feb 2026",
+      "category": "Company",
+      "cat": "company",
+      "title": "Six weeks, then prove it — our go-live rule",
+      "excerpt": "If a portal is not in production in six weeks, the scope was wrong. Here is how we keep that promise honest.",
+      "href": "news-story.html"
+    },
+    {
+      "date": "14 Feb 2026",
+      "category": "Product",
+      "cat": "product",
+      "title": "Offline sync: the merge rule we settled on",
+      "excerpt": "Evidence merges additively, price resolves server-side. Two years of field data behind one sentence.",
+      "href": "news-story.html"
+    },
+    {
+      "date": "30 Jan 2026",
+      "category": "Research",
+      "cat": "research",
+      "title": "What 4.8M orders say about status emails",
+      "excerpt": "We tagged 90 days of inbox traffic across 14 markets. 41% of it was one question, asked four ways.",
+      "href": "news-story.html"
+    },
+    {
+      "date": "16 Jan 2026",
+      "category": "Company",
+      "cat": "company",
+      "title": "Rotterdam studio, second floor",
+      "excerpt": "We moved into the building where the first portal was drawn. A short note on why the room matters.",
+      "href": "news-story.html"
+    },
+    {
+      "date": "08 Jan 2026",
+      "category": "Product",
+      "cat": "product",
+      "title": "Price and stock, without a second truth",
+      "excerpt": "Why the portal never stores a price: contract pricing is read at render time, from the system that owns it.",
+      "href": "news-story.html"
+    }
+  ]
+}

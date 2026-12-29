@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 课程库</title>
+<meta name="description" content="按科目与考点挑选精讲课程。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <div class="min-w-0">
+        <p class="li-eyebrow">48 门课 · 12 位讲师</p>
+        <h1 class="li-title mt-1">课程库</h1>
+      </div>
+      <button type="button" class="li-icon-btn" aria-label="搜索"><i class="ph ph-magnifying-glass"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-4 flex gap-2 overflow-x-auto pb-1" data-filter-group="course">
+      <button type="button" class="li-chip li-chip-on" data-filter="all">全部</button>
+      <button type="button" class="li-chip" data-filter="math">数学</button>
+      <button type="button" class="li-chip" data-filter="eng">英语</button>
+      <button type="button" class="li-chip" data-filter="pol">政治</button>
+      <button type="button" class="li-chip" data-filter="cs">408</button>
+    </div>
+
+    <div class="li-rise li-rise-3 mt-4 flex flex-col gap-3">
+
+      <a href="course.html" class="li-course li-course-lg" data-seg-key="course" data-tag="math">
+        <img src="../assets/media/library.jpg" alt="线性代数精讲课程" width="1200" height="900">
+        <div class="li-course-body">
+          <div class="flex items-center gap-2">
+            <span class="li-badge li-badge-lime">进行中 · 62%</span>
+            <span class="li-badge li-badge-ink">数学一</span>
+            
+          </div>
+          <p class="mt-2 text-lg font-semibold">线性代数 · 向量空间精讲</p>
+          <p class="mt-1 text-xs text-white/75">陈其 · 32 讲 · 共 9 小时 40 分</p>
+        </div>
+      </a>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a href="course.html" class="li-course li-course-md" data-seg-key="course" data-tag="eng">
+          <img src="../assets/media/notes.jpg" alt="英语阅读真题拆解" width="1200" height="900">
+          <div class="li-course-body">
+            <span class="li-badge li-badge-lime">推荐</span>
+            <p class="mt-1.5 text-sm font-semibold">英语阅读真题拆解</p>
+            <p class="mt-0.5 text-[10px] text-white/75">24 讲 · 未开始</p>
+          </div>
+        </a>
+        <a href="course.html" class="li-course li-course-md" data-seg-key="course" data-tag="pol">
+          <img src="../assets/media/focus.jpg" alt="马原核心考点串讲" width="1200" height="900">
+          <div class="li-course-body">
+            <span class="li-badge li-badge-amber">薄弱优先</span>
+            <p class="mt-1.5 text-sm font-semibold">马原核心考点串讲</p>
+            <p class="mt-0.5 text-[10px] text-white/75">18 讲 · 已学 3 讲</p>
+          </div>
+        </a>
+      </div>
+
+      <a href="course.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="course" data-tag="cs">
+        <div class="flex items-center gap-3">
+          <img src="../assets/media/desk.jpg" alt="数据结构 408 精讲" class="li-thumb h-16 rounded-field object-cover" width="1200" height="900">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">数据结构 408 · 树与图</p>
+            <p class="mt-1 text-[10px] text-faint">王砚 · 20 讲 · 6 小时 12 分</p>
+            <div class="li-bar li-bar-thin mt-2"><i data-bar="26"></i></div>
+          </div>
+        </div>
+      </a>
+
+      <a href="course.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="course" data-tag="math">
+        <div class="flex items-center gap-3">
+          <img src="../assets/media/notes.jpg" alt="概率论冲刺" class="li-thumb h-16 rounded-field object-cover" width="1200" height="900">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">概率论 · 大题冲刺 12 讲</p>
+            <p class="mt-1 text-[10px] text-faint">陈其 · 12 讲 · 4 小时</p>
+            <div class="li-bar li-bar-thin li-bar-lime mt-2"><i data-bar="8"></i></div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="li-section li-rise li-rise-4">
+      <h2 class="li-section-title">按薄弱考点精选</h2>
+      <span class="li-section-link">基于你的错题</span>
+    </div>
+
+    <div class="li-rail li-rise li-rise-4 mt-3">
+      <a href="course.html" class="li-course li-course-sm li-course-w">
+        <img src="../assets/media/focus.jpg" alt="相似对角化四步法" width="1200" height="900">
+        <div class="li-course-body">
+          <span class="li-badge li-badge-coral">12 分钟</span>
+          <p class="mt-1.5 text-sm font-semibold">相似对角化四步法</p>
+        </div>
+      </a>
+      <a href="course.html" class="li-course li-course-sm li-course-w">
+        <img src="../assets/media/library.jpg" alt="剩余价值率" width="1200" height="900">
+        <div class="li-course-body">
+          <span class="li-badge li-badge-coral">9 分钟</span>
+          <p class="mt-1.5 text-sm font-semibold">剩余价值率三类题型</p>
+        </div>
+      </a>
+      <a href="course.html" class="li-course li-course-sm li-course-w">
+        <img src="../assets/media/notes.jpg" alt="态度题信号词" width="1200" height="900">
+        <div class="li-course-body">
+          <span class="li-badge li-badge-coral">8 分钟</span>
+          <p class="mt-1.5 text-sm font-semibold">态度题信号词速判</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab li-tab-active"><i class="ph-fill ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab"><i class="ph ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

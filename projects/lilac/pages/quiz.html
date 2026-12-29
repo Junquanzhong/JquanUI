@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 练习</title>
+<meta name="description" content="线性代数特征值专项练习。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="subject.html" class="li-icon-btn" aria-label="退出练习"><i class="ph ph-x"></i></a>
+      <div class="text-center">
+        <p class="li-num text-xs font-semibold text-muted">第 <span data-count="3"></span> / 12 题</p>
+        <p class="text-[10px] font-semibold text-faint">已用 04:18</p>
+      </div>
+      <button type="button" class="li-icon-btn" aria-label="收藏本题"><i class="ph ph-bookmark-simple"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-3">
+      <div class="li-bar li-bar-thin"><i data-bar="25"></i></div>
+      <div class="mt-2 flex items-center justify-between">
+        <span class="li-badge li-badge-violet">单选</span>
+        <span class="li-badge li-badge-teal">特征值 · 难度 ★★★</span>
+      </div>
+    </div>
+
+    <section class="li-card li-rise li-rise-2 mt-4">
+      <p class="text-[11px] font-semibold text-faint">题干</p>
+      <p class="mt-2 text-sm font-semibold leading-relaxed text-ink">设 A 为 3 阶方阵，其特征值为 1、2、2。若要判断 A 是否可以对角化，最关键的一步是核对：</p>
+
+    </section>
+
+    <div class="li-rise li-rise-3 mt-4 flex flex-col gap-2.5" data-radio-group>
+
+      <button type="button" class="li-opt" data-radio aria-checked="false">
+        <span class="li-radio"><i class="ph ph-check"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="text-sm font-semibold">A</span>
+          <span class="mt-0.5 block text-xs leading-relaxed text-muted">秩为 3，说明三个特征向量线性无关</span>
+        </span>
+      </button>
+
+      <button type="button" class="li-opt li-opt-on" data-radio aria-checked="true">
+        <span class="li-radio"><i class="ph ph-check"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="text-sm font-semibold">B</span>
+          <span class="mt-0.5 block text-xs leading-relaxed text-muted">重根 2 对应 2 个线性无关的特征向量</span>
+        </span>
+      </button>
+
+      <button type="button" class="li-opt" data-radio aria-checked="false">
+        <span class="li-radio"><i class="ph ph-check"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="text-sm font-semibold">C</span>
+          <span class="mt-0.5 block text-xs leading-relaxed text-muted">行列式非零，故 A 一定可对角化</span>
+        </span>
+      </button>
+
+      <button type="button" class="li-opt" data-radio aria-checked="false">
+        <span class="li-radio"><i class="ph ph-check"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="text-sm font-semibold">D</span>
+          <span class="mt-0.5 block text-xs leading-relaxed text-muted">A 可逆就一定可对角化</span>
+        </span>
+      </button>
+
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex items-center gap-2 rounded-field bg-primary-soft px-3.5 py-3">
+      <i class="ph ph-lightbulb text-primary"></i>
+      <p class="text-[11px] leading-relaxed text-primary-deep">提示：n 阶方阵可对角化 ⇔ 有 n 个线性无关的特征向量。重根要单独检查几何重数。</p>
+    </div>
+
+    <div class="h-32" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-bottombar">
+    <button type="button" class="li-btn-ghost flex-1"><i class="ph ph-arrow-left"></i> 上一题</button>
+    <a href="result.html" class="li-btn flex-1">确认答案 <i class="ph ph-arrow-right"></i></a>
+  </div>
+</div>
+
+</body>
+</html>

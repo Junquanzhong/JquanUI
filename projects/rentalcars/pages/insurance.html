@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rove 漫行 · 保障方案</title>
+<meta name="description" content="对比四档租车保障方案，查看免赔与救援范围。">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/rv-theme.css?v=20261228-a3">
+<link rel="stylesheet" href="../design-system/tokens/rv-ui.css?v=20261228-a3">
+<script src="../design-system/tokens/rv.config.js?v=20261228-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/rv-shell.js?v=20261228-a3" defer></script>
+</head>
+<body class="rv-app">
+
+<div class="rv-phone">
+  <div class="rv-notch" aria-hidden="true"></div>
+  <div class="rv-ambient" aria-hidden="true"></div>
+
+  <div class="rv-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="rv-screen relative z-10">
+
+    <header class="rv-top rv-rise rv-rise-1">
+      <a href="booking.html" class="rv-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">保障方案</p>
+      <button type="button" class="rv-icon-btn" aria-label="保障说明" data-sheet-open="sheet-ins"><i class="ph ph-question"></i></button>
+    </header>
+
+    <div class="rv-hero rv-rise rv-rise-2 mt-4 p-5">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky">当前已选</p>
+      <h1 class="mt-2 text-[22px] font-semibold leading-tight">尊享全险</h1>
+      <p class="mt-2 max-w-[15rem] text-[11px] leading-relaxed text-muted">¥88/天 · 车辆损失与三者无须自付，玻璃轮胎与停运损失全含。</p>
+      <div class="mt-4 flex items-center gap-2">
+        <span class="rv-badge rv-badge-mint"><i class="ph-fill ph-check"></i> 零免赔</span>
+        <span class="rv-badge rv-badge-sky">含停运损失</span>
+      </div>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-3">
+      <h2 class="rv-section-title">可选方案</h2>
+      <span class="rv-section-link">按天计费</span>
+    </div>
+
+    <div class="rv-rise rv-rise-3 mt-3 flex flex-col gap-2.5" data-radio-group>
+      <button type="button" class="rv-plan" data-radio aria-checked="false">
+        <span class="flex items-start justify-between gap-3">
+          <span class="min-w-0">
+            <span class="block text-[14px] font-semibold">基础保障</span>
+            <span class="mt-1 block text-[10px] leading-relaxed text-faint">三者险 200 万 · 车辆损失自付 ¥1,500</span>
+          </span>
+          <span class="text-[13px] font-semibold text-muted">含在租金内</span>
+        </span>
+      </button>
+      <button type="button" class="rv-plan" data-radio aria-checked="false">
+        <span class="flex items-start justify-between gap-3">
+          <span class="min-w-0">
+            <span class="block text-[14px] font-semibold">安心保障</span>
+            <span class="mt-1 block text-[10px] leading-relaxed text-faint">车辆损失自付降至 ¥600 · 含玻璃与轮胎</span>
+          </span>
+          <span class="text-[13px] font-semibold text-ink">¥46<span class="text-[10px] font-medium text-faint">/天</span></span>
+        </span>
+      </button>
+      <button type="button" class="rv-plan rv-plan-on" data-radio aria-checked="true">
+        <span class="flex items-start justify-between gap-3">
+          <span class="min-w-0">
+            <span class="flex items-center gap-2 text-[14px] font-semibold">尊享全险<span class="rv-chip-tag rv-chip-tag-mint">推荐</span></span>
+            <span class="mt-1 block text-[10px] leading-relaxed text-faint">零免赔 · 含停运损失 · 三者险 300 万</span>
+          </span>
+          <span class="text-[13px] font-semibold text-sky">¥88<span class="text-[10px] font-medium text-faint">/天</span></span>
+        </span>
+      </button>
+      <button type="button" class="rv-plan" data-radio aria-checked="false">
+        <span class="flex items-start justify-between gap-3">
+          <span class="min-w-0">
+            <span class="block text-[14px] font-semibold">无忧全险</span>
+            <span class="mt-1 block text-[10px] leading-relaxed text-faint">尊享全部 + 意外伤害 30 万 + 全程代驾救援</span>
+          </span>
+          <span class="text-[13px] font-semibold text-ink">¥128<span class="text-[10px] font-medium text-faint">/天</span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-4">
+      <h2 class="rv-section-title">方案对比</h2>
+      <span class="rv-section-link">详细条款</span>
+    </div>
+
+    <div class="rv-rise rv-rise-4 mt-3 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <div class="grid grid-cols-4 gap-1 border-b border-line bg-soft px-3 py-2.5 text-[10px] font-semibold text-faint">
+        <span>项目</span>
+        <span class="text-center">基础</span>
+        <span class="text-center">安心</span>
+        <span class="text-center text-sky">尊享</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 border-b border-line px-3 py-2.5 text-[10px]">
+        <span class="text-muted">车辆自付</span>
+        <span class="text-center text-muted">¥1,500</span>
+        <span class="text-center text-muted">¥600</span>
+        <span class="text-center font-semibold text-mint">0</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 border-b border-line px-3 py-2.5 text-[10px]">
+        <span class="text-muted">玻璃轮胎</span>
+        <span class="text-center text-faint">—</span>
+        <span class="text-center text-mint"><i class="ph ph-check"></i></span>
+        <span class="text-center text-mint"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 border-b border-line px-3 py-2.5 text-[10px]">
+        <span class="text-muted">停运损失</span>
+        <span class="text-center text-faint">—</span>
+        <span class="text-center text-faint">—</span>
+        <span class="text-center text-mint"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 border-b border-line px-3 py-2.5 text-[10px]">
+        <span class="text-muted">三者险</span>
+        <span class="text-center text-muted">200 万</span>
+        <span class="text-center text-muted">200 万</span>
+        <span class="text-center font-semibold text-ink">300 万</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 border-b border-line px-3 py-2.5 text-[10px]">
+        <span class="text-muted">道路救援</span>
+        <span class="text-center text-muted">基础</span>
+        <span class="text-center text-muted">50km</span>
+        <span class="text-center font-semibold text-ink">不限</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 px-3 py-2.5 text-[10px]">
+        <span class="text-muted">人身意外</span>
+        <span class="text-center text-faint">—</span>
+        <span class="text-center text-faint">—</span>
+        <span class="text-center text-faint">—</span>
+      </div>
+    </div>
+
+    <div class="rv-rise rv-rise-5 mt-3 flex items-start gap-2.5 rounded-field border border-line bg-soft px-3.5 py-3">
+      <i class="ph ph-shield-check mt-0.5 text-mint"></i>
+      <p class="text-[11px] leading-relaxed text-muted">保障与车辆绑定，中途升级即时生效，费用按剩余天数折算。酒驾、无证驾驶等违法情形不在保障范围。</p>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="rv-dock-fade" aria-hidden="true"></div>
+  <div class="rv-bottombar">
+    <div class="min-w-0 flex-1">
+      <p class="text-[10px] text-faint">尊享全险 · 1.5 天</p>
+      <p class="mt-0.5 text-[13px] font-semibold">¥132</p>
+    </div>
+    <a href="booking.html" class="rv-btn px-5 py-3 text-[12px]">确认方案</a>
+  </div>
+
+  <div class="rv-veil" data-open="false"></div>
+  <div class="rv-sheet" id="sheet-ins" data-open="false" role="dialog" aria-label="保障说明">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">保障怎么赔</h2>
+    <div class="mt-3 flex flex-col gap-3">
+      <div class="flex items-start gap-2.5">
+        <i class="ph ph-car-profile mt-0.5 text-sky"></i>
+        <p class="text-[12px] leading-relaxed text-muted">车损在保障范围内由保险公司直赔门店，你不用垫付，只需配合拍照与报案。</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <i class="ph ph-file-text mt-0.5 text-sky"></i>
+        <p class="text-[12px] leading-relaxed text-muted">出险后 30 分钟内联系客服，工作人员会协助定损；未报案自行处理可能影响理赔。</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <i class="ph ph-warning-circle mt-0.5 text-amber"></i>
+        <p class="text-[12px] leading-relaxed text-muted">轮胎单独损坏、车内物品丢失、违章罚款与拖车费不在保障范围。</p>
+      </div>
+    </div>
+    <button type="button" class="rv-btn mt-5 w-full" data-sheet-close>知道了</button>
+  </div>
+</div>
+
+</body>
+</html>

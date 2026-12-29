@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride 步野 · 饮食</title>
+<meta name="description" content="今日热量摄入、三大营养素与三餐记录。">
+<meta name="theme-color" content="#F1F7F5">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/sd-theme.css?v=20261228-b1">
+<link rel="stylesheet" href="../design-system/tokens/sd-ui.css?v=20261228-b1">
+<script src="../design-system/tokens/sd.config.js?v=20261228-b1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/sd-shell.js?v=20261228-b1" defer></script>
+</head>
+<body class="sd-app">
+
+<div class="sd-phone">
+  <div class="sd-notch" aria-hidden="true"></div>
+  <div class="sd-ambient" aria-hidden="true"></div>
+
+  <div class="sd-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="sd-screen relative z-10">
+
+    <header class="sd-top sd-rise sd-rise-1">
+      <div>
+        <p class="sd-eyebrow">今天还能吃 360 kcal</p>
+        <p class="mt-1 text-md font-semibold">饮食</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <a href="sleep.html" class="sd-icon-btn" aria-label="睡眠"><i class="ph ph-moon"></i></a>
+        <button type="button" class="sd-icon-btn" aria-label="扫码识别" data-sheet-open="sheet-scan"><i class="ph ph-scan"></i></button>
+      </div>
+    </header>
+
+    <section class="sd-rise sd-rise-2 mt-4 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-4">
+        <div class="sd-ring-wrap shrink-0" data-arc="81">
+          <svg class="sd-arc" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+            <circle class="sd-arc-track" cx="52" cy="52" r="43" stroke-width="10"></circle>
+            <circle class="sd-arc-fill" cx="52" cy="52" r="43" stroke-width="10"></circle>
+          </svg>
+          <div class="sd-ring-center">
+            <b class="sd-num text-[19px] leading-none font-bold text-ink">1,540</b>
+            <span class="mt-1 text-xs font-semibold text-faint">/ 1,900 kcal</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-col gap-2.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold"><span class="text-muted">蛋白质</span><span class="sd-num text-ink">82 / 140 g</span></div>
+              <div class="sd-bar sd-bar-thin mt-1.5"><i data-bar="59" class="bg-primary"></i></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold"><span class="text-muted">碳水</span><span class="sd-num text-ink">168 / 220 g</span></div>
+              <div class="sd-bar sd-bar-thin sd-bar-sky mt-1.5"><i data-bar="76"></i></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold"><span class="text-muted">脂肪</span><span class="sd-num text-ink">48 / 63 g</span></div>
+              <div class="sd-bar sd-bar-thin sd-bar-amber mt-1.5"><i data-bar="76"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3.5 flex items-center gap-1.5 rounded-field bg-soft px-3 py-2.5 text-xs font-semibold text-muted"><i class="ph ph-lightbulb text-amber-deep"></i> 蛋白质还差 58g，晚饭加一份鸡胸或豆腐</p>
+    </section>
+
+    <div class="sd-section sd-rise sd-rise-3">
+      <h2 class="sd-section-title">今天吃了什么</h2>
+      <span class="sd-section-link">4 条记录</span>
+    </div>
+
+    <div class="mt-3 flex flex-col gap-2.5">
+      <div class="sd-rise sd-rise-3 rounded-card border border-line bg-surface p-4 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="flex items-center gap-2 text-sm font-semibold"><i class="ph ph-coffee text-primary"></i> 早餐</p>
+          <span class="sd-num text-sm font-bold text-ink">420 <span class="text-xs font-semibold text-faint">kcal</span></span>
+        </div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <span class="sd-badge sd-badge-teal">燕麦 60g</span>
+          <span class="sd-badge sd-badge-teal">水煮蛋 2 个</span>
+          <span class="sd-badge sd-badge-teal">黑咖啡</span>
+        </div>
+      </div>
+
+      <div class="sd-rise sd-rise-3 rounded-card border border-line bg-surface p-4 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="flex items-center gap-2 text-sm font-semibold"><i class="ph ph-bowl-food text-primary"></i> 午餐</p>
+          <span class="sd-num text-sm font-bold text-ink">680 <span class="text-xs font-semibold text-faint">kcal</span></span>
+        </div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <span class="sd-badge sd-badge-teal">糙米饭 150g</span>
+          <span class="sd-badge sd-badge-teal">鸡腿肉 120g</span>
+          <span class="sd-badge sd-badge-teal">西兰花</span>
+        </div>
+      </div>
+
+      <div class="sd-rise sd-rise-4 rounded-card border border-line bg-surface p-4 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="flex items-center gap-2 text-sm font-semibold"><i class="ph ph-cookie text-primary"></i> 加餐</p>
+          <span class="sd-num text-sm font-bold text-ink">220 <span class="text-xs font-semibold text-faint">kcal</span></span>
+        </div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <span class="sd-badge sd-badge-teal">希腊酸奶</span>
+          <span class="sd-badge sd-badge-teal">香蕉 1 根</span>
+        </div>
+      </div>
+
+      <div class="sd-rise sd-rise-4 rounded-card border border-dashed border-line bg-white/70 p-4">
+        <div class="flex items-center justify-between">
+          <p class="flex items-center gap-2 text-sm font-semibold text-muted"><i class="ph ph-bowl-steam"></i> 晚餐</p>
+          <button type="button" class="sd-pill sd-pill-outline px-3 py-1.5 text-xs" data-sheet-open="sheet-add"><i class="ph ph-plus"></i> 记录</button>
+        </div>
+        <p class="mt-2 text-xs text-faint">建议 360 kcal 以内，蛋白质优先</p>
+      </div>
+    </div>
+
+    <div class="sd-section sd-rise sd-rise-5">
+      <h2 class="sd-section-title">喝水</h2>
+      <span class="sd-section-link">6 / 8 杯</span>
+    </div>
+
+    <div class="sd-rise sd-rise-5 mt-3 flex items-center gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex flex-1 gap-1.5">
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph-fill ph-drop text-[19px] text-sky"></i>
+        <i class="ph ph-drop text-[19px] text-line"></i>
+        <i class="ph ph-drop text-[19px] text-line"></i>
+      </div>
+      <button type="button" class="sd-pill sd-pill-ghost px-3 py-1.5 text-xs">+ 250ml</button>
+    </div>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="sd-dock-fade" aria-hidden="true"></div>
+  <div class="sd-bottombar">
+    <a href="index.html" class="sd-pill sd-pill-ghost sd-pill-icon" aria-label="返回今日"><i class="ph ph-house"></i></a>
+    <button type="button" class="sd-btn flex-1" data-sheet-open="sheet-add"><i class="ph ph-plus"></i> 记一顿</button>
+  </div>
+
+  <div class="sd-veil" data-open="false"></div>
+  <div class="sd-sheet" id="sheet-add" data-open="false" role="dialog" aria-label="记录饮食">
+    <div class="sd-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">记一顿饭</h2>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      <button type="button" class="flex items-center gap-2.5 rounded-field border border-line bg-soft px-3 py-3 text-left"><i class="ph ph-magnifying-glass text-primary"></i><span class="text-sm font-semibold">搜食物</span></button>
+      <button type="button" class="flex items-center gap-2.5 rounded-field border border-line bg-soft px-3 py-3 text-left"><i class="ph ph-scan text-primary"></i><span class="text-sm font-semibold">扫条码</span></button>
+      <button type="button" class="flex items-center gap-2.5 rounded-field border border-line bg-soft px-3 py-3 text-left"><i class="ph ph-camera text-primary"></i><span class="text-sm font-semibold">拍餐盘</span></button>
+      <button type="button" class="flex items-center gap-2.5 rounded-field border border-line bg-soft px-3 py-3 text-left"><i class="ph ph-notebook text-primary"></i><span class="text-sm font-semibold">常用</span></button>
+    </div>
+    <p class="mt-3 text-xs font-semibold text-faint">最近记录</p>
+    <div class="mt-2 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="sd-row"><i class="ph ph-egg text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">水煮蛋 · 1 个</p><span class="sd-num text-xs font-bold text-faint">78</span></div>
+      <div class="sd-row"><i class="ph ph-bowl-food text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">糙米饭 · 150g</p><span class="sd-num text-xs font-bold text-faint">172</span></div>
+    </div>
+    <button type="button" class="sd-btn mt-4 w-full" data-sheet-close>完成</button>
+  </div>
+
+  <div class="sd-sheet" id="sheet-scan" data-open="false" role="dialog" aria-label="拍餐盘识别">
+    <div class="sd-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">拍一下餐盘</h2>
+    <p class="mt-1.5 text-sm text-muted">自动识别食材与份量，可手动改。</p>
+    <div class="mt-3">
+      <span class="sd-media sd-media-photo block">
+        <img src="../assets/media/gym.jpg" alt="餐盘示例" width="1200" height="900" loading="lazy">
+      </span>
+    </div>
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      <span class="sd-badge sd-badge-teal">识别到 3 种</span>
+      <span class="sd-badge sd-badge-mint">置信度 92%</span>
+    </div>
+    <button type="button" class="sd-btn mt-4 w-full" data-sheet-close>加入记录</button>
+  </div>
+</div>
+
+</body>
+</html>

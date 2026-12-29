@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 授权管理</title>
+<meta name="description" content="查看并撤销 dApp 的代币授权额度。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="security.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">授权管理</p>
+      <button type="button" class="mi-icon-btn" aria-label="扫描" data-sheet-open="sheet-scan"><i class="ph ph-scan"></i></button>
+    </div>
+
+    <div class="mi-rise mi-rise-2 mt-4 rounded-card border border-amber/24 bg-amber/10 p-4">
+      <div class="flex items-start gap-2.5">
+        <i class="ph ph-warning-circle text-md text-amber"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold">2 个授权存在风险</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-soft">一个 dApp 申请了无限额度，另一个 90 天未被使用。建议撤销后再重新授权。</p>
+          <button type="button" class="mi-pill mi-pill-teal mt-2.5">一键撤销高风险</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mi-seg mi-rise mi-rise-3 mt-4" role="tablist" aria-label="授权筛选" data-seg="appr">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部 6</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="risk">有风险</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="idle">久未使用</button>
+    </div>
+
+    <div class="mt-3 flex flex-col gap-2.5">
+      <section class="mi-card mi-rise mi-rise-3 p-4" data-seg-key="appr" data-tag="risk">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-down/15 text-[17px] text-down"><i class="ph ph-infinity"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold">MintSwap</p>
+            <p class="mt-0.5 text-xs font-semibold text-faint">mintswap.xyz · 无限额度</p>
+          </div>
+          <span class="mi-badge mi-badge-down">高风险</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-muted">
+          <span>MINT 授权</span>
+          <span class="text-faint">·</span>
+          <span>3 天前使用</span>
+          <span class="ml-auto flex gap-2">
+            <button type="button" class="mi-pill mi-pill-outline">改额度</button>
+            <button type="button" class="mi-pill mi-pill-primary">撤销</button>
+          </span>
+        </div>
+      </section>
+
+      <section class="mi-card mi-rise mi-rise-4 p-4" data-seg-key="appr" data-tag="risk idle">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-amber/15 text-[17px] text-amber"><i class="ph ph-hourglass"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold">Lime Vault</p>
+            <p class="mt-0.5 text-xs font-semibold text-faint">limevault.io · 90 天未使用</p>
+          </div>
+          <span class="mi-badge mi-badge-amber">待检查</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-muted">
+          <span>USDC 授权 5,000</span>
+          <span class="ml-auto flex gap-2">
+            <button type="button" class="mi-pill mi-pill-outline">查看</button>
+            <button type="button" class="mi-pill mi-pill-primary">撤销</button>
+          </span>
+        </div>
+      </section>
+
+      <section class="mi-card mi-rise mi-rise-4 p-4" data-seg-key="appr" data-tag="ok">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[17px] text-primary"><i class="ph ph-plant"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold">Mint Grow</p>
+            <p class="mt-0.5 text-xs font-semibold text-faint">mintgrow.app · 限额 500</p>
+          </div>
+          <span class="mi-badge mi-badge-primary">正常</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-muted">
+          <span>MINT 授权 500</span>
+          <span class="text-faint">·</span>
+          <span>昨天使用</span>
+          <span class="ml-auto flex gap-2">
+            <button type="button" class="mi-pill mi-pill-teal">调整</button>
+          </span>
+        </div>
+      </section>
+
+      <section class="mi-card mi-rise mi-rise-5 p-4" data-seg-key="appr" data-tag="ok">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-sky/15 text-[17px] text-sky"><i class="ph ph-drop"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold">Dew Lending</p>
+            <p class="mt-0.5 text-xs font-semibold text-faint">dew.finance · 限额 1,200</p>
+          </div>
+          <span class="mi-badge mi-badge-primary">正常</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-muted">
+          <span>USDC 授权 1,200</span>
+          <span class="text-faint">·</span>
+          <span>4 小时前</span>
+          <span class="ml-auto flex gap-2">
+            <button type="button" class="mi-pill mi-pill-teal">调整</button>
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <p class="mi-rise mi-rise-6 mt-4 text-center text-xs text-faint">授权不会转移资产，但能让你批准过的合约动你的代币</p>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 grid grid-cols-2 gap-2.5 px-5 pb-6">
+    <button type="button" class="mi-btn-ghost py-3.5"><i class="ph ph-scan"></i> 重新扫描</button>
+    <a href="security.html" class="mi-btn py-3.5">回到安全中心</a>
+  </div>
+
+  <div class="mi-veil" data-open="false"></div>
+  <div class="mi-sheet" id="sheet-scan" data-open="false" role="dialog" aria-label="扫描授权">
+    <div class="mi-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">正在扫描授权</h2>
+    <p class="mt-2 text-xs leading-relaxed text-muted">遍历 6 条链上与这个地址交互过的合约，通常需要 8 秒。</p>
+    <div class="mt-4 rounded-card border border-line bg-surface p-4">
+      <div class="mi-bar"><i data-bar="68"></i></div>
+      <p class="mt-2.5 text-xs font-semibold text-faint">已检查 4 / 6 条链 · Base 完成</p>
+    </div>
+    <div class="mt-3 flex flex-col gap-2">
+      <div class="mi-skel h-4" mi-skel-w78></div>
+      <div class="mi-skel h-4" mi-skel-w56></div>
+      <div class="mi-skel mi-skel-box h-12"></div>
+    </div>
+    <button type="button" class="mi-btn mt-4 w-full" data-sheet-close>后台继续</button>
+  </div>
+</div>
+
+</body>
+</html>

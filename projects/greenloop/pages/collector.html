@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回收员工作台 · 绿循 GreenLoop</title>
+<meta name="description" content="回收员端：今日任务、路线导航、称重收运与收益结算。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <p class="text-sm font-semibold">回收员工作台</p>
+    <div class="flex items-center gap-2">
+      <span class="gl-chip gl-chip-live"><span class="size-1.5 rounded-full bg-primary"></span>已上线</span>
+      <a href="index.html" class="text-[11px] text-muted dark:text-[#9BB0A4]">切居民端</a>
+    </div>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <section class="gl-hero gl-rise gl-rise-1 mt-1 px-5 py-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.14em] text-white/70">今日进度</p>
+          <p class="mt-2 flex items-baseline gap-1">
+            <span class="text-[34px] font-semibold leading-none tracking-tight">5</span>
+            <span class="text-sm font-medium text-white/80">/ 8 单</span>
+          </p>
+          <p class="mt-1 text-[11px] text-white/75">已收运 38.6 kg · 剩余 3 单在江北片区</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] text-white/65">今日收入</p>
+          <p class="mt-1 text-lg font-semibold">¥86.40</p>
+          <p class="mt-0.5 text-[10px] text-white/65">含补贴 ¥12</p>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2 border-t border-white/15 pt-3">
+        <div>
+          <p class="text-[10px] text-white/65">准时率</p>
+          <p class="mt-0.5 text-sm font-semibold">98%</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-white/65">碳减排</p>
+          <p class="mt-0.5 text-sm font-semibold">42.3 kg</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-white/65">服务评分</p>
+          <p class="mt-0.5 text-sm font-semibold">4.9</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gl-section">
+      <h2 class="gl-section-title">下一单 · 13:00-15:00</h2>
+      <button type="button" class="gl-section-link">全部任务</button>
+    </div>
+
+    <article class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[13px] font-medium">云鹭湾 3 期 12 幢 1802</p>
+          <p class="mt-1 text-[11px] text-muted dark:text-[#9BB0A4]">林女士 · 138****6621 · 距你 1.2 km</p>
+        </div>
+        <span class="gl-chip gl-chip-warm shrink-0">待上门</span>
+      </div>
+
+      <div class="mt-3 flex items-center gap-2 rounded-field bg-surface-soft px-3 py-2.5 dark:bg-[#1A2A22]">
+        <i class="ph ph-package text-muted"></i>
+        <p class="text-[11px] text-muted dark:text-[#9BB0A4]">废纸板 · 塑料瓶，预估 4.0 kg / ¥6.88，备注「纸箱已压平」</p>
+      </div>
+
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <a href="order-detail.html" class="gl-btn-soft py-3"><i class="ph ph-navigation-arrow"></i>开始导航</a>
+        <a href="chat.html" class="gl-btn-soft py-3"><i class="ph ph-chat-circle-dots"></i>联系居民</a>
+      </div>
+      <a href="order-detail.html" class="gl-btn mt-2"><i class="ph ph-scales"></i>到场开称</a>
+    </article>
+
+    <div class="gl-section">
+      <h2 class="gl-section-title">今日任务</h2>
+      <span class="text-[11px] text-muted dark:text-[#9BB0A4]">按路线排序</span>
+    </div>
+
+    <ul class="gl-list mt-3 rounded-card bg-surface px-4 shadow-card dark:bg-[#14211B]">
+      <li class="gl-row">
+        <div class="flex items-center gap-3">
+          <span class="gl-timeline-dot"><i class="ph ph-check"></i></span>
+          <div>
+            <p class="text-[12px] font-medium">云鹭湾 8 幢 601 · 金属</p>
+            <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">09:10 已完成 · 12.4 kg · ¥24.80</p>
+          </div>
+        </div>
+        <span class="gl-chip gl-chip-mute">已结算</span>
+      </li>
+      <li class="gl-row">
+        <div class="flex items-center gap-3">
+          <span class="gl-timeline-dot"><i class="ph ph-check"></i></span>
+          <div>
+            <p class="text-[12px] font-medium">云鹭湾 5 幢 1203 · 旧衣物</p>
+            <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">10:35 已完成 · 6.8 kg · ¥4.08</p>
+          </div>
+        </div>
+        <span class="gl-chip gl-chip-mute">已结算</span>
+      </li>
+      <li class="gl-row">
+        <div class="flex items-center gap-3">
+          <span class="gl-timeline-dot bg-amber/15 text-amber-deep dark:bg-amber/20"><i class="ph ph-timer"></i></span>
+          <div>
+            <p class="text-[12px] font-medium">云鹭湾 3 期 12 幢 1802 · 废纸板</p>
+            <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">13:00-15:00 · 待上门 · 预估 4.0 kg</p>
+          </div>
+        </div>
+        <span class="gl-chip gl-chip-live">下一单</span>
+      </li>
+      <li class="gl-row">
+        <div class="flex items-center gap-3">
+          <span class="gl-timeline-dot bg-surface-soft text-muted dark:bg-[#1A2A22]"><i class="ph ph-clock"></i></span>
+          <div>
+            <p class="text-[12px] font-medium">云鹭湾 1 期 3 幢 902 · 旧家电</p>
+            <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">15:30-17:00 · 需拆机 · 洗衣机 1 台</p>
+          </div>
+        </div>
+        <span class="gl-chip gl-chip-mute">待上门</span>
+      </li>
+    </ul>
+  </main>
+
+  <nav class="gl-tabbar" aria-label="回收员导航">
+    <a href="collector.html" class="gl-tab gl-tab-active" aria-current="page"><i class="ph ph-list-checks gl-tab-icon"></i><span>任务</span></a>
+    <button type="button" class="gl-tab"><i class="ph ph-path gl-tab-icon"></i><span>路线</span></button>
+    <a href="scan.html" class="gl-scan" aria-label="扫码收运"><i class="ph ph-scan"></i></a>
+    <button type="button" class="gl-tab"><i class="ph ph-wallet gl-tab-icon"></i><span>收益</span></button>
+    <a href="profile.html" class="gl-tab"><i class="ph ph-user gl-tab-icon"></i><span>我的</span></a>
+  </nav>
+</div>
+
+</body>
+</html>

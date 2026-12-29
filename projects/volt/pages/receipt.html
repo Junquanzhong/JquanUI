@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 充电账单</title>
+<meta name="description" content="伏特 Volt 充电账单：电量、时长、分项费用与优惠明细，一键开票。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>21:46</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10 pb-32">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="index.html" class="vt-icon-btn" aria-label="关闭"><i class="ph ph-x"></i></a>
+      <h1 class="text-[15px] font-semibold">充电账单</h1>
+      <button type="button" class="vt-icon-btn" aria-label="分享"><i class="ph ph-share-network"></i></button>
+    </header>
+
+    <div class="vt-rise vt-rise-2 mt-6 flex flex-col items-center">
+      <span class="inline-flex size-16 items-center justify-center rounded-full bg-volt/12 text-[30px] text-volt">
+        <i class="ph ph-check-circle"></i>
+      </span>
+      <p class="mt-3 text-[13px] font-semibold">充电完成，已自动支付</p>
+      <p class="vt-num mt-1.5 text-[34px] font-semibold leading-none text-ink">¥28.74</p>
+      <p class="mt-2 flex items-center gap-1.5 text-[10px] text-faint">
+        <i class="ph ph-seal-check"></i> 会员价 · 服务费已 5 折
+      </p>
+    </div>
+
+    <div class="vt-rise vt-rise-3 mt-5 grid grid-cols-3 gap-2">
+      <div class="vt-stat text-center">
+        <span class="vt-stat-k justify-center">充电量</span>
+        <span class="vt-stat-v">41.28<span class="vt-stat-u">kWh</span></span>
+      </div>
+      <div class="vt-stat text-center">
+        <span class="vt-stat-k justify-center">时长</span>
+        <span class="vt-stat-v">38<span class="vt-stat-u">min</span></span>
+      </div>
+      <div class="vt-stat text-center">
+        <span class="vt-stat-k justify-center">SOC 51% →</span>
+        <span class="vt-stat-v">92<span class="vt-stat-u">%</span></span>
+      </div>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">费用明细</h2>
+      <span class="vt-section-link">单号 VT20261227214308</span>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">电费 41.28 kWh × 0.68</span>
+        <span class="vt-num text-[12px]">¥28.07</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">服务费 41.28 kWh × 0.42</span>
+        <span class="vt-num text-[12px]">¥17.34</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">会员服务费 5 折</span>
+        <span class="vt-num text-[12px] text-volt">−¥8.67</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">满 30 减 8 优惠券</span>
+        <span class="vt-num text-[12px] text-volt">−¥8.00</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">停车费（充电期间免费）</span>
+        <span class="vt-num text-[12px]">¥0.00</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">超时占位费</span>
+        <span class="vt-num text-[12px]">¥0.00</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[13px] font-semibold">实付</span>
+        <span class="vt-num text-[15px] font-semibold text-primary">¥28.74</span>
+      </div>
+    </div>
+
+    <p class="mt-2 text-[9.5px] leading-relaxed text-faint">合计原价 ¥45.41，会员与优惠券累计抵扣 ¥16.67。金额以实际结算为准。</p>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">支付与开票</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="vt-row">
+        <i class="ph ph-wallet w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">伏特钱包余额</p>
+          <p class="mt-0.5 text-[10px] text-faint">余额 ¥328.60</p>
+        </div>
+        <span class="vt-chip vt-chip-off">已支付</span>
+      </div>
+      <a href="invoice.html" class="vt-row">
+        <i class="ph ph-receipt w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">开具电子发票</p>
+          <p class="mt-0.5 text-[10px] text-faint">支持个人 / 企业抬头，1 分钟出票</p>
+        </div>
+        <i class="ph ph-caret-right text-[11px] text-faint"></i>
+      </a>
+      <a href="support.html" class="vt-row">
+        <i class="ph ph-wrench w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">这笔账单有问题</p>
+          <p class="mt-0.5 text-[10px] text-faint">电量异常、扣费疑问、桩体故障</p>
+        </div>
+        <i class="ph ph-caret-right text-[11px] text-faint"></i>
+      </a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-6">
+      <h2 class="vt-section-title">为本次充电打分</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-6 mt-3 flex items-center justify-center gap-3 rounded-card border border-line bg-surface py-4">
+      <button type="button" class="text-[26px] text-primary" aria-label="1 星"><i class="ph-fill ph-star"></i></button>
+      <button type="button" class="text-[26px] text-primary" aria-label="2 星"><i class="ph-fill ph-star"></i></button>
+      <button type="button" class="text-[26px] text-primary" aria-label="3 星"><i class="ph-fill ph-star"></i></button>
+      <button type="button" class="text-[26px] text-primary" aria-label="4 星"><i class="ph-fill ph-star"></i></button>
+      <button type="button" class="text-[26px] text-faint" aria-label="5 星"><i class="ph ph-star"></i></button>
+    </div>
+
+  </main>
+
+  <div class="vt-bottom">
+    <div class="flex items-center gap-2">
+      <a href="history.html" class="vt-btn-ghost flex-1"><i class="ph ph-clock-counter-clockwise"></i> 充电记录</a>
+      <a href="index.html" class="vt-btn flex-1">完成</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

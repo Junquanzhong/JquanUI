@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 行情</title>
+<meta name="description" content="曜金 Aurum 行情页：总市值、恐惧贪婪指数、自选与涨幅榜、实时迷你走势。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10">
+
+    <header class="au-top au-rise au-rise-1">
+      <div>
+        <p class="au-eyebrow">Market</p>
+        <h1 class="mt-1 text-[24px] font-semibold leading-tight tracking-tight">行情</h1>
+      </div>
+      <a href="notifications.html" class="au-icon-btn" aria-label="价格提醒"><i class="ph ph-bell"></i></a>
+    </header>
+
+    <label class="au-rise au-rise-2 mt-4 flex items-center gap-2.5 rounded-field border border-line bg-field px-3.5 py-2.5">
+      <i class="ph ph-magnifying-glass text-[15px] text-faint"></i>
+      <input type="search" class="w-full bg-transparent text-[13px] text-ink outline-none placeholder:text-faint" placeholder="搜索币种 / 合约地址">
+    </label>
+
+    <section class="au-hero au-rise au-rise-3 mt-4 px-5 py-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[11px] text-muted">全市场总市值</p>
+          <p class="au-num mt-1 text-[24px] font-semibold leading-tight">$2.41T</p>
+          <p class="mt-1.5 flex items-center gap-2 text-[11px]">
+            <span class="au-badge au-badge-up">+1.92%</span>
+            <span class="text-faint">24h 成交 $84.2B</span>
+          </p>
+        </div>
+        <div class="au-donut au-donut-pct au-donut-sm">
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center">
+            <span class="au-num text-[15px] font-bold leading-none text-primary">26%</span>
+            <span class="mt-0.5 text-[8px] text-faint">BTC 占比</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div class="mb-1.5 flex items-center justify-between text-[10px]">
+          <span class="text-faint">恐惧贪婪指数</span>
+          <span class="font-semibold text-primary">72 · 贪婪</span>
+        </div>
+        <div class="au-bar"><i class="block w-[72%]"></i></div>
+      </div>
+    </section>
+
+    <div class="au-seg au-rise au-rise-4 mt-4">
+      <button type="button" data-seg-group="mk" aria-selected="true">自选</button>
+      <button type="button" data-seg-group="mk" aria-selected="false">热门</button>
+      <button type="button" data-seg-group="mk" aria-selected="false">涨幅榜</button>
+      <button type="button" data-seg-group="mk" aria-selected="false">新币</button>
+    </div>
+
+    <section class="au-rise au-rise-5 mt-3 rounded-card border border-line bg-surface px-4">
+      <a href="coin.html" class="au-row">
+        <span class="au-coin au-coin-btc">₿</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">比特币</span>
+          <span class="block text-[10px] text-faint">BTC · 市值 $6.06T</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,18 8,15 16,17 24,10 32,12 40,6 52,8" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$306,860</span>
+          <span class="au-badge au-badge-up mt-0.5">+2.14%</span>
+        </span>
+      </a>
+      <a href="coin.html" class="au-row">
+        <span class="au-coin au-coin-eth">Ξ</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">以太坊</span>
+          <span class="block text-[10px] text-faint">ETH · 市值 $762B</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,19 8,17 16,12 24,14 32,8 40,10 52,4" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$6,341.20</span>
+          <span class="au-badge au-badge-up mt-0.5">+5.61%</span>
+        </span>
+      </a>
+      <a href="coin.html" class="au-row">
+        <span class="au-coin au-coin-sol">◎</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">Solana</span>
+          <span class="block text-[10px] text-faint">SOL · 市值 $77.4B</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,6 8,9 16,8 24,14 32,12 40,18 52,16" fill="none" stroke="#FF6B5E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$162.15</span>
+          <span class="au-badge au-badge-down mt-0.5">-1.08%</span>
+        </span>
+      </a>
+      <a href="coin.html" class="au-row">
+        <span class="au-coin au-coin-usdt">₮</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">Tether</span>
+          <span class="block text-[10px] text-faint">USDT · 市值 $118B</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,12 8,12 16,11 24,12 32,12 40,11 52,12" fill="none" stroke="#9AA08F" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$1.0002</span>
+          <span class="block text-[10px] text-faint">0.00%</span>
+        </span>
+      </a>
+      <a href="coin.html" class="au-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-violet/15 text-[13px] text-violet"><i class="ph ph-currency-circle-dollar"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">Aurum</span>
+          <span class="block text-[10px] text-faint">AUR · 生态代币</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,20 8,18 16,16 24,11 32,13 40,6 52,3" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$12.48</span>
+          <span class="au-badge au-badge-up mt-0.5">+12.4%</span>
+        </span>
+      </a>
+      <a href="coin.html" class="au-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[13px] text-primary"><i class="ph ph-cube"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold">Chainlink</span>
+          <span class="block text-[10px] text-faint">LINK · 预言机</span>
+        </span>
+        <span class="au-spark block h-6 w-[52px] shrink-0">
+          <svg viewBox="0 0 52 24" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,10 8,13 16,11 24,16 32,14 40,19 52,17" fill="none" stroke="#FF6B5E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="w-[74px] shrink-0 text-right">
+          <span class="au-num block text-[13px] font-semibold">$24.86</span>
+          <span class="au-badge au-badge-down mt-0.5">-3.27%</span>
+        </span>
+      </a>
+    </section>
+
+    <section class="au-rise au-rise-6 mt-5">
+      <div class="au-section">
+        <h2 class="au-section-title">24h 涨幅榜</h2>
+        <span class="text-[10px] text-faint">每分钟刷新</span>
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <div class="rounded-card border border-line bg-surface p-3">
+          <p class="text-[11px] font-semibold">AUR</p>
+          <p class="au-badge au-badge-up mt-1.5">+12.4%</p>
+          <p class="au-num mt-1 text-[10px] text-faint">$12.48</p>
+        </div>
+        <div class="rounded-card border border-line bg-surface p-3">
+          <p class="text-[11px] font-semibold">OP</p>
+          <p class="au-badge au-badge-up mt-1.5">+8.91%</p>
+          <p class="au-num mt-1 text-[10px] text-faint">$2.84</p>
+        </div>
+        <div class="rounded-card border border-line bg-surface p-3">
+          <p class="text-[11px] font-semibold">ARB</p>
+          <p class="au-badge au-badge-up mt-1.5">+7.35%</p>
+          <p class="au-num mt-1 text-[10px] text-faint">$1.16</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="mt-4 text-center text-[10px] leading-relaxed text-faint">行情为演示数据，延迟 0.8s 模拟</p>
+  </main>
+
+  <div class="au-dock-fade" aria-hidden="true"></div>
+
+  <nav class="au-dock" aria-label="主导航">
+    <a href="index.html" class="au-tab">
+      <i class="ph ph-house au-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="market.html" class="au-tab au-tab-active" aria-current="page">
+      <i class="ph-fill ph-chart-line-up au-tab-icon"></i>
+      <span>行情</span>
+    </a>
+    <a href="swap.html" class="au-dock-fab" aria-label="兑换">
+      <i class="ph ph-arrows-left-right"></i>
+    </a>
+    <a href="earn.html" class="au-tab">
+      <i class="ph ph-lightning au-tab-icon"></i>
+      <span>理财</span>
+    </a>
+    <a href="me.html" class="au-tab">
+      <i class="ph ph-user au-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

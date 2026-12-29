@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 交易详情</title>
+<meta name="description" content="Prism 棱镜单笔交易详情：金额、商户、付款方式、状态，可加备注、分割账或发起争议。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="transactions.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">交易详情</p>
+      <a href="assistant.html" class="pr-icon-btn" aria-label="问问助手"><i class="ph ph-sparkle"></i></a>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-6 text-center">
+      <span class="pr-merchant pr-merchant-p pr-merchant-lg mx-auto"><i class="ph ph-coffee text-2xl"></i></span>
+      <p class="pr-amt mt-3">-¥38.00</p>
+      <p class="mt-1 text-sm font-semibold">蓝瓶咖啡 · 和义店</p>
+      <p class="mt-1 text-xs text-faint">今天 09:12 · 餐饮 · 已完成</p>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-5 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="pr-row">
+        <span class="text-xs text-muted">付款方式</span>
+        <span class="flex-1 text-right text-sm font-semibold">Prism 借记卡 · 2149</span>
+      </div>
+      <div class="pr-row">
+        <span class="text-xs text-muted">交易分类</span>
+        <span class="flex-1 text-right text-sm font-semibold">餐饮 · 咖啡</span>
+      </div>
+      <div class="pr-row">
+        <span class="text-xs text-muted">交易号</span>
+        <span class="flex-1 text-right text-sm">PR20261228091204</span>
+      </div>
+      <div class="pr-row">
+        <span class="text-xs text-muted">手续费</span>
+        <span class="flex-1 text-right text-sm text-mint">免手续费</span>
+      </div>
+      <div class="pr-row">
+        <span class="text-xs text-muted">备注</span>
+        <span class="flex-1 text-right text-sm text-faint">未添加</span>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 flex items-start gap-2 rounded-field bg-soft px-3.5 py-3">
+      <i class="ph ph-info mt-0.5 text-primary"></i>
+      <p class="text-xs leading-relaxed text-muted">这个月你在咖啡上共花了 ¥312，比上月少 18%。要比着看整月餐饮支出，去统计页。</p>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-4 grid grid-cols-3 gap-2.5">
+      <button type="button" class="pr-quick pr-quick-v" data-sheet-open="sheet-note"><i class="ph ph-pencil-simple"></i>加备注</button>
+      <button type="button" class="pr-quick pr-quick-m" data-sheet-open="sheet-split"><i class="ph ph-users"></i>分割账</button>
+      <button type="button" class="pr-quick pr-quick-c" data-sheet-open="sheet-dispute"><i class="ph ph-warning-circle"></i>有争议</button>
+    </div>
+
+    <div class="pr-rise pr-rise-6 mt-4">
+      <a href="transactions.html" class="pr-btn-ghost w-full"><i class="ph ph-receipt"></i> 回到全部流水</a>
+    </div>
+
+  </main>
+
+  <div class="pr-veil" data-open="false"></div>
+  <div class="pr-sheet" id="sheet-note" data-open="false" role="dialog" aria-label="添加备注">
+    <div class="pr-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">加一句备注</h2>
+    <input type="text" class="pr-field mt-3" placeholder="例如：见客户">
+    <div class="mt-3 flex gap-2">
+      <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>取消</button>
+      <button type="button" class="pr-btn flex-1" data-sheet-close>保存</button>
+    </div>
+  </div>
+
+  <div class="pr-sheet" id="sheet-split" data-open="false" role="dialog" aria-label="分割账">
+    <div class="pr-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">和谁一起花的？</h2>
+    <p class="mt-1.5 text-xs text-muted">选好人后，Prism 会给对方发一条分摊邀请。</p>
+    <div class="mt-3">
+      <button type="button" class="pr-row w-full text-left" data-sheet-close>
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-user"></i></span>
+        <span class="min-w-0 flex-1"><p class="text-sm font-semibold">阿哲</p><p class="mt-0.5 text-xs text-faint">均摊 ¥19.00</p></span>
+        <i class="ph ph-check-circle text-primary"></i>
+      </button>
+      <button type="button" class="pr-row w-full text-left" data-sheet-close>
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-user"></i></span>
+        <span class="min-w-0 flex-1"><p class="text-sm font-semibold">小林</p><p class="mt-0.5 text-xs text-faint">均摊 ¥19.00</p></span>
+        <i class="ph ph-circle text-faint"></i>
+      </button>
+    </div>
+    <button type="button" class="pr-btn mt-3 w-full" data-sheet-close>发送分摊邀请</button>
+  </div>
+
+  <div class="pr-sheet" id="sheet-dispute" data-open="false" role="dialog" aria-label="发起争议">
+    <div class="pr-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">这笔交易有问题？</h2>
+    <p class="mt-1.5 text-xs leading-relaxed text-muted">提交后我们会冻结这笔金额并联系商户，通常 3 个工作日内给结果。</p>
+    <div class="mt-3 flex gap-2">
+      <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>再想想</button>
+      <button type="button" class="pr-btn flex-1" data-sheet-close>提交争议</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

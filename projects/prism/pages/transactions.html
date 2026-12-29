@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 全部流水</title>
+<meta name="description" content="Prism 棱镜全部交易流水：按类型筛选、按日期分组查看收支。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <div>
+        <p class="pr-eyebrow">十二月</p>
+        <h1 class="pr-title mt-1">流水</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="pr-icon-btn" aria-label="搜索流水"><i class="ph ph-magnifying-glass"></i></button>
+        <a href="analytics.html" class="pr-icon-btn" aria-label="统计"><i class="ph ph-chart-line-up"></i></a>
+      </div>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4 grid grid-cols-3 gap-2">
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5 shadow-card">
+        <p class="text-xs text-faint">收入</p>
+        <p class="pr-amt-sm mt-0.5 text-mint">+¥8,680</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5 shadow-card">
+        <p class="text-xs text-faint">支出</p>
+        <p class="pr-amt-sm mt-0.5 text-coral">-¥6,495</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5 shadow-card">
+        <p class="text-xs text-faint">结余</p>
+        <p class="pr-amt-sm mt-0.5">¥2,184</p>
+      </div>
+    </div>
+
+    <div class="pr-rail pr-rise pr-rise-3 mt-4" data-filter-group="[data-tx-item]">
+      <button type="button" class="pr-chip pr-chip-on" data-filter="all">全部</button>
+      <button type="button" class="pr-chip pr-chip-off" data-filter="out">支出</button>
+      <button type="button" class="pr-chip pr-chip-off" data-filter="in">收入</button>
+      <button type="button" class="pr-chip pr-chip-off" data-filter="sub">订阅</button>
+      <button type="button" class="pr-chip pr-chip-off" data-filter="transfer">转账</button>
+    </div>
+
+    <p class="pr-eyebrow pr-rise pr-rise-4 mt-5">今天 · 12 月 28 日</p>
+    <div class="pr-rise pr-rise-4 mt-2 rounded-card border border-line bg-surface px-4 py-1">
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="out">
+        <span class="pr-merchant pr-merchant-p"><i class="ph ph-coffee"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">蓝瓶咖啡 · 和义店</p>
+          <p class="mt-0.5 text-xs text-faint">09:12 · 餐饮 · 借记卡</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥38.00</p>
+      </a>
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="in">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-user"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">阿哲 · 扫码收款</p>
+          <p class="mt-0.5 text-xs text-faint">12:04 · 好友转账</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-mint">+¥280.00</p>
+      </a>
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="out">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-taxi"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">网约车 · 回家的路</p>
+          <p class="mt-0.5 text-xs text-faint">08:20 · 交通</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥26.50</p>
+      </a>
+
+    </div>
+
+    <p class="pr-eyebrow pr-rise pr-rise-5 mt-5">昨天 · 12 月 27 日</p>
+    <div class="pr-rise pr-rise-5 mt-2 rounded-card border border-line bg-surface px-4 py-1">
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="sub">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-play-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">Netflix 会员</p>
+          <p class="mt-0.5 text-xs text-faint">自动续费 · 订阅 <span class="pr-flag pr-flag-violet">连续 8 个月</span></p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥68.00</p>
+      </a>
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="out">
+        <span class="pr-merchant pr-merchant-c"><i class="ph ph-fork-knife"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">小馆子 · 天一店</p>
+          <p class="mt-0.5 text-xs text-faint">19:40 · 餐饮 <span class="pr-flag">待入账</span></p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥168.00</p>
+      </a>
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="transfer">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-house-line"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">房租 · 王女士</p>
+          <p class="mt-0.5 text-xs text-faint">10:00 · 跨行转账</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥3,600.00</p>
+      </a>
+
+    </div>
+
+    <p class="pr-eyebrow pr-rise pr-rise-6 mt-5">12 月 25 日</p>
+    <div class="pr-rise pr-rise-6 mt-2 rounded-card border border-line bg-surface px-4 py-1">
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="in">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-briefcase"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">澜图设计 · 项目款</p>
+          <p class="mt-0.5 text-xs text-faint">16:30 · 对公转入</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-mint">+¥6,400.00</p>
+      </a>
+
+      <a href="tx.html" class="pr-row" data-tx-item data-tag="out">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-shopping-cart"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">优衣库 · 天一广场</p>
+          <p class="mt-0.5 text-xs text-faint">14:10 · 购物</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥459.00</p>
+      </a>
+
+    </div>
+
+    <p class="pr-rise pr-rise-6 mt-4 text-center text-xs text-faint">已经到底了 · 本月共 42 笔</p>
+
+  </main>
+
+  <div class="pr-dock-fade" aria-hidden="true"></div>
+  <nav class="pr-dock" aria-label="主导航">
+    <a href="index.html" class="pr-tab"><i class="ph ph-house pr-tab-icon"></i>首页</a>
+    <a href="transactions.html" class="pr-tab pr-tab-active" aria-current="page"><i class="ph ph-receipt pr-tab-icon"></i>流水</a>
+    <a href="pay.html" class="pr-dock-fab" aria-label="扫码付款"><i class="ph ph-qr-code"></i></a>
+    <a href="analytics.html" class="pr-tab"><i class="ph ph-chart-line-up pr-tab-icon"></i>统计</a>
+    <a href="profile.html" class="pr-tab"><i class="ph ph-user pr-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

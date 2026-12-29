@@ -1,0 +1,257 @@
+{
+  "plans": [
+    {
+      "name": "Launch",
+      "tagline": "One portal, one team, one clean workflow.",
+      "featured": false,
+      "ribbon": "",
+      "price": {
+        "type": "amount",
+        "monthly": "€490",
+        "annual": "€392",
+        "unit": "/mo"
+      },
+      "note": "Billed monthly",
+      "billing": true,
+      "features": [
+        "Customer portal with order tracking",
+        "3 shared workflows",
+        "10 internal seats",
+        "Email support, 1 business day",
+        "Guided self-serve onboarding"
+      ],
+      "cta": {
+        "label": "Start with Launch",
+        "variant": "dark"
+      }
+    },
+    {
+      "name": "Growth",
+      "tagline": "Customer, partner and field service on one record.",
+      "featured": true,
+      "ribbon": "Most teams",
+      "price": {
+        "type": "amount",
+        "monthly": "€1,290",
+        "annual": "€1,032",
+        "unit": "/mo"
+      },
+      "note": "Billed monthly",
+      "billing": true,
+      "features": [
+        "Everything in Launch",
+        "Partner portal and field service app",
+        "25 internal seats, unlimited accounts",
+        "Open API, webhooks, 90-day audit log",
+        "99.9% SLA and a named success manager"
+      ],
+      "cta": {
+        "label": "Book a Growth demo",
+        "variant": "light"
+      }
+    },
+    {
+      "name": "Scale",
+      "tagline": "Multi-entity, multi-region, multi-language.",
+      "featured": false,
+      "ribbon": "",
+      "price": {
+        "type": "custom",
+        "label": "Custom"
+      },
+      "note": "Annual agreement, scoped with your architect",
+      "billing": false,
+      "features": [
+        "Everything in Growth",
+        "Unlimited portals, seats and workflows",
+        "Dedicated infrastructure and residency",
+        "SOC 2 report, DPA and pen-test summary",
+        "24/7 escalation with a 4-hour response"
+      ],
+      "cta": {
+        "label": "Talk to sales",
+        "variant": "dark"
+      }
+    }
+  ],
+  "compare": {
+    "caption": "Plan comparison · 2026",
+    "columns": [
+      "Launch",
+      "Growth",
+      "Scale"
+    ],
+    "rows": [
+      {
+        "label": "Customer portal",
+        "cells": [
+          {
+            "v": "Included",
+            "cls": "yes"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          }
+        ]
+      },
+      {
+        "label": "Partner portal",
+        "cells": [
+          {
+            "v": "—",
+            "cls": "dash"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          }
+        ]
+      },
+      {
+        "label": "Field service app",
+        "cells": [
+          {
+            "v": "—",
+            "cls": "dash"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          }
+        ]
+      },
+      {
+        "label": "Shared workflows",
+        "cells": [
+          {
+            "v": "3",
+            "cls": ""
+          },
+          {
+            "v": "12",
+            "cls": ""
+          },
+          {
+            "v": "Unlimited",
+            "cls": ""
+          }
+        ]
+      },
+      {
+        "label": "Internal seats",
+        "cells": [
+          {
+            "v": "10",
+            "cls": ""
+          },
+          {
+            "v": "25",
+            "cls": ""
+          },
+          {
+            "v": "Unlimited",
+            "cls": ""
+          }
+        ]
+      },
+      {
+        "label": "Open API and webhooks",
+        "cells": [
+          {
+            "v": "—",
+            "cls": "dash"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          },
+          {
+            "v": "Included",
+            "cls": "yes"
+          }
+        ]
+      },
+      {
+        "label": "Audit log retention",
+        "cells": [
+          {
+            "v": "30 days",
+            "cls": ""
+          },
+          {
+            "v": "90 days",
+            "cls": ""
+          },
+          {
+            "v": "Unlimited",
+            "cls": ""
+          }
+        ]
+      },
+      {
+        "label": "Uptime commitment",
+        "cells": [
+          {
+            "v": "Best effort",
+            "cls": ""
+          },
+          {
+            "v": "99.9%",
+            "cls": ""
+          },
+          {
+            "v": "99.95%",
+            "cls": ""
+          }
+        ]
+      },
+      {
+        "label": "Delivery model",
+        "cells": [
+          {
+            "v": "Guided self-serve",
+            "cls": ""
+          },
+          {
+            "v": "Shared delivery pod",
+            "cls": ""
+          },
+          {
+            "v": "Named architect",
+            "cls": ""
+          }
+        ]
+      },
+      {
+        "label": "Data residency",
+        "cells": [
+          {
+            "v": "EU",
+            "cls": ""
+          },
+          {
+            "v": "EU or US",
+            "cls": ""
+          },
+          {
+            "v": "Any region",
+            "cls": ""
+          }
+        ]
+      }
+    ]
+  }
+}

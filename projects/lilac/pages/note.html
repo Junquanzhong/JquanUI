@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 笔记详情</title>
+<meta name="description" content="特征值与特征向量的一页纸笔记。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="notes.html" class="li-icon-btn" aria-label="返回笔记"><i class="ph ph-arrow-left"></i></a>
+      <div class="flex items-center gap-2">
+        <button type="button" class="li-icon-btn" aria-label="收藏"><i class="ph ph-bookmark-simple"></i></button>
+        <button type="button" class="li-icon-btn" aria-label="更多"><i class="ph ph-dots-three"></i></button>
+      </div>
+    </header>
+
+    <article class="li-rise li-rise-2 mt-4">
+      <div class="flex items-center gap-2">
+        <span class="li-badge li-badge-violet">线性代数</span>
+        <span class="li-badge li-badge-ink">概念</span>
+        <span class="li-badge li-badge-teal">错题整理</span>
+      </div>
+      <h1 class="li-title mt-3">特征值与特征向量<br>一页纸笔记</h1>
+      <div class="mt-2.5 flex items-center gap-2 text-[10px] font-semibold text-faint">
+        <span>12 月 27 日 21:40</span>
+        <span aria-hidden="true">·</span>
+        <span>842 字</span>
+        <span aria-hidden="true">·</span>
+        <span>阅读约 4 分钟</span>
+      </div>
+    </article>
+
+    <div class="li-rise li-rise-3 mt-4 border-t border-line" aria-hidden="true"></div>
+
+    <article class="li-prose li-rise li-rise-3 mt-4">
+
+      <h3>一、定义与直观</h3>
+      <p>若存在非零向量 <strong>x</strong> 使 <code>Ax = λx</code>，则 λ 为特征值，x 为对应特征向量。直观上，A 作用在 x 上只是把它拉长或压短，方向没变。</p>
+      <p>求法：解特征方程 <code>|A − λE| = 0</code> 得到 n 个特征值（含重根），再代回 <code>(A − λE)x = 0</code> 求基础解系。</p>
+
+      <blockquote>关键结论：n 阶方阵可对角化 ⇔ 它有 n 个线性无关的特征向量。</blockquote>
+
+      <h3>二、几何重数与代数重数</h3>
+      <p>这是我这周错得最多的地方，单独记一段：</p>
+      <ul>
+        <li><strong>代数重数</strong>：λ 在特征方程里出现的次数</li>
+        <li><strong>几何重数</strong>：λ 对应的线性无关特征向量个数，等于 <code>n − rank(A − λE)</code></li>
+        <li>恒有 几何重数 ≤ 代数重数；当每一个 λ 都取等号时，A 才可对角化</li>
+      </ul>
+      <p>所以看到重根不要直接下结论，先算 <code>n − rank(A − λE)</code>。</p>
+
+      <h3>三、实对称矩阵的三条结论</h3>
+      <ol>
+        <li>特征值一定是实数</li>
+        <li>不同特征值对应的特征向量必正交</li>
+        <li>一定存在正交矩阵 Q 使 <code>QᵀAQ</code> 为对角阵 —— 必可正交对角化</li>
+      </ol>
+
+      <h3>四、做题手感</h3>
+      <p>三步走：先算特征值 → 再判每个重根的特征向量够不够 → 最后才写对角矩阵与可逆矩阵 P。步骤顺序错了，卷面上很容易丢分。</p>
+
+    </article>
+
+    <div class="li-rise li-rise-4 mt-5 flex items-center gap-2 rounded-field bg-primary-soft px-3.5 py-3">
+      <i class="ph ph-lightbulb text-primary"></i>
+      <p class="flex-1 text-[11px] leading-relaxed text-primary-deep">已根据这篇笔记生成 6 张复习卡片，明天会自动排进错题本。</p>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex flex-wrap gap-2">
+      <a href="subject.html" class="li-chip"># 特征值</a>
+      <a href="subject.html" class="li-chip"># 对角化</a>
+      <a href="subject.html" class="li-chip"># 几何重数</a>
+      <a href="review.html" class="li-chip"># 错题</a>
+    </div>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-bottombar">
+    <button type="button" class="li-btn-ghost flex-1"><i class="ph ph-pencil-simple"></i> 编辑</button>
+    <a href="review.html" class="li-btn flex-1"><i class="ph ph-cards"></i> 加入复习</a>
+  </div>
+</div>
+
+</body>
+</html>

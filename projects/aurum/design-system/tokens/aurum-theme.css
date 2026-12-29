@@ -1,0 +1,723 @@
+/* ==========================================================
+   曜金 Aurum · 加密资产钱包
+   纯黑 + 荧光黄绿单主题。金属币、资产环、K 线、键盘、二维码
+   全部收在这里；页面内不写 style。
+   ========================================================== */
+
+:root {
+  --au-lime: #d8ff3e;
+  --au-lime-deep: #b6e22a;
+  --au-mint: #7cf7c4;
+  --au-violet: #a78bfa;
+  --au-up: #4ade80;
+  --au-down: #ff6b5e;
+  --au-canvas: #05060a;
+  --au-glow: rgba(216, 255, 62, 0.32);
+}
+
+/* ---------- 桌面壳 ---------- */
+body.au-app {
+  background:
+    radial-gradient(64% 40% at 50% -4%, rgba(216, 255, 62, 0.18) 0%, transparent 64%),
+    radial-gradient(52% 34% at 10% 102%, rgba(216, 255, 62, 0.09) 0%, transparent 64%),
+    radial-gradient(48% 30% at 92% 96%, rgba(124, 247, 196, 0.08) 0%, transparent 66%),
+    #05060a;
+}
+
+body.au-app .au-phone {
+  box-shadow: var(--au-shadow, 0 50px 110px rgba(0, 0, 0, 0.72));
+  border: 9px solid #010203;
+  isolation: isolate;
+}
+
+.au-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 30;
+  width: 112px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #010203;
+  pointer-events: none;
+}
+
+@media (max-width: 460px) {
+  body.au-app { display: block; }
+  body.au-app .au-phone {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .au-notch { display: none; }
+}
+
+/* ---------- 滚动条：外层极细，手机内滚动区隐藏 ---------- */
+body.au-app,
+body.au-app * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 255, 62, 0.22) transparent;
+}
+body.au-app ::-webkit-scrollbar { width: 3px; height: 3px; }
+body.au-app ::-webkit-scrollbar-track { background: transparent; }
+body.au-app ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(216, 255, 62, 0.22);
+}
+body.au-app .au-screen,
+body.au-app .au-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body.au-app .au-screen::-webkit-scrollbar,
+body.au-app .au-rail::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ---------- 环境：网格 + 顶部光 ---------- */
+.au-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(64% 34% at 50% 0%, rgba(216, 255, 62, 0.13) 0%, transparent 70%);
+}
+.au-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(216, 255, 62, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 255, 62, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(72% 52% at 50% 6%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(72% 52% at 50% 6%, #000 0%, transparent 78%);
+  opacity: 0.55;
+}
+
+/* ---------- 数字：等宽、不跳动 ---------- */
+.au-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 主卡：黑面 + 顶部一道荧光高光 ---------- */
+.au-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(216, 255, 62, 0.16);
+  background:
+    radial-gradient(90% 60% at 82% -10%, rgba(216, 255, 62, 0.16) 0%, transparent 62%),
+    linear-gradient(168deg, #0e1114 0%, #080a0d 62%, #06070a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 46px rgba(0, 0, 0, 0.55);
+}
+.au-hero::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 255, 62, 0.85), transparent);
+}
+
+/* 荧光细边框（强调卡，如 Pro / 年化最高） */
+.au-lime-edge {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0a0c10, #0a0c10) padding-box,
+    linear-gradient(150deg, rgba(216, 255, 62, 0.9), rgba(124, 247, 196, 0.12) 55%, rgba(216, 255, 62, 0.5)) border-box;
+}
+
+/* ---------- 金属币 ---------- */
+.au-coin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: calc(var(--size, 44px) * 0.42);
+  color: #2a3005;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  background:
+    radial-gradient(circle at 32% 24%, #fbffd0 0%, #eaff6b 18%, #cfee35 44%, #9db81a 72%, #5f7407 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -6px 12px rgba(52, 62, 6, 0.5),
+    inset 0 5px 10px rgba(255, 255, 255, 0.35),
+    0 6px 14px rgba(180, 220, 30, 0.2);
+}
+.au-coin::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(90, 105, 10, 0.32);
+}
+.au-coin-sm { --size: 32px; }
+.au-coin-lg { --size: 56px; }
+.au-coin-xl { --size: 76px; }
+
+/* 非黄绿币种换材质（BTC 橙金、ETH 蓝紫、SOL 青） */
+.au-coin-btc {
+  color: #3a2405;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: radial-gradient(circle at 32% 24%, #ffe6b0 0%, #ffb94a 24%, #f7931a 56%, #b4640a 82%, #6d3a03 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 -6px 12px rgba(70, 34, 2, 0.5),
+    inset 0 5px 10px rgba(255, 255, 255, 0.32),
+    0 6px 14px rgba(247, 147, 26, 0.2);
+}
+.au-coin-eth {
+  color: #eef2ff;
+  text-shadow: 0 1px 2px rgba(20, 10, 60, 0.6);
+  background: radial-gradient(circle at 32% 24%, #d7d9ff 0%, #9a9cf0 22%, #6c72d8 54%, #3f43a0 84%, #23255e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 -6px 12px rgba(14, 16, 52, 0.55),
+    inset 0 5px 10px rgba(255, 255, 255, 0.28),
+    0 6px 14px rgba(108, 114, 216, 0.22);
+}
+.au-coin-sol {
+  color: #04231c;
+  background: radial-gradient(circle at 32% 24%, #d9fff4 0%, #8ff0d4 22%, #3fd6ae 54%, #12907a 84%, #06554a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 -6px 12px rgba(3, 42, 36, 0.5),
+    inset 0 5px 10px rgba(255, 255, 255, 0.3),
+    0 6px 14px rgba(63, 214, 174, 0.2);
+}
+.au-coin-usdt {
+  color: #06251f;
+  background: radial-gradient(circle at 32% 24%, #e6fff8 0%, #a9f3dd 22%, #62d3ae 54%, #2a9070 84%, #10513c 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 -6px 12px rgba(4, 40, 32, 0.45),
+    inset 0 5px 10px rgba(255, 255, 255, 0.3),
+    0 6px 14px rgba(98, 211, 174, 0.18);
+}
+
+/* 浮动（hero 装饰币） */
+.au-coin-float {
+  animation: au-coin-float 7s ease-in-out infinite;
+}
+.au-coin-float-2 { animation-delay: -2.4s; animation-duration: 8.5s; }
+@keyframes au-coin-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+/* ---------- 资产环 ---------- */
+.au-donut {
+  position: relative;
+  width: var(--size, 118px);
+  height: var(--size, 118px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    #d8ff3e 0 44%,
+    #a78bfa 44% 68%,
+    #7cf7c4 68% 86%,
+    #4ade80 86% 100%
+  );
+  box-shadow: 0 0 26px rgba(216, 255, 62, 0.16);
+}
+.au-donut::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: #08090c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.au-donut-alt {
+  background: conic-gradient(
+    from -90deg,
+    #d8ff3e 0 26%,
+    #ffb94a 26% 55%,
+    #a78bfa 55% 79%,
+    #7cf7c4 79% 100%
+  );
+}
+.au-donut-sm { --size: 92px; }
+.au-donut-sm::after { inset: 11px; }
+
+/* 单一占比环（例如某币市值占比），剩余部分为暗色 */
+.au-donut-pct {
+  background: conic-gradient(
+    from -90deg,
+    #d8ff3e 0 26%,
+    rgba(255, 255, 255, 0.07) 26% 100%
+  );
+  box-shadow: 0 0 20px rgba(216, 255, 62, 0.12);
+}
+
+/* 评分环：前 62% 黄绿、62–82% 紫、剩余暗色 */
+.au-score {
+  background: conic-gradient(
+    from -90deg,
+    #d8ff3e 0 62%,
+    #a78bfa 62% 82%,
+    rgba(255, 255, 255, 0.07) 82% 100%
+  );
+}
+
+/* ---------- 涨跌胶囊 ---------- */
+.au-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.au-badge-up { color: #7dffab; background: rgba(74, 222, 128, 0.13); }
+.au-badge-down { color: #ff9a90; background: rgba(255, 107, 94, 0.14); }
+
+/* ---------- 迷你走势 / K 线 ---------- */
+.au-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.au-kline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.au-kline {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(216, 255, 62, 0.05), rgba(5, 6, 10, 0));
+  padding: 8px 6px 4px;
+}
+
+/* ---------- 分段控件（荧光） ---------- */
+.au-seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+}
+.au-seg > a,
+.au-seg > button {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #9aa08f;
+  text-align: center;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+.au-seg > [aria-current="page"],
+.au-seg > [aria-selected="true"] {
+  background: var(--au-lime);
+  color: #0a0d02;
+  box-shadow: 0 6px 16px rgba(216, 255, 62, 0.24);
+}
+
+/* ---------- 快捷操作（四宫格） ---------- */
+.au-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(170deg, #0e1116, #090b0e);
+  font-size: 11px;
+  font-weight: 600;
+  color: #dfe5d4;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+}
+.au-action:active { transform: scale(0.96); border-color: rgba(216, 255, 62, 0.4); }
+.au-action > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(216, 255, 62, 0.1);
+  color: var(--au-lime);
+  font-size: 17px;
+}
+
+/* ---------- 金额显示 ---------- */
+.au-amount {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.au-amount-sm { font-size: 26px; }
+.au-hide {
+  position: relative;
+  letter-spacing: 0.01em;
+}
+.au-hide[data-hidden="true"] .au-hide-v {
+  visibility: hidden;
+}
+.au-hide[data-hidden="true"]::after {
+  content: "••••••";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: 0.12em;
+  color: #eef2e4;
+}
+
+/* ---------- 数字键盘 ---------- */
+.au-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.au-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: #0d1014;
+  font-size: 19px;
+  font-weight: 500;
+  color: #eef2e4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+.au-key:active { background: #171b12; transform: scale(0.97); }
+.au-key-fn { font-size: 15px; color: #9aa08f; background: #0a0c10; }
+.au-key-go {
+  background-color: var(--au-lime);
+  background-image: linear-gradient(150deg, #e6ff7a, #c6ee1f);
+  color: #0a0d02;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(216, 255, 62, 0.22);
+}
+
+/* ---------- 兑换翻转 ---------- */
+.au-flip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 255, 62, 0.3);
+  background-color: #0d1014;
+  background-image: linear-gradient(160deg, #141a10, #0a0c0e);
+  color: var(--au-lime);
+  font-size: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.au-flip:active,
+.au-flip[data-spin="true"] { transform: rotate(180deg); }
+
+/* ---------- 二维码 ---------- */
+.au-qr {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(216, 255, 62, 0.22);
+  background: #08090c;
+  box-shadow: 0 0 34px rgba(216, 255, 62, 0.1);
+}
+.au-qr svg { display: block; }
+
+/* ---------- 交易状态时间线 ---------- */
+.au-timeline {
+  position: relative;
+  padding-left: 26px;
+}
+.au-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(216, 255, 62, 0.6), rgba(216, 255, 62, 0.08));
+}
+.au-step {
+  position: relative;
+  padding-bottom: 18px;
+}
+.au-step:last-child { padding-bottom: 0; }
+.au-step::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1c2028;
+  box-shadow: 0 0 0 3px #08090c;
+}
+.au-step-done::before {
+  background: var(--au-lime);
+  box-shadow: 0 0 0 3px #08090c, 0 0 12px rgba(216, 255, 62, 0.7);
+}
+.au-step-now::before {
+  background: #fff;
+  box-shadow: 0 0 0 3px #08090c, 0 0 0 6px rgba(216, 255, 62, 0.22);
+  animation: au-step-pulse 1.8s ease-out infinite;
+}
+@keyframes au-step-pulse {
+  0% { box-shadow: 0 0 0 3px #08090c, 0 0 0 0 rgba(216, 255, 62, 0.5); }
+  100% { box-shadow: 0 0 0 3px #08090c, 0 0 0 12px rgba(216, 255, 62, 0); }
+}
+
+/* ---------- 进度条 ---------- */
+.au-bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.au-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--au-lime-deep), var(--au-lime));
+  box-shadow: 0 0 12px rgba(216, 255, 62, 0.55);
+}
+.au-bar-mint > i { background: linear-gradient(90deg, #35c79a, var(--au-mint)); box-shadow: 0 0 12px rgba(124, 247, 196, 0.5); }
+.au-bar-violet > i { background: linear-gradient(90deg, #7c5cf0, var(--au-violet)); box-shadow: 0 0 12px rgba(167, 139, 250, 0.5); }
+
+/* ---------- 行列表 ---------- */
+.au-row:first-child { border-top: 0; }
+
+/* ---------- 兑换 / 转账卡组 ---------- */
+.au-swap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.au-swap-card {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(170deg, #0d1014, #090b0e);
+  padding: 12px 14px;
+}
+
+/* ---------- 横滑 ---------- */
+.au-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+/* ---------- 底部导航 ---------- */
+.au-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 8px 8px 7px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(170deg, rgba(16, 19, 23, 0.94), rgba(6, 7, 10, 0.96));
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+body.au-app .au-dock .au-tab { padding: 3px 2px 1px; font-size: 10px; }
+.au-dock-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background-color: var(--au-lime);
+  background-image: linear-gradient(150deg, #e8ff86, #c3eb1c);
+  color: #0a0d02;
+  font-size: 21px;
+  box-shadow: 0 10px 26px rgba(216, 255, 62, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.au-dock-fab:active { transform: scale(0.94); }
+.au-dock-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 118px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 6, 10, 0) 0%, rgba(5, 6, 10, 0.66) 44%, rgba(5, 6, 10, 0.97) 100%);
+}
+
+/* 固定底部面板（确认、兑换、币种详情） */
+.au-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 12px 20px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.9), rgba(5, 6, 10, 0.99) 42%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* ---------- 开关 ---------- */
+.au-switch {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background-color 0.24s ease, border-color 0.24s ease;
+}
+.au-switch > i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #8b9182;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+}
+.au-switch[aria-checked="true"] {
+  background: var(--au-lime);
+  border-color: transparent;
+  box-shadow: 0 0 18px rgba(216, 255, 62, 0.3);
+}
+.au-switch[aria-checked="true"] > i { transform: translateX(19px); background: #0a0d02; }
+
+/* ---------- 单选 ---------- */
+.au-radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: transparent;
+  font-size: 12px;
+}
+.au-radio[aria-checked="true"] {
+  border-color: var(--au-lime);
+  background: rgba(216, 255, 62, 0.14);
+  color: var(--au-lime);
+}
+
+/* ---------- 复制反馈 ---------- */
+.au-copy[data-copied="true"] {
+  color: var(--au-lime);
+  border-color: rgba(216, 255, 62, 0.4);
+}
+
+/* ---------- 骨架 ---------- */
+.au-skeleton {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 70%);
+  background-size: 220% 100%;
+  animation: au-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes au-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+
+/* ---------- 入场 ---------- */
+.au-rise {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: au-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.au-rise-1 { animation-delay: 0.04s; }
+.au-rise-2 { animation-delay: 0.1s; }
+.au-rise-3 { animation-delay: 0.16s; }
+.au-rise-4 { animation-delay: 0.22s; }
+.au-rise-5 { animation-delay: 0.28s; }
+.au-rise-6 { animation-delay: 0.34s; }
+@keyframes au-rise-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- NFT 艺术占位（纯 CSS 生成，无位图） ---------- */
+.au-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  isolation: isolate;
+}
+.au-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 9px);
+}
+.au-art-1 { background: radial-gradient(120% 96% at 22% 12%, #e8ff86 0%, #93ad10 42%, #0e1207 82%); }
+.au-art-2 { background: radial-gradient(120% 96% at 76% 16%, #cbb9ff 0%, #5b3fd6 44%, #0b0916 84%); }
+.au-art-3 { background: radial-gradient(120% 96% at 28% 82%, #8ff0d4 0%, #17786a 46%, #05100d 84%); }
+.au-art-4 { background: radial-gradient(120% 96% at 70% 28%, #ffd9a0 0%, #c2681a 46%, #120b04 84%); }
+
+/* ---------- 按钮禁用 ---------- */
+.au-btn[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ---------- 焦点环 ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--au-lime);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-rise,
+  .au-coin-float,
+  .au-step-now::before,
+  .au-skeleton { animation: none; opacity: 1; transform: none; }
+}

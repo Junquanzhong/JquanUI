@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 我的</title>
+<meta name="description" content="曜金 Aurum 我的：账户资料、资产概览、会员权益与设置入口。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+  <div class="au-grid" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10">
+
+    <header class="au-top au-rise au-rise-1">
+      <div>
+        <p class="au-eyebrow">Account</p>
+        <h1 class="mt-1 text-[24px] font-semibold leading-tight tracking-tight">我的</h1>
+      </div>
+      <a href="security.html" class="au-icon-btn" aria-label="设置"><i class="ph ph-gear-six"></i></a>
+    </header>
+
+    <section class="au-hero au-rise au-rise-2 mt-4 flex items-center gap-4 px-5 py-4">
+      <span class="au-coin au-coin-lg" aria-hidden="true">J</span>
+      <div class="min-w-0 flex-1">
+        <p class="flex items-center gap-1.5 text-[15px] font-semibold">
+          Jquan
+          <span class="rounded-pill bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold text-primary">Lv.4</span>
+        </p>
+        <button type="button" class="au-copy mt-1 flex items-center gap-1" data-copy="0x8f3ad7c1b9e04f62aa7c5d81e3b90c24d17f3a21">
+          <span class="au-num text-[10px] text-faint" data-copy-label>0x8f3a…3a21</span>
+          <i class="ph ph-copy text-[10px] text-faint"></i>
+        </button>
+        <p class="mt-1.5 flex items-center gap-1 text-[10px] text-primary">
+          <i class="ph ph-seal-check"></i> 已完成实名 · 交易无限额
+        </p>
+      </div>
+      <a href="wallets.html" class="au-icon-btn shrink-0" aria-label="钱包管理"><i class="ph ph-wallet"></i></a>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-3 grid grid-cols-3 gap-2">
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5">
+        <p class="text-[9px] text-faint">总资产</p>
+        <p class="au-num mt-1 text-[12px] font-semibold">$128.4K</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5">
+        <p class="text-[9px] text-faint">交易笔数</p>
+        <p class="au-num mt-1 text-[12px] font-semibold">128</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface px-3 py-2.5">
+        <p class="text-[9px] text-faint">藏品</p>
+        <p class="au-num mt-1 text-[12px] font-semibold">6</p>
+      </div>
+    </section>
+
+    <a href="earn.html" class="au-lime-edge au-rise au-rise-4 mt-3 flex items-center gap-3 rounded-card px-4 py-3.5">
+      <span class="au-coin au-coin-sm"><i class="ph ph-crown-simple"></i></span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-[13px] font-bold">Aurum Pass · 季度会员</span>
+        <span class="block text-[11px] text-muted">手续费 5 折 · 优先客服 · 有效期至 2027.03</span>
+      </span>
+      <i class="ph ph-caret-right text-[13px] text-primary"></i>
+    </a>
+
+    <section class="au-rise au-rise-5 mt-5">
+      <div class="rounded-card border border-line bg-surface px-4">
+        <a href="wallets.html" class="au-row">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary/12 text-[14px] text-primary"><i class="ph ph-wallet"></i></span>
+          <span class="flex-1 text-[12px] font-medium">钱包管理</span>
+          <span class="au-num text-[10px] text-faint">3 个</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="security.html" class="au-row">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary/12 text-[14px] text-primary"><i class="ph ph-shield-check"></i></span>
+          <span class="flex-1 text-[12px] font-medium">安全中心</span>
+          <span class="text-[10px] font-semibold text-primary">82 分</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="notifications.html" class="au-row">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary/12 text-[14px] text-primary"><i class="ph ph-bell"></i></span>
+          <span class="flex-1 text-[12px] font-medium">通知设置</span>
+          <span class="size-1.5 rounded-full bg-primary"></span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="nft.html" class="au-row">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary/12 text-[14px] text-primary"><i class="ph ph-diamond"></i></span>
+          <span class="flex-1 text-[12px] font-medium">我的收藏</span>
+          <span class="au-num text-[10px] text-faint">6</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="history.html" class="au-row">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary/12 text-[14px] text-primary"><i class="ph ph-receipt"></i></span>
+          <span class="flex-1 text-[12px] font-medium">交易记录</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-6 mt-3">
+      <div class="rounded-card border border-line bg-surface px-4">
+        <button type="button" class="au-row w-full text-left">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-surface-soft text-[14px] text-muted"><i class="ph ph-translate"></i></span>
+          <span class="flex-1 text-[12px] font-medium">语言</span>
+          <span class="text-[10px] text-faint">简体中文</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </button>
+        <button type="button" class="au-row w-full text-left">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-surface-soft text-[14px] text-muted"><i class="ph ph-question"></i></span>
+          <span class="flex-1 text-[12px] font-medium">帮助与客服</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </button>
+        <button type="button" class="au-row w-full text-left">
+          <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-surface-soft text-[14px] text-muted"><i class="ph ph-info"></i></span>
+          <span class="flex-1 text-[12px] font-medium">关于曜金</span>
+          <span class="au-num text-[10px] text-faint">v1.2.0</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </button>
+      </div>
+    </section>
+
+    <button type="button" class="au-rise au-rise-6 mt-4 w-full rounded-field border border-line bg-surface py-3 text-[12px] font-medium text-down">
+      退出登录
+    </button>
+
+    <p class="mt-4 text-center text-[10px] leading-relaxed text-faint">曜金 Aurum · 演示项目，非真实钱包</p>
+  </main>
+
+  <div class="au-dock-fade" aria-hidden="true"></div>
+
+  <nav class="au-dock" aria-label="主导航">
+    <a href="index.html" class="au-tab">
+      <i class="ph ph-house au-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="market.html" class="au-tab">
+      <i class="ph ph-chart-line-up au-tab-icon"></i>
+      <span>行情</span>
+    </a>
+    <a href="swap.html" class="au-dock-fab" aria-label="兑换">
+      <i class="ph ph-arrows-left-right"></i>
+    </a>
+    <a href="earn.html" class="au-tab">
+      <i class="ph ph-lightning au-tab-icon"></i>
+      <span>理财</span>
+    </a>
+    <a href="me.html" class="au-tab au-tab-active" aria-current="page">
+      <i class="ph-fill ph-user au-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

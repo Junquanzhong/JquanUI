@@ -2,18 +2,18 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
   <title>Settings | 观澜台</title>
   <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
   <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
-  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script><script src="../../../dist/components/i18n.js"></script>
   <script src="../../../dist/components/tabs.js"></script>
-  <script src="../../../dist/components/select.js"></script>
+  <script src="../../../dist/components/overlayManager.js"></script><script src="../../../dist/components/select.js"></script>
   <script src="../scripts/guanlan-controls.js"></script>
-  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
-<script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+  <script src="../scripts/guanlan-preferences.js?v=20261226-i18n-32" defer></script><script src="../scripts/guanlan-interactions.js?v=20261226-touch" defer></script>
   <script>
     JquanUI.use(JquanUIComponents.tabs);
+    JquanUI.use(JquanUIComponents.overlayManager);
     JquanUI.use(JquanUIComponents.select);
   </script>
 </head>
@@ -22,9 +22,92 @@
     <section class="gl-screen">
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_92%_12%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
       <div class="gl-shell">
-        <aside class="gl-sidebar"><a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a><nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4"><div class="gl-nav-group"><a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div><div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div></nav><a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a></aside>
-        <section class="gl-content">
-          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">Workspace / Administration</p><h1 class="gl-section-title">Configuration center</h1><p class="mt-2 text-sm text-muted">管理工作区、成员权限和内容发布规则。</p></div><button type="button" class="gl-action"><i class="ph ph-check"></i><span>Save changes</span></button></header>
+
+          <aside class="gl-sidebar">
+            <a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a>
+            <nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4">
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Workspace</p>
+                  <a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a>
+                  <a href="states.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-layout"></i>States</a>
+                  <a href="dashboard-preview.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-globe-hemisphere-west"></i>Growth cockpit</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a>
+                  <a href="task-center.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-list-checks"></i>Task center</a>
+                  <a href="notifications.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell-ringing"></i>Notifications</a>
+                  <a href="profile.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-circle"></i>Personal profile</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content</p>
+                  <a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a>
+                  <a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a>
+                  <a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a>
+                  <a href="editor.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a>
+                  <a href="categories.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-folder-open"></i>Categories</a>
+                  <a href="forms.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-textbox"></i>Forms</a>
+                  <a href="inquiries.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chat-circle-text"></i>Inquiries</a>
+                  <a href="single.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-dashed"></i>Single pages</a>
+                  <a href="orders.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shopping-cart"></i>Orders</a>
+                  <a href="quote.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Quotes</a>
+                  <a href="tags.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-tree-structure"></i>Taxonomy</a>
+                  <a href="seo.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-magnifying-glass"></i>SEO & redirects</a>
+                  <a href="import-export.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-arrows-left-right"></i>Import & export</a>
+                  <a href="recycle-bin.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-trash"></i>Recycle bin</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content studio</p>
+                  <a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>Structured form</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu" aria-current="true"><i class="ph ph-sliders-horizontal text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Administration</p>
+                  <a href="settings.html" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem" aria-current="page"><i class="ph ph-sliders-horizontal"></i>Configuration</a>
+                  <a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a>
+                  <a href="accounts.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-identification-badge"></i>Accounts</a>
+                  <a href="billing.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-receipt"></i>Billing</a>
+                  <a href="model-designer.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-brackets-curly"></i>Model schema</a>
+                  <a href="media-library.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-images"></i>Media library</a>
+                  <a href="banners.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-image"></i>Banners</a>
+                  <a href="links.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-link-simple"></i>Links</a>
+                  <a href="templates.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-code"></i>Templates</a>
+                  <a href="review-queue.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-checks"></i>Review queue</a>
+                  <a href="audit-log.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-clock-counter-clockwise"></i>Audit log</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="sources.html" title="平台" aria-haspopup="menu"><i class="ph ph-plugs-connected text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Platform</p>
+                  <a href="sources.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-database"></i>Data sources</a>
+                  <a href="api-keys.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-key"></i>API keys</a>
+                  <a href="system-health.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pulse"></i>System health</a>
+                  <a href="integrations.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-puzzle-piece"></i>Integrations</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="members.html" title="成员与安全" aria-haspopup="menu"><i class="ph ph-users-three text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">People</p>
+                  <a href="members.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-list"></i>Members</a>
+                  <a href="permissions.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shield-checkered"></i>Permissions</a>
+                  <a href="security.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-lock-key"></i>Security</a>
+                </div>
+              </div>
+            </nav>
+            <a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a>
+          </aside>
+        <section class="gl-content animate-fade-in">
+          <header class="gl-toolbar"><div><p class="gl-kicker mb-3">Administration / Settings</p><h1 class="gl-section-title">Configuration center</h1><p class="mt-2 text-sm text-muted">管理工作区、成员权限和内容发布规则。</p></div><button type="button" class="gl-action"><i class="ph ph-check"></i><span>Save changes</span></button></header>
           <div jq-tabs id="settings-tabs" data-tabs-mode="fade" data-tabs-hash-sync="true" class="mt-5">
             <nav jq-tab-list aria-label="配置分类" class="gl-panel gap-1 p-2">
               <button type="button" jq-tab jq-target="#workspace-panel" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold text-muted transition-colors hover:bg-primary/5 hover:text-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:shadow-[0_8px_20px_rgba(86,_103,_214,_0.1)] data-[state=inactive]:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"><i class="ph ph-buildings"></i>Workspace</button>
@@ -48,6 +131,7 @@
       </div>
     </section>
   </main>
+  <script src="../scripts/guanlan-command.js?v=20261226-e" defer></script>
 </body>
 </html>
 

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 钱包管理</title>
+<meta name="description" content="曜金 Aurum 钱包管理：多钱包切换、备份状态、创建与导入入口。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="me.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">钱包管理</p>
+      <button type="button" class="au-icon-btn" aria-label="新增"><i class="ph ph-plus"></i></button>
+    </header>
+
+    <section class="au-lime-edge au-rise au-rise-2 mt-4 rounded-card px-4 py-4">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <span class="au-avatar size-11 bg-primary/15"><i class="ph ph-wallet"></i></span>
+          <div>
+            <p class="flex items-center gap-1.5 text-[13px] font-semibold">
+              主钱包
+              <span class="rounded-pill bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold text-primary">当前</span>
+            </p>
+            <p class="au-num mt-0.5 text-[10px] text-faint">0x8f3a…3a21 · 派生路径 m/44'/60'/0'/0/0</p>
+          </div>
+        </div>
+        <i class="ph ph-check-circle text-[16px] text-primary"></i>
+      </div>
+      <div class="mt-3.5 grid grid-cols-2 gap-2">
+        <div class="rounded-field border border-line bg-canvas/40 px-3 py-2">
+          <p class="text-[9px] text-faint">估值</p>
+          <p class="au-num mt-0.5 text-[12px] font-semibold">$128,459.62</p>
+        </div>
+        <div class="rounded-field border border-line bg-canvas/40 px-3 py-2">
+          <p class="text-[9px] text-faint">备份状态</p>
+          <p class="mt-0.5 flex items-center gap-1 text-[12px] font-semibold text-up"><i class="ph ph-seal-check"></i> 已备份</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-5">
+      <h2 class="au-section-title">其他钱包</h2>
+      <div class="mt-3 rounded-card border border-line bg-surface px-4">
+        <button type="button" class="au-row w-full text-left">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-violet/15 text-violet"><i class="ph ph-arrows-left-right"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">交易钱包</span>
+            <span class="au-num block text-[10px] text-faint">0x2c8b…90ab · $4,120.30</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </button>
+        <button type="button" class="au-row w-full text-left">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-lime/15 text-lime"><i class="ph ph-eye"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center gap-1.5 text-[12px] font-semibold">
+              观察钱包
+              <span class="rounded-pill border border-line px-1.5 py-0.5 text-[9px] text-faint">只读</span>
+            </span>
+            <span class="au-num block text-[10px] text-faint">0x77e1…4b02 · $0.00</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-5">
+      <h2 class="au-section-title">添加钱包</h2>
+      <div class="mt-3 grid grid-cols-2 gap-2.5">
+        <a href="onboarding.html" class="au-action py-4">
+          <i class="ph ph-plus-circle"></i> 创建新钱包
+        </a>
+        <a href="onboarding.html" class="au-action py-4">
+          <i class="ph ph-download-simple"></i> 导入钱包
+        </a>
+        <button type="button" class="au-action py-4">
+          <i class="ph ph-eye"></i> 观察地址
+        </button>
+        <button type="button" class="au-action py-4">
+          <i class="ph ph-usb"></i> 硬件钱包
+        </button>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-5 rounded-card border border-warn/25 bg-warn/10 px-4 py-3.5">
+      <p class="flex items-start gap-2 text-[11px] leading-relaxed text-warn">
+        <i class="ph ph-key mt-0.5 shrink-0"></i>
+        助记词是资产的唯一凭证，截图、云备份、发给客服都会导致资产永久丢失。
+      </p>
+    </section>
+
+    <section class="au-rise au-rise-6 mt-4 rounded-card border border-line bg-surface px-4">
+      <button type="button" class="au-row w-full justify-between text-left">
+        <span class="flex items-center gap-2 text-[11px]"><i class="ph ph-file-lock text-muted"></i> 导出助记词</span>
+        <span class="text-[10px] text-faint">需验证</span>
+      </button>
+      <button type="button" class="au-row w-full justify-between text-left">
+        <span class="flex items-center gap-2 text-[11px]"><i class="ph ph-key text-muted"></i> 导出私钥</span>
+        <span class="text-[10px] text-faint">需验证</span>
+      </button>
+      <button type="button" class="au-row w-full justify-between text-left">
+        <span class="flex items-center gap-2 text-[11px] text-down"><i class="ph ph-trash"></i> 删除该钱包</span>
+        <span class="text-[10px] text-faint">不可恢复</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="au-dock-fade" aria-hidden="true"></div>
+
+  <nav class="au-dock" aria-label="主导航">
+    <a href="index.html" class="au-tab">
+      <i class="ph ph-house au-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="market.html" class="au-tab">
+      <i class="ph ph-chart-line-up au-tab-icon"></i>
+      <span>行情</span>
+    </a>
+    <a href="swap.html" class="au-dock-fab" aria-label="兑换">
+      <i class="ph ph-arrows-left-right"></i>
+    </a>
+    <a href="earn.html" class="au-tab">
+      <i class="ph ph-lightning au-tab-icon"></i>
+      <span>理财</span>
+    </a>
+    <a href="me.html" class="au-tab">
+      <i class="ph ph-user au-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

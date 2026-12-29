@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 状态样例</title>
+<meta name="description" content="骨架屏、空状态、错误与离线态的统一写法。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="text-center">
+        <p class="mi-eyebrow">组件验收</p>
+        <p class="mt-0.5 text-md font-semibold">状态样例</p>
+      </div>
+      <span class="mi-icon-btn" aria-hidden="true"><i class="ph ph-stack"></i></span>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-2 mt-5">
+      <h2 class="mi-section-title">加载中 · 骨架</h2>
+      <span class="mi-section-link">300ms</span>
+    </div>
+
+    <div class="mi-rise mi-rise-2 mt-3 rounded-card border border-line bg-surface p-4">
+      <div class="flex items-center gap-3">
+        <div class="mi-skel size-10"></div>
+        <div class="min-w-0 flex-1">
+          <div class="mi-skel h-3" mi-skel-w52></div>
+          <div class="mi-skel mt-2 h-3" mi-skel-w34></div>
+        </div>
+        <div class="mi-skel h-3" mi-skel-w18></div>
+      </div>
+      <div class="mi-skel mi-skel-box mt-4 h-16"></div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-3 mt-5">
+      <h2 class="mi-section-title">空状态</h2>
+      <span class="mi-section-link">首次进入</span>
+    </div>
+
+    <div class="mi-rise mi-rise-3 mt-3 flex flex-col items-center rounded-card border border-line bg-surface px-6 py-7 text-center">
+      <span class="inline-flex size-12 items-center justify-center rounded-full bg-primary-soft text-[22px] text-primary"><i class="ph ph-wallet"></i></span>
+      <p class="mt-3 text-sm font-bold">这里还没有资产</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-muted">收款或买入第一笔之后，代币会出现在资产列表里。</p>
+      <button type="button" class="mi-btn mt-4 px-6">去收款</button>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4 mt-5">
+      <h2 class="mi-section-title">错误 · 可重试</h2>
+      <span class="mi-section-link">节点超时</span>
+    </div>
+
+    <div class="mi-rise mi-rise-4 mt-3 rounded-card border border-down/24 bg-down/10 p-4">
+      <div class="flex items-start gap-3">
+        <i class="ph ph-x-circle text-md text-down"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold">报价获取失败</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-soft">Base 主网节点响应超时（12s）。你的资产没有变化，可以重试或换一个节点。</p>
+          <div class="mt-2.5 flex gap-2">
+            <button type="button" class="mi-pill mi-pill-primary">重试</button>
+            <button type="button" class="mi-pill mi-pill-outline">切换节点</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-5 mt-5">
+      <h2 class="mi-section-title">离线态</h2>
+      <span class="mi-section-link">本地签名可用</span>
+    </div>
+
+    <p class="mi-note mi-rise mi-rise-5 mt-3"><i class="ph ph-wifi-slash text-amber"></i>当前无网络。余额来自上次同步（2 小时前），签名仍可离线完成，广播会排队等你联网。</p>
+
+    <div class="mi-rise mi-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="mi-row">
+        <i class="ph ph-arrows-clockwise text-muted"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">最近同步</p>
+          <p class="mt-0.5 text-xs text-faint">2 小时前 · 区块 28,412,905</p>
+        </div>
+        <span class="mi-badge mi-badge-amber">离线</span>
+      </div>
+      <div class="mi-row">
+        <i class="ph ph-tray text-muted"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">待广播队列</p>
+          <p class="mt-0.5 text-xs text-faint">1 笔转账等待联网</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </div>
+    </div>
+
+    <p class="mi-rise mi-rise-6 mt-4 text-center text-xs text-faint">四种状态共用同一套卡片、徽章与按钮</p>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 px-5 pb-6">
+    <a href="index.html" class="mi-btn w-full py-4"><i class="ph ph-arrow-left"></i> 回到资产首页</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 扫码充电</title>
+<meta name="description" content="伏特 Volt 扫码启动：扫描桩上二维码或手动输入桩号，一秒识别并开始充电。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+  <div class="vt-dots" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="index.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">扫码充电</h1>
+      <a href="support.html" class="vt-icon-btn" aria-label="帮助"><i class="ph ph-question"></i></a>
+    </header>
+
+    <div class="vt-rise vt-rise-2 mt-5 text-center">
+      <h2 class="text-[19px] font-semibold">对准桩上的二维码</h2>
+      <p class="mt-1.5 text-[11px] text-muted">识别后自动匹配桩位与会员价</p>
+    </div>
+
+    <div class="vt-scan vt-rise vt-rise-2 mx-auto mt-5 aspect-square w-[248px]">
+      <span class="vt-corner vt-corner-1"></span>
+      <span class="vt-corner vt-corner-2"></span>
+      <span class="vt-corner vt-corner-3"></span>
+      <span class="vt-corner vt-corner-4"></span>
+      <div class="flex h-full flex-col items-center justify-center gap-2">
+        <i class="ph ph-qr-code text-[64px] text-primary/30"></i>
+        <p class="text-[10px] tracking-[0.2em] text-faint">SCANNING</p>
+      </div>
+    </div>
+
+    <div class="vt-rise vt-rise-3 mt-5 flex items-center justify-center gap-8">
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted">
+        <span class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-[18px] text-ink"><i class="ph ph-flashlight"></i></span>
+        手电筒
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted">
+        <span class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-[18px] text-ink"><i class="ph ph-image"></i></span>
+        相册
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted" data-reveal="scanResult">
+        <span class="inline-flex size-11 items-center justify-center rounded-full border border-primary/40 bg-primary/12 text-[18px] text-primary"><i class="ph ph-keyboard"></i></span>
+        输桩号
+      </button>
+    </div>
+
+    <div id="scanResult" hidden class="vt-rise mt-5">
+      <a href="charging.html" class="vt-edge flex items-center gap-3 rounded-card px-4 py-3.5">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-volt/12 text-volt"><i class="ph ph-check-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">已识别 · 观海路超充站 A1</p>
+          <p class="mt-0.5 text-[10px] text-faint">480 kW 液冷 · 会员价 ¥0.89/kWh</p>
+        </div>
+        <span class="vt-chip vt-chip-on shrink-0">开始</span>
+      </a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">手动输入桩号</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 flex items-center gap-2">
+      <label class="flex flex-1 items-center gap-2 rounded-field border border-line bg-field px-3.5 py-3">
+        <i class="ph ph-hash text-[15px] text-faint"></i>
+        <input type="text" inputmode="numeric" placeholder="如 8802 1145" class="w-full bg-transparent text-[14px] tracking-widest text-ink outline-none placeholder:tracking-normal placeholder:text-faint">
+      </label>
+      <a href="charging.html" class="vt-btn shrink-0 px-5">确认</a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">最近使用</h2>
+      <a href="history.html" class="vt-section-link">记录 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-3 flex flex-col gap-2.5">
+      <a href="charging.html" class="vt-card flex items-center gap-3">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">观海路超充站 · A1</p>
+          <p class="mt-0.5 text-[10px] text-faint">昨天 21:12 · 32.4 kWh · ¥35.62</p>
+        </div>
+        <i class="ph ph-caret-right text-[11px] text-faint"></i>
+      </a>
+      <a href="charging.html" class="vt-card flex items-center gap-3">
+        <span class="vt-gun-ico"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">江南路充电广场 · C3</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 22 日 · 28.6 kWh · ¥38.20</p>
+        </div>
+        <i class="ph ph-caret-right text-[11px] text-faint"></i>
+      </a>
+    </div>
+
+    <p class="vt-rise vt-rise-6 mt-5 flex items-start gap-2 rounded-field bg-white/5 px-3.5 py-3 text-[10px] leading-relaxed text-faint">
+      <i class="ph ph-info mt-0.5 shrink-0 text-[13px]"></i>
+      若二维码破损无法识别，可在桩体侧面找到 8 位桩号手动输入；充电枪插入后 60 秒内未启动将自动断开。
+    </p>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-current="page" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

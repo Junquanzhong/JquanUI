@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 开具发票</title>
+<meta name="description" content="伏特 Volt 开票：选择充电订单、个人或企业抬头，一分钟出电子发票。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10 pb-32">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="receipt.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">开具发票</h1>
+      <a href="support.html" class="vt-icon-btn" aria-label="说明"><i class="ph ph-question"></i></a>
+    </header>
+
+    <div class="vt-section vt-rise vt-rise-2 mt-4">
+      <h2 class="vt-section-title">可开票订单</h2>
+      <button type="button" class="vt-section-link">全选 <i class="ph ph-checks"></i></button>
+    </div>
+
+    <div class="vt-rise vt-rise-2 mt-3 flex flex-col gap-2.5" data-radio-group>
+      <div class="vt-gun vt-gun-on" data-radio-item aria-checked="true" role="button" tabindex="0">
+        <span class="vt-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">观海路超充站 · A1</p>
+          <p class="mt-0.5 text-[10px] text-faint">今天 21:46 · 单号 VT20261227214308</p>
+        </div>
+        <span class="vt-num text-[13px] font-semibold">¥28.74</span>
+      </div>
+      <div class="vt-gun" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">江南路充电广场 · C3</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 25 日 22:40 · 单号 VT20261225224011</p>
+        </div>
+        <span class="vt-num text-[13px] font-semibold">¥27.18</span>
+      </div>
+      <div class="vt-gun" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">鄞州万达 P2 停车场 · A4</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 21 日 18:30 · 单号 VT20261221183042</p>
+        </div>
+        <span class="vt-num text-[13px] font-semibold">¥36.74</span>
+      </div>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-3">
+      <h2 class="vt-section-title">抬头类型</h2>
+    </div>
+
+    <div class="vt-seg vt-rise vt-rise-3 mt-3" data-seg>
+      <button type="button" aria-selected="true">个人</button>
+      <button type="button" aria-selected="false">企业单位</button>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 flex flex-col gap-2.5">
+      <label class="flex flex-col gap-1.5">
+        <span class="text-[10.5px] text-faint">发票抬头</span>
+        <input type="text" value="Jquan" class="vt-field">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-[10.5px] text-faint">纳税人识别号（企业必填）</span>
+        <input type="text" placeholder="91330200MA2****XXX" class="vt-field">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-[10.5px] text-faint">接收邮箱</span>
+        <input type="email" value="hi@jquan.win" class="vt-field">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-[10.5px] text-faint">发票内容</span>
+        <div class="flex items-center justify-between rounded-field border border-line bg-field px-4 py-3 text-[13px]">
+          充电服务费
+          <i class="ph ph-caret-down text-[11px] text-faint"></i>
+        </div>
+      </label>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-4 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">已选订单</span>
+        <span class="text-[12px]">1 笔</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[12px] text-muted">开票金额</span>
+        <span class="vt-num text-[12px]">¥28.74</span>
+      </div>
+      <div class="vt-row">
+        <span class="flex-1 text-[13px] font-semibold">合计</span>
+        <span class="vt-num text-[15px] font-semibold text-primary">¥28.74</span>
+      </div>
+    </div>
+
+    <p class="vt-rise vt-rise-5 mt-3 flex items-start gap-2 text-[9.5px] leading-relaxed text-faint">
+      <i class="ph ph-info mt-0.5 shrink-0 text-[12px]"></i>
+      电子发票为 PDF 格式，出票后可在「我的 · 发票」中重复下载；已开票订单 90 天内可申请红冲重开，跨月不支持修改抬头。
+    </p>
+
+    <a href="support.html" class="vt-rise vt-rise-6 mt-3 flex items-center gap-2 rounded-card border border-dashed border-line px-4 py-3 text-[11px] text-muted">
+      <i class="ph ph-plus-circle text-[14px] text-primary"></i>
+      保存为常用抬头，下次一键开票
+    </a>
+
+  </main>
+
+  <div class="vt-bottom">
+    <div class="flex items-center gap-3">
+      <div class="flex-1">
+        <p class="vt-num text-[19px] font-semibold text-primary">¥28.74</p>
+        <p class="mt-0.5 text-[10px] text-faint">1 笔订单 · 电子普票</p>
+      </div>
+      <button type="button" class="vt-btn shrink-0 px-6"><i class="ph ph-file-text"></i> 提交开票</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

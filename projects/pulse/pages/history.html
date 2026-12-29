@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 会话</title>
+<meta name="description" content="脉冲 Pulse 会话历史：按时间分组、可搜索、可继续对话。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-end justify-between gap-3 px-5 pb-3 pt-1">
+    <div>
+      <p class="pl-eyebrow">History</p>
+      <h1 class="mt-1 text-[24px] font-semibold tracking-tight">会话</h1>
+    </div>
+    <a href="chat.html" class="pl-icon-btn" aria-label="新建会话">
+      <i class="ph ph-plus"></i>
+    </a>
+  </header>
+
+  <main class="pl-screen relative z-10">
+
+    <div class="pl-rise pl-rise-1 flex items-center gap-2.5 rounded-pill border border-line bg-surface/70 px-4 py-2.5">
+      <i class="ph ph-magnifying-glass text-[15px] text-faint"></i>
+      <input class="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-faint" placeholder="搜索会话内容" type="search">
+      <span class="text-[10px] text-faint">32 条</span>
+    </div>
+
+    <div class="pl-seg pl-rise pl-rise-2 mt-3">
+      <button type="button" aria-current="page">全部</button>
+      <button type="button">文字</button>
+      <button type="button">语音</button>
+      <button type="button">生成</button>
+    </div>
+
+    <section class="pl-rise pl-rise-3">
+      <div class="pl-section">
+        <h2 class="pl-section-title">今天</h2>
+        <span class="pl-section-link">3 条</span>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <a href="chat.html" class="pl-row border-t-0">
+          <span class="pl-avatar bg-cyan/15 text-cyan"><i class="ph ph-chart-line-up"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">上季度复购率下滑怎么拆解</span>
+            <span class="block truncate text-[11px] text-faint">12 条 · 图像 4 张</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">21:05</span>
+        </a>
+        <a href="vision.html" class="pl-row">
+          <span class="pl-avatar bg-violet/15 text-violet"><i class="ph ph-images"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">秋季新品海报 4 张</span>
+            <span class="block truncate text-[11px] text-faint">图像 · 3:4 · 极简</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">09:24</span>
+        </a>
+        <a href="chat.html" class="pl-row">
+          <span class="pl-avatar bg-mint/15 text-mint"><i class="ph ph-translate"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">客诉邮件翻成英文并软化语气</span>
+            <span class="block truncate text-[11px] text-faint">6 条</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">08:10</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-4">
+      <div class="pl-section">
+        <h2 class="pl-section-title">昨天</h2>
+        <span class="pl-section-link">5 条</span>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <a href="chat.html" class="pl-row border-t-0">
+          <span class="pl-avatar bg-primary/15 text-primary"><i class="ph ph-code"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">这段 PHP 的 N+1 查询怎么改</span>
+            <span class="block truncate text-[11px] text-faint">18 条 · 附带代码块</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">22:40</span>
+        </a>
+        <a href="voice.html" class="pl-row">
+          <span class="pl-avatar bg-amber/15 text-amber"><i class="ph ph-waveform"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">口述周报要点（语音 2:14）</span>
+            <span class="block truncate text-[11px] text-faint">语音 · 已转文字</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">19:02</span>
+        </a>
+        <a href="chat.html" class="pl-row">
+          <span class="pl-avatar bg-cyan/15 text-cyan"><i class="ph ph-book-open"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">给新人写一份上线检查清单</span>
+            <span class="block truncate text-[11px] text-faint">9 条</span>
+          </span>
+          <span class="shrink-0 text-[10px] text-faint">15:31</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-5">
+      <div class="pl-section">
+        <h2 class="pl-section-title">更早</h2>
+        <span class="pl-section-link">24 条</span>
+      </div>
+      <div class="mt-2 flex flex-col gap-2">
+        <a href="chat.html" class="flex items-center gap-3 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <span class="text-[11px] text-faint">12/24</span>
+          <span class="min-w-0 flex-1 truncate text-[12px]">年终总结怎么写得不套路</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="flex items-center gap-3 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <span class="text-[11px] text-faint">12/22</span>
+          <span class="min-w-0 flex-1 truncate text-[12px]">对比三家的短信服务报价</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="flex items-center gap-3 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <span class="text-[11px] text-faint">12/20</span>
+          <span class="min-w-0 flex-1 truncate text-[12px]">把这张手绘草图变成线框图</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+    <a href="states.html" class="pl-rise pl-rise-6 mt-4 flex items-center justify-center gap-2 rounded-card border border-dashed border-line py-3 text-[11px] text-faint">
+      <i class="ph ph-trash"></i> 清空全部历史
+    </a>
+  </main>
+
+  <div class="pl-dock-fade" aria-hidden="true"></div>
+  <nav class="pl-dock" aria-label="主导航">
+    <a href="index.html" class="pl-tab">
+      <i class="ph ph-house pl-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="history.html" class="pl-tab pl-tab-active" aria-current="page">
+      <i class="ph-fill ph-chat-circle-dots pl-tab-icon"></i>
+      <span>会话</span>
+    </a>
+    <a href="voice.html" class="pl-dock-fab" aria-label="语音对话">
+      <i class="ph ph-waveform"></i>
+    </a>
+    <a href="vision.html" class="pl-tab">
+      <i class="ph ph-images pl-tab-icon"></i>
+      <span>创作</span>
+    </a>
+    <a href="profile.html" class="pl-tab">
+      <i class="ph ph-user pl-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>
+

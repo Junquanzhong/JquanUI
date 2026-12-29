@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 趋势</title>
+<meta name="description" content="七天摄入柱状、营养雷达与体重曲线，附可执行的饮食洞察。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <h1 class="ha-title">趋势</h1>
+      <button type="button" class="ha-icon-btn" aria-label="导出"><i class="ph ph-share-network"></i></button>
+    </header>
+
+    <div class="ha-rise ha-rise-2 mt-3">
+      <div class="ha-seg" data-seg>
+        <button type="button" data-key="week" aria-selected="true">本周</button>
+        <button type="button" data-key="month" aria-selected="false">本月</button>
+        <button type="button" data-key="year" aria-selected="false">半年</button>
+      </div>
+    </div>
+
+    <section class="ha-rise ha-rise-2 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-xs text-faint">日均摄入</p>
+          <p class="ha-num mt-1 text-[26px] font-semibold leading-none">1,742<span class="ml-1 text-xs font-normal text-faint">kcal</span></p>
+        </div>
+        <span class="ha-badge ha-badge-mint"><i class="ph ph-trend-down"></i> 较上周 −86</span>
+      </div>
+
+      <div class="mt-4 flex items-end justify-between gap-1.5">
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">1.28</span>
+          <div class="ha-vbar" data-bar="64"><i></i></div>
+          <span class="text-[9px] text-faint">一</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">1.76</span>
+          <div class="ha-vbar" data-bar="88"><i></i></div>
+          <span class="text-[9px] text-faint">二</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">1.44</span>
+          <div class="ha-vbar" data-bar="72"><i></i></div>
+          <span class="text-[9px] text-faint">三</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">0.92</span>
+          <div class="ha-vbar ha-vbar-warm" data-bar="46"><i></i></div>
+          <span class="text-[9px] text-faint">四</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">1.90</span>
+          <div class="ha-vbar" data-bar="95"><i></i></div>
+          <span class="text-[9px] text-faint">五</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] text-faint">1.62</span>
+          <div class="ha-vbar" data-bar="81"><i></i></div>
+          <span class="text-[9px] text-faint">六</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <span class="ha-num text-[8.5px] font-semibold text-primary">1.29</span>
+          <div class="ha-vbar" data-bar="64"><i></i></div>
+          <span class="text-[9px] font-semibold text-primary">日</span>
+        </div>
+      </div>
+      <p class="mt-2.5 flex items-center gap-1.5 text-[9.5px] text-faint"><i class="ph ph-info"></i> 目标 2,000 kcal，四根柱子低于目标</p>
+    </section>
+
+    <div class="ha-rise ha-rise-3 mt-3 grid grid-cols-3 gap-2 ha-stat-tight">
+      <div class="ha-stat">
+        <span class="ha-stat-k">达标天数</span>
+        <span class="ha-stat-v">4<span class="ha-stat-u"> / 7</span></span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k">平均蛋白</span>
+        <span class="ha-stat-v">86<span class="ha-stat-u"> g</span></span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k">记录完整度</span>
+        <span class="ha-stat-v">86<span class="ha-stat-u">%</span></span>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">营养雷达</h2>
+      <span class="text-xs text-faint">对目标的完成度</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 120 120" class="h-[150px] w-[150px] shrink-0" role="img" aria-label="六项营养完成度雷达图">
+          <polygon points="60,16 98.1,38 98.1,82 60,104 21.9,82 21.9,38" fill="none" stroke="#DDE7F8" stroke-width="1"/>
+          <polygon points="60,30.7 85.4,45.3 85.4,74.7 60,89.3 34.6,74.7 34.6,45.3" fill="none" stroke="#DDE7F8" stroke-width="1"/>
+          <polygon points="60,45.3 72.7,52.7 72.7,67.3 60,74.7 47.3,67.3 47.3,52.7" fill="none" stroke="#DDE7F8" stroke-width="1"/>
+          <line x1="60" y1="60" x2="60" y2="16" stroke="#DDE7F8"/>
+          <line x1="60" y1="60" x2="98.1" y2="38" stroke="#DDE7F8"/>
+          <line x1="60" y1="60" x2="98.1" y2="82" stroke="#DDE7F8"/>
+          <line x1="60" y1="60" x2="60" y2="104" stroke="#DDE7F8"/>
+          <line x1="60" y1="60" x2="21.9" y2="82" stroke="#DDE7F8"/>
+          <line x1="60" y1="60" x2="21.9" y2="38" stroke="#DDE7F8"/>
+          <polygon points="60,20 92.8,41.1 91.2,78 60,94.8 32.9,75.6 27.6,41.3" fill="rgba(47,107,255,.2)" stroke="#2F6BFF" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="60" cy="20" r="2.6" fill="#2F6BFF"/>
+          <circle cx="92.8" cy="41.1" r="2.6" fill="#2F6BFF"/>
+          <circle cx="91.2" cy="78" r="2.6" fill="#2F6BFF"/>
+          <circle cx="60" cy="94.8" r="2.6" fill="#2F6BFF"/>
+          <circle cx="32.9" cy="75.6" r="2.6" fill="#2F6BFF"/>
+          <circle cx="27.6" cy="41.3" r="2.6" fill="#2F6BFF"/>
+          </svg>
+        <div class="min-w-0 flex-1 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">热量</span><span class="ha-num font-semibold">82%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">蛋白质</span><span class="ha-num font-semibold text-mint">72%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">碳水</span><span class="ha-num font-semibold">64%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">脂肪</span><span class="ha-num font-semibold">58%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">膳食纤维</span><span class="ha-num font-semibold text-coral">42%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-muted">喝水</span><span class="ha-num font-semibold text-sky">70%</span></div>
+        </div>
+      </div>
+      <p class="mt-3 rounded-field bg-soft px-3 py-2 text-xs leading-relaxed text-muted">膳食纤维是本周最短板，只有目标的 42%，缺口主要在晚餐缺少蔬菜。</p>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">体重</h2>
+      <a href="weight.html" class="ha-section-link">详情 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end justify-between">
+        <p class="ha-num text-[20px] font-semibold leading-none">68.4<span class="ml-1 text-xs font-normal text-faint">kg</span></p>
+        <span class="ha-badge ha-badge-mint"><i class="ph ph-trend-down"></i> 7 天 −0.6 kg</span>
+      </div>
+      <div class="relative mt-3 h-[86px]">
+        <svg viewBox="0 0 308 80" class="h-full w-full" preserveAspectRatio="none" role="img" aria-label="体重趋势">
+          <defs>
+            <linearGradient id="haW" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7C6BFF" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#7C6BFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,22 C30,24 52,30 78,36 C104,42 132,36 158,44 C184,52 212,54 238,58 C262,62 288,64 308,66 L308,80 L0,80 Z" fill="url(#haW)"/>
+          <path d="M0,22 C30,24 52,30 78,36 C104,42 132,36 158,44 C184,52 212,54 238,58 C262,62 288,64 308,66" fill="none" stroke="#7C6BFF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="308" cy="66" r="3.5" fill="#7C6BFF"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">本周洞察</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 flex flex-col gap-2">
+      <div class="ha-opt">
+        <span class="ha-food ha-food-v"><i class="ph ph-plant"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">蔬菜吃得偏少</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">一周只有 3 天吃到 300 g 以上蔬菜，建议晚餐固定一份深色蔬菜。</p>
+        </div>
+      </div>
+      <div class="ha-opt">
+        <span class="ha-food ha-food-p"><i class="ph ph-fish"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">蛋白质达标率 72%</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">早餐蛋白质偏低，加一个鸡蛋或一杯无糖酸奶就能补上。</p>
+        </div>
+      </div>
+      <div class="ha-opt">
+        <span class="ha-food ha-food-w"><i class="ph ph-drop"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">下午容易忘记喝水</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">14:00–17:00 平均只有 200 ml，可以开一个间隔提醒。</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="coach.html" class="ha-rise ha-rise-6 mt-4 flex items-center gap-2.5 rounded-card bg-primary-soft px-4 py-3.5">
+      <i class="ph-fill ph-sparkle text-primary"></i>
+      <p class="flex-1 text-xs font-semibold text-ink">让营养师帮我排一周菜单</p>
+      <i class="ph ph-caret-right text-primary"></i>
+    </a>
+
+  </main>
+
+  <div class="ha-dock-fade" aria-hidden="true"></div>
+  <nav class="ha-dock" aria-label="主导航">
+    <a href="index.html" class="ha-tab"><i class="ph ph-house ha-tab-icon"></i>今日</a>
+    <a href="diary.html" class="ha-tab"><i class="ph ph-notebook ha-tab-icon"></i>日记</a>
+    <a href="scan.html" class="ha-dock-fab" aria-label="拍餐记录"><i class="ph ph-camera"></i></a>
+    <a href="trend.html" class="ha-tab ha-tab-active" aria-current="page"><i class="ph ph-chart-line-up ha-tab-icon"></i>趋势</a>
+    <a href="profile.html" class="ha-tab"><i class="ph ph-user ha-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+  <title>Templates | 观澜台</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../../../dist/components/overlayManager.js"></script><script src="../../../dist/components/select.js"></script>
+  <script src="../scripts/guanlan-controls.js" defer></script>
+  <script src="../scripts/guanlan-preferences.js?v=20261226-i18n-32" defer></script><script src="../scripts/guanlan-interactions.js?v=20261226-touch" defer></script>
+  <script>
+    JquanUI.use(JquanUIComponents.overlayManager);
+    JquanUI.use(JquanUIComponents.select);
+  </script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_90%_8%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+
+          <aside class="gl-sidebar">
+            <a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a>
+            <nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4">
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Workspace</p>
+                  <a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a>
+                  <a href="states.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-layout"></i>States</a>
+                  <a href="dashboard-preview.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-globe-hemisphere-west"></i>Growth cockpit</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a>
+                  <a href="task-center.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-list-checks"></i>Task center</a>
+                  <a href="notifications.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell-ringing"></i>Notifications</a>
+                  <a href="profile.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-circle"></i>Personal profile</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content</p>
+                  <a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a>
+                  <a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a>
+                  <a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a>
+                  <a href="editor.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a>
+                  <a href="categories.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-folder-open"></i>Categories</a>
+                  <a href="forms.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-textbox"></i>Forms</a>
+                  <a href="inquiries.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chat-circle-text"></i>Inquiries</a>
+                  <a href="single.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-dashed"></i>Single pages</a>
+                  <a href="orders.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shopping-cart"></i>Orders</a>
+                  <a href="quote.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Quotes</a>
+                  <a href="tags.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-tree-structure"></i>Taxonomy</a>
+                  <a href="seo.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-magnifying-glass"></i>SEO & redirects</a>
+                  <a href="import-export.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-arrows-left-right"></i>Import & export</a>
+                  <a href="recycle-bin.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-trash"></i>Recycle bin</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content studio</p>
+                  <a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>Structured form</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon gl-nav-active" href="settings.html" title="配置中心" aria-haspopup="menu" aria-current="true"><i class="ph ph-sliders-horizontal text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Administration</p>
+                  <a href="settings.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-sliders-horizontal"></i>Configuration</a>
+                  <a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a>
+                  <a href="accounts.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-identification-badge"></i>Accounts</a>
+                  <a href="billing.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-receipt"></i>Billing</a>
+                  <a href="model-designer.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-brackets-curly"></i>Model schema</a>
+                  <a href="media-library.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-images"></i>Media library</a>
+                  <a href="banners.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-image"></i>Banners</a>
+                  <a href="links.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-link-simple"></i>Links</a>
+                  <a href="templates.html" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem" aria-current="page"><i class="ph ph-code"></i>Templates</a>
+                  <a href="review-queue.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-checks"></i>Review queue</a>
+                  <a href="audit-log.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-clock-counter-clockwise"></i>Audit log</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="sources.html" title="平台" aria-haspopup="menu"><i class="ph ph-plugs-connected text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Platform</p>
+                  <a href="sources.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-database"></i>Data sources</a>
+                  <a href="api-keys.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-key"></i>API keys</a>
+                  <a href="system-health.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pulse"></i>System health</a>
+                  <a href="integrations.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-puzzle-piece"></i>Integrations</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="members.html" title="成员与安全" aria-haspopup="menu"><i class="ph ph-users-three text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">People</p>
+                  <a href="members.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-list"></i>Members</a>
+                  <a href="permissions.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shield-checkered"></i>Permissions</a>
+                  <a href="security.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-lock-key"></i>Security</a>
+                </div>
+              </div>
+            </nav>
+            <a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a>
+          </aside>
+        <section class="gl-content animate-fade-in">
+          <header class="gl-toolbar">
+            <div><p class="gl-kicker mb-3">Administration / Templates</p><h1 class="gl-section-title">Template files</h1><p class="mt-2 text-sm text-muted">站点模板与局部组件；保存后按栏目清缓存生效，改动有版本可回滚。</p></div>
+            <div class="flex flex-wrap items-center justify-end gap-3"><span class="gl-chip bg-amber/15 text-orange-deep"><i class="ph ph-warning-circle"></i>Unsaved changes</span><button type="button" class="gl-action-soft"><i class="ph ph-arrow-counter-clockwise"></i><span>Rollback</span></button><button type="button" class="gl-action" data-gl-save><i class="ph ph-floppy-disk"></i><span>Save template</span></button></div>
+          </header>
+          <div class="mt-4 grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+            <aside class="space-y-4">
+              <section class="gl-panel p-4">
+                <div class="mb-3 flex items-center justify-between"><h2 class="text-sm font-black text-ink">templates/</h2><button type="button" class="grid size-7 place-items-center rounded-md text-faint hover:bg-surface-soft hover:text-primary" title="New file"><i class="ph ph-plus"></i></button></div>
+                <div class="space-y-1">
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-muted hover:bg-surface-soft"><i class="ph ph-folder-simple text-base"></i><span class="min-w-0 flex-1 truncate">index.html</span><span class="text-xs font-normal text-faint">hero</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold bg-primary/10 text-primary"><i class="ph ph-folder-simple text-base"></i><span class="min-w-0 flex-1 truncate">list.html</span><span class="text-xs font-normal text-faint">editing</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-muted hover:bg-surface-soft"><i class="ph ph-folder-simple text-base"></i><span class="min-w-0 flex-1 truncate">detail.html</span><span class="text-xs font-normal text-faint">28</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-muted hover:bg-surface-soft"><i class="ph ph-folder-simple text-base"></i><span class="min-w-0 flex-1 truncate">single.html</span><span class="text-xs font-normal text-faint">14</span></a>
+                  <div class="pl-2 pt-2"><p class="px-3 pb-1 text-xs font-bold text-faint">partials/</p>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold pl-6 text-muted hover:bg-surface-soft"><i class="ph ph-file-html text-base"></i><span class="min-w-0 flex-1 truncate">header.xml</span><span class="text-xs font-normal text-faint">62</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold pl-6 text-muted hover:bg-surface-soft"><i class="ph ph-file-html text-base"></i><span class="min-w-0 flex-1 truncate">footer.xml</span><span class="text-xs font-normal text-faint">48</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold pl-6 text-muted hover:bg-surface-soft"><i class="ph ph-file-html text-base"></i><span class="min-w-0 flex-1 truncate">pager.xml</span><span class="text-xs font-normal text-faint">21</span></a>
+                  <a href="templates.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold pl-6 text-muted hover:bg-surface-soft"><i class="ph ph-file-html text-base"></i><span class="min-w-0 flex-1 truncate">card.xml</span><span class="text-xs font-normal text-faint">19</span></a>
+                  </div>
+                </div>
+              </section>
+              <section class="gl-panel p-4">
+                <h2 class="text-sm font-black text-ink">Cache</h2>
+                <p class="mt-2 text-xs leading-relaxed text-muted">保存后只刷新相关栏目缓存，整站缓存预计 3 秒内重建。</p>
+                <button type="button" class="gl-action-soft mt-3 w-full px-3 py-2 text-xs" data-gl-clear><i class="ph ph-lightning"></i><span>Clear cache now</span></button>
+              </section>
+            </aside>
+            <div class="min-w-0 space-y-4">
+              <section class="gl-panel overflow-hidden p-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 px-4 py-3">
+                  <div class="flex items-center gap-2"><i class="ph ph-file-html text-lg text-primary"></i><p class="text-sm font-black text-ink">templates/list.html</p><span class="gl-chip">19 lines</span><span class="gl-chip bg-amber/15 text-orange-deep"><i class="ph ph-pencil-simple"></i>Edited</span></div>
+                  <div class="flex items-center gap-1"><button type="button" class="gl-action-soft px-3 py-1.5 text-xs"><i class="ph ph-eye"></i><span>Preview</span></button><button type="button" class="gl-action-soft px-3 py-1.5 text-xs"><i class="ph ph-clipboard-text"></i><span>History</span></button></div>
+                </div>
+                <pre class="m-0 overflow-x-auto whitespace-normal bg-ink px-5 py-4 text-xs leading-relaxed text-white/80">
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">1</span><span class="min-w-0 whitespace-pre">{{include file="partials/header.xml"}}</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">2</span><span class="min-w-0 whitespace-pre"> </span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">3</span><span class="min-w-0 whitespace-pre">&lt;section class=&quot;list-hero&quot; data-column="{{$column.slug}}"&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">4</span><span class="min-w-0 whitespace-pre">  &lt;p class=&quot;kicker&quot;&gt;{{$column.name}}&lt;/p&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">5</span><span class="min-w-0 whitespace-pre">  &lt;h1&gt;{{$column.title}}&lt;/h1&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">6</span><span class="min-w-0 whitespace-pre">  &lt;p&gt;{{$column.description}}&lt;/p&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">7</span><span class="min-w-0 whitespace-pre">&lt;/section&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">8</span><span class="min-w-0 whitespace-pre"> </span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">9</span><span class="min-w-0 whitespace-pre">&lt;div class=&quot;list-grid&quot;&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">10</span><span class="min-w-0 whitespace-pre">  {{foreach $list as $item}}</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">11</span><span class="min-w-0 whitespace-pre">    &lt;article class=&quot;card&quot;&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">12</span><span class="min-w-0 whitespace-pre">      &lt;a href="{{$item.url}}"&gt;{{$item.title}}&lt;/a&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">13</span><span class="min-w-0 whitespace-pre">      &lt;p&gt;{{$item.summary}}&lt;/p&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">14</span><span class="min-w-0 whitespace-pre">      &lt;span&gt;{{$item.date|date="Y-m-d"}}&lt;/span&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">15</span><span class="min-w-0 whitespace-pre">    &lt;/article&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">16</span><span class="min-w-0 whitespace-pre">  {{/foreach}}</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">17</span><span class="min-w-0 whitespace-pre">&lt;/div&gt;</span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">18</span><span class="min-w-0 whitespace-pre"> </span></div>
+  <div class="flex gap-4"><span class="w-8 shrink-0 select-none text-right text-faint">19</span><span class="min-w-0 whitespace-pre">{{include file="partials/pager.xml"}}</span></div>
+                </pre>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-surface-soft/70 px-4 py-2.5 text-xs text-muted"><span class="flex items-center gap-1.5"><i class="ph ph-brackets-angle text-faint"></i><span>Template engine</span><span class="font-bold text-ink">Guanlan ML v2</span></span><span class="flex items-center gap-1.5"><i class="ph ph-clock-counter-clockwise"></i><span>Last saved</span><span class="font-bold text-ink">Yesterday, 18:02</span></span></div>
+              </section>
+              <section class="gl-panel p-5 sm:p-6">
+                <div class="mb-4 flex items-center gap-3"><span class="gl-icon size-9 bg-sky"><i class="ph ph-book-open-text"></i></span><div><h2 class="text-lg font-black text-ink">Variables</h2><p class="mt-1 text-xs text-muted">列表模板可用的上下文变量，点击插入到光标位置。</p></div></div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-line/70 px-4 py-3"><code class="text-xs font-black text-primary">$column.slug</code><p class="mt-1 text-xs text-muted">当前栏目别名，用于 class 与埋点</p></div>
+                  <div class="rounded-xl border border-line/70 px-4 py-3"><code class="text-xs font-black text-primary">$column.title</code><p class="mt-1 text-xs text-muted">栏目标题，用于 h1 与面包屑</p></div>
+                  <div class="rounded-xl border border-line/70 px-4 py-3"><code class="text-xs font-black text-primary">$list</code><p class="mt-1 text-xs text-muted">当前页内容集合，按排序规则输出</p></div>
+                  <div class="rounded-xl border border-line/70 px-4 py-3"><code class="text-xs font-black text-primary">$item.date</code><p class="mt-1 text-xs text-muted">发布时间，可接 date 过滤器</p></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+<script data-gl-demo>
+  (function () {
+    var unsaved = document.querySelector('[data-gl-unsaved]');
+    var save = document.querySelector('[data-gl-save]');
+    var clear = document.querySelector('[data-gl-clear]');
+    if (save) {
+      save.addEventListener('click', function () {
+        save.querySelector('i').className = 'ph ph-check-circle';
+        save.classList.add('pointer-events-none', 'opacity-70');
+        if (unsaved) unsaved.classList.add('opacity-40');
+      });
+    }
+    if (clear) {
+      clear.addEventListener('click', function () {
+        clear.querySelector('i').className = 'ph ph-check-circle';
+      });
+    }
+  })();
+</script>
+  <script src="../scripts/guanlan-command.js?v=20261226-e" defer></script>
+</body>
+</html>

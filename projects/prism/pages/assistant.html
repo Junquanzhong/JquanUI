@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 账务助手</title>
+<meta name="description" content="Prism 棱镜账务助手：用对话查余额变动、分析支出、添加备注与争议。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen pr-chat relative z-10 pb-32">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="text-center">
+        <p class="text-md font-semibold">棱镜助手</p>
+        <p class="mt-0.5 flex items-center justify-center gap-1 text-xs text-muted">
+          <i class="ph-fill ph-circle text-[6px] text-mint"></i> 已连接账户 · 仅你可见
+        </p>
+      </div>
+      <a href="profile.html" class="pr-icon-btn" aria-label="账户设置"><i class="ph ph-gear-six"></i></a>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-5 flex gap-2.5">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary text-white shadow-blue">
+        <i class="ph ph-sparkle text-sm"></i>
+      </span>
+      <div class="pr-bubble">
+        <p>你的余额在 12 月 26 日减少了 <b class="text-primary">¥100.00</b>，来自一笔向「米娅·帕克」的转账。需要我展开这笔交易的详情吗？</p>
+      </div>
+    </div>
+
+    <p class="pr-rise pr-rise-3 mt-4 text-xs font-semibold tracking-wide text-muted">建议操作</p>
+    <div class="pr-rail pr-rise pr-rise-3 mt-2" role="list">
+      <a href="transactions.html" class="pr-suggest" role="listitem"><i class="ph ph-receipt"></i> 查看交易历史</a>
+      <a href="analytics.html" class="pr-suggest" role="listitem"><i class="ph ph-chart-line-up"></i> 分析本月支出</a>
+      <a href="budget.html" class="pr-suggest" role="listitem"><i class="ph ph-chart-pie-slice"></i> 设置预算</a>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-3 flex items-center gap-3 text-xs text-faint">
+      <button type="button" class="flex items-center gap-1" aria-label="有帮助"><i class="ph ph-thumbs-up"></i></button>
+      <button type="button" class="flex items-center gap-1" aria-label="没帮助"><i class="ph ph-thumbs-down"></i></button>
+      <span class="flex-1"></span>
+      <span>刚刚</span>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-4">
+      <div class="pr-bubble pr-bubble-me">好，展开看看。</div>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-4 flex gap-2.5">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary text-white shadow-blue">
+        <i class="ph ph-sparkle text-sm"></i>
+      </span>
+      <div class="pr-bubble">
+        <p>这是那笔交易的摘要：</p>
+        <a href="tx.html" class="mt-2.5 flex items-center gap-3 rounded-field bg-field p-3">
+          <span class="pr-merchant pr-merchant-p"><i class="ph ph-user"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[13px] font-semibold text-ink">米娅·帕克</p>
+            <p class="mt-0.5 text-xs text-faint">12 月 26 日 · 转账</p>
+          </div>
+          <p class="pr-amt-sm shrink-0 text-ink">-¥100.00</p>
+        </a>
+        <p class="mt-2.5 text-xs text-muted">需要为这笔付款添加争议，或补一条备注吗？</p>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-3 pl-[42px] flex gap-2">
+      <button type="button" class="pr-chip pr-chip-off" data-sheet-open="sheet-note"><i class="ph ph-pencil-simple"></i> 添加备注</button>
+      <a href="tx.html" class="pr-chip pr-chip-off"><i class="ph ph-warning-circle"></i> 发起争议</a>
+    </div>
+
+  </main>
+<div class="pr-veil" data-open="false"></div>
+<div class="pr-sheet" id="sheet-note" data-open="false" role="dialog" aria-label="给这笔交易加备注">
+  <div class="pr-sheet-bar" aria-hidden="true"></div>
+  <h2 class="mt-1 text-md font-semibold">给这笔交易加备注</h2>
+  <input type="text" class="pr-field mt-3" placeholder="例如：室友分摊水电">
+  <div class="mt-3 flex gap-2">
+    <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>取消</button>
+    <button type="button" class="pr-btn flex-1" data-sheet-close>保存备注</button>
+  </div>
+</div>
+
+
+  <div class="pr-composer">
+    <label class="min-w-0 flex-1">
+      <span class="sr-only">向助手提问</span>
+      <input type="text" class="w-full bg-transparent text-[13px] text-ink outline-none placeholder:text-faint" placeholder="问点什么，比如「这个月哪里花超了」">
+    </label>
+    <button type="button" class="pr-icon-btn size-9" aria-label="语音输入"><i class="ph ph-microphone text-sm"></i></button>
+    <button type="button" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-blue" aria-label="发送"><i class="ph ph-paper-plane-tilt text-sm"></i></button>
+  </div>
+</div>
+
+</body>
+</html>

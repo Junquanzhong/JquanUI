@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Pitch Deck 2026 — base layer
+   tokens · page rhythm · header · hero · footer · motion
+   Section-specific styling lives in sections.css
+   ========================================================================== */
+
+:root {
+  --pd-blue: #2b46ff;
+  --pd-blue-dark: #1b2fd1;
+  --pd-navy: #070b1d;
+  --pd-ink: #0a0d1a;
+  --pd-muted: #6a7086;
+  --pd-line: #e6e8ef;
+  --pd-mist: #f2f3f7;
+  --pd-shell: 1400px;
+  --pd-gutter: clamp(20px, 3.4vw, 48px);
+  --pd-header-h: 72px;
+  --pd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* motion scale: one micro, one default, one reveal, one hero, one drift */
+  --pd-dur-1: 120ms;
+  --pd-dur-2: 240ms;
+  --pd-dur-3: 400ms;
+  --pd-dur-4: 800ms;
+  --pd-dur-5: 1200ms;
+  --pd-font: "Inter Variable", "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--pd-ink);
+  font-family: var(--pd-font);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--pd-blue);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pd-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* keep anchored sections clear of the fixed header */
+section[id],
+.shell[id] {
+  scroll-margin-top: calc(var(--pd-header-h) + 20px);
+}
+
+/* ---------- layout ---------- */
+
+.shell {
+  width: 100%;
+  max-width: var(--pd-shell);
+  margin-inline: auto;
+  padding-inline: var(--pd-gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 首页各段的间距、网格与字号全部由原子类承担（见 index.html） */
+
+/* ---------- typography ---------- */
+
+/* ---------- buttons ---------- */
+
+.pd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--pd-dur-2) var(--pd-ease), color var(--pd-dur-2) var(--pd-ease), transform var(--pd-dur-2) var(--pd-ease);
+}
+
+/* Beats the engine preflight tie between `[type="button"]` and a single class. */
+.pd-btn.pd-btn--dark {
+  background: var(--pd-ink);
+  color: #fff;
+}
+
+.pd-btn.pd-btn--dark:hover {
+  background: var(--pd-blue);
+  transform: translateY(-1px);
+}
+
+.pd-btn.pd-btn--light {
+  height: 48px;
+  padding: 0 26px;
+  background: #fff;
+  color: var(--pd-ink);
+  font-size: 14px;
+}
+
+.pd-btn.pd-btn--light:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.pd-btn[disabled] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* outline button — article actions, secondary rows */
+.pd-btn.pd-btn--ghost {
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--pd-line);
+  color: var(--pd-ink);
+}
+
+.pd-btn.pd-btn--ghost:hover {
+  border-color: #c3cbe6;
+  background: var(--pd-mist);
+}
+
+/* ---------- scroll progress ---------- */
+
+.pd-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.pd-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--pd-blue);
+  transition: width var(--pd-dur-1) linear;
+}
+
+/* ---------- header ---------- */
+
+.pd-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(16px) saturate(140%);
+  transition: background var(--pd-dur-2) var(--pd-ease), border-color var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-header[data-scrolled="on"] {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: var(--pd-line);
+}
+
+.pd-brand:hover .pd-mark {
+  transform: rotate(-8deg) translateY(-1px);
+}
+
+.pd-nav-link {
+  position: relative;
+  padding-block: 7px;
+  color: #3f455c;
+  transition: color var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--pd-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--pd-dur-3) var(--pd-ease);
+}
+
+.pd-nav-link:hover,
+.pd-nav-link[data-active="on"] {
+  color: var(--pd-ink);
+}
+
+.pd-nav-link:hover::after,
+.pd-nav-link[data-active="on"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- second-level navigation ---------- */
+
+.pd-menu {
+  position: relative;
+}
+
+.pd-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  letter-spacing: inherit;
+}
+
+.pd-nav-caret {
+  margin-left: 5px;
+  opacity: 0.55;
+  transition: transform var(--pd-dur-2) var(--pd-ease), opacity var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-menu:hover .pd-nav-caret,
+.pd-menu:focus-within .pd-nav-caret,
+.pd-menu[data-open="on"] .pd-nav-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.pd-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 70;
+  /* clears the header hairline and keeps a hover bridge between trigger and card */
+  padding-top: 20px;
+  transform: translate(-50%, -4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--pd-dur-2) var(--pd-ease), transform var(--pd-dur-2) var(--pd-ease), visibility var(--pd-dur-2);
+}
+
+.pd-menu:hover .pd-menu-panel,
+.pd-menu:focus-within .pd-menu-panel,
+.pd-menu[data-open="on"] .pd-menu-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.pd-menu-card {
+  min-width: 302px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--pd-line);
+  border-radius: 14px;
+  box-shadow: 0 34px 64px -44px rgba(7, 11, 29, 0.6), 0 2px 6px -3px rgba(7, 11, 29, 0.1);
+}
+
+/* panels anchored to the right edge, for triggers near the end of the nav */
+.pd-menu--right .pd-menu-panel {
+  left: auto;
+  right: 0;
+  transform: translate(0, -4px);
+}
+
+.pd-menu--right:hover .pd-menu-panel,
+.pd-menu--right:focus-within .pd-menu-panel,
+.pd-menu--right[data-open="on"] .pd-menu-panel {
+  transform: translate(0, 0);
+}
+
+/* cross-page link (deck <-> enterprise portal) */
+
+/* ---------- mobile menu ---------- */
+
+/* Type size for the whole top bar comes from the `text-sm` atom on <nav class="pd-nav">
+   (see _partials/header.html). It cannot live on .pd-nav-link: dropdown triggers are
+   <button> carrying `font: inherit`, so a size set on the link class loses the cascade
+   for them and the items without a second level end up a size smaller. */
+.pd-nav {
+  display: none;
+  align-items: center;
+  gap: clamp(14px, 1.55vw, 24px);
+}
+
+.pd-nav-page {
+  display: none;
+}
+
+.pd-nav-sep {
+  display: none;
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: var(--pd-line);
+}
+
+.pd-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--pd-line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color var(--pd-dur-2) var(--pd-ease), background var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-menu-btn:hover {
+  border-color: #cdd2e0;
+}
+
+.pd-menu-btn i {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--pd-ink);
+  transition: transform var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-menu-btn[aria-expanded="true"] i:nth-child(1) {
+  transform: translateY(2.75px) rotate(45deg);
+}
+
+.pd-menu-btn[aria-expanded="true"] i:nth-child(2) {
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+
+.pd-drawer {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .pd-menu-btn {
+    display: inline-flex;
+  }
+
+  .pd-drawer {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--pd-header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px var(--pd-gutter) 26px;
+    background: #fff;
+    border-bottom: 1px solid var(--pd-line);
+    box-shadow: 0 34px 60px -46px rgba(10, 16, 45, 0.75);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--pd-dur-2) var(--pd-ease), transform var(--pd-dur-2) var(--pd-ease), visibility var(--pd-dur-2);
+  }
+
+  .pd-drawer[data-open="on"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pd-nav {
+    display: flex;
+  }
+}
+
+/* 顶部横向把「页面入口」留到宽屏，窄屏交给抽屉，避免和段号挤在一起 */
+@media (min-width: 1280px) {
+  .pd-nav-page,
+  .pd-nav-sep {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1279px) {
+  .pd-count {
+    display: none;
+  }
+}
+
+.pd-drawer-link span {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--pd-muted);
+}
+
+.pd-drawer-link:hover,
+.pd-drawer-link[data-active="on"] {
+  color: var(--pd-blue);
+  padding-left: 8px;
+}
+.pd-drawer-foot .pd-btn.pd-btn--dark {
+  flex: 1 1 100%;
+}
+
+.pd-drawer-page:hover {
+  border-color: var(--pd-blue);
+  color: var(--pd-blue);
+  background: rgba(43, 70, 255, 0.06);
+}
+
+.pd-count {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--pd-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- footer ---------- */
+
+.footer-mail:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+/* ---------- scroll reveal ---------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  filter: blur(5px);
+  transition:
+    opacity var(--pd-dur-4) var(--pd-ease),
+    transform var(--pd-dur-4) var(--pd-ease),
+    filter var(--pd-dur-4) var(--pd-ease);
+  transition-delay: var(--pd-delay, 0ms);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 窄屏把段号让给主操作 */
+@media (max-width: 560px) {
+  .pd-count {
+    display: none;
+  }
+}
+
+
+/* ---------- localisation ---------- */
+@keyframes pd-i18n-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+/* English is in the markup until the dictionary lands; hold the first paint
+   briefly, then reveal unconditionally so a failed fetch never blanks the page. */
+html.pd-i18n-boot body {
+  opacity: 0;
+  animation: pd-i18n-reveal 1ms linear 1800ms forwards;
+}
+
+html.pd-i18n-ready body {
+  opacity: 1;
+  animation: none;
+}
+
+/* Pressed state for the switcher, in case the aria variant is not compiled. */
+.pd-lang [data-i18n-switcher][aria-pressed="true"] {
+  background: var(--pd-ink);
+  color: #fff;
+}
+
+/* Chinese typography: negative Latin tracking reads as collisions in CJK,
+   and ideograph/numeric spacing needs the text-autospace hint.
+   The display leading atoms are tuned for Latin (0.96–1.0); CJK needs air.
+   Headlines here are written as short sentences, so keep-all (break at 。，、 only)
+   is what keeps 三十四个页面 on one line; anywhere is the net for a clause that
+   is wider than the column. Body copy uses auto-phrase, which segments words. */
+html:lang(zh) :is(h1, h2, h3, .pd-display, .pd-sec__title, .pd-hero__title) {
+  letter-spacing: -0.012em;
+  line-height: 1.16;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Body copy keeps the same rule: break at punctuation, never inside a word. */
+html:lang(zh) :is(p, li, dd, blockquote) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+
+@media (max-width: 860px) {
+  .pd-header .shell .pd-lang {
+    display: none;
+  }
+}

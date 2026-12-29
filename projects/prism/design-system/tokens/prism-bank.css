@@ -1,0 +1,605 @@
+/* ==========================================================
+   Prism 棱镜 · 数字银行专用组件
+   加载顺序在 prism-theme.css 之后，同名类在这里覆盖。
+   卡面、收支开口环、快捷方块、数字键盘、对话气泡。
+   ========================================================== */
+
+/* ---------- 主视觉：紫蓝渐变 ---------- */
+.pr-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  color: #ffffff;
+  background:
+    radial-gradient(72% 58% at 88% -10%, rgba(255, 255, 255, 0.34) 0%, transparent 62%),
+    radial-gradient(58% 44% at 6% 104%, rgba(255, 143, 168, 0.34) 0%, transparent 64%),
+    linear-gradient(152deg, #8b7bf7 0%, #6b5bf0 46%, #4c3ad4 100%);
+  box-shadow: 0 18px 40px rgba(76, 58, 212, 0.28);
+}
+
+.pr-hero-soft {
+  background:
+    radial-gradient(66% 54% at 92% -8%, rgba(255, 255, 255, 0.4) 0%, transparent 62%),
+    linear-gradient(150deg, #a78bfa 0%, #8b7bf7 52%, #6b5bf0 100%);
+  box-shadow: 0 14px 30px rgba(107, 91, 240, 0.24);
+}
+
+/* ---------- 余额大数字 ---------- */
+.pr-amt {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-amt-sm {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 白色胶囊按钮（hero 内） ---------- */
+body.pr-app .pr-pill {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4c3ad4;
+  transition: transform 0.16s ease;
+}
+
+body.pr-app .pr-pill:active { transform: scale(0.97); }
+
+body.pr-app .pr-pill.pr-pill-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* 纯图标胶囊：不参与等分 */
+body.pr-app .pr-pill.pr-pill-icon {
+  flex: none;
+  width: 46px;
+  padding: 12px 0;
+}
+
+/* ---------- 快捷方块（三色，浅底深图标） ---------- */
+body.pr-app .pr-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4a3f7a;
+  transition: transform 0.16s ease;
+}
+
+body.pr-app .pr-quick:active { transform: scale(0.96); }
+
+body.pr-app .pr-quick i { font-size: 24px; }
+
+body.pr-app .pr-quick-v { background: #e6ddff; color: #6b5bf0; }
+body.pr-app .pr-quick-p { background: #ffdfeb; color: #d6558e; }
+body.pr-app .pr-quick-m { background: #d4f6ec; color: #10a382; }
+body.pr-app .pr-quick-a { background: #ffe8cb; color: #c4780a; }
+
+/* ---------- 支付卡 ---------- */
+.pr-bankcard {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.62;
+  border-radius: 22px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(132deg, #ffffff 0%, #f8f5ff 58%, #efe9ff 100%);
+  box-shadow: 0 16px 34px rgba(50, 36, 120, 0.14), 0 0 0 1px rgba(107, 91, 240, 0.08);
+}
+
+/* 右侧斜切橙片 + 电路纹理 */
+.pr-bankcard::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.32) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0 1px, transparent 1px 7px),
+    linear-gradient(126deg, #ffc39a 0%, #ffab84 52%, #ff8f7d 100%);
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.pr-bankcard::before {
+  content: '';
+  position: absolute;
+  right: 14%;
+  top: 18%;
+  z-index: 1;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.pr-bankcard > * { position: relative; z-index: 2; }
+
+.pr-card-chip {
+  width: 30px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #ffe0a0 0%, #e8b25c 46%, #c98f38 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.pr-card-chip::after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(120, 80, 20, 0.28) 6px 7px),
+    repeating-linear-gradient(0deg, transparent 0 6px, rgba(120, 80, 20, 0.24) 6px 7px);
+}
+
+.pr-card-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #6b5bf0;
+}
+
+.pr-card-no {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #3d3168;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-card-meta {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #8a82b0;
+}
+
+/* 卡面暗色版（用于冻结/副卡） */
+.pr-card-dark {
+  background: linear-gradient(132deg, #2a2050 0%, #352a68 56%, #4c3ad4 100%);
+}
+
+.pr-card-dark .pr-card-no { color: #ffffff; }
+.pr-card-dark .pr-card-brand { color: #c9bfff; }
+.pr-card-dark .pr-card-meta { color: rgba(255, 255, 255, 0.56); }
+.pr-card-dark::after { opacity: 0.24; }
+.pr-card-dark::before { opacity: 0.3; }
+
+/* ---------- 收支开口双色环 ---------- */
+.pr-split {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, #22c79b 0 var(--pr-in, 57%), #ff7a6b var(--pr-in, 57%) var(--pr-out, 100%), transparent var(--pr-out, 100%) 100%);
+  -webkit-mask: radial-gradient(circle, transparent 0 27px, #000 27px);
+  mask: radial-gradient(circle, transparent 0 27px, #000 27px);
+}
+
+.pr-split-sm {
+  width: 68px;
+  height: 68px;
+  -webkit-mask: radial-gradient(circle, transparent 0 20px, #000 20px);
+  mask: radial-gradient(circle, transparent 0 20px, #000 20px);
+}
+
+/* ---------- 促销条 ---------- */
+.pr-promo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 18px;
+  background: linear-gradient(102deg, #f1ecff 0%, #f7edff 56%, #ffeaf2 100%);
+  padding: 12px 14px;
+}
+
+.pr-promo-badge {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #6b5bf0;
+  font-size: 15px;
+}
+
+.pr-promo-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 999px;
+  background: #6b5bf0;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(107, 91, 240, 0.32);
+}
+
+/* ---------- 商户图标 ---------- */
+.pr-merchant {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font-size: 18px;
+  background: #f0ecff;
+  color: #6b5bf0;
+}
+
+.pr-merchant-p { background: #ffe6ef; color: #d6558e; }
+.pr-merchant-m { background: #dcf7f0; color: #10a382; }
+.pr-merchant-a { background: #fff1dd; color: #c4780a; }
+.pr-merchant-c { background: #ffeae4; color: #e05c3c; }
+.pr-merchant-s { background: #e6f1ff; color: #3b74d9; }
+
+/* ---------- 数字键盘 ---------- */
+.pr-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+body.pr-app .pr-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: 15px;
+  background: #ffffff;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 21px;
+  font-weight: 600;
+  color: #1a1440;
+  box-shadow: inset 0 0 0 1px rgba(107, 91, 240, 0.06);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+body.pr-app .pr-key:active { transform: scale(0.95); background: #f0ecff; }
+
+body.pr-app .pr-key-empty { background: transparent; pointer-events: none; }
+
+body.pr-app .pr-key-fn { background: #f7f5fe; font-size: 13px; color: #6a6396; }
+
+/* ---------- 对话气泡 ---------- */
+.pr-bubble {
+  max-width: 86%;
+  border-radius: 20px 20px 20px 6px;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #2b2350;
+  box-shadow: 0 6px 18px rgba(50, 36, 120, 0.08);
+}
+
+.pr-bubble-me {
+  margin-left: auto;
+  border-radius: 20px 20px 6px 20px;
+  background: linear-gradient(135deg, #8b7bf7 0%, #6b5bf0 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(107, 91, 240, 0.26);
+}
+
+/* ---------- 建议胶囊 ---------- */
+.pr-suggest {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a3f7a;
+  box-shadow: 0 4px 14px rgba(50, 36, 120, 0.1);
+}
+
+.pr-suggest i { font-size: 13px; color: #6b5bf0; }
+
+/* ---------- 数字键盘输入条 ---------- */
+.pr-pad-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-pad-amount > b {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1a1440;
+}
+
+.pr-caret {
+  display: inline-block;
+  width: 2px;
+  height: 30px;
+  margin-left: 2px;
+  border-radius: 2px;
+  background: #6b5bf0;
+  animation: pr-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes pr-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- 进度环（conic，单个百分比） ---------- */
+.pr-donut {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, var(--pr-donut-color, #6b5bf0) 0 var(--pr-pct, 60%), #edeaf9 var(--pr-pct, 60%) 100%);
+  -webkit-mask: radial-gradient(circle, transparent 0 27px, #000 27px);
+  mask: radial-gradient(circle, transparent 0 27px, #000 27px);
+}
+
+/* ---------- 列表内的积分/标签 ---------- */
+.pr-flag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: #ffeae4;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #e05c3c;
+}
+
+.pr-flag-mint { background: #dcf7f0; color: #0f9c76; }
+.pr-flag-violet { background: #ece6ff; color: #6b5bf0; }
+
+/* ---------- 金额打码 ---------- */
+.pr-amt,
+.pr-amt-sm {
+  transition: filter 0.22s ease;
+}
+
+body.pr-secret .pr-amt,
+body.pr-secret .pr-amt-sm,
+body.pr-secret [data-mask] {
+  filter: blur(8px);
+  user-select: none;
+}
+
+/* ---------- 对话背景 ---------- */
+.pr-chat {
+  background:
+    radial-gradient(72% 42% at 84% -2%, rgba(167, 139, 250, 0.26) 0%, transparent 66%),
+    radial-gradient(58% 38% at 4% 22%, rgba(255, 143, 168, 0.18) 0%, transparent 64%),
+    linear-gradient(180deg, #f7f4ff 0%, #fdf8fc 58%, #f8f5ff 100%);
+}
+
+/* ---------- 底部输入条 ---------- */
+.pr-composer {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 24px;
+  background: #ffffff;
+  padding: 7px 8px 7px 16px;
+  box-shadow: 0 10px 30px rgba(50, 36, 120, 0.16), 0 0 0 1px rgba(107, 91, 240, 0.08);
+}
+/* ---------- 卡面选色 ---------- */
+body.pr-app .pr-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b7bf7, #4c3ad4);
+  box-shadow: inset 0 0 0 1px rgba(28, 20, 60, 0.1);
+  transition: box-shadow 0.18s ease;
+}
+
+body.pr-app .pr-swatch-on { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6b5bf0; }
+body.pr-app .pr-swatch-night { background: linear-gradient(135deg, #352a68, #4c3ad4); }
+body.pr-app .pr-swatch-coral { background: linear-gradient(135deg, #ffc39a, #ff8f7d); }
+body.pr-app .pr-swatch-mint { background: linear-gradient(135deg, #9be8d2, #22c79b); }
+
+/* ---------- 危险操作幽灵按钮 ---------- */
+.pr-btn-danger-ghost {
+  border-color: #ffd8d2;
+  color: #e05c3c;
+}
+
+.pr-btn-danger-ghost:active { background: #fff2ef; }
+/* 卡内底部信息避开右侧橙片 */
+.pr-card-body { max-width: 68%; }
+/* ---------- 付款二维码 ---------- */
+.pr-qr {
+  width: 208px;
+  height: 208px;
+  padding: 13px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #1a1440;
+  box-shadow: 0 14px 34px rgba(50, 36, 120, 0.14), 0 0 0 1px rgba(107, 91, 240, 0.06);
+}
+
+.pr-qr svg { display: block; width: 100%; height: 100%; }
+
+.pr-qr-sm { width: 96px; height: 96px; padding: 8px; border-radius: 14px; }
+/* 实心胶囊（优先级高于 .pr-pill 的白底） */
+body.pr-app .pr-pill.pr-pill-solid {
+  background: linear-gradient(135deg, #7a66f3, #5744e4);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(107, 91, 240, 0.3);
+}
+/* ---------- 扫码取景 ---------- */
+.pr-view {
+  position: relative;
+  height: 336px;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(64% 46% at 82% 4%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),
+    linear-gradient(158deg, #241c46 0%, #3b2d84 62%, #6b5bf0 100%);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.32), 0 18px 40px rgba(50, 36, 120, 0.24);
+}
+
+.pr-frame {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 14%;
+  bottom: 22%;
+  border-radius: 20px;
+}
+
+.pr-frame::before,
+.pr-frame::after,
+.pr-frame > i::before,
+.pr-frame > i::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.pr-frame::before { top: 0; left: 0; border-radius: 12px 0 4px 0; }
+.pr-frame::after { top: 0; right: 0; transform: rotate(90deg); border-radius: 12px 0 4px 0; }
+.pr-frame > i::before { bottom: 0; left: 0; transform: rotate(-90deg); border-radius: 12px 0 4px 0; }
+.pr-frame > i::after { bottom: 0; right: 0; transform: rotate(180deg); border-radius: 12px 0 4px 0; }
+
+.pr-view-line {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 22%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #5ff3c6 18%, #ffffff 50%, #5ff3c6 82%, transparent);
+  box-shadow: 0 0 16px rgba(95, 243, 198, 0.85);
+  animation: pr-sweep 2.8s ease-in-out infinite;
+}
+
+@keyframes pr-sweep {
+  0%, 100% { top: 20%; opacity: 0.6; }
+  50% { top: 74%; opacity: 1; }
+}
+
+/* ---------- 横向收款卡 ---------- */
+.pr-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  background: #f7f5fe;
+  padding: 11px 13px;
+}
+/* 珊瑚色快捷块 + 大号商户图标 */
+body.pr-app .pr-quick-c { background: #ffeae4; color: #e05c3c; }
+
+.pr-merchant-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  font-size: 24px;
+}
+
+/* 预算/柱图配色 */
+.pr-bar-sky > i { background: #6fc8ff; }
+.pr-bar-mint > i { background: #22c79b; }
+.pr-bar-amber > i { background: #ffc05b; }
+/* 账单卡：去掉固定比例，按内容撑开 */
+.pr-billcard {
+  aspect-ratio: auto;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+/* 统计柱图配色 */
+.pr-vbar > i { background: linear-gradient(180deg, #ada2f8, #8b7bf7); }
+body.pr-app .pr-vbar-on > i { background: linear-gradient(180deg, #7d6bf4, #5a48e8); box-shadow: 0 0 14px rgba(107, 91, 240, 0.4); }
+
+/* 预算环变体 */
+.pr-donut-72 { --pr-pct: 72%; }
+.pr-donut-38 { --pr-pct: 38%; }
+.pr-donut-62 { --pr-pct: 62%; }
+.pr-donut-88 { --pr-pct: 88%; }
+/* ---------- 圆环 + 中心文字 ---------- */
+.pr-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.pr-ring-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 骨架 ---------- */
+.pr-skel {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eee8ff 0%, #f8f5ff 46%, #eee8ff 100%);
+  background-size: 220% 100%;
+  animation: pr-skel 1.5s ease-in-out infinite;
+}
+
+body.pr-secret .pr-skel,
+[data-skel-delay] { animation-delay: 0.28s; }
+
+@keyframes pr-skel {
+  0% { background-position: 0 0; }
+  100% { background-position: -220% 0; }
+}

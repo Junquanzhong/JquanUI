@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 笔记</title>
+<meta name="description" content="学习笔记、概念卡片与错题整理。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <div class="min-w-0">
+        <p class="li-eyebrow">36 篇笔记 · 本周新增 4 篇</p>
+        <h1 class="li-title mt-1">笔记</h1>
+      </div>
+      <button type="button" class="li-icon-btn" aria-label="新建笔记"><i class="ph ph-pencil-simple"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-4 flex items-center gap-2 rounded-field border border-line bg-surface px-3.5 py-3 shadow-card">
+      <i class="ph ph-magnifying-glass text-[15px] text-faint"></i>
+      <input class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-faint" type="search" placeholder="搜索笔记、公式、错题" aria-label="搜索笔记">
+      <i class="ph ph-sliders text-[15px] text-muted"></i>
+    </div>
+
+    <div class="li-rise li-rise-2 mt-3 flex gap-2 overflow-x-auto pb-1" data-filter-group="note">
+      <button type="button" class="li-chip li-chip-on" data-filter="all">全部</button>
+      <button type="button" class="li-chip" data-filter="concept">概念</button>
+      <button type="button" class="li-chip" data-filter="formula">公式</button>
+      <button type="button" class="li-chip" data-filter="mistake">错题</button>
+      <button type="button" class="li-chip" data-filter="summary">总结</button>
+    </div>
+
+    <div class="li-rise li-rise-3 mt-4 flex flex-col gap-3">
+
+      <a href="note.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="note" data-tag="concept mistake">
+        <div class="flex items-center justify-between">
+          <span class="li-badge li-badge-violet">线性代数</span>
+          <span class="text-[10px] font-semibold text-faint">12 月 27 日</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold">特征值与特征向量 · 一页纸笔记</p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">可对角化的充要条件、几何重数与代数重数的关系、实对称矩阵必可正交对角化……</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <span class="li-badge li-badge-teal">842 字</span>
+          <span class="li-badge li-badge-ink">6 张卡片</span>
+        </div>
+      </a>
+
+      <a href="note.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="note" data-tag="formula">
+        <div class="flex items-center justify-between">
+          <span class="li-badge li-badge-lime">英语</span>
+          <span class="text-[10px] font-semibold text-faint">12 月 26 日</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold">阅读态度题高频词表</p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">skeptical / indifferent / objective / supportive…… 按褒贬中三分组，配真题例句。</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <span class="li-badge li-badge-teal">32 个词</span>
+          <span class="li-badge li-badge-ink">已背 2 轮</span>
+        </div>
+      </a>
+
+      <a href="note.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="note" data-tag="mistake">
+        <div class="flex items-center justify-between">
+          <span class="li-badge li-badge-sky">政治马原</span>
+          <span class="text-[10px] font-semibold text-faint">12 月 25 日</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold">剩余价值率三类计算错因</p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">把「不变资本」当成「可变资本」是最高频错因，附一张推导流程图。</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <span class="li-badge li-badge-coral">错题整理</span>
+          <span class="li-badge li-badge-ink">3 道例题</span>
+        </div>
+      </a>
+
+      <a href="note.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="note" data-tag="summary">
+        <div class="flex items-center justify-between">
+          <span class="li-badge li-badge-amber">周复盘</span>
+          <span class="text-[10px] font-semibold text-faint">12 月 22 日</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold">第 4 周复盘：把节奏稳下来</p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">本周 8.4 小时，数学进度正常，政治落后 2 章。下周把政治排到每天早上。</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <span class="li-badge li-badge-teal">周总结</span>
+          <span class="li-badge li-badge-ink">3 个待办</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex items-center gap-3 rounded-field bg-soft px-3.5 py-3">
+      <i class="ph ph-sparkle text-primary"></i>
+      <p class="flex-1 text-[11px] leading-relaxed text-ink-soft">这周你写了 4 篇笔记，其中 2 篇被 AI 整理成了知识卡片。</p>
+      <a href="assistant.html" class="text-[11px] font-semibold text-primary">查看</a>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab li-tab-active"><i class="ph ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab"><i class="ph ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

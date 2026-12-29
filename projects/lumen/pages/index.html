@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮光 Lumen · 发现</title>
+<meta name="description" content="浮光 Lumen：移动优先的音乐播放器演示，粉紫渐变、三套主题、歌词与队列一屏收齐。">
+<meta name="theme-color" content="#0B0910">
+<script>try{var t=localStorage.getItem("lp-theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/lumen-theme.css?v=20261227-a4">
+<script src="../design-system/tokens/lumen.config.js?v=20261227-a1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/lp-shell.js?v=20261227-a1" defer></script>
+</head>
+<body class="lp-app">
+
+<div class="lp-phone">
+  <div class="lp-notch" aria-hidden="true"></div>
+
+  <div class="lp-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="lp-screen">
+
+    <header class="lp-top lp-rise lp-rise-1">
+      <div>
+        <p class="lp-eyebrow">Lumen · 浮光</p>
+        <h1 class="mt-1 text-[25px] font-semibold leading-tight tracking-tight">晚上好，听点什么</h1>
+      </div>
+      <a href="profile.html" class="lp-avatar" aria-label="我的账号">岸</a>
+    </header>
+
+    <a href="search.html" class="lp-rise lp-rise-2 mt-4 flex items-center gap-2.5 rounded-pill border border-line bg-surface px-4 py-2.5 text-[13px] text-faint">
+      <i class="ph ph-magnifying-glass text-base"></i>
+      搜索歌曲、歌手、歌单
+      <span class="ml-auto lp-chip lp-chip-off">语音</span>
+    </a>
+
+    <!-- 今日推荐 -->
+    <section class="lp-hero lp-rise lp-rise-3 mt-5" aria-labelledby="pick-title">
+      <div class="flex items-center justify-between">
+        <p id="pick-title" class="lp-eyebrow text-white">今日为你</p>
+        <span class="lp-eq text-white" aria-hidden="true"><span></span><span></span><span></span></span>
+      </div>
+
+      <div class="mt-4 flex items-end gap-4">
+        <div class="lp-cover size-[104px] shrink-0" data-art="4" data-ring="1" aria-hidden="true"></div>
+        <div class="min-w-0 flex-1 pb-1">
+          <p class="truncate text-[19px] font-semibold leading-tight text-white">夜航西飞</p>
+          <p class="mt-1 truncate text-xs text-white/75">林岸 · 单曲 · 2026</p>
+          <p class="mt-2 line-clamp-2 text-[11px] leading-relaxed text-white/70">低频像夜里的海面，适合从地铁站出来到回家的那一段路。</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center gap-2.5">
+        <a href="player.html" class="inline-flex flex-1 items-center justify-center gap-2 rounded-field bg-white px-4 py-3 text-[13px] font-semibold text-[#1B0F2B]">
+          <i class="ph-fill ph-play text-base"></i>
+          立即播放
+        </a>
+        <button type="button" class="inline-flex size-11 items-center justify-center rounded-field border border-white/35 text-lg text-white" aria-label="加入我的收藏">
+          <i class="ph ph-heart"></i>
+        </button>
+        <button type="button" class="inline-flex size-11 items-center justify-center rounded-field border border-white/35 text-lg text-white" aria-label="更多操作">
+          <i class="ph ph-dots-three"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 继续收听 -->
+    <section class="lp-rise lp-rise-4" aria-labelledby="resume-title">
+      <div class="lp-section">
+        <h2 id="resume-title" class="lp-section-title">继续收听</h2>
+        <a href="library.html" class="lp-section-link">音乐库</a>
+      </div>
+      <div class="lp-rail mt-3">
+        <a href="player.html" class="w-[132px] shrink-0">
+          <div class="lp-cover w-[132px]" data-art="2" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">潮汐来信</p>
+          <p class="truncate text-[11px] text-faint">苏也 · 剩 1 分 12 秒</p>
+          <div class="lp-progress lp-progress-thin mt-2" data-p="62"><i></i></div>
+        </a>
+        <a href="player.html" class="w-[132px] shrink-0">
+          <div class="lp-cover w-[132px]" data-art="5" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">深海回声</p>
+          <p class="truncate text-[11px] text-faint">苏也 · 剩 2 分 40 秒</p>
+          <div class="lp-progress lp-progress-thin mt-2" data-p="34"><i></i></div>
+        </a>
+        <a href="player.html" class="w-[132px] shrink-0">
+          <div class="lp-cover w-[132px]" data-art="6" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">冬日候鸟</p>
+          <p class="truncate text-[11px] text-faint">林岸 · 剩 48 秒</p>
+          <div class="lp-progress lp-progress-thin mt-2" data-p="91"><i></i></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 每日精选 -->
+    <section class="lp-rise lp-rise-5" aria-labelledby="daily-title">
+      <div class="lp-section">
+        <h2 id="daily-title" class="lp-section-title">每日精选</h2>
+        <a href="playlist.html" class="lp-section-link">全部 12 个</a>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <a href="playlist.html" class="lp-card flex items-center gap-3">
+          <div class="lp-cover size-12 shrink-0" data-art="1" aria-hidden="true"></div>
+          <div class="min-w-0">
+            <p class="truncate text-[13px] font-medium">深夜通勤</p>
+            <p class="truncate text-[11px] text-faint">32 首 · 电子</p>
+          </div>
+        </a>
+        <a href="playlist.html" class="lp-card flex items-center gap-3">
+          <div class="lp-cover size-12 shrink-0" data-art="5" aria-hidden="true"></div>
+          <div class="min-w-0">
+            <p class="truncate text-[13px] font-medium">雨天室内乐</p>
+            <p class="truncate text-[11px] text-faint">18 首 · 古典</p>
+          </div>
+        </a>
+        <a href="playlist.html" class="lp-card flex items-center gap-3">
+          <div class="lp-cover size-12 shrink-0" data-art="6" aria-hidden="true"></div>
+          <div class="min-w-0">
+            <p class="truncate text-[13px] font-medium">2000s 华语</p>
+            <p class="truncate text-[11px] text-faint">46 首 · 回忆</p>
+          </div>
+        </a>
+        <a href="playlist.html" class="lp-card flex items-center gap-3">
+          <div class="lp-cover size-12 shrink-0" data-art="7" aria-hidden="true"></div>
+          <div class="min-w-0">
+            <p class="truncate text-[13px] font-medium">专注 90 分钟</p>
+            <p class="truncate text-[11px] text-faint">24 首 · 氛围</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 新碟速递 -->
+    <section class="lp-rise lp-rise-6" aria-labelledby="album-title">
+      <div class="lp-section">
+        <h2 id="album-title" class="lp-section-title">新碟速递</h2>
+        <a href="album.html" class="lp-section-link">更多新碟</a>
+      </div>
+      <div class="lp-rail mt-3">
+        <a href="album.html" class="w-[112px] shrink-0">
+          <div class="lp-cover w-[112px]" data-art="4" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">夜航</p>
+          <p class="truncate text-[11px] text-faint">林岸 · 9 首</p>
+        </a>
+        <a href="album.html" class="w-[112px] shrink-0">
+          <div class="lp-cover w-[112px]" data-art="2" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">潮汐</p>
+          <p class="truncate text-[11px] text-faint">苏也 · 11 首</p>
+        </a>
+        <a href="album.html" class="w-[112px] shrink-0">
+          <div class="lp-cover w-[112px]" data-art="3" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">城市坠落</p>
+          <p class="truncate text-[11px] text-faint">银河旅社 · 8 首</p>
+        </a>
+        <a href="album.html" class="w-[112px] shrink-0">
+          <div class="lp-cover w-[112px]" data-art="8" aria-hidden="true"></div>
+          <p class="mt-2 truncate text-[13px] font-medium">温室</p>
+          <p class="truncate text-[11px] text-faint">陈默 · 7 首</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 场景电台 -->
+    <section aria-labelledby="radio-title">
+      <div class="lp-section">
+        <h2 id="radio-title" class="lp-section-title">此刻场景</h2>
+        <a href="radio.html" class="lp-section-link">全部电台</a>
+      </div>
+      <div class="mt-3 grid gap-3">
+        <a href="radio.html" class="lp-card flex items-center gap-3">
+          <span class="inline-flex size-11 items-center justify-center rounded-field border border-line text-lg text-cyan">
+            <i class="ph ph-moon-stars"></i>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-medium">深夜低音</p>
+            <p class="text-[11px] text-faint">此刻 1,284 人在听</p>
+          </div>
+          <i class="ph ph-caret-right text-faint"></i>
+        </a>
+        <a href="radio.html" class="lp-card flex items-center gap-3">
+          <span class="inline-flex size-11 items-center justify-center rounded-field border border-line text-lg text-amber">
+            <i class="ph ph-sun-horizon"></i>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-medium">清晨唤醒</p>
+            <p class="text-[11px] text-faint">此刻 862 人在听</p>
+          </div>
+          <i class="ph ph-caret-right text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lp-mini">
+    <div class="lp-cover size-9 shrink-0 rounded-[10px]" data-art="4" aria-hidden="true"></div>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[12px] font-medium">夜航西飞</p>
+      <p class="truncate text-[10px] text-faint">林岸 · 还剩 2:48</p>
+    </div>
+    <span class="lp-eq text-primary" aria-hidden="true"><span></span><span></span><span></span></span>
+    <button type="button" class="lp-ctrl size-9 text-white" data-play-toggle aria-pressed="false" aria-label="暂停">
+      <i class="ph ph-pause"></i>
+    </button>
+    <a href="queue.html" class="lp-ctrl size-9" aria-label="播放队列"><i class="ph ph-queue"></i></a>
+  </div>
+
+  <nav class="lp-tabbar" aria-label="主导航">
+    <a href="index.html" class="lp-tab lp-tab-active" aria-current="page">
+      <i class="ph-fill ph-house lp-tab-icon"></i>
+      发现
+    </a>
+    <a href="library.html" class="lp-tab">
+      <i class="ph ph-vinyl-record lp-tab-icon"></i>
+      音乐库
+    </a>
+    <a href="search.html" class="lp-tab">
+      <i class="ph ph-magnifying-glass lp-tab-icon"></i>
+      搜索
+    </a>
+    <a href="profile.html" class="lp-tab">
+      <i class="ph ph-user lp-tab-icon"></i>
+      我的
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

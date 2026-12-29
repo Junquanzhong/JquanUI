@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 钱包</title>
+<meta name="description" content="伏特 Volt 钱包：余额充值、支付方式管理与充电消费流水。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="me.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">我的钱包</h1>
+      <a href="invoice.html" class="vt-icon-btn" aria-label="账单"><i class="ph ph-receipt"></i></a>
+    </header>
+
+    <section class="vt-hero vt-rise vt-rise-2 mt-4 px-5 pb-5 pt-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="vt-eyebrow">钱包余额</p>
+          <p class="vt-num mt-2 text-[34px] font-semibold leading-none text-ink">
+            ¥<span data-count="328.60" data-dec="2">0.00</span>
+          </p>
+          <p class="mt-2 flex items-center gap-1.5 text-[10px] text-faint">
+            <i class="ph ph-seal-check text-volt"></i> 余额支付免手续费，可随时提现
+          </p>
+        </div>
+        <button type="button" class="vt-chip vt-chip-on shrink-0" data-sheet-open="topupSheet"><i class="ph ph-plus"></i> 充值</button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <div class="vt-stat">
+          <span class="vt-stat-k">本月消费</span>
+          <span class="vt-stat-v">312.80<span class="vt-stat-u">元</span></span>
+        </div>
+        <div class="vt-stat">
+          <span class="vt-stat-k">累计省下</span>
+          <span class="vt-stat-v text-volt">96.4<span class="vt-stat-u">元</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="vt-section vt-rise vt-rise-3">
+      <h2 class="vt-section-title">支付方式</h2>
+      <button type="button" class="vt-section-link">管理 <i class="ph ph-caret-right"></i></button>
+    </div>
+
+    <div class="vt-rise vt-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1" data-radio-group>
+      <div class="vt-row" data-radio-item aria-checked="true" role="button" tabindex="0">
+        <i class="ph ph-wallet w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">伏特钱包</p>
+          <p class="mt-0.5 text-[10px] text-faint">余额 ¥328.60</p>
+        </div>
+        <span class="vt-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="vt-row" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <i class="ph ph-wechat-logo w-5 text-[15px] text-volt"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">微信支付</p>
+          <p class="mt-0.5 text-[10px] text-faint">免密支付 · 单笔 ≤ ¥200</p>
+        </div>
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="vt-row" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <i class="ph ph-credit-card w-5 text-[15px] text-indigo"></i>
+        <div class="flex-1">
+          <p class="text-[12px] font-medium">招商银行 · 6688</p>
+          <p class="mt-0.5 text-[10px] text-faint">储蓄卡 · 免密支付</p>
+        </div>
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </div>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="vt-row">
+        <i class="ph ph-arrow-clockwise w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px]">余额不足自动充值</p>
+          <p class="mt-0.5 text-[10px] text-faint">低于 ¥50 时自动充 ¥200</p>
+        </div>
+        <button type="button" class="vt-switch" data-switch aria-checked="true" role="switch" aria-label="自动充值"><i></i></button>
+      </div>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">交易流水</h2>
+      <a href="history.html" class="vt-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="receipt.html" class="vt-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[13px] text-primary"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[12px] font-medium">观海路超充站 · A1</p>
+          <p class="mt-0.5 text-[10px] text-faint">今天 21:46 · 充电</p>
+        </div>
+        <span class="vt-num text-[12.5px] font-semibold">−28.74</span>
+      </a>
+      <div class="vt-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-volt/12 text-[13px] text-volt"><i class="ph ph-plus"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[12px] font-medium">余额充值</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 25 日 10:20 · 招商银行 6688</p>
+        </div>
+        <span class="vt-num text-[12.5px] font-semibold text-volt">+200.00</span>
+      </div>
+      <a href="receipt.html" class="vt-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[13px] text-primary"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[12px] font-medium">江南路充电广场 · C3</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 25 日 22:40 · 充电</p>
+        </div>
+        <span class="vt-num text-[12.5px] font-semibold">−27.18</span>
+      </a>
+      <div class="vt-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-amber/12 text-[13px] text-amber"><i class="ph ph-gift"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[12px] font-medium">邀请好友奖励</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 20 日 · 活动返现</p>
+        </div>
+        <span class="vt-num text-[12.5px] font-semibold text-volt">+30.00</span>
+      </div>
+      <a href="receipt.html" class="vt-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[13px] text-primary"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[12px] font-medium">鄞州万达 P2 停车场 · A4</p>
+          <p class="mt-0.5 text-[10px] text-faint">12 月 21 日 18:30 · 充电</p>
+        </div>
+        <span class="vt-num text-[12.5px] font-semibold">−36.74</span>
+      </a>
+    </div>
+
+    <a href="coupons.html" class="vt-rise vt-rise-6 mt-4 flex items-center justify-between rounded-card border border-line bg-surface px-4 py-3">
+      <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-ticket text-[15px] text-primary"></i> 我的优惠券</span>
+      <span class="flex items-center gap-1 text-[10.5px] text-faint">4 张可用 <i class="ph ph-caret-right"></i></span>
+    </a>
+
+  </main>
+
+  <div class="vt-veil" aria-hidden="true"></div>
+  <div class="vt-sheet" id="topupSheet" data-open="false" role="dialog" aria-label="充值">
+    <div class="vt-sheet-bar" aria-hidden="true"></div>
+    <h2 class="text-[16px] font-semibold">充值到钱包</h2>
+    <p class="mt-1 text-[10.5px] text-faint">充 200 送 10，充 500 送 40</p>
+    <div class="mt-4 grid grid-cols-3 gap-2" data-radio-group>
+      <div class="vt-gun justify-center" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-num text-[14px] font-semibold">¥100</span>
+      </div>
+      <div class="vt-gun vt-gun-on justify-center" data-radio-item aria-checked="true" role="button" tabindex="0">
+        <span class="vt-num text-[14px] font-semibold">¥200</span>
+      </div>
+      <div class="vt-gun justify-center" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-num text-[14px] font-semibold">¥500</span>
+      </div>
+    </div>
+    <button type="button" class="vt-btn mt-4 w-full" data-sheet-close>立即充值 ¥200</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 添加食物</title>
+<meta name="description" content="搜索食物库、常吃清单，或自定义一份食物。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">添加食物</h1>
+      <button type="button" class="ha-icon-btn" aria-label="扫条码"><i class="ph ph-barcode"></i></button>
+    </header>
+
+    <div class="ha-rise ha-rise-2 mt-3">
+      <label class="relative block">
+        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-faint"></i>
+        <input type="search" class="ha-field pl-10" placeholder="搜食物，如「鸡胸」「酸奶」" aria-label="搜索食物">
+      </label>
+    </div>
+
+    <div class="ha-rise ha-rise-2 mt-3 ha-rail" data-filter-group="[data-food-list] [data-tag]">
+      <button type="button" class="ha-chip ha-chip-on" data-filter="all">全部</button>
+      <button type="button" class="ha-chip ha-chip-off" data-filter="p">蛋白质</button>
+      <button type="button" class="ha-chip ha-chip-off" data-filter="c">主食</button>
+      <button type="button" class="ha-chip ha-chip-off" data-filter="v">蔬果</button>
+      <button type="button" class="ha-chip ha-chip-off" data-filter="w">饮品</button>
+      <button type="button" class="ha-chip ha-chip-off" data-filter="f">油脂零嘴</button>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-3">
+      <h2 class="ha-section-title">常吃</h2>
+      <span class="text-xs text-faint">按每 100 g</span>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card" data-food-list="1">
+
+      <div class="ha-row" data-tag="p">
+        <span class="ha-food ha-food-p"><i class="ph ph-fish"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">鸡胸肉（生）</p>
+          <p class="mt-0.5 text-xs text-faint">蛋白 23 g · 脂肪 2 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">118<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到午餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="c">
+        <span class="ha-food ha-food-c"><i class="ph ph-bowl-food"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">糙米饭（熟）</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 25 g · 蛋白 2.6 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">128<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到午餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="v">
+        <span class="ha-food ha-food-v"><i class="ph ph-plant"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">西兰花（焯）</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 7 g · 纤维 2.6 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">42<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到午餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="p">
+        <span class="ha-food ha-food-p"><i class="ph ph-egg"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">水煮蛋</p>
+          <p class="mt-0.5 text-xs text-faint">蛋白 13 g · 脂肪 11 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">155<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到早餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="w">
+        <span class="ha-food ha-food-w"><i class="ph ph-coffee"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">美式咖啡（无糖）</p>
+          <p class="mt-0.5 text-xs text-faint">几乎不含热量</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">2<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到加餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="f">
+        <span class="ha-food ha-food-f"><i class="ph ph-avocado"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">牛油果</p>
+          <p class="mt-0.5 text-xs text-faint">脂肪 15 g · 纤维 6.7 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">160<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到午餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="ha-row" data-tag="f">
+        <span class="ha-food ha-food-f"><i class="ph ph-cookie"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">杏仁（原味）</p>
+          <p class="mt-0.5 text-xs text-faint">脂肪 50 g · 蛋白 21 g</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">579<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+          <button type="button" class="ha-plus mt-1.5" aria-label="添加到加餐"><i class="ph ph-plus"></i></button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">最近添加</h2>
+      <a href="diary.html" class="ha-section-link">查看日记 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 flex flex-col gap-2">
+      <a href="meal.html" class="ha-opt">
+        <span class="ha-food ha-food-c"><i class="ph ph-bread"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">全麦吐司 2 片</span>
+          <span class="mt-0.5 block text-xs text-faint">今早 07:42 记录</span>
+        </span>
+        <span class="ha-num text-sm font-semibold">188</span>
+      </a>
+      <a href="meal.html" class="ha-opt">
+        <span class="ha-food ha-food-w"><i class="ph ph-drop"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">无糖豆浆 300 ml</span>
+          <span class="mt-0.5 block text-xs text-faint">今早 07:42 记录</span>
+        </span>
+        <span class="ha-num text-sm font-semibold">93</span>
+      </a>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-4 rounded-card border border-primary/20 bg-primary-soft p-4">
+      <p class="flex items-start gap-2 text-xs leading-relaxed text-ink">
+        <i class="ph-fill ph-info mt-0.5 shrink-0 text-primary"></i>
+        食物库按《中国食物成分表》估算，烹饪方式会明显影响结果：同一种食材油炸后热量可涨 60%。
+      </p>
+    </div>
+
+  </main>
+
+  <div class="ha-bottom">
+    <div class="flex items-center gap-3">
+      <a href="scan.html" class="ha-btn-ghost flex-1"><i class="ph ph-camera"></i> 拍一下</a>
+      <button type="button" class="ha-btn flex-1" data-sheet-open="custom-sheet"><i class="ph ph-pencil-simple"></i> 自定义</button>
+    </div>
+  </div>
+
+  <div class="ha-veil" data-open="false"></div>
+  <div class="ha-sheet" id="custom-sheet" data-open="false" role="dialog" aria-label="自定义食物">
+    <div class="ha-sheet-bar" aria-hidden="true"></div>
+    <h3 class="text-sm font-semibold">自定义一份</h3>
+    <p class="mt-1 text-xs text-faint">没有的菜可以自己填，热量与三大营养素留空会按主要食材估算。</p>
+    <div class="mt-3 flex flex-col gap-2.5">
+      <input type="text" class="ha-field" placeholder="食物名称" aria-label="食物名称">
+      <div class="grid grid-cols-2 gap-2.5">
+        <input type="text" class="ha-field" placeholder="份量（g）" aria-label="份量">
+        <input type="text" class="ha-field" placeholder="热量（kcal）" aria-label="热量">
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <input type="text" class="ha-field px-3 text-xs" placeholder="蛋白" aria-label="蛋白质">
+        <input type="text" class="ha-field px-3 text-xs" placeholder="碳水" aria-label="碳水">
+        <input type="text" class="ha-field px-3 text-xs" placeholder="脂肪" aria-label="脂肪">
+      </div>
+    </div>
+    <button type="button" class="ha-btn mt-3 w-full" data-sheet-close><i class="ph ph-check"></i> 加入午餐</button>
+  </div>
+</div>
+
+</body>
+</html>

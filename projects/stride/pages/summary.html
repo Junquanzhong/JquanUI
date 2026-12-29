@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride 步野 · 训练总结</title>
+<meta name="description" content="本次训练的时长、消耗、心率曲线与完成度。">
+<meta name="theme-color" content="#F1F7F5">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/sd-theme.css?v=20261228-b1">
+<link rel="stylesheet" href="../design-system/tokens/sd-ui.css?v=20261228-b1">
+<script src="../design-system/tokens/sd.config.js?v=20261228-b1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/sd-shell.js?v=20261228-b1" defer></script>
+</head>
+<body class="sd-app">
+
+<div class="sd-phone">
+  <div class="sd-notch" aria-hidden="true"></div>
+  <div class="sd-ambient" aria-hidden="true"></div>
+
+  <div class="sd-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="sd-screen relative z-10">
+
+    <header class="sd-top sd-rise sd-rise-1">
+      <a href="index.html" class="sd-icon-btn" aria-label="返回首页"><i class="ph ph-x"></i></a>
+      <p class="text-md font-semibold">训练完成</p>
+      <button type="button" class="sd-icon-btn" aria-label="分享" data-sheet-open="sheet-share"><i class="ph ph-share-network"></i></button>
+    </header>
+
+    <section class="sd-hero-dark sd-rise sd-rise-2 mt-4 overflow-hidden rounded-card p-5">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-lime/20 text-[22px] text-lime"><i class="ph-fill ph-check-circle"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-white/60">12 月 28 日 · 09:41</p>
+          <p class="mt-0.5 text-md font-semibold">唤醒核心 · 哑铃入门</p>
+        </div>
+      </div>
+      <div class="mt-4 flex items-end justify-between">
+        <div>
+          <p class="text-xs font-semibold text-white/55">本次时长</p>
+          <div class="sd-timer sd-timer-sm mt-1.5">
+            <b class="text-white">24</b><span class="text-white/40">:</span><b class="text-white">12</b>
+          </div>
+        </div>
+        <span class="sd-badge sd-badge-lime">8 / 8 动作完成</span>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2">
+        <div class="rounded-field border border-white/12 bg-white/10 px-3 py-2.5">
+          <p class="text-xs font-semibold text-white/50">消耗</p>
+          <p class="sd-num mt-1 text-sm font-bold text-white">214 <span class="text-xs font-semibold text-white/50">kcal</span></p>
+        </div>
+        <div class="rounded-field border border-white/12 bg-white/10 px-3 py-2.5">
+          <p class="text-xs font-semibold text-white/50">平均心率</p>
+          <p class="sd-num mt-1 text-sm font-bold text-white">128 <span class="text-xs font-semibold text-white/50">bpm</span></p>
+        </div>
+        <div class="rounded-field border border-white/12 bg-white/10 px-3 py-2.5">
+          <p class="text-xs font-semibold text-white/50">强度</p>
+          <p class="mt-1 text-sm font-bold text-white">中等</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="sd-section sd-rise sd-rise-3">
+      <h2 class="sd-section-title">心率曲线</h2>
+      <span class="sd-section-link">平均 128 · 峰值 156</span>
+    </div>
+
+    <div class="sd-rise sd-rise-3 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <svg viewBox="0 0 320 120" class="w-full" role="img" aria-label="心率随训练变化曲线">
+        <defs>
+          <linearGradient id="hrArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17B890" stop-opacity="0.28"></stop>
+            <stop offset="1" stop-color="#17B890" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <g stroke="#E4EFEB" stroke-width="1">
+          <line x1="0" y1="30" x2="320" y2="30"></line>
+          <line x1="0" y1="62" x2="320" y2="62"></line>
+          <line x1="0" y1="94" x2="320" y2="94"></line>
+        </g>
+        <path d="M0 96 L24 88 L48 78 L72 58 L96 44 L120 52 L144 36 L168 30 L192 46 L216 40 L240 62 L264 74 L288 80 L320 86 L320 120 L0 120 Z" fill="url(#hrArea)"></path>
+        <polyline points="0,96 24,88 48,78 72,58 96,44 120,52 144,36 168,30 192,46 216,40 240,62 264,74 288,80 320,86" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <circle cx="168" cy="30" r="4" fill="#FFFFFF" stroke="#0E7C6B" stroke-width="2.4"></circle>
+      </svg>
+      <div class="mt-2 flex items-center justify-between text-xs font-semibold text-faint">
+        <span>0:00</span>
+        <span>峰值 156 bpm · 00:18</span>
+        <span>24:12</span>
+      </div>
+    </div>
+
+    <div class="sd-section sd-rise sd-rise-4">
+      <h2 class="sd-section-title">动作完成</h2>
+      <span class="sd-section-link">8 个全完成</span>
+    </div>
+
+    <div class="sd-rise sd-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <div class="sd-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">01</span>
+        <p class="min-w-0 flex-1 text-sm font-semibold">猫牛式热身</p>
+        <span class="sd-num text-xs font-bold text-muted">60″</span>
+        <i class="ph-fill ph-check-circle text-mint"></i>
+      </div>
+      <div class="sd-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">04</span>
+        <p class="min-w-0 flex-1 text-sm font-semibold">单臂哑铃划船</p>
+        <span class="sd-num text-xs font-bold text-muted">90″</span>
+        <i class="ph-fill ph-check-circle text-mint"></i>
+      </div>
+      <div class="sd-row">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">08</span>
+        <p class="min-w-0 flex-1 text-sm font-semibold">婴儿式放松</p>
+        <span class="sd-num text-xs font-bold text-muted">60″</span>
+        <i class="ph-fill ph-check-circle text-mint"></i>
+      </div>
+    </div>
+
+    <div class="sd-rise sd-rise-5 mt-3 flex items-center gap-3 rounded-card border border-lime/25 bg-lime/14 p-4">
+      <span class="sd-ach-medal shrink-0"><i class="ph-fill ph-trophy"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold text-lime-deep">解锁成就 · 连续 12 天</p>
+        <p class="mt-0.5 text-xs leading-relaxed text-muted">再来 3 天拿到「铁人半月」徽章，本周还差 1 次训练。</p>
+      </div>
+    </div>
+
+    <div class="sd-quote sd-rise sd-rise-5 mt-3">
+      <p class="text-sm leading-relaxed text-ink-soft">这次深蹲的节奏比上周稳，臀部发力更明显。明天安排 10 分钟拉伸就好，别连着练力量。</p>
+    </div>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="sd-dock-fade" aria-hidden="true"></div>
+  <div class="sd-bottombar">
+    <a href="stats.html" class="sd-pill sd-pill-ghost sd-pill-icon" aria-label="查看数据"><i class="ph ph-chart-line-up"></i></a>
+    <button type="button" class="sd-btn flex-1" data-sheet-open="sheet-share"><i class="ph ph-share-network"></i> 保存并分享</button>
+  </div>
+
+  <div class="sd-veil" data-open="false"></div>
+  <div class="sd-sheet" id="sheet-share" data-open="false" role="dialog" aria-label="分享训练">
+    <div class="sd-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">分享这次训练</h2>
+    <p class="mt-1.5 text-sm text-muted">生成一张卡片，附带时长、消耗与心率峰值。</p>
+    <div class="mt-3 grid grid-cols-4 gap-2">
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-field border border-line bg-soft py-3"><i class="ph ph-chat-circle-dots text-[19px] text-primary"></i><span class="text-xs font-semibold text-muted">微信</span></button>
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-field border border-line bg-soft py-3"><i class="ph ph-users-three text-[19px] text-primary"></i><span class="text-xs font-semibold text-muted">好友</span></button>
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-field border border-line bg-soft py-3"><i class="ph ph-image text-[19px] text-primary"></i><span class="text-xs font-semibold text-muted">存图</span></button>
+      <button type="button" class="flex flex-col items-center gap-1.5 rounded-field border border-line bg-soft py-3"><i class="ph ph-link text-[19px] text-primary"></i><span class="text-xs font-semibold text-muted">链接</span></button>
+    </div>
+    <button type="button" class="sd-btn mt-4 w-full" data-sheet-close>完成</button>
+  </div>
+</div>
+
+</body>
+</html>

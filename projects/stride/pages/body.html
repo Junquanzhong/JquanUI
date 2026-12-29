@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride 步野 · 身体数据</title>
+<meta name="description" content="体重、体脂、围度与 30 天趋势。">
+<meta name="theme-color" content="#F1F7F5">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/sd-theme.css?v=20261228-b1">
+<link rel="stylesheet" href="../design-system/tokens/sd-ui.css?v=20261228-b1">
+<script src="../design-system/tokens/sd.config.js?v=20261228-b1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/sd-shell.js?v=20261228-b1" defer></script>
+</head>
+<body class="sd-app">
+
+<div class="sd-phone">
+  <div class="sd-notch" aria-hidden="true"></div>
+  <div class="sd-ambient" aria-hidden="true"></div>
+
+  <div class="sd-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="sd-screen relative z-10">
+
+    <header class="sd-top sd-rise sd-rise-1">
+      <a href="stats.html" class="sd-icon-btn" aria-label="返回数据"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">身体数据</p>
+      <a href="profile.html" class="sd-icon-btn" aria-label="设置"><i class="ph ph-gear-six"></i></a>
+    </header>
+
+    <section class="sd-hero sd-rise sd-rise-2 mt-4 p-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold text-muted">当前体重</p>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <b class="sd-num text-[38px] leading-none font-bold text-ink">68.4</b>
+            <span class="text-sm font-semibold text-muted">kg</span>
+          </div>
+          <p class="mt-2 flex items-center gap-1 text-xs font-semibold text-mint-deep"><i class="ph ph-trend-down"></i> 30 天 -0.6 kg</p>
+        </div>
+        <div class="text-right">
+          <span class="sd-badge sd-badge-mint">目标 66 kg</span>
+          <p class="mt-2 text-xs font-semibold text-faint">还差 2.4 kg</p>
+        </div>
+      </div>
+      <div class="mt-3">
+        <div class="sd-bar"><i data-bar="72"></i></div>
+      </div>
+    </section>
+
+    <div class="sd-rise sd-rise-3 mt-3 grid grid-cols-3 gap-2">
+      <div class="rounded-card border border-line bg-surface p-3 shadow-card">
+        <p class="text-xs font-semibold text-muted">体脂</p>
+        <p class="sd-num mt-1.5 text-md font-bold text-ink">18.2<span class="text-xs text-faint">%</span></p>
+        <p class="mt-1 text-xs text-mint-deep">-0.4</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-3 shadow-card">
+        <p class="text-xs font-semibold text-muted">肌肉量</p>
+        <p class="sd-num mt-1.5 text-md font-bold text-ink">32.1<span class="text-xs text-faint">kg</span></p>
+        <p class="mt-1 text-xs text-primary">+0.3</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-3 shadow-card">
+        <p class="text-xs font-semibold text-muted">BMI</p>
+        <p class="sd-num mt-1.5 text-md font-bold text-ink">22.1</p>
+        <p class="mt-1 text-xs text-faint">正常</p>
+      </div>
+    </div>
+
+    <div class="sd-section sd-rise sd-rise-4">
+      <h2 class="sd-section-title">30 天趋势</h2>
+      <span class="sd-section-link">最低 68.2</span>
+    </div>
+
+    <div class="sd-rise sd-rise-4 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <svg viewBox="0 0 320 110" class="w-full" role="img" aria-label="近 30 天体重变化曲线">
+        <defs>
+          <linearGradient id="wtArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0E7C6B" stop-opacity="0.22"></stop>
+            <stop offset="1" stop-color="#0E7C6B" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <g stroke="#E4EFEB" stroke-width="1">
+          <line x1="0" y1="28" x2="320" y2="28"></line>
+          <line x1="0" y1="58" x2="320" y2="58"></line>
+          <line x1="0" y1="88" x2="320" y2="88"></line>
+        </g>
+        <path d="M0 34 L40 40 L80 36 L120 50 L160 46 L200 58 L240 54 L280 66 L320 68 L320 110 L0 110 Z" fill="url(#wtArea)"></path>
+        <polyline points="0,34 40,40 80,36 120,50 160,46 200,58 240,54 280,66 320,68" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <circle cx="320" cy="68" r="4.5" fill="#CBF25B" stroke="#0E7C6B" stroke-width="2.4"></circle>
+      </svg>
+      <div class="mt-2 flex items-center justify-between text-xs font-semibold text-faint">
+        <span>11 月 29 日 · 69.0</span>
+        <span>今天 · 68.4</span>
+      </div>
+    </div>
+
+    <div class="sd-section sd-rise sd-rise-5">
+      <h2 class="sd-section-title">围度</h2>
+      <span class="sd-section-link">12 月 28 日测</span>
+    </div>
+
+    <div class="sd-rise sd-rise-5 mt-3 grid grid-cols-2 gap-2.5">
+      <div class="rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-muted">腰围</p>
+          <span class="sd-badge sd-badge-mint">-1.5</span>
+        </div>
+        <p class="sd-num mt-2 text-md font-bold text-ink">78.5 <span class="text-xs font-semibold text-faint">cm</span></p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-muted">臀围</p>
+          <span class="sd-badge sd-badge-mint">-0.8</span>
+        </div>
+        <p class="sd-num mt-2 text-md font-bold text-ink">94.0 <span class="text-xs font-semibold text-faint">cm</span></p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-muted">胸围</p>
+          <span class="sd-badge sd-badge-mint">-0.4</span>
+        </div>
+        <p class="sd-num mt-2 text-md font-bold text-ink">96.2 <span class="text-xs font-semibold text-faint">cm</span></p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-3.5 shadow-card">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-muted">大腿</p>
+          <span class="sd-badge sd-badge-teal">+0.6</span>
+        </div>
+        <p class="sd-num mt-2 text-md font-bold text-ink">56.5 <span class="text-xs font-semibold text-faint">cm</span></p>
+      </div>
+    </div>
+
+    <div class="sd-quote sd-rise sd-rise-6 mt-3">
+      <p class="text-sm leading-relaxed text-ink-soft">腰围降得比体重快，说明减的是脂肪不是肌肉 —— 力量训练起了作用，继续保持每周 4 次。</p>
+    </div>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="sd-dock-fade" aria-hidden="true"></div>
+  <div class="sd-bottombar">
+    <button type="button" class="sd-pill sd-pill-ghost sd-pill-icon" aria-label="拍照记录" data-sheet-open="sheet-photo"><i class="ph ph-camera"></i></button>
+    <button type="button" class="sd-btn flex-1" data-sheet-open="sheet-log"><i class="ph ph-plus"></i> 记录一次</button>
+  </div>
+
+  <div class="sd-veil" data-open="false"></div>
+  <div class="sd-sheet" id="sheet-log" data-open="false" role="dialog" aria-label="记录体重">
+    <div class="sd-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">记录今天的体重</h2>
+    <p class="mt-1.5 text-sm text-muted">早上空腹、同一台秤测得最准。</p>
+    <div class="mt-3 flex items-center gap-2">
+      <button type="button" class="sd-pill sd-pill-ghost sd-pill-icon" aria-label="减 0.1"><i class="ph ph-minus"></i></button>
+      <div class="flex flex-1 items-baseline justify-center gap-1.5 rounded-field border border-line bg-field py-3">
+        <b class="sd-num text-[30px] leading-none font-bold text-ink">68.4</b>
+        <span class="text-sm font-semibold text-muted">kg</span>
+      </div>
+      <button type="button" class="sd-pill sd-pill-ghost sd-pill-icon" aria-label="加 0.1"><i class="ph ph-plus"></i></button>
+    </div>
+    <div class="mt-3 grid grid-cols-3 gap-2">
+      <button type="button" class="rounded-field border border-line bg-soft py-2.5 text-xs font-semibold text-muted">68.2</button>
+      <button type="button" class="rounded-field border border-primary/25 bg-primary-soft py-2.5 text-xs font-semibold text-primary">68.4</button>
+      <button type="button" class="rounded-field border border-line bg-soft py-2.5 text-xs font-semibold text-muted">68.6</button>
+    </div>
+    <button type="button" class="sd-btn mt-4 w-full" data-sheet-close>保存记录</button>
+  </div>
+
+  <div class="sd-sheet" id="sheet-photo" data-open="false" role="dialog" aria-label="体型照">
+    <div class="sd-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">拍一张体型照</h2>
+    <p class="mt-1.5 text-sm text-muted">同样的光线与角度，隔 4 周对比才有意义。</p>
+    <div class="mt-3">
+      <span class="sd-media sd-media-tall block">
+        <img src="../assets/media/runner.jpg" alt="体型参考" width="1200" height="900" loading="lazy">
+      </span>
+    </div>
+    <button type="button" class="sd-btn mt-4 w-full" data-sheet-close><i class="ph ph-camera"></i> 打开相机</button>
+  </div>
+</div>
+
+</body>
+</html>

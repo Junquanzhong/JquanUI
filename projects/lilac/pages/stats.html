@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 数据</title>
+<meta name="description" content="学习时长、热力图、科目分布与效率趋势。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <div class="min-w-0">
+        <p class="li-eyebrow">近 7 天</p>
+        <h1 class="li-title mt-1">学习数据</h1>
+      </div>
+      <a href="calendar.html" class="li-icon-btn" aria-label="打卡日历"><i class="ph ph-calendar-blank"></i></a>
+    </header>
+
+    <section class="li-hero li-rise li-rise-2 mt-4 p-4">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-xs font-semibold text-muted">本周累计</p>
+          <p class="li-num-lg mt-1.5 text-[38px] font-bold"><span data-count="8.4" data-count-dec="1"></span><span class="ml-1 text-sm font-semibold text-muted">小时</span></p>
+        </div>
+        <span class="li-badge li-badge-mint"><i class="ph ph-trend-up"></i> 较上周 +18%</span>
+      </div>
+
+      <div class="mt-4 flex items-end justify-between gap-2" aria-hidden="true">
+        <div class="li-vbars flex-1">
+          <div class="li-vbar li-vbar-dim"><i data-bar="46"></i></div>
+          <div class="li-vbar"><i data-bar="62"></i></div>
+          <div class="li-vbar"><i data-bar="38"></i></div>
+          <div class="li-vbar li-vbar-on"><i data-bar="88"></i></div>
+          <div class="li-vbar"><i data-bar="54"></i></div>
+          <div class="li-vbar"><i data-bar="72"></i></div>
+          <div class="li-vbar li-vbar-violet"><i data-bar="30"></i></div>
+        </div>
+      </div>
+      <div class="mt-2 flex items-center justify-between px-1 text-[10px] font-semibold text-faint" aria-hidden="true">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+    </section>
+
+    <div class="li-rise li-rise-3 mt-3 grid grid-cols-3 gap-2">
+      <div class="li-card p-3">
+        <p class="text-[10px] font-semibold text-muted">最长专注</p>
+        <p class="li-num mt-1 text-lg font-bold"><span data-count="52"></span><span class="text-[10px] font-semibold text-faint"> 分</span></p>
+      </div>
+      <div class="li-card p-3">
+        <p class="text-[10px] font-semibold text-muted">日均时长</p>
+        <p class="li-num mt-1 text-lg font-bold"><span data-count="1.2" data-count-dec="1"></span><span class="text-[10px] font-semibold text-faint"> 时</span></p>
+      </div>
+      <div class="li-card p-3">
+        <p class="text-[10px] font-semibold text-muted">任务完成</p>
+        <p class="li-num mt-1 text-lg font-bold"><span data-count="86"></span><span class="text-[10px] font-semibold text-faint">%</span></p>
+      </div>
+    </div>
+
+    <div class="li-section li-rise li-rise-4">
+      <h2 class="li-section-title">学习热力图</h2>
+      <span class="li-section-link">近 14 周</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-4 mt-3">
+      <div class="li-heat" aria-label="近十四周每日学习强度">
+        <i class="li-heat-2"></i><i class="li-heat-1"></i><i class="li-heat-3"></i><i class="li-heat-1"></i><i></i><i class="li-heat-2"></i><i class="li-heat-4"></i>
+        <i class="li-heat-1"></i><i class="li-heat-2"></i><i class="li-heat-3"></i><i class="li-heat-2"></i><i class="li-heat-1"></i><i class="li-heat-3"></i><i class="li-heat-4"></i>
+        <i class="li-heat-3"></i><i class="li-heat-2"></i><i class="li-heat-1"></i><i class="li-heat-3"></i><i class="li-heat-4"></i><i class="li-heat-2"></i><i class="li-heat-1"></i>
+        <i class="li-heat-2"></i><i class="li-heat-3"></i><i class="li-heat-4"></i><i class="li-heat-3"></i><i class="li-heat-2"></i><i class="li-heat-4"></i><i class="li-heat-3"></i>
+        <i class="li-heat-1"></i><i class="li-heat-3"></i><i class="li-heat-2"></i><i class="li-heat-4"></i><i class="li-heat-3"></i><i class="li-heat-2"></i><i class="li-heat-4"></i>
+      </div>
+      <div class="mt-3 flex items-center justify-between">
+        <p class="text-[10px] font-semibold text-faint">8 月 31 日 — 12 月 28 日</p>
+        <div class="flex items-center gap-1.5 text-[10px] font-semibold text-faint">
+          <span>少</span><i class="size-2.5 rounded-sm bg-primary/20"></i><i class="size-2.5 rounded-sm bg-primary/40"></i><i class="size-2.5 rounded-sm bg-primary/60"></i><i class="size-2.5 rounded-sm bg-primary"></i><span>多</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="li-section li-rise li-rise-5">
+      <h2 class="li-section-title">科目分布</h2>
+      <a href="subjects.html" class="li-section-link">全部科目</a>
+    </div>
+
+    <div class="li-card li-rise li-rise-5 mt-3">
+      <div class="li-dist">
+        <i class="li-dist-40 bg-primary"></i>
+        <i class="li-dist-35 bg-lime"></i>
+        <i class="li-dist-25 bg-sky"></i>
+      </div>
+      <div class="mt-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="size-2.5 shrink-0 rounded-full bg-primary"></span>
+          <span class="flex-1 text-xs font-semibold">数学 · 线性代数</span>
+          <span class="li-num text-xs font-bold">40%</span>
+          <span class="text-[10px] text-faint">3.4 时</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="size-2.5 shrink-0 rounded-full bg-lime"></span>
+          <span class="flex-1 text-xs font-semibold">英语 · 词汇与阅读</span>
+          <span class="li-num text-xs font-bold">35%</span>
+          <span class="text-[10px] text-faint">2.9 时</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="size-2.5 shrink-0 rounded-full bg-sky"></span>
+          <span class="flex-1 text-xs font-semibold">政治 · 马原</span>
+          <span class="li-num text-xs font-bold">25%</span>
+          <span class="text-[10px] text-faint">2.1 时</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="li-section li-rise li-rise-6">
+      <h2 class="li-section-title">掌握度</h2>
+      <span class="li-section-link">按科目</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-6 mt-3 flex flex-col gap-3.5">
+      <div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">线性代数</span><span class="li-num font-bold">78%</span>
+        </div>
+        <div class="li-bar li-bar-thin mt-2"><i data-bar="78"></i></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">英语词汇</span><span class="li-num font-bold">64%</span>
+        </div>
+        <div class="li-bar li-bar-thin li-bar-lime mt-2"><i data-bar="64"></i></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">政治马原</span><span class="li-num font-bold">41%</span>
+        </div>
+        <div class="li-bar li-bar-thin li-bar-sky mt-2"><i data-bar="41"></i></div>
+      </div>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab"><i class="ph ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab li-tab-active"><i class="ph-fill ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

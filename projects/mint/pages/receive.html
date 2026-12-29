@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 收款</title>
+<meta name="description" content="展示收款二维码与地址，支持一键复制。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">收款</p>
+      <button type="button" class="mi-icon-btn" aria-label="分享"><i class="ph ph-share-network"></i></button>
+    </div>
+
+    <div class="mi-rail mi-rise mi-rise-2 mt-5">
+      <span class="mi-pill mi-pill-primary">Mint</span>
+      <span class="mi-pill mi-pill-outline">Bitcoin</span>
+      <span class="mi-pill mi-pill-outline">Ethereum</span>
+      <span class="mi-pill mi-pill-outline">USDC</span>
+    </div>
+
+    <section class="mi-glass mi-rise mi-rise-3 mt-5 flex flex-col items-center p-5">
+      <span class="mi-net">Base 主网</span>
+      <div class="mi-qr mt-4"><span></span></div>
+      <p class="mi-amount mt-4 text-sm font-bold text-ink">0x7f3a8b24…9c2104a7b3</p>
+      <p class="mt-1 text-xs font-semibold text-faint">mint.eth · 主钱包</p>
+      <button type="button" class="mi-btn-ghost mt-4 w-full" data-copy="0x7f3a8b24c9e51d0a3f66b8d24e9c2104a7b3"><i class="ph ph-copy"></i> 复制地址</button>
+    </section>
+
+    <div class="mi-metrics mi-rise mi-rise-4 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">今日已收</p>
+        <p class="mi-metric-v">$486.20</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">笔数</p>
+        <p class="mi-metric-v">7</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">平均确认</p>
+        <p class="mi-metric-v">11s</p>
+      </div>
+    </div>
+
+    <p class="mi-note mi-rise mi-rise-4 mt-3"><i class="ph ph-info text-primary"></i>只接受 Base 主网的 MINT 与 USDC。跨错网络转进来的资产不会自动退回。</p>
+
+    <div class="mi-section mi-rise mi-rise-5">
+      <h2 class="mi-section-title">最近收款</h2>
+      <a href="history.html" class="mi-section-link">全部</a>
+    </div>
+
+    <div class="mi-rise mi-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="mi-row">
+        <i class="ph ph-arrow-down-left text-up"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">+ 520.00 MINT</p>
+          <p class="mi-amount mt-0.5 text-xs text-faint">0x31b2…8f04 · 今天 09:22 · 你上次收到 120 USDC 是昨天</p>
+        </div>
+        <span class="mi-badge mi-badge-up">已确认</span>
+      </div>
+
+    </div>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 grid grid-cols-2 gap-2.5 px-5 pb-6">
+    <button type="button" class="mi-btn-ghost py-3.5"><i class="ph ph-download-simple"></i> 保存二维码</button>
+    <a href="send.html" class="mi-btn py-3.5">去转账</a>
+  </div>
+</div>
+
+</body>
+</html>

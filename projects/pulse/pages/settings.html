@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 设置</title>
+<meta name="description" content="脉冲 Pulse 设置：模型选择、语音与外观偏好、隐私开关。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-center gap-3 px-5 pb-3 pt-1">
+    <a href="profile.html" class="pl-icon-btn" aria-label="返回">
+      <i class="ph ph-caret-left"></i>
+    </a>
+    <p class="flex-1 text-[15px] font-semibold">设置</p>
+    <a href="profile.html" class="text-[12px] text-primary">完成</a>
+  </header>
+
+  <main class="pl-screen relative z-10">
+
+    <section class="pl-rise pl-rise-1">
+      <p class="pl-eyebrow">模型</p>
+      <div class="mt-2 flex flex-col gap-2">
+        <button type="button" class="pl-card flex items-center gap-3 text-left" aria-pressed="true">
+          <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><i class="ph ph-cpu text-[16px]"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[13px] font-semibold">Pulse 4</span>
+            <span class="block text-[11px] text-muted">最强推理，128k 上下文</span>
+          </span>
+          <i class="ph ph-check-circle text-[16px] text-primary"></i>
+        </button>
+        <button type="button" class="pl-card flex items-center gap-3 text-left" aria-pressed="false">
+          <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-muted"><i class="ph ph-lightning text-[16px]"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[13px] font-semibold">Pulse 4 mini</span>
+            <span class="block text-[11px] text-muted">更快更省，适合日常问答</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-2">
+      <p class="pl-eyebrow mt-5">语音</p>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <div class="pl-row border-t-0">
+          <i class="ph ph-waveform text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">音色</span>
+          <span class="text-[11px] text-faint">清亮 · 女声</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-sliders text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">语速</span>
+          <span class="text-[11px] text-faint">1.0×</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-speaker-high text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">自动朗读回复</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="true" aria-label="自动朗读回复"><i></i></button>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-microphone-slash text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">允许打断</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="true" aria-label="允许打断"><i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-3">
+      <p class="pl-eyebrow mt-5">外观</p>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <div class="pl-row border-t-0">
+          <i class="ph ph-moon-stars text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">主题</span>
+          <span class="text-[11px] text-faint">深色</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-list text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">紧凑列表</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="false" aria-label="紧凑列表"><i></i></button>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-sparkle text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">减少动效</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="false" aria-label="减少动效"><i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-4">
+      <p class="pl-eyebrow mt-5">隐私与数据</p>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <div class="pl-row border-t-0">
+          <i class="ph ph-clock-counter-clockwise text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">保存会话历史</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="true" aria-label="保存会话历史"><i></i></button>
+        </div>
+        <div class="pl-row">
+          <i class="ph ph-shield-check text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">允许用于模型改进</span>
+          <button type="button" class="pl-switch" role="switch" aria-checked="false" aria-label="允许用于模型改进"><i></i></button>
+        </div>
+        <a href="states.html" class="pl-row">
+          <i class="ph ph-trash text-[15px] text-muted"></i>
+          <span class="flex-1 text-[13px]">清除本地缓存</span>
+          <span class="text-[11px] text-faint">126 MB</span>
+          <i class="ph ph-caret-right text-[12px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+    <a href="login.html" class="pl-rise pl-rise-5 mt-4 flex items-center justify-center rounded-card border border-line py-3 text-[12px] text-muted">
+      退出登录
+    </a>
+  </main>
+</div>
+
+</body>
+</html>
+

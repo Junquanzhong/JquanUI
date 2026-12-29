@@ -1,0 +1,58 @@
+{
+  "groups": [
+    {
+      "name": "ERP &amp; order data",
+      "note": "The record of truth stays where it is; the portal reads it and writes back through one queued API.",
+      "items": [
+        { "name": "SAP S/4HANA", "status": "Live", "note": "Orders, documents and price conditions over OData; writes queue through the portal API." },
+        { "name": "Microsoft Dynamics 365", "status": "Live", "note": "Sales orders and delivery lines, plus write-back of customer-confirmed changes." },
+        { "name": "Infor LN", "status": "Live", "note": "Manufacturing orders and item master, synced on a five-minute delta." },
+        { "name": "Epicor Kinetic", "status": "Beta", "note": "Quote-to-order path in pilot with two precision-parts customers." },
+        { "name": "Odoo 17", "status": "Live", "note": "Smaller plants: contacts, sales orders and invoice PDFs straight from the portal." }
+      ]
+    },
+    {
+      "name": "Identity &amp; access",
+      "note": "One directory, SCIM groups mapped to portal roles, and an audit trail that names the person.",
+      "items": [
+        { "name": "Microsoft Entra ID", "status": "Live", "note": "SAML SSO plus SCIM provisioning; group mapping drives portal roles." },
+        { "name": "Okta", "status": "Live", "note": "SSO and lifecycle management, with per-portal session policy." },
+        { "name": "Google Workspace", "status": "Live", "note": "For teams that never bought an identity platform: SSO, no SCIM." }
+      ]
+    },
+    {
+      "name": "Communication",
+      "note": "Notifications go to where people already work, with a deep link back to the record.",
+      "items": [
+        { "name": "Slack", "status": "Live", "note": "Order events, escalations and daily digests with a link to the record." },
+        { "name": "Microsoft Teams", "status": "Beta", "note": "Adaptive cards for approvals and delivery exceptions." },
+        { "name": "Twilio SMS", "status": "Live", "note": "Delivery windows and visit reminders for field crews without a smartphone app." }
+      ]
+    },
+    {
+      "name": "Documents &amp; storage",
+      "note": "Files are referenced, not copied: the portal stores a pointer and the permission that goes with it.",
+      "items": [
+        { "name": "SharePoint", "status": "Live", "note": "Drawings and certificates linked by document ID, permissions inherited per customer." },
+        { "name": "DocuSign", "status": "Live", "note": "Signature envelopes for price agreements and delivery confirmations." },
+        { "name": "S3-compatible storage", "status": "Live", "note": "Object storage for photos and visit evidence, with per-tenant prefixes." }
+      ]
+    },
+    {
+      "name": "Field &amp; telemetry",
+      "note": "Signals that arrive late still arrive in order: the queue is ordered by device time, not arrival.",
+      "items": [
+        { "name": "MQTT broker", "status": "Beta", "note": "Equipment telemetry mapped onto asset records; retained topics replayed on connect." },
+        { "name": "Samsara", "status": "Beta", "note": "Vehicle location and route context attached to the visit record." }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "note": "The portal's own schema is queryable; nothing needs to be exported to answer a Monday question.",
+      "items": [
+        { "name": "Power BI", "status": "Live", "note": "Read-only dataset over the portal schema, refreshed every fifteen minutes." },
+        { "name": "Metabase", "status": "Beta", "note": "Self-serve questions for operations leads, scoped to their own markets." }
+      ]
+    }
+  ]
+}

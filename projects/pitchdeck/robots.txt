@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_partials/
+Disallow: /js/
+Disallow: /css/
+
+Sitemap: https://pitchdeck.studio/sitemap.xml

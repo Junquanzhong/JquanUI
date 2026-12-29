@@ -1,0 +1,613 @@
+/* Mint 薄荷 · 设计变量与外壳 */
+:root {
+  --mi-canvas: #06110C;
+  --mi-surface: #0C1B14;
+  --mi-soft: #12271D;
+  --mi-line: #1E3328;
+  --mi-field: #0A1710;
+  --mi-ink: #E9FBF1;
+  --mi-ink-soft: #C9E6D6;
+  --mi-muted: #7C9C8B;
+  --mi-faint: #55705F;
+  --mi-primary: #7CFFB2;
+  --mi-primary-deep: #2FD98A;
+  --mi-primary-soft: #12291D;
+  --mi-lime: #B6FF3C;
+  --mi-up: #4ADE80;
+  --mi-down: #FF5D7A;
+  --mi-sky: #6FC6FF;
+  --mi-violet: #A78BFA;
+  --mi-amber: #FFC860;
+  --mi-coral: #FF7A5C;
+  --mi-glow: rgba(124, 255, 178, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--mi-canvas);
+  color: var(--mi-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 外层滚动条：细薄荷条 */
+body::-webkit-scrollbar { width: 3px; }
+body::-webkit-scrollbar-track { background: transparent; }
+body::-webkit-scrollbar-thumb { background: rgba(124, 255, 178, 0.28); border-radius: 999px; }
+body { scrollbar-width: thin; scrollbar-color: rgba(124, 255, 178, 0.28) transparent; }
+
+/* ---------- 手机壳 ---------- */
+.mi-phone {
+  border: 1px solid #22392C;
+  box-shadow: 0 0 0 1px rgba(124, 255, 178, 0.06), 0 44px 96px rgba(0, 0, 0, 0.66);
+}
+
+.mi-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 40;
+  width: 104px;
+  height: 26px;
+  margin-left: -52px;
+  border-radius: 999px;
+  background: #040C08;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.mi-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 340px at 82% -6%, rgba(124, 255, 178, 0.16), transparent 70%),
+    radial-gradient(460px 320px at 6% 12%, rgba(182, 255, 60, 0.08), transparent 72%),
+    radial-gradient(680px 520px at 50% 104%, rgba(47, 217, 138, 0.10), transparent 76%);
+}
+
+.mi-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124, 255, 178, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 255, 178, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(66% 52% at 50% 22%, #000 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(66% 52% at 50% 22%, #000 20%, transparent 82%);
+}
+
+/* 桌面态：居中手机框 */
+@media (min-width: 460px) {
+  .mi-phone { box-shadow: 0 0 0 1px rgba(124, 255, 178, 0.08), 0 44px 96px rgba(0, 0, 0, 0.66); }
+}
+
+/* 全屏态：窄屏吃掉圆角 */
+@media (max-width: 459px) {
+  .mi-phone { width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
+  .mi-notch { display: none; }
+}
+
+.mi-screen { scrollbar-width: none; }
+.mi-screen::-webkit-scrollbar { display: none; }
+
+/* ---------- 玻璃与发光 ---------- */
+.mi-glass {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mi-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(124, 255, 178, 0.22);
+  background:
+    radial-gradient(420px 260px at 88% 0%, rgba(124, 255, 178, 0.20), transparent 68%),
+    radial-gradient(360px 240px at 4% 96%, rgba(182, 255, 60, 0.12), transparent 72%),
+    #0B1A13;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mi-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124, 255, 178, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 255, 178, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 74%);
+  -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 74%);
+}
+
+.mi-glow-ring {
+  box-shadow: 0 0 0 1px rgba(124, 255, 178, 0.35), 0 0 32px rgba(124, 255, 178, 0.22);
+}
+
+/* ---------- 分段 ---------- */
+.mi-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-field);
+}
+
+.mi-seg > button {
+  flex: 1;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mi-muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.24s ease, color 0.24s ease;
+  cursor: pointer;
+}
+
+.mi-seg > button[aria-selected="true"] {
+  background: var(--mi-primary);
+  color: #04140C;
+}
+
+/* ---------- 开关 ---------- */
+.mi-switch {
+  position: relative;
+  width: 46px;
+  height: 28px;
+  flex: 0 0 46px;
+  border: 0;
+  border-radius: 999px;
+  background: #1B3226;
+  transition: background 0.26s ease;
+  cursor: pointer;
+}
+
+.mi-switch > i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #6E8C7C;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease;
+}
+
+.mi-switch[aria-checked="true"] { background: rgba(124, 255, 178, 0.24); }
+.mi-switch[aria-checked="true"] > i { transform: translateX(18px); background: var(--mi-primary); }
+
+/* ---------- 单选卡 ---------- */
+.mi-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-surface);
+  transition: border-color 0.24s ease, background 0.24s ease;
+  cursor: pointer;
+}
+
+.mi-opt-on {
+  border-color: rgba(124, 255, 178, 0.5);
+  background: rgba(124, 255, 178, 0.08);
+}
+
+.mi-radio {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid #38523F;
+  transition: border-color 0.24s ease;
+}
+
+.mi-opt-on .mi-radio { border-color: var(--mi-primary); }
+.mi-opt-on .mi-radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--mi-primary);
+}
+
+/* ---------- 进度条 ---------- */
+.mi-bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mi-bar > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2FD98A, #7CFFB2);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mi-bar-thin { height: 5px; }
+.mi-bar-lime > i { background: linear-gradient(90deg, #7CD113, #B6FF3C); }
+.mi-bar-sky > i { background: linear-gradient(90deg, #2E8FC4, #6FC6FF); }
+.mi-bar-violet > i { background: linear-gradient(90deg, #6D4FD6, #A78BFA); }
+.mi-bar-amber > i { background: linear-gradient(90deg, #B4831E, #FFC860); }
+
+/* ---------- 竖柱 ---------- */
+.mi-vbars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  height: 96px;
+}
+
+.mi-vbar {
+  position: relative;
+  display: flex;
+  flex: 1;
+  max-width: 34px;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.mi-vbar > i {
+  display: block;
+  width: 100%;
+  height: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7CFFB2, #2FD98A);
+  transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mi-vbar-on > i { background: linear-gradient(180deg, #DFFF8F, #B6FF3C); }
+.mi-vbar-down > i { background: linear-gradient(180deg, #FF8FA3, #FF5D7A); }
+
+/* ---------- 环 ---------- */
+.mi-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mi-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.mi-arc { transform: rotate(-90deg); }
+.mi-arc circle { fill: none; stroke-linecap: round; }
+.mi-arc .mi-arc-track { stroke: rgba(255, 255, 255, 0.08); }
+.mi-arc .mi-arc-fill {
+  stroke: var(--mi-primary);
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mi-arc-lime .mi-arc-fill { stroke: var(--mi-lime); }
+.mi-arc-sky .mi-arc-fill { stroke: var(--mi-sky); }
+.mi-arc-violet .mi-arc-fill { stroke: var(--mi-violet); }
+
+/* ---------- 徽章 ---------- */
+.mi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.mi-badge-primary { background: rgba(124, 255, 178, 0.14); color: var(--mi-primary); }
+.mi-badge-lime { background: rgba(182, 255, 60, 0.14); color: var(--mi-lime); }
+.mi-badge-up { background: rgba(74, 222, 128, 0.14); color: var(--mi-up); }
+.mi-badge-down { background: rgba(255, 93, 122, 0.14); color: var(--mi-down); }
+.mi-badge-sky { background: rgba(111, 198, 255, 0.14); color: var(--mi-sky); }
+.mi-badge-violet { background: rgba(167, 139, 250, 0.14); color: var(--mi-violet); }
+.mi-badge-amber { background: rgba(255, 200, 96, 0.14); color: var(--mi-amber); }
+.mi-badge-ink { background: rgba(255, 255, 255, 0.10); color: var(--mi-ink-soft); }
+
+/* ---------- 横滑 ---------- */
+.mi-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.mi-rail::-webkit-scrollbar { display: none; }
+.mi-rail > * { scroll-snap-align: start; }
+
+/* ---------- 底部 dock ---------- */
+.mi-dock-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 150px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 17, 12, 0) 0%, rgba(6, 17, 12, 0.82) 52%, #06110C 100%);
+}
+
+.mi-dock {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(10, 24, 17, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.mi-dock-fab {
+  display: flex !important;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  margin-top: -18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--mi-primary);
+  color: #04140C !important;
+  font-size: 22px;
+  box-shadow: 0 12px 26px rgba(124, 255, 178, 0.35), 0 0 0 5px rgba(6, 17, 12, 0.9);
+  transition: transform 0.2s ease;
+}
+
+.mi-dock-fab:active { transform: scale(0.94); }
+
+/* ---------- 遮罩与弹层 ---------- */
+.mi-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(3, 8, 6, 0.62);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.28s ease;
+}
+
+.mi-veil[data-open="true"] { opacity: 1; pointer-events: auto; }
+
+.mi-sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  max-height: 84%;
+  overflow-y: auto;
+  padding: 10px 20px 26px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  background: #0B1A13;
+  transform: translateY(102%);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: none;
+}
+
+.mi-sheet::-webkit-scrollbar { display: none; }
+.mi-sheet[data-open="true"] { transform: translateY(0); }
+
+.mi-sheet-bar {
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- 进场 ---------- */
+@keyframes miRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.mi-rise { animation: miRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mi-rise-1 { animation-delay: 0.04s; }
+.mi-rise-2 { animation-delay: 0.10s; }
+.mi-rise-3 { animation-delay: 0.16s; }
+.mi-rise-4 { animation-delay: 0.22s; }
+.mi-rise-5 { animation-delay: 0.28s; }
+.mi-rise-6 { animation-delay: 0.34s; }
+
+/* ---------- 骨架 ---------- */
+@keyframes miShimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.95; }
+  100% { opacity: 0.5; }
+}
+
+.mi-skel {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: miShimmer 1.8s ease-in-out infinite;
+}
+
+.mi-skel-box { border-radius: 16px; }
+
+/* ---------- 数字与地址 ---------- */
+.mi-amount {
+  font-family: "Segoe UI", -apple-system, "Microsoft YaHei UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+.mi-masked .mi-amount { color: transparent; text-shadow: 0 0 13px var(--mi-ink); }
+
+.mi-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--mi-muted);
+  word-break: break-all;
+}
+
+/* ---------- 币种图标 ---------- */
+.mi-coin {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mi-coin-mint { background: linear-gradient(140deg, #7CFFB2, #2FD98A); color: #04140C; }
+.mi-coin-btc { background: linear-gradient(140deg, #FFD9A0, #E8963C); color: #241200; }
+.mi-coin-eth { background: linear-gradient(140deg, #C9D3FF, #8A9BFF); color: #0B1240; }
+.mi-coin-sol { background: linear-gradient(140deg, #C9A0FF, #8B5CF6); color: #160726; }
+.mi-coin-usdc { background: linear-gradient(140deg, #9FE0FF, #4A9FE0); color: #041824; }
+.mi-coin-lime { background: linear-gradient(140deg, #DFFF8F, #B6FF3C); color: #101A00; }
+
+/* ---------- 涨跌 ---------- */
+.mi-up { color: var(--mi-up); }
+.mi-down { color: var(--mi-down); }
+
+/* ---------- 空状态 / 提示 ---------- */
+.mi-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--mi-line);
+  background: rgba(124, 255, 178, 0.05);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--mi-ink-soft);
+}
+
+/* ---------- 扫码 ---------- */
+.mi-scan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.mi-scan-frame {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  border-radius: 28px;
+  background:
+    radial-gradient(220px 220px at 50% 50%, rgba(124, 255, 178, 0.10), transparent 72%),
+    rgba(8, 22, 15, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(124, 255, 178, 0.14), 0 24px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.mi-scan-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124, 255, 178, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 255, 178, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(60% 60% at 50% 50%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, #000 20%, transparent 80%);
+}
+
+.mi-scan-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2.5px solid var(--mi-primary);
+  border-radius: 8px;
+}
+
+.mi-scan-corner-tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.mi-scan-corner-tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+.mi-scan-corner-bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+.mi-scan-corner-br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+
+@keyframes miScanLine {
+  0% { transform: translateY(8%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(92%); opacity: 0; }
+}
+
+.mi-scan-line {
+  position: absolute;
+  inset-inline: 18px;
+  top: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(124, 255, 178, 0.9), transparent);
+  box-shadow: 0 0 18px rgba(124, 255, 178, 0.55);
+  animation: miScanLine 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-scan-line { animation: none; opacity: 0.6; }
+}
+
+/* ---------- 桌面态背景光 ---------- */
+@media (min-width: 460px) {
+  body.mi-app {
+    background-image:
+      radial-gradient(820px 560px at 50% 8%, rgba(124, 255, 178, 0.11), transparent 70%),
+      radial-gradient(560px 460px at 84% 92%, rgba(182, 255, 60, 0.07), transparent 74%),
+      radial-gradient(420px 420px at 10% 96%, rgba(47, 217, 138, 0.06), transparent 76%);
+  }
+
+  body.mi-app::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(124, 255, 178, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 255, 178, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(60% 60% at 50% 50%, #000 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, #000 10%, transparent 78%);
+  }
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rove 漫行 · 我的</title>
+<meta name="description" content="会员等级、行程统计与账号设置。">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/rv-theme.css?v=20261228-a3">
+<link rel="stylesheet" href="../design-system/tokens/rv-ui.css?v=20261228-a3">
+<script src="../design-system/tokens/rv.config.js?v=20261228-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/rv-shell.js?v=20261228-a3" defer></script>
+</head>
+<body class="rv-app">
+
+<div class="rv-phone">
+  <div class="rv-notch" aria-hidden="true"></div>
+  <div class="rv-ambient" aria-hidden="true"></div>
+
+  <div class="rv-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="rv-screen relative z-10">
+
+    <header class="rv-top rv-rise rv-rise-1">
+      <span class="inline-flex size-10" aria-hidden="true"></span>
+      <p class="text-md font-semibold">我的</p>
+      <a href="notifications.html" class="rv-icon-btn" aria-label="通知"><i class="ph ph-bell"></i></a>
+    </header>
+
+    <div class="rv-rise rv-rise-2 mt-5 flex items-center gap-3.5">
+      <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[20px] font-bold text-sky border border-primary/40">钟</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[17px] font-semibold">钟俊权</p>
+        <p class="mt-1 flex items-center gap-1.5 text-[11px] text-muted"><i class="ph-fill ph-medal text-amber"></i> 金卡会员 · 第 3 年</p>
+      </div>
+      <button type="button" class="inline-flex shrink-0 items-center rounded-pill border border-line bg-soft px-3.5 py-1.5 text-[10px] font-semibold text-muted transition-colors active:text-primary" data-sheet-open="sheet-user">编辑</button>
+    </div>
+
+    <div class="rv-hero rv-rise rv-rise-3 mt-4 p-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky">Rove 里程</p>
+          <p class="mt-1.5 flex items-baseline gap-1"><span class="rv-price-lg text-[30px]">2,860</span><span class="text-[11px] font-semibold text-faint">里</span></p>
+        </div>
+        <span class="rv-badge rv-badge-sky"><i class="ph-fill ph-crown-simple"></i> 距铂金 1,140</span>
+      </div>
+      <div class="mt-3.5 rv-bar"><i data-bar="72"></i></div>
+      <p class="mt-2 text-[10px] text-faint">里程可抵租金，1,000 里 = ¥100 · 年底不清零</p>
+    </div>
+
+    <div class="rv-rise rv-rise-3 mt-3 grid grid-cols-3 gap-2.5">
+      <a href="trips.html" class="flex flex-col items-center gap-1 rounded-card border border-line bg-surface py-3.5 shadow-card">
+        <span class="text-[17px] font-semibold">6</span>
+        <span class="text-[10px] text-faint">总行程</span>
+      </a>
+      <button type="button" class="flex flex-col items-center gap-1 rounded-card border border-line bg-surface py-3.5 shadow-card" data-sheet-open="sheet-coupon">
+        <span class="text-[17px] font-semibold">4</span>
+        <span class="text-[10px] text-faint">优惠券</span>
+      </button>
+      <a href="invoice.html" class="flex flex-col items-center gap-1 rounded-card border border-line bg-surface py-3.5 shadow-card">
+        <span class="text-[17px] font-semibold text-amber">1</span>
+        <span class="text-[10px] text-faint">待开票</span>
+      </a>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-4">
+      <h2 class="rv-section-title">账号与用车</h2>
+      <span class="rv-section-link">安全中心</span>
+    </div>
+
+    <div class="rv-rise rv-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <a href="license.html" class="rv-row">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-identification-card"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">驾照认证</p>
+          <p class="mt-0.5 text-[10px] text-amber">待认证 · 取车前需完成</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <div class="rv-row">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-credit-card"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">支付方式</p>
+          <p class="mt-0.5 text-[10px] text-faint">招商银行 8832 · 微信已绑</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </div>
+      <a href="invoice.html" class="rv-row">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-receipt"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">账单与发票</p>
+          <p class="mt-0.5 text-[10px] text-faint">今年累计 ¥12,860.40</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <button type="button" class="rv-row w-full text-left" data-sheet-open="sheet-pref">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-sliders-horizontal"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">用车偏好</p>
+          <p class="mt-0.5 text-[10px] text-faint">自动挡 · 不限号 · 儿童座椅常用</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </button>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-5">
+      <h2 class="rv-section-title">更多</h2>
+      <span class="rv-section-link">v1.4.0</span>
+    </div>
+
+    <div class="rv-rise rv-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <a href="notifications.html" class="rv-row">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-muted"><i class="ph ph-bell"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">消息通知</p>
+        </div>
+        <span class="rv-badge rv-badge-blue">2 条未读</span>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <a href="support.html" class="rv-row">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-muted"><i class="ph ph-chat-circle-dots"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">帮助与客服</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <button type="button" class="rv-row w-full text-left" data-sheet-open="sheet-about">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-muted"><i class="ph ph-info"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">关于 Rove</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </button>
+      <button type="button" class="rv-row w-full text-left" data-sheet-open="sheet-user">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-soft text-coral"><i class="ph ph-sign-out"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold text-coral">退出登录</p>
+        </div>
+      </button>
+    </div>
+
+    <p class="rv-rise rv-rise-6 mt-4 text-center text-[10px] text-faint">Rove 漫行 · 宁波天一夜汽车服务有限公司</p>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="rv-dock-fade" aria-hidden="true"></div>
+  <nav class="rv-dock" aria-label="主导航">
+    <a href="index.html" class="rv-tab"><i class="ph ph-house rv-tab-icon"></i>首页</a>
+    <a href="cars.html" class="rv-tab"><i class="ph ph-car-profile rv-tab-icon"></i>车型</a>
+    <a href="unlock.html" class="rv-dock-fab" aria-label="手机钥匙"><i class="ph ph-key"></i></a>
+    <a href="trips.html" class="rv-tab"><i class="ph ph-receipt rv-tab-icon"></i>行程</a>
+    <a href="profile.html" class="rv-tab rv-tab-active"><i class="ph ph-user rv-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="rv-veil" data-open="false"></div>
+  <div class="rv-sheet" id="sheet-user" data-open="false" role="dialog" aria-label="账号">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">账号</h2>
+    <div class="mt-3 flex flex-col gap-2">
+      <button type="button" class="rv-btn-ghost py-3 text-[12px]"><i class="ph ph-pencil-simple"></i> 修改昵称与头像</button>
+      <button type="button" class="rv-btn-ghost py-3 text-[12px]"><i class="ph ph-phone"></i> 更换手机号</button>
+      <button type="button" class="rv-btn-ghost py-3 text-[12px] text-coral"><i class="ph ph-sign-out"></i> 退出登录</button>
+    </div>
+    <button type="button" class="rv-btn mt-4 w-full" data-sheet-close>取消</button>
+  </div>
+
+  <div class="rv-sheet" id="sheet-coupon" data-open="false" role="dialog" aria-label="优惠券">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">我的优惠券</h2>
+    <div class="mt-3 flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">新人首租立减</p>
+          <p class="mt-0.5 text-[10px] text-faint">满 ¥500 可用 · 12 月 31 日到期</p>
+        </div>
+        <span class="text-[15px] font-semibold text-mint">-¥100</span>
+      </div>
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">周末租车券</p>
+          <p class="mt-0.5 text-[10px] text-faint">仅周六日可用 · 1 月 20 日到期</p>
+        </div>
+        <span class="text-[15px] font-semibold text-mint">-¥60</span>
+      </div>
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">保障 8 折</p>
+          <p class="mt-0.5 text-[10px] text-faint">购买尊享全险可用 · 无门槛</p>
+        </div>
+        <span class="text-[15px] font-semibold text-mint">8 折</span>
+      </div>
+    </div>
+    <button type="button" class="rv-btn mt-4 w-full" data-sheet-close>去选车</button>
+  </div>
+
+  <div class="rv-sheet" id="sheet-pref" data-open="false" role="dialog" aria-label="用车偏好">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">用车偏好</h2>
+    <p class="mt-1.5 text-[11px] text-faint">在「选车」页默认按这些条件筛选。</p>
+    <div class="mt-3 flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">只看自动挡</p>
+        </div>
+        <button type="button" class="rv-switch" role="switch" data-switch aria-checked="true" aria-label="只看自动挡"><i></i></button>
+      </div>
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">避开限行日</p>
+        </div>
+        <button type="button" class="rv-switch" role="switch" data-switch aria-checked="true" aria-label="避开限行日"><i></i></button>
+      </div>
+      <div class="flex items-center gap-3 rounded-field border border-line bg-soft px-3.5 py-3">
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold">默认加儿童座椅</p>
+        </div>
+        <button type="button" class="rv-switch" role="switch" data-switch aria-checked="false" aria-label="默认加儿童座椅"><i></i></button>
+      </div>
+    </div>
+    <button type="button" class="rv-btn mt-4 w-full" data-sheet-close>保存偏好</button>
+  </div>
+
+  <div class="rv-sheet" id="sheet-about" data-open="false" role="dialog" aria-label="关于">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <div class="mt-2 flex flex-col items-center text-center">
+      <span class="inline-flex size-14 items-center justify-center rounded-[18px] bg-primary-soft text-[26px] text-sky"><i class="ph ph-car-profile"></i></span>
+      <h2 class="mt-3 text-md font-semibold">Rove 漫行 v1.4.0</h2>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-muted">一键取还的极简租车体验。演示项目，数据均为虚构。</p>
+      <div class="mt-4 grid w-full grid-cols-2 gap-2">
+        <button type="button" class="rv-btn-ghost py-2.5 text-[11px]">服务协议</button>
+        <button type="button" class="rv-btn-ghost py-2.5 text-[11px]">隐私政策</button>
+      </div>
+    </div>
+    <button type="button" class="rv-btn mt-4 w-full" data-sheet-close>关闭</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* Mint 薄荷 · 业务组件 */
+
+/* ---------- 胶囊 ---------- */
+.mi-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.24s ease;
+  cursor: pointer;
+}
+
+.mi-pill:active { transform: scale(0.97); }
+.mi-pill-primary { background: var(--mi-primary); color: #04140C; }
+.mi-pill-lime { background: var(--mi-lime); color: #101A00; }
+.mi-pill-teal { background: rgba(124, 255, 178, 0.14); color: var(--mi-primary); }
+.mi-pill-ghost { background: var(--mi-soft); color: var(--mi-ink-soft); }
+.mi-pill-outline { background: transparent; border: 1px solid var(--mi-line); color: var(--mi-ink-soft); }
+.mi-pill-icon { width: 40px; height: 40px; padding: 0; font-size: 16px; }
+
+/* ---------- 媒体 ---------- */
+.mi-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--mi-soft);
+}
+
+.mi-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mi-media-wide { aspect-ratio: 16 / 10; }
+.mi-media-photo { aspect-ratio: 16 / 11; }
+.mi-media-square { aspect-ratio: 1 / 1; }
+.mi-media-tall { aspect-ratio: 4 / 5; }
+
+/* ---------- 资产行 ---------- */
+.mi-asset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-surface);
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.mi-asset:active { background: var(--mi-soft); }
+.mi-asset-on { border-color: rgba(124, 255, 178, 0.4); background: rgba(124, 255, 178, 0.07); }
+
+/* ---------- 快捷四格 ---------- */
+.mi-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  border-radius: 20px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-surface);
+  color: var(--mi-ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.22s ease;
+}
+
+.mi-quick:active { transform: scale(0.97); background: var(--mi-soft); }
+.mi-quick > i { font-size: 21px; color: var(--mi-primary); }
+
+/* ---------- 三格数据 ---------- */
+.mi-metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+
+.mi-metric {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-surface);
+  text-align: left;
+}
+
+.mi-metric-k { font-size: 11px; font-weight: 700; color: var(--mi-faint); }
+.mi-metric-v { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--mi-ink); }
+.mi-metric-u { font-size: 10px; font-weight: 700; color: var(--mi-faint); }
+
+/* ---------- 迷你走势 ---------- */
+.mi-spark {
+  display: block;
+  width: 76px;
+  height: 30px;
+  flex: 0 0 76px;
+}
+
+/* ---------- K 线 ---------- */
+.mi-kline {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 132px;
+  padding: 10px 0 0;
+}
+
+.mi-kbar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.mi-kbar > i {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background: rgba(124, 255, 178, 0.55);
+  transition: height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mi-kbar-on > i { background: var(--mi-primary); box-shadow: 0 0 16px rgba(124, 255, 178, 0.4); }
+.mi-kbar-down > i { background: rgba(255, 93, 122, 0.6); }
+.mi-kbar-down.mi-kbar-on > i { background: var(--mi-down); box-shadow: 0 0 16px rgba(255, 93, 122, 0.4); }
+
+/* ---------- 时间线 ---------- */
+.mi-steps { position: relative; padding-left: 26px; }
+
+.mi-steps::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 1px;
+  background: var(--mi-line);
+}
+
+.mi-step { position: relative; padding-bottom: 16px; }
+.mi-step:last-child { padding-bottom: 0; }
+
+.mi-step::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--mi-line);
+}
+
+.mi-step-on::before { background: var(--mi-primary); box-shadow: 0 0 0 4px rgba(124, 255, 178, 0.14); }
+
+/* ---------- 地址块 ---------- */
+.mi-addr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px dashed var(--mi-line);
+  background: var(--mi-field);
+}
+
+/* ---------- 伪二维码 ---------- */
+.mi-qr {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  padding: 12px;
+  border-radius: 20px;
+  background: #E9FBF1;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.mi-qr > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(90deg, #04140C 25%, transparent 25%),
+    linear-gradient(180deg, #04140C 25%, transparent 25%),
+    linear-gradient(90deg, #04140C 25%, transparent 25%),
+    linear-gradient(180deg, #04140C 25%, transparent 25%);
+  background-size: 22px 22px, 22px 22px, 11px 11px, 11px 11px;
+  background-position: 0 0, 0 0, 5px 5px, 5px 5px;
+  background-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+/* ---------- NFT 网格 ---------- */
+.mi-nft {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-surface);
+  transition: transform 0.22s ease;
+}
+
+.mi-nft:active { transform: scale(0.98); }
+.mi-nft-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.mi-nft img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mi-nft-body { padding: 10px 11px 12px; }
+
+/* ---------- 助记词格 ---------- */
+.mi-words {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mi-word {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-field);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mi-ink);
+}
+
+.mi-word > b { font-size: 9px; font-weight: 700; color: var(--mi-faint); }
+
+/* ---------- 数字键盘 ---------- */
+.mi-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mi-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border: 1px solid var(--mi-line);
+  border-radius: 16px;
+  background: var(--mi-surface);
+  color: var(--mi-ink);
+  font-family: "Segoe UI", -apple-system, "Microsoft YaHei UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-size: 20px;
+  font-weight: 700;
+  transition: background 0.18s ease;
+  cursor: pointer;
+}
+
+.mi-key:active { background: var(--mi-soft); }
+.mi-key-ghost { background: transparent; border-color: transparent; font-size: 16px; }
+
+/* ---------- 设置行 ---------- */
+.mi-setting {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--mi-line);
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.mi-setting:first-child { border-top: 0; }
+.mi-setting:active { background: var(--mi-soft); }
+.mi-setting > i:first-child { font-size: 17px; color: var(--mi-muted); }
+
+/* ---------- 手续费行 ---------- */
+.mi-fee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mi-fee > span:first-child { color: var(--mi-muted); }
+.mi-fee > span:last-child { color: var(--mi-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* ---------- 网络胶囊 ---------- */
+.mi-net {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--mi-line);
+  background: var(--mi-field);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mi-muted);
+}
+
+.mi-net::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mi-primary);
+  box-shadow: 0 0 8px rgba(124, 255, 178, 0.8);
+}
+
+/* ---------- 骨架宽度档（避免内联 style） ---------- */
+.mi-skel-w18 { width: 18%; }
+.mi-skel-w34 { width: 34%; }
+.mi-skel-w52 { width: 52%; }
+.mi-skel-w56 { width: 56%; }
+.mi-skel-w78 { width: 78%; }

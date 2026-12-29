@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 拍餐识别</title>
+<meta name="description" content="拍一张照片就能得到热量与三大营养素，可逐项修正份量。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">拍餐识别</h1>
+      <button type="button" class="ha-icon-btn" aria-label="相册"><i class="ph ph-images"></i></button>
+    </header>
+
+    <div class="ha-rise ha-rise-2 mt-3">
+      <div class="ha-scan flex h-[286px] items-center justify-center">
+        <span class="ha-corner ha-corner-1" aria-hidden="true"></span>
+        <span class="ha-corner ha-corner-2" aria-hidden="true"></span>
+        <span class="ha-corner ha-corner-3" aria-hidden="true"></span>
+        <span class="ha-corner ha-corner-4" aria-hidden="true"></span>
+
+        <div class="ha-plate" aria-hidden="true"></div>
+
+        <span class="ha-tag ha-tag-1">糙米饭</span>
+        <span class="ha-tag ha-tag-2">西兰花</span>
+        <span class="ha-tag ha-tag-3">香煎鸡胸</span>
+        <p class="absolute bottom-4 left-0 right-0 text-center text-[9.5px] text-muted">对准餐盘 · 自动识别</p>
+      </div>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 flex items-center justify-between rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+      <p class="flex items-center gap-2 text-xs text-muted">
+        <i class="ph-fill ph-sparkle text-primary"></i>
+        已识别 3 项 · 置信度 96%
+      </p>
+      <button type="button" class="ha-chip ha-chip-on" data-sheet-open="fix-sheet"><i class="ph ph-sliders"></i> 修正</button>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">识别明细</h2>
+      <span class="text-xs text-faint">可调份量</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-c"><i class="ph ph-bowl-food"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">糙米饭</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 44 g · 蛋白 5 g · 脂肪 2 g</p>
+          <div class="mt-2 flex items-center gap-1.5" data-step="10" data-step-min="0" data-step-max="600">
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="down" aria-label="减少份量">−</button>
+            <span class="ha-num min-w-[54px] text-center text-xs font-semibold"><span data-step-value>210</span> g</span>
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="up" aria-label="增加份量">+</button>
+          </div>
+        </div>
+        <p class="ha-num shrink-0 pt-1 text-sm font-semibold">268<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+      </div>
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-p"><i class="ph ph-fish"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">香煎鸡胸</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 0 g · 蛋白 34 g · 脂肪 8 g</p>
+          <div class="mt-2 flex items-center gap-1.5" data-step="10" data-step-min="0" data-step-max="600">
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="down" aria-label="减少份量">−</button>
+            <span class="ha-num min-w-[54px] text-center text-xs font-semibold"><span data-step-value>120</span> g</span>
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="up" aria-label="增加份量">+</button>
+          </div>
+        </div>
+        <p class="ha-num shrink-0 pt-1 text-sm font-semibold">246<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+      </div>
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-v"><i class="ph ph-plant"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">西兰花</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 6 g · 蛋白 3 g · 脂肪 0.4 g</p>
+          <div class="mt-2 flex items-center gap-1.5" data-step="10" data-step-min="0" data-step-max="600">
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="down" aria-label="减少份量">−</button>
+            <span class="ha-num min-w-[54px] text-center text-xs font-semibold"><span data-step-value>80</span> g</span>
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="up" aria-label="增加份量">+</button>
+          </div>
+        </div>
+        <p class="ha-num shrink-0 pt-1 text-sm font-semibold">34<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+      </div>
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-f"><i class="ph ph-drop"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">橄榄油</p>
+          <p class="mt-0.5 text-xs text-faint">碳水 0 g · 蛋白 0 g · 脂肪 5 g</p>
+          <div class="mt-2 flex items-center gap-1.5" data-step="10" data-step-min="0" data-step-max="600">
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="down" aria-label="减少份量">−</button>
+            <span class="ha-num min-w-[54px] text-center text-xs font-semibold"><span data-step-value>5</span> g</span>
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="up" aria-label="增加份量">+</button>
+          </div>
+        </div>
+        <p class="ha-num shrink-0 pt-1 text-sm font-semibold">44<span class="ml-0.5 text-[9px] font-normal text-faint">kcal</span></p>
+      </div>
+
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 grid grid-cols-3 gap-2 ha-stat-tight">
+      <div class="ha-stat">
+        <span class="ha-stat-k">合计</span>
+        <span class="ha-stat-v">592<span class="ha-stat-u"> kcal</span></span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k">蛋白质</span>
+        <span class="ha-stat-v">42<span class="ha-stat-u"> g</span></span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k">碳水</span>
+        <span class="ha-stat-v">50<span class="ha-stat-u"> g</span></span>
+      </div>
+    </div>
+
+    <p class="ha-rise ha-rise-5 mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-faint">
+      <i class="ph ph-info mt-0.5 shrink-0"></i>
+      份量按拍摄时的餐盘直径估算，实际重量可能有 ±8% 偏差。
+    </p>
+
+  </main>
+
+  <div class="ha-bottom" aria-hidden="false">
+    <div class="flex items-center gap-3">
+      <button type="button" class="ha-icon-btn border border-line bg-surface" aria-label="重新拍摄"><i class="ph ph-camera"></i></button>
+      <a href="meal.html" class="ha-btn flex-1"><i class="ph ph-check"></i> 加入午餐 · 592 kcal</a>
+    </div>
+  </div>
+
+  <div class="ha-veil" data-open="false"></div>
+  <div class="ha-sheet" id="fix-sheet" data-open="false" role="dialog" aria-label="修正识别结果">
+    <div class="ha-sheet-bar" aria-hidden="true"></div>
+    <h3 class="text-sm font-semibold">修正识别结果</h3>
+    <p class="mt-1 text-xs text-faint">识别有偏差时，选一项手动改，或整条删除。</p>
+    <div class="mt-3 flex flex-col gap-2">
+      <button type="button" class="ha-opt ha-opt-on"><span class="ha-food ha-food-c"><i class="ph ph-bowl-food"></i></span><span class="flex-1 text-left text-sm font-semibold">改食物种类</span><i class="ph ph-caret-right text-faint"></i></button>
+      <button type="button" class="ha-opt"><span class="ha-food ha-food-p"><i class="ph ph-funnel"></i></span><span class="flex-1 text-left text-sm font-semibold">调整份量单位</span><i class="ph ph-caret-right text-faint"></i></button>
+      <button type="button" class="ha-opt"><span class="ha-food ha-food-f"><i class="ph ph-trash"></i></span><span class="flex-1 text-left text-sm font-semibold">删除这项</span><i class="ph ph-caret-right text-faint"></i></button>
+    </div>
+    <button type="button" class="ha-btn-ghost mt-3 w-full" data-sheet-close>关闭</button>
+  </div>
+</div>
+
+</body>
+</html>

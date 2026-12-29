@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 收款</title>
+<meta name="description" content="曜金 Aurum 收款页：SVG 二维码、地址复制、网络提示与金额预设。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+  <div class="au-grid" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10 pb-32">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="index.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">收款</p>
+      <a href="history.html" class="au-icon-btn" aria-label="收款记录"><i class="ph ph-clock-counter-clockwise"></i></a>
+    </header>
+
+    <section class="au-rise au-rise-2 mt-5 flex flex-col items-center">
+      <div class="au-seg w-full">
+        <button type="button" data-seg-group="net" aria-selected="true">USDT·TRC20</button>
+        <button type="button" data-seg-group="net" aria-selected="false">USDT·TON</button>
+        <button type="button" data-seg-group="net" aria-selected="false">BTC</button>
+      </div>
+
+      <div class="relative mt-6">
+        <div class="au-qr" data-qr="0x8f3ad7c1b9e04f62aa7c5d81e3b90c24d17f3a21"></div>
+        <div class="absolute left-1/2 top-1/2 z-10 flex size-[54px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[15px] border-2 border-primary/45 bg-canvas">
+          <span class="au-coin au-coin-usdt au-coin-sm">₮</span>
+        </div>
+      </div>
+
+      <p class="mt-5 flex items-center gap-1.5 text-[11px] text-muted">
+        <span class="size-1.5 rounded-full bg-up"></span> TRC-20 网络 · 到账约 1 分钟
+      </p>
+      <p class="au-num mt-1 text-[15px] font-semibold text-muted">未设定金额</p>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-5 rounded-card border border-line bg-surface px-4 py-3.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[10px] text-faint">我的收款地址</p>
+          <p class="au-num mt-1 truncate text-[12px] text-ink">0x8f3ad7c1…d17f3a21</p>
+          <p class="mt-0.5 text-[10px] text-faint">点击右侧按钮复制完整地址</p>
+        </div>
+        <button type="button" class="au-icon-btn au-copy shrink-0" data-copy="0x8f3ad7c1b9e04f62aa7c5d81e3b90c24d17f3a21" aria-label="复制地址">
+          <i class="ph ph-copy"></i>
+        </button>
+      </div>
+      <div class="mt-3 flex items-center gap-2">
+        <button type="button" class="au-btn-ghost flex-1 justify-center au-copy" data-copy="0x8f3ad7c1b9e04f62aa7c5d81e3b90c24d17f3a21">
+          <i class="ph ph-copy"></i> <span data-copy-label>复制地址</span>
+        </button>
+        <a href="send.html" class="au-btn-ghost flex-1 justify-center border-primary/35 text-primary">
+          <i class="ph ph-arrow-up-right"></i> 去转账
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-4 rounded-card border border-warn/25 bg-warn/10 px-4 py-3">
+      <p class="flex items-start gap-2 text-[11px] leading-relaxed text-warn">
+        <i class="ph ph-warning-circle mt-0.5 shrink-0"></i>
+        仅支持 TRC-20 转入，跨网络转入无法找回。
+      </p>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-5">
+      <h2 class="au-section-title">预设金额</h2>
+      <div class="au-rail mt-3">
+        <span class="au-chip au-chip-on">不限额</span>
+        <span class="au-chip au-chip-off">$50</span>
+        <span class="au-chip au-chip-off">$100</span>
+        <span class="au-chip au-chip-off">$500</span>
+        <span class="au-chip au-chip-off">$1,000</span>
+      </div>
+      <p class="mt-3 text-[10px] leading-relaxed text-faint">预设金额会写入二维码，对方扫码后自动填好。</p>
+    </section>
+  </main>
+
+  <div class="au-bottom">
+    <div class="grid grid-cols-2 gap-2.5">
+      <button type="button" class="au-btn-ghost justify-center py-3.5"><i class="ph ph-download-simple"></i> 保存图片</button>
+      <button type="button" class="au-btn"><i class="ph ph-share-network"></i> 分享收款码</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

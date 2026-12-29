@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 扫一扫</title>
+<meta name="description" content="Prism 棱镜扫一扫：扫描商户码或收款码付款，支持相册识别与手电。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">扫一扫</p>
+      <button type="button" class="pr-icon-btn" aria-label="打开手电"><i class="ph ph-flashlight"></i></button>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4">
+      <div class="pr-view">
+        <div class="pr-frame"><i></i></div>
+        <div class="pr-view-line" aria-hidden="true"></div>
+        <p class="absolute inset-x-0 bottom-5 text-center text-xs font-medium text-white/72">把二维码放进框内，自动识别</p>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-4 flex gap-2.5">
+      <button type="button" class="pr-pill flex-1 border border-line bg-surface text-ink"><i class="ph ph-images"></i> 从相册选</button>
+      <a href="pay.html" class="pr-pill pr-pill-solid flex-1"><i class="ph ph-qr-code"></i> 我的付款码</a>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-4">
+      <h2 class="pr-section-title">扫描记录</h2>
+      <a href="transactions.html" class="pr-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-p"><i class="ph ph-coffee"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">蓝瓶咖啡 · 和义店</p>
+          <p class="mt-0.5 text-xs text-faint">今天 09:12 · 商户码</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥38.00</p>
+      </a>
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-storefront"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">盒马鲜生 · 天一店</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 26 日 · 商户码</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥236.40</p>
+      </a>
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-car"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold">天一广场停车场</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 24 日 · 停车码</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-ink">-¥12.00</p>
+      </a>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-4 flex items-start gap-2 rounded-field bg-soft px-3.5 py-3">
+      <i class="ph ph-shield-check mt-0.5 text-primary"></i>
+      <p class="text-xs leading-relaxed text-muted">只在 Prism 内打开的码才会自动识别；外部链接会先展示商户名与金额，确认后才扣款。</p>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 首次引导</title>
+<meta name="description" content="脉冲 Pulse 首次引导：三屏介绍语音、生成与会话记忆。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-center justify-between px-5 pb-1 pt-1">
+    <p class="text-[13px] font-semibold tracking-tight">脉冲 <span class="text-faint">Pulse</span></p>
+    <a href="login.html" class="text-[12px] text-faint">跳过</a>
+  </header>
+
+  <main class="pl-screen relative z-10 flex flex-col">
+
+    <div class="pl-rise pl-rise-1 mt-auto text-center">
+      <div class="relative mx-auto flex size-[228px] items-center justify-center">
+        <span class="pl-orb-halo" aria-hidden="true"></span>
+        <span class="pl-orb-ring" aria-hidden="true"></span>
+        <div class="pl-orb" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="pl-rise pl-rise-2 mt-8">
+      <p class="pl-eyebrow text-center">01 / 03</p>
+      <h1 class="mt-2 text-center text-[24px] font-semibold leading-snug tracking-tight">开口就行<br>不用先想好怎么问</h1>
+      <p class="mx-auto mt-2.5 max-w-[280px] text-center text-[12px] leading-relaxed text-muted">
+        说完自动断句，答到一半也能随时打断。它会把你的话整理成能直接用的文字。
+      </p>
+    </div>
+
+    <section class="pl-glass pl-rise pl-rise-3 mt-6 rounded-card p-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-cyan/15 text-cyan"><i class="ph ph-waveform text-[14px]"></i></span>
+        <div class="pl-voice h-9 flex-1 justify-start text-cyan" data-voice-idle="0" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="shrink-0 text-[10px] text-faint">00:12</span>
+      </div>
+    </section>
+
+    <div class="pl-rise pl-rise-4 mt-auto pt-8">
+      <div class="flex items-center justify-center gap-1.5">
+        <span class="h-1.5 w-5 rounded-full bg-primary"></span>
+        <span class="size-1.5 rounded-full bg-white/25"></span>
+        <span class="size-1.5 rounded-full bg-white/25"></span>
+      </div>
+      <a href="onboarding.html" class="pl-btn mt-4">下一步</a>
+      <p class="mt-3 pb-2 text-center text-[10px] text-faint">3 步了解 Pulse，随时可以跳过</p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
+

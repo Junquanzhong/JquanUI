@@ -1,0 +1,912 @@
+/* ==========================================================
+   伏特 Volt · 电动汽车充电
+   深蓝黑 + 亮青单主题。车线框、SOC 环、充电曲线、地图、扫描框
+   全部收在这里；页面内不写 style。
+   ========================================================== */
+
+:root {
+  --vt-cyan: #2fe6ff;
+  --vt-cyan-deep: #12b8d8;
+  --vt-green: #3dffa8;
+  --vt-indigo: #6e8cff;
+  --vt-canvas: #050a14;
+  --vt-glow: rgba(47, 230, 255, 0.32);
+}
+
+/* ---------- 桌面壳 ---------- */
+body.vt-app {
+  background:
+    radial-gradient(58% 38% at 50% -2%, rgba(47, 230, 255, 0.26) 0%, transparent 66%),
+    radial-gradient(44% 30% at 8% 102%, rgba(110, 140, 255, 0.18) 0%, transparent 64%),
+    radial-gradient(42% 28% at 94% 94%, rgba(61, 255, 168, 0.12) 0%, transparent 66%),
+    #050a14;
+}
+
+body.vt-app .vt-phone {
+  box-shadow: var(--vt-shadow, 0 50px 110px rgba(0, 0, 0, 0.75));
+  border: 9px solid #01050b;
+  isolation: isolate;
+}
+
+.vt-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 30;
+  width: 112px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #01050b;
+  pointer-events: none;
+}
+
+@media (max-width: 460px) {
+  body.vt-app { display: block; }
+  body.vt-app .vt-phone {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .vt-notch { display: none; }
+}
+
+/* ---------- 滚动条 ---------- */
+body.vt-app,
+body.vt-app * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(47, 230, 255, 0.22) transparent;
+}
+body.vt-app ::-webkit-scrollbar { width: 3px; height: 3px; }
+body.vt-app ::-webkit-scrollbar-track { background: transparent; }
+body.vt-app ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(47, 230, 255, 0.22);
+}
+body.vt-app .vt-screen,
+body.vt-app .vt-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body.vt-app .vt-screen::-webkit-scrollbar,
+body.vt-app .vt-rail::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ---------- 环境：点阵 + 顶部光 ---------- */
+.vt-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(62% 34% at 50% 0%, rgba(47, 230, 255, 0.14) 0%, transparent 70%);
+}
+.vt-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(143, 166, 196, 0.3) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(70% 46% at 50% 4%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(70% 46% at 50% 4%, #000 0%, transparent 76%);
+  opacity: 0.5;
+}
+
+/* ---------- 数字 ---------- */
+.vt-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.vt-kw {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- hero 卡：深蓝面 + 顶部青光边 ---------- */
+.vt-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(47, 230, 255, 0.18);
+  background:
+    radial-gradient(90% 62% at 78% -12%, rgba(47, 230, 255, 0.18) 0%, transparent 64%),
+    linear-gradient(170deg, #0b1726 0%, #070f1b 60%, #050a13 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 46px rgba(0, 0, 0, 0.55);
+}
+.vt-hero::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(47, 230, 255, 0.9), transparent);
+}
+
+/* 荧光描边卡（当前充电中、推荐站点） */
+.vt-edge {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#08111d, #08111d) padding-box,
+    linear-gradient(150deg, rgba(47, 230, 255, 0.9), rgba(110, 140, 255, 0.15) 55%, rgba(47, 230, 255, 0.5)) border-box;
+}
+
+/* ---------- 车线框 ---------- */
+.vt-car {
+  position: relative;
+  width: 100%;
+}
+.vt-car svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(47, 230, 255, 0.45));
+}
+.vt-car-line {
+  fill: none;
+  stroke: var(--vt-cyan);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vt-car-dim {
+  fill: none;
+  stroke: rgba(47, 230, 255, 0.35);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.vt-car-pulse {
+  animation: vt-car-pulse 2.6s ease-in-out infinite;
+}
+@keyframes vt-car-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ---------- SOC 环 ---------- */
+.vt-ring {
+  position: relative;
+  width: var(--size, 196px);
+  height: var(--size, 196px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    var(--vt-cyan) 0 var(--pct, 68%),
+    rgba(255, 255, 255, 0.07) var(--pct, 68%) 100%
+  );
+  box-shadow: 0 0 44px rgba(47, 230, 255, 0.26);
+}
+.vt-ring::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #0f2135 0%, #070e1a 72%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 34px rgba(47, 230, 255, 0.18);
+}
+/* 环上流动的高光点 */
+.vt-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 90%, rgba(196, 250, 255, 0.95) 96%, transparent 100%);
+  mask: radial-gradient(circle, transparent 60%, #000 62% 74%, transparent 76%);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62% 74%, transparent 76%);
+  filter: blur(0.4px);
+  animation: vt-spin 2.8s linear infinite;
+}
+@keyframes vt-spin {
+  to { transform: rotate(360deg); }
+}
+.vt-ring-92 { --pct: 92%; }
+.vt-ring-40 { --pct: 40%; }
+.vt-ring-sm { --size: 132px; }
+.vt-ring-sm::after { inset: 11px; }
+.vt-ring-xl { --size: 232px; }
+.vt-ring-xl::after { inset: 17px; }
+
+/* 数据格子 */
+.vt-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+}
+.vt-stat-k {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  color: #6d859f;
+}
+.vt-stat-v {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vt-stat-u { font-size: 9.5px; font-weight: 400; color: #6d859f; }
+.vt-stat-tight .vt-stat { padding: 9px 5px; gap: 4px; }
+.vt-stat-tight .vt-stat-v { font-size: 13px; }
+.vt-stat-tight .vt-stat-u { font-size: 8.5px; }
+
+/* 桩位卡 */
+.vt-gun {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.vt-gun-on { border-color: rgba(47, 230, 255, 0.5); background: rgba(47, 230, 255, 0.07); }
+.vt-gun-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: rgba(47, 230, 255, 0.12);
+  color: var(--vt-cyan);
+  font-size: 17px;
+}
+.vt-gun-off .vt-gun-ico { background: rgba(255, 184, 77, 0.12); color: #ffb84d; }
+.vt-gun-down .vt-gun-ico { background: rgba(255, 94, 122, 0.12); color: #ff5e7a; }
+
+/* ---------- 电池 ---------- */
+.vt-battery {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 17px;
+  padding: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  color: var(--vt-green);
+}
+.vt-battery::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 5px;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+}
+.vt-battery > i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+}
+.vt-bat-92 > i { width: 92%; }
+.vt-bat-68 > i { width: 68%; }
+.vt-bat-40 > i { width: 40%; color: #ffb84d; }
+.vt-battery-low { color: #ffb84d; }
+
+/* ---------- 状态胶囊 ---------- */
+.vt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.vt-badge-free { color: #7dffc4; background: rgba(61, 255, 168, 0.13); }
+.vt-badge-busy { color: #ffd08a; background: rgba(255, 184, 77, 0.14); }
+.vt-badge-down { color: #ff9aab; background: rgba(255, 94, 122, 0.14); }
+
+/* ---------- 地图 ---------- */
+.vt-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(47, 230, 255, 0.14);
+  background:
+    radial-gradient(70% 62% at 50% 42%, rgba(47, 230, 255, 0.1) 0%, transparent 72%),
+    #071120;
+}
+.vt-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(143, 166, 196, 0.24) 1px, transparent 1px);
+  background-size: 15px 15px;
+  opacity: 0.6;
+}
+.vt-map svg { position: relative; display: block; width: 100%; height: auto; }
+.vt-map-tall { height: 236px; }
+.vt-map-mid { height: 156px; }
+.vt-map-tall svg,
+.vt-map-mid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vt-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(47, 230, 255, 0.22);
+  background: rgba(6, 16, 28, 0.94);
+}
+.vt-zoom > button {
+  width: 32px;
+  height: 30px;
+  color: #9fb6d0;
+  font-size: 13px;
+}
+.vt-zoom > button + button { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.vt-zoom-recent {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 230, 255, 0.24);
+  background: rgba(6, 16, 28, 0.94);
+  font-size: 10px;
+  font-weight: 600;
+  color: #9fb6d0;
+}
+
+/* 地图节点（HTML 定位，好控文字） */
+.vt-pin {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 230, 255, 0.35);
+  background: rgba(6, 16, 28, 0.92);
+  font-size: 10px;
+  font-weight: 600;
+  color: #dff2ff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vt-pin > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(47, 230, 255, 0.16);
+  color: var(--vt-cyan);
+  font-size: 11px;
+}
+.vt-pin-on {
+  border-color: var(--vt-cyan);
+  box-shadow: 0 0 0 1px rgba(47, 230, 255, 0.5), 0 10px 24px rgba(47, 230, 255, 0.28);
+}
+.vt-pin-dot {
+  position: absolute;
+  z-index: 4;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vt-cyan);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(47, 230, 255, 0.18), 0 0 14px rgba(47, 230, 255, 0.8);
+}
+.vt-pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(47, 230, 255, 0.5);
+  animation: vt-ping 2.4s ease-out infinite;
+}
+@keyframes vt-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* 地图 SVG 节点 */
+.vt-node { cursor: pointer; }
+.vt-node-bg {
+  fill: #06101c;
+  stroke: rgba(47, 230, 255, 0.34);
+  stroke-width: 1;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+.vt-node-i { fill: var(--vt-cyan); }
+.vt-node-t {
+  fill: #dff2ff;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  transition: fill 0.2s ease;
+}
+.vt-node-on .vt-node-bg { fill: rgba(47, 230, 255, 0.2); stroke: var(--vt-cyan); }
+.vt-node-on .vt-node-t { fill: #7ef2ff; }
+.vt-me-ring {
+  fill: none;
+  stroke: rgba(47, 230, 255, 0.55);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vt-ping 2.6s ease-out infinite;
+}
+.vt-me-dot { fill: var(--vt-cyan); filter: drop-shadow(0 0 6px rgba(47, 230, 255, 0.9)); }
+
+/* 连线流动 */
+.vt-route {
+  fill: none;
+  stroke: var(--vt-cyan);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  opacity: 0.85;
+  animation: vt-dash 1.6s linear infinite;
+}
+@keyframes vt-dash {
+  to { stroke-dashoffset: -22; }
+}
+.vt-road {
+  fill: none;
+  stroke: rgba(143, 166, 196, 0.24);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.vt-road-thin {
+  fill: none;
+  stroke: rgba(143, 166, 196, 0.15);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* ---------- 曲线 ---------- */
+.vt-curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 扫描框 ---------- */
+.vt-scan {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(47, 230, 255, 0.08);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(47, 230, 255, 0.1) 0%, transparent 68%),
+    #060e19;
+}
+.vt-scan::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--vt-cyan), transparent);
+  box-shadow: 0 0 20px rgba(47, 230, 255, 0.9);
+  animation: vt-scanline 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes vt-scanline {
+  0% { top: 10%; opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { top: 90%; opacity: 0.2; }
+}
+.vt-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--vt-cyan);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+.vt-corner-1 { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.vt-corner-2 { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+.vt-corner-3 { bottom: 14px; left: 14px; border-right: 0; border-top: 0; }
+.vt-corner-4 { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+/* ---------- 分段 ---------- */
+.vt-seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+}
+.vt-seg > a,
+.vt-seg > button {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8fa6c4;
+  text-align: center;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+.vt-seg > [aria-current="page"],
+.vt-seg > [aria-selected="true"] {
+  background: var(--vt-cyan);
+  color: #04121a;
+  box-shadow: 0 6px 16px rgba(47, 230, 255, 0.24);
+}
+
+/* ---------- 快捷操作 ---------- */
+.vt-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(170deg, #0c1725, #070e18);
+  font-size: 11px;
+  font-weight: 600;
+  color: #d6e6f6;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+}
+.vt-action:active { transform: scale(0.96); border-color: rgba(47, 230, 255, 0.4); }
+.vt-action > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(47, 230, 255, 0.12);
+  color: var(--vt-cyan);
+  font-size: 17px;
+}
+
+/* ---------- 行列表 ---------- */
+.vt-row:first-child { border-top: 0; }
+
+/* ---------- 横滑 ---------- */
+.vt-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+/* ---------- 优惠券 ---------- */
+.vt-coupon {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(47, 230, 255, 0.22);
+  background: linear-gradient(120deg, rgba(47, 230, 255, 0.12) 0%, rgba(6, 16, 28, 0.94) 52%);
+}
+.vt-coupon::before,
+.vt-coupon::after {
+  content: "";
+  position: absolute;
+  left: 102px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #050a14;
+  border: 1px solid rgba(47, 230, 255, 0.22);
+  transform: translateX(-50%);
+}
+.vt-coupon::before { top: -8px; }
+.vt-coupon::after { bottom: -8px; }
+.vt-coupon-l {
+  display: flex;
+  width: 102px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-right: 1px dashed rgba(47, 230, 255, 0.24);
+  padding: 12px 6px;
+}
+.vt-coupon-off { opacity: 0.42; filter: grayscale(0.85); }
+
+/* ---------- 折叠问答 ---------- */
+.vt-faq { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.vt-faq summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.vt-faq summary::-webkit-details-marker { display: none; }
+.vt-faq summary > i:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  color: #5a718e;
+  transition: transform 0.24s ease;
+}
+.vt-faq[open] summary > i:last-child { transform: rotate(180deg); }
+.vt-faq p {
+  padding: 0 2px 14px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8fa6c4;
+}
+.vt-faq p a { color: var(--vt-cyan); }
+
+/* ---------- 上传位 ---------- */
+.vt-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 74px;
+  height: 74px;
+  border-radius: 14px;
+  border: 1px dashed rgba(47, 230, 255, 0.34);
+  background: rgba(47, 230, 255, 0.05);
+  color: #8fa6c4;
+  font-size: 9px;
+}
+.vt-upload > i { font-size: 20px; color: var(--vt-cyan); }
+.vt-upload-file {
+  border-style: solid;
+  border-color: rgba(47, 230, 255, 0.22);
+  background: rgba(47, 230, 255, 0.08);
+  color: #bfe9f5;
+}
+.vt-upload-file > i { color: #7ef2ff; }
+
+/* ---------- 底部导航 ---------- */
+.vt-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 8px 8px 7px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(170deg, rgba(12, 23, 37, 0.94), rgba(5, 10, 20, 0.96));
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+body.vt-app .vt-dock .vt-tab { padding: 3px 2px 1px; font-size: 10px; }
+.vt-dock-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background-color: var(--vt-cyan);
+  background-image: linear-gradient(150deg, #7ef2ff, #12b8d8);
+  color: #04121a;
+  font-size: 21px;
+  box-shadow: 0 10px 26px rgba(47, 230, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vt-dock-fab:active { transform: scale(0.94); }
+.vt-dock-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 118px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 10, 20, 0) 0%, rgba(5, 10, 20, 0.66) 44%, rgba(5, 10, 20, 0.97) 100%);
+}
+
+/* 固定底部面板 */
+.vt-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 12px 20px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(7, 14, 24, 0.9), rgba(5, 10, 20, 0.99) 42%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* ---------- 底部弹层 ---------- */
+.vt-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 20px 20px;
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid rgba(47, 230, 255, 0.22);
+  background: linear-gradient(180deg, #0b1727, #060d18 60%);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.6);
+  transform: translateY(102%);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vt-sheet[data-open="true"] { transform: translateY(0); }
+.vt-sheet-bar {
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.vt-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: rgba(2, 6, 12, 0.62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.vt-veil[data-open="true"] { opacity: 1; pointer-events: auto; }
+
+/* ---------- 开关 ---------- */
+.vt-switch {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background-color 0.24s ease, border-color 0.24s ease;
+}
+.vt-switch > i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #7d90a8;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+}
+.vt-switch[aria-checked="true"] {
+  background: var(--vt-cyan);
+  border-color: transparent;
+  box-shadow: 0 0 18px rgba(47, 230, 255, 0.32);
+}
+.vt-switch[aria-checked="true"] > i { transform: translateX(19px); background: #04121a; }
+
+/* ---------- 单选 ---------- */
+.vt-radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: transparent;
+  font-size: 12px;
+}
+.vt-radio[aria-checked="true"] {
+  border-color: var(--vt-cyan);
+  background: rgba(47, 230, 255, 0.14);
+  color: var(--vt-cyan);
+}
+
+/* ---------- 进度条 ---------- */
+.vt-bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.vt-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vt-cyan-deep), var(--vt-cyan));
+  box-shadow: 0 0 12px rgba(47, 230, 255, 0.55);
+}
+.vt-bar-green > i { background: linear-gradient(90deg, #16c47f, var(--vt-green)); box-shadow: 0 0 12px rgba(61, 255, 168, 0.5); }
+
+/* ---------- 复制反馈 ---------- */
+.vt-copy[data-copied="true"] {
+  color: var(--vt-cyan);
+  border-color: rgba(47, 230, 255, 0.4);
+}
+
+/* ---------- 按钮禁用 ---------- */
+.vt-btn[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ---------- 骨架 ---------- */
+.vt-skeleton {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 70%);
+  background-size: 220% 100%;
+  animation: vt-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes vt-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+
+/* ---------- 入场 ---------- */
+.vt-rise {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: vt-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.vt-rise-1 { animation-delay: 0.04s; }
+.vt-rise-2 { animation-delay: 0.1s; }
+.vt-rise-3 { animation-delay: 0.16s; }
+.vt-rise-4 { animation-delay: 0.22s; }
+.vt-rise-5 { animation-delay: 0.28s; }
+.vt-rise-6 { animation-delay: 0.34s; }
+@keyframes vt-rise-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 焦点环 ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--vt-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-rise,
+  .vt-ring::before,
+  .vt-scan::before,
+  .vt-pin-dot::after,
+  .vt-route,
+  .vt-car-pulse,
+  .vt-skeleton { animation: none; opacity: 1; transform: none; }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>与陈立对话 · 绿循 GreenLoop</title>
+<meta name="description" content="与回收员的即时会话：上门提醒、称重凭证与确认。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3 dark:border-[#27392F]">
+    <a href="messages.html" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="返回消息列表">
+      <i class="ph ph-caret-left text-xl"></i>
+    </a>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[13px] font-semibold">陈立 · 回收员</p>
+      <p class="mt-0.5 flex items-center gap-1 text-[10px] text-primary"><span class="size-1.5 rounded-full bg-primary"></span>在线 · 4.9 分</p>
+    </div>
+    <a href="order-detail.html" class="gl-btn-soft">订单</a>
+  </header>
+
+  <main class="gl-screen px-4 pt-3">
+
+    <a href="order-detail.html" class="flex items-center gap-2.5 rounded-field bg-surface px-3 py-2.5 shadow-card dark:bg-[#14211B]">
+      <i class="ph ph-truck text-primary"></i>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[11px] font-medium">GL20261227-0418 · 上门中</p>
+        <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">废纸板 · 塑料瓶 4.0 kg · 预估 ¥6.88</p>
+      </div>
+      <i class="ph ph-caret-right text-faint dark:text-[#6C8277]"></i>
+    </a>
+
+    <p class="mt-4 text-center text-[10px] text-faint dark:text-[#6C8277]">今天 9:20</p>
+
+    <div class="mt-3 grid gap-3">
+      <div class="gl-bubble gl-bubble-in">林女士您好，我是绿循回收员陈立，十分钟后到 12 幢。</div>
+      <div class="gl-bubble gl-bubble-out">好的，门禁在 12 幢东侧，我下来接您。</div>
+      <div class="gl-bubble gl-bubble-in">
+        <p>纸箱我现场称了一下，3.2 kg，这是电子秤读数：</p>
+        <div class="mt-2 overflow-hidden rounded-field" aria-hidden="true">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140'%3E%3Crect width='240' height='140' fill='%23EDF2EC'/%3E%3Crect x='56' y='62' width='128' height='46' rx='8' fill='%23223A2C'/%3E%3Ctext x='120' y='94' font-family='monospace' font-size='26' fill='%237BC96F' text-anchor='middle'%3E3.20%3C/text%3E%3C/svg%3E" alt="" class="w-full">
+        </div>
+      </div>
+      <div class="gl-bubble gl-bubble-in">工牌我也给您看一下，确认后再开称。</div>
+      <div class="gl-bubble gl-bubble-out">没问题，麻烦按 3.2 kg 结算。</div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-2" aria-label="快捷回复">
+      <button type="button" class="rounded-pill border border-line bg-surface px-3.5 py-1.5 text-[11px] text-muted transition-colors active:bg-surface-soft dark:border-[#27392F] dark:bg-[#14211B] dark:text-[#9BB0A4]">到楼下了</button>
+      <button type="button" class="rounded-pill border border-line bg-surface px-3.5 py-1.5 text-[11px] text-muted transition-colors active:bg-surface-soft dark:border-[#27392F] dark:bg-[#14211B] dark:text-[#9BB0A4]">门禁密码 8802</button>
+      <button type="button" class="rounded-pill border border-line bg-surface px-3.5 py-1.5 text-[11px] text-muted transition-colors active:bg-surface-soft dark:border-[#27392F] dark:bg-[#14211B] dark:text-[#9BB0A4]">稍等我五分钟</button>
+    </div>
+  </main>
+
+  <div class="gl-composer">
+    <button type="button" class="gl-send bg-surface-soft text-muted dark:bg-[#1A2A22] dark:text-[#9BB0A4]" aria-label="更多功能"><i class="ph ph-plus"></i></button>
+    <input type="text" class="gl-input" placeholder="说点什么…" aria-label="输入消息">
+    <button type="button" class="gl-send" aria-label="发送"><i class="ph ph-paper-plane-tilt"></i></button>
+  </div>
+</div>
+
+</body>
+</html>

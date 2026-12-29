@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 首页</title>
+<meta name="description" content="伏特 Volt：移动优先的电动汽车充电 App 演示，深蓝黑配亮青、发光车线框、SOC 环与实时充电曲线。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+  <div class="vt-dots" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <div>
+        <p class="vt-eyebrow"><i class="ph ph-map-pin"></i> 宁波 · 鄞州</p>
+        <h1 class="vt-title mt-1">伏特充电</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="map.html" class="vt-icon-btn" aria-label="附近站点"><i class="ph ph-navigation-arrow"></i></a>
+        <a href="notifications.html" class="vt-icon-btn relative" aria-label="通知">
+          <i class="ph ph-bell"></i>
+          <span class="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-primary"></span>
+        </a>
+      </div>
+    </header>
+
+    <section class="vt-hero vt-rise vt-rise-2 mt-4 px-4 pb-4 pt-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="vt-eyebrow">我的车辆</p>
+          <p class="mt-1 text-[15px] font-semibold">极氪 001 · 猎装版</p>
+          <p class="mt-0.5 text-[11px] text-faint">浙B·8K2M9 · 100 kWh</p>
+        </div>
+        <a href="car.html" class="vt-chip vt-chip-off"><i class="ph ph-car"></i> 切换</a>
+      </div>
+
+      <div class="vt-car mt-2">
+        <svg viewBox="0 0 320 120" role="img" aria-label="车辆侧视线框">
+          <g class="vt-car-line">
+            <path d="M24,92 L25,74 Q28,66 40,64 L54,61 Q82,56 96,54 L106,33 Q114,25 130,24 L190,24 Q204,25 213,35 L226,50 Q254,56 276,63 Q292,67 296,76 L297,92"/>
+            <path d="M24,92 L64,92"/>
+            <path d="M64,92 A22,22 0 0 0 108,92"/>
+            <path d="M108,92 L218,92"/>
+            <path d="M218,92 A22,22 0 0 0 262,92"/>
+            <path d="M262,92 L297,92"/>
+          </g>
+          <g class="vt-car-dim">
+            <circle cx="86" cy="90" r="16"/>
+            <circle cx="86" cy="90" r="6.5"/>
+            <circle cx="240" cy="90" r="16"/>
+            <circle cx="240" cy="90" r="6.5"/>
+            <path d="M112,50 L106,34 Q110,28 126,27 L150,27 L150,50 Z"/>
+            <path d="M158,27 L188,27 Q198,29 204,37 L213,50 L158,50 Z"/>
+            <path d="M106,56 L102,54 L100,58"/>
+            <path d="M150,58 L168,58"/>
+          </g>
+          <g class="vt-car-pulse">
+            <path d="M28,70 L44,67" stroke="var(--vt-cyan)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M288,70 L294,76" stroke="var(--vt-cyan)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <circle cx="34" cy="79" r="3" fill="none" stroke="var(--vt-cyan)" stroke-width="1.4"/>
+          </g>
+          <rect x="104" y="84" width="112" height="6" rx="3" fill="rgba(47,230,255,.26)"/>
+        </svg>
+      </div>
+
+      <div class="mt-1 grid grid-cols-3 gap-2 border-t border-white/6 pt-3">
+        <div>
+          <p class="flex items-center gap-1 text-[10px] text-faint"><i class="ph ph-battery-charging"></i> 电量</p>
+          <p class="vt-num mt-1 text-[17px] font-semibold text-volt">68<span class="ml-0.5 text-[11px] font-normal text-faint">%</span></p>
+        </div>
+        <div class="border-l border-white/6 pl-3">
+          <p class="flex items-center gap-1 text-[10px] text-faint"><i class="ph ph-gauge"></i> 续航</p>
+          <p class="vt-num mt-1 text-[17px] font-semibold">342<span class="ml-0.5 text-[11px] font-normal text-faint">km</span></p>
+        </div>
+        <div class="border-l border-white/6 pl-3">
+          <p class="flex items-center gap-1 text-[10px] text-faint"><i class="ph ph-thermometer"></i> 电池温度</p>
+          <p class="vt-num mt-1 text-[17px] font-semibold">21<span class="ml-0.5 text-[11px] font-normal text-faint">°C</span></p>
+        </div>
+      </div>
+    </section>
+
+    <a href="receipt.html" class="vt-edge mt-3 flex items-center gap-3 rounded-card px-4 py-3">
+      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary"><i class="ph ph-check-circle"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[12px] font-semibold">昨日充电完成 · 观海路超充站</p>
+        <p class="mt-0.5 text-[10px] text-faint">32.4 kWh · 38 分钟 · ¥35.62</p>
+      </div>
+      <i class="ph ph-caret-right text-[11px] text-faint"></i>
+    </a>
+
+    <div class="vt-rise vt-rise-3 mt-5 grid grid-cols-4 gap-2">
+      <a href="scan.html" class="vt-action"><i class="ph ph-qr-code"></i>扫码充电</a>
+      <a href="map.html" class="vt-action"><i class="ph ph-navigation-arrow"></i>附近站点</a>
+      <a href="station.html" class="vt-action"><i class="ph ph-calendar-blank"></i>预约</a>
+      <a href="history.html" class="vt-action"><i class="ph ph-clock-counter-clockwise"></i>记录</a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">附近充电站</h2>
+      <a href="map.html" class="vt-section-link">地图 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="vt-map vt-map-mid vt-rise vt-rise-4 mt-3" data-map>
+      <svg viewBox="0 0 340 176" preserveAspectRatio="xMidYMid slice" role="img" aria-label="附近充电站地图">
+        <path class="vt-road" d="M-10,60 C60,52 96,88 150,92 C210,96 250,74 350,84"/>
+        <path class="vt-road" d="M120,-10 C126,50 108,96 132,190"/>
+        <path class="vt-road-thin" d="M-10,132 C70,124 130,146 200,140 C260,135 300,150 350,142"/>
+        <path class="vt-road-thin" d="M232,-10 C238,50 226,110 250,190"/>
+
+        <path class="vt-route" d="M170,116 C140,110 108,96 88,72"/>
+
+        <g class="vt-node vt-node-on" data-pin="观海路超充站">
+          <circle class="vt-node-bg" cx="88" cy="72" r="10"/>
+          <path class="vt-node-i" d="M88,68 L85,73 L88,73 L88,77 L91,72 L88,72 Z"/>
+          <text class="vt-node-t" x="88" y="56" text-anchor="middle">观海路超充</text>
+        </g>
+        <g class="vt-node" data-pin="鄞州万达 P2">
+          <circle class="vt-node-bg" cx="240" cy="86" r="10"/>
+          <path class="vt-node-i" d="M240,82 L237,87 L240,87 L240,91 L243,86 L240,86 Z"/>
+          <text class="vt-node-t" x="240" y="70" text-anchor="middle">鄞州万达 P2</text>
+        </g>
+        <g class="vt-node" data-pin="东部新城 B 区">
+          <circle class="vt-node-bg" cx="150" cy="144" r="10"/>
+          <path class="vt-node-i" d="M150,140 L147,145 L150,145 L150,149 L153,144 L150,144 Z"/>
+          <text class="vt-node-t" x="150" y="164" text-anchor="middle">东部新城 B 区</text>
+        </g>
+
+        <circle class="vt-me-ring" cx="170" cy="116" r="9"/>
+        <circle class="vt-me-dot" cx="170" cy="116" r="4"/>
+      </svg>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between rounded-field border border-line bg-surface px-4 py-3">
+      <div class="min-w-0">
+        <p class="truncate text-[12px] font-semibold" data-pin-target>观海路超充站</p>
+        <p class="mt-0.5 flex items-center gap-2 text-[10px] text-faint">
+          <span class="vt-badge vt-badge-free"><i class="ph ph-lightning"></i> 6/8 空闲</span>
+          <span>0.9 km · 480 kW</span>
+        </p>
+      </div>
+      <a href="station.html" class="vt-btn-ghost shrink-0"><i class="ph ph-navigation-arrow"></i> 导航</a>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">充电套餐</h2>
+      <a href="plan.html" class="vt-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="vt-rail vt-rise vt-rise-5 mt-3">
+      <a href="plan.html" class="vt-card w-[210px] shrink-0">
+        <p class="vt-eyebrow">月度权益</p>
+        <p class="mt-1 text-[14px] font-semibold">超充月卡 · 立省 ¥68</p>
+        <p class="mt-1 text-[10px] text-faint">每月 200 kWh 额度，服务费 5 折</p>
+        <div class="vt-bar mt-3"><i data-bar="72"></i></div>
+        <p class="mt-1.5 text-[10px] text-faint">本月已用 144 / 200 kWh</p>
+      </a>
+      <a href="coupons.html" class="vt-card w-[210px] shrink-0">
+        <p class="vt-eyebrow">限时活动</p>
+        <p class="mt-1 text-[14px] font-semibold">夜充 0.39 元/kWh</p>
+        <p class="mt-1 text-[10px] text-faint">23:00–07:00 · 全站点通用</p>
+        <div class="vt-bar vt-bar-green mt-3"><i data-bar="38"></i></div>
+        <p class="mt-1.5 text-[10px] text-faint">剩余 3 天</p>
+      </a>
+    </div>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab vt-tab-active" aria-current="page"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 转账</title>
+<meta name="description" content="曜金 Aurum 转账页：收款人、自绘数字键盘、网络费与安全校验。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10 pb-[300px]">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="index.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">转账</p>
+      <a href="receive.html" class="au-icon-btn" aria-label="扫码"><i class="ph ph-qr-code"></i></a>
+    </header>
+
+    <section class="au-rise au-rise-2 mt-4">
+      <div class="flex items-center justify-between rounded-card border border-line bg-surface px-4 py-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="au-avatar">L</span>
+          <div class="min-w-0">
+            <p class="text-[13px] font-semibold">林工 · 供应商</p>
+            <p class="au-num mt-0.5 truncate text-[10px] text-faint">0x8f3a…d21c</p>
+          </div>
+        </div>
+        <span class="flex shrink-0 items-center gap-1 text-[11px] text-primary">
+          <i class="ph ph-seal-check"></i> 白名单
+        </span>
+      </div>
+
+      <div class="au-rail mt-2.5">
+        <button type="button" class="au-chip au-chip-off"><i class="ph ph-plus"></i> 新地址</button>
+        <span class="au-chip au-chip-on">林工</span>
+        <span class="au-chip au-chip-off">陈会计</span>
+        <span class="au-chip au-chip-off">0x2c…90ab</span>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-6">
+      <p class="text-[10px] text-faint">转账金额</p>
+      <div class="mt-1 flex items-end gap-2">
+        <p id="amt" class="au-amount text-[40px] leading-none" data-value="0">0</p>
+        <span class="mb-1 text-[13px] font-semibold text-muted">USDT</span>
+      </div>
+      <p class="au-num mt-1.5 text-[11px] text-faint">可用 17,984.65 USDT · ≈ $0.00</p>
+
+      <div class="au-seg mt-4">
+        <button type="button" data-seg-group="coin" aria-selected="true">USDT</button>
+        <button type="button" data-seg-group="coin" aria-selected="false">BTC</button>
+        <button type="button" data-seg-group="coin" aria-selected="false">ETH</button>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-4 rounded-card border border-line bg-surface px-4">
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">网络</span>
+        <span class="flex items-center gap-1.5 text-[11px]">
+          <span class="size-1.5 rounded-full bg-up"></span> TRC-20
+        </span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">网络费</span>
+        <span class="au-num text-[11px]">1.00 USDT</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">预计到账</span>
+        <span class="au-num text-[11px] text-primary">— USDT</span>
+      </div>
+    </section>
+
+    <p class="au-rise au-rise-5 mt-3 flex items-start gap-2 text-[10px] leading-relaxed text-faint">
+      <i class="ph ph-shield-check mt-0.5 shrink-0 text-primary"></i>
+      该地址已在白名单内，首次向新地址转账需二次验证。
+    </p>
+  </main>
+
+  <div class="au-bottom">
+    <div class="au-keypad" data-keypad="#amt" data-max="17984.65">
+      <button type="button" class="au-key" data-k="1">1</button>
+      <button type="button" class="au-key" data-k="2">2</button>
+      <button type="button" class="au-key" data-k="3">3</button>
+      <button type="button" class="au-key" data-k="4">4</button>
+      <button type="button" class="au-key" data-k="5">5</button>
+      <button type="button" class="au-key" data-k="6">6</button>
+      <button type="button" class="au-key" data-k="7">7</button>
+      <button type="button" class="au-key" data-k="8">8</button>
+      <button type="button" class="au-key" data-k="9">9</button>
+      <button type="button" class="au-key au-key-fn" data-k=".">.</button>
+      <button type="button" class="au-key" data-k="0">0</button>
+      <button type="button" class="au-key au-key-fn" data-k="del" aria-label="删除"><i class="ph ph-backspace"></i></button>
+    </div>
+    <button type="button" class="au-btn mt-2.5" data-amount-go disabled>下一步</button>
+  </div>
+</div>
+
+</body>
+</html>

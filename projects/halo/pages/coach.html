@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 营养师</title>
+<meta name="description" content="跟 AI 营养师聊饮食，用它读到的今日数据给出可执行建议。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-[150px]">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="text-center">
+        <h1 class="text-sm font-semibold">营养师 · 小衡</h1>
+        <p class="mt-0.5 flex items-center justify-center gap-1 text-[9px] text-mint"><i class="ph-fill ph-circle text-[5px]"></i> 在线 · 已读今日数据</p>
+      </div>
+      <button type="button" class="ha-icon-btn" aria-label="更多"><i class="ph ph-dots-three"></i></button>
+    </header>
+
+    <div class="ha-rise ha-rise-2 mt-3 flex justify-center">
+      <span class="rounded-pill bg-soft px-2.5 py-1 text-[9px] text-faint">今天 12:46</span>
+    </div>
+
+    <div class="ha-rise ha-rise-2 mt-3 flex items-start gap-2">
+      <span class="ha-ai-dot"><i class="ph ph-sparkle"></i></span>
+      <div class="max-w-[86%] rounded-card rounded-tl-md border border-line bg-surface px-3.5 py-3 shadow-card">
+        <p class="text-sm leading-relaxed text-ink">午餐这餐挺不错，蛋白质 42 g 基本到位。看了下你今天的数据，纤维只到 42%，晚上想补哪一块？</p>
+        <div class="mt-2.5 flex flex-col gap-1.5 border-t border-line pt-2.5">
+          <p class="flex items-start gap-1.5 text-xs text-muted"><i class="ph-fill ph-check-circle mt-0.5 shrink-0 text-mint"></i> 蛋白 72 / 110 g</p>
+          <p class="flex items-start gap-1.5 text-xs text-muted"><i class="ph-fill ph-warning-circle mt-0.5 shrink-0 text-amber"></i> 纤维 12 / 30 g</p>
+          <p class="flex items-start gap-1.5 text-xs text-muted"><i class="ph-fill ph-info mt-0.5 shrink-0 text-primary"></i> 晚餐可用 520 kcal</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 flex justify-end">
+      <div class="max-w-[78%] rounded-card rounded-tr-md bg-primary px-3.5 py-2.5 text-white shadow-blue">
+        <p class="text-sm leading-relaxed">补纤维吧，晚上不太想吃主食了</p>
+      </div>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 flex items-start gap-2">
+      <span class="ha-ai-dot"><i class="ph ph-sparkle"></i></span>
+      <div class="max-w-[86%] rounded-card rounded-tl-md border border-line bg-surface px-3.5 py-3 shadow-card">
+        <p class="text-sm leading-relaxed text-ink">那就把主食减到 40 g 藜麦，蔬菜加到 300 g，蛋白用豆腐和虾补。这样纤维能到 13 g，热量约 420 kcal。</p>
+        <a href="recipe.html" class="mt-2.5 flex items-center gap-2 rounded-field bg-primary-soft px-3 py-2.5">
+          <i class="ph ph-plant text-primary"></i>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-semibold text-ink">豆腐虾仁杂蔬碗</span>
+            <span class="block text-[9px] text-faint">420 kcal · 纤维 13 g · 蛋白 34 g</span>
+          </span>
+          <i class="ph ph-caret-right text-primary"></i>
+        </a>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <button type="button" class="ha-chip ha-chip-off">换成鱼</button>
+          <button type="button" class="ha-chip ha-chip-off">看采购清单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 flex justify-end">
+      <div class="max-w-[78%] rounded-card rounded-tr-md bg-primary px-3.5 py-2.5 text-white shadow-blue">
+        <p class="text-sm leading-relaxed">好，顺便帮我排到周日</p>
+      </div>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 flex items-start gap-2">
+      <span class="ha-ai-dot"><i class="ph ph-sparkle"></i></span>
+      <div class="max-w-[86%] rounded-card rounded-tl-md border border-line bg-surface px-3.5 py-3 shadow-card">
+        <p class="text-sm leading-relaxed text-ink">排好了，周四到周日都以高纤晚餐为主，周三留一顿自由吃。采购清单在下面。</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <span class="ha-chip ha-chip-on"><i class="ph ph-list-checks"></i> 7 天菜单</span>
+          <span class="ha-chip ha-chip-off"><i class="ph ph-shopping-cart"></i> 采购 18 项</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="ha-bottom">
+    <div class="ha-rail mb-2">
+      <button type="button" class="ha-chip ha-chip-off">今天还能吃什么</button>
+      <button type="button" class="ha-chip ha-chip-off">帮我排一周</button>
+      <button type="button" class="ha-chip ha-chip-off">为什么我总饿</button>
+    </div>
+    <div class="flex items-center gap-2">
+      <label class="relative flex-1">
+        <input type="text" class="ha-field pr-10" placeholder="说点什么，或问「这餐怎么样」" aria-label="输入消息">
+        <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-faint" aria-label="语音"><i class="ph ph-microphone"></i></button>
+      </label>
+      <button type="button" class="ha-dock-fab" aria-label="发送"><i class="ph ph-paper-plane-tilt"></i></button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

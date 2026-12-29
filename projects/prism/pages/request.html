@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 收款</title>
+<meta name="description" content="Prism 棱镜收款：我的收款码、指定金额收款、分享给朋友。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">收款</p>
+      <button type="button" class="pr-icon-btn" aria-label="分享收款码" data-sheet-open="sheet-share"><i class="ph ph-share-network"></i></button>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4 flex flex-col items-center rounded-card border border-line bg-surface px-5 py-5 shadow-card">
+      <span class="pr-merchant pr-merchant-m size-12 rounded-[16px]"><i class="ph ph-user text-xl"></i></span>
+      <p class="mt-2.5 text-sm font-semibold">军全 · 仲</p>
+      <p class="mt-0.5 text-xs text-faint">Prism 尾号 2149 · 收款即时到账</p>
+      <div class="pr-qr mt-4" data-qr="prism-collect-jq"></div>
+      <div class="mt-4 flex w-full gap-2.5">
+        <button type="button" class="pr-pill pr-pill-solid flex-1" data-sheet-open="sheet-amount"><i class="ph ph-plus"></i> 指定金额</button>
+        <button type="button" class="pr-pill flex-1" data-sheet-open="sheet-share"><i class="ph ph-download-simple"></i> 保存图片</button>
+      </div>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-3">
+      <h2 class="pr-section-title">收款方式</h2>
+      <a href="profile.html" class="pr-section-link">设置 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="pr-row">
+        <span class="pr-merchant"><i class="ph ph-qr-code"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">扫码收款</p>
+          <p class="mt-0.5 text-xs text-faint">对方扫你的码，直接入账</p>
+        </div>
+        <span class="pr-flag pr-flag-mint">已开启</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-device-mobile"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">手机号收款</p>
+          <p class="mt-0.5 text-xs text-faint">138 **** 6021</p>
+        </div>
+        <span class="pr-flag pr-flag-violet">已绑定</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-link"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">收款链接</p>
+          <p class="mt-0.5 text-xs text-faint">prism.pay/jq-2149</p>
+        </div>
+        <button type="button" class="pr-chip pr-chip-off" data-copy="prism.pay/jq-2149">复制</button>
+      </div>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-4">
+      <h2 class="pr-section-title">最近收款</h2>
+      <a href="transactions.html" class="pr-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-user"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">阿哲</p>
+          <p class="mt-0.5 text-xs text-faint">今天 12:04 · 扫码收款</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-mint">+¥280.00</p>
+      </a>
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-briefcase"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">澜图设计 · 项目尾款</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 25 日 · 转账收款</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-mint">+¥6,400.00</p>
+      </a>
+    </div>
+
+  </main>
+<div class="pr-veil" data-open="false"></div>
+<div class="pr-sheet" id="sheet-amount" data-open="false" role="dialog" aria-label="指定收款金额">
+  <div class="pr-sheet-bar" aria-hidden="true"></div>
+  <h2 class="mt-1 text-md font-semibold">指定收款金额</h2>
+  <p class="mt-1.5 text-xs text-muted">填好金额后，对方扫码会直接带出数字，不用再输。</p>
+  <label class="pr-inline mt-3">
+    <span class="text-sm font-semibold text-muted">¥</span>
+    <input type="text" class="w-full bg-transparent text-md font-semibold text-ink outline-none" placeholder="0.00" inputmode="decimal">
+  </label>
+  <div class="mt-3 flex gap-2">
+    <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>取消</button>
+    <button type="button" class="pr-btn flex-1" data-sheet-close>生成收款码</button>
+  </div>
+</div>
+
+<div class="pr-sheet" id="sheet-share" data-open="false" role="dialog" aria-label="分享收款码">
+  <div class="pr-sheet-bar" aria-hidden="true"></div>
+  <h2 class="mt-1 text-md font-semibold">分享收款码</h2>
+  <div class="mt-3 grid grid-cols-4 gap-2.5">
+    <button type="button" class="pr-quick pr-quick-v" data-sheet-close><i class="ph ph-chat-circle-dots"></i>微信</button>
+    <button type="button" class="pr-quick pr-quick-m" data-sheet-close><i class="ph ph-chat-teardrop-dots"></i>消息</button>
+    <button type="button" class="pr-quick pr-quick-p" data-sheet-close><i class="ph ph-envelope-simple"></i>邮件</button>
+    <button type="button" class="pr-quick pr-quick-a" data-sheet-close><i class="ph ph-link"></i>复制链接</button>
+  </div>
+  <button type="button" class="pr-btn-ghost mt-4 w-full" data-sheet-close>取消</button>
+</div>
+
+</div>
+
+</body>
+</html>

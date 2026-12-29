@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 我的</title>
+<meta name="description" content="伏特 Volt 个人中心：会员状态、累计充电数据、车辆与钱包入口。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+  <div class="vt-dots" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <h1 class="text-[15px] font-semibold">我的</h1>
+      <div class="flex items-center gap-2">
+        <a href="notifications.html" class="vt-icon-btn relative" aria-label="通知">
+          <i class="ph ph-bell"></i>
+          <span class="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-primary"></span>
+        </a>
+        <a href="support.html" class="vt-icon-btn" aria-label="设置"><i class="ph ph-gear-six"></i></a>
+      </div>
+    </header>
+
+    <section class="vt-hero vt-rise vt-rise-2 mt-4 px-5 pb-5 pt-5">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[16px] font-bold text-primary">JQ</span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-1.5 text-[15px] font-semibold">
+            Jquan
+            <span class="vt-badge vt-badge-free"><i class="ph ph-crown-simple"></i> PLUS</span>
+          </p>
+          <p class="mt-1 text-[10.5px] text-faint">138****6288 · 会员有效期至 2027-01-27</p>
+        </div>
+        <a href="plan.html" class="vt-chip vt-chip-off shrink-0">续费</a>
+      </div>
+
+      <div class="mt-4 grid grid-cols-3 gap-2 border-t border-white/6 pt-3">
+        <div>
+          <p class="text-[10px] text-faint">累计充电</p>
+          <p class="vt-num mt-1 text-[16px] font-semibold">1,284<span class="ml-0.5 text-[10px] font-normal text-faint">kWh</span></p>
+        </div>
+        <div class="border-l border-white/6 pl-3">
+          <p class="text-[10px] text-faint">充电次数</p>
+          <p class="vt-num mt-1 text-[16px] font-semibold">86<span class="ml-0.5 text-[10px] font-normal text-faint">次</span></p>
+        </div>
+        <div class="border-l border-white/6 pl-3">
+          <p class="text-[10px] text-faint">累计省下</p>
+          <p class="vt-num mt-1 text-[16px] font-semibold text-volt">1,143<span class="ml-0.5 text-[10px] font-normal text-faint">元</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="vt-rise vt-rise-3 mt-3 grid grid-cols-4 gap-2">
+      <a href="car.html" class="vt-action"><i class="ph ph-car"></i>我的车辆</a>
+      <a href="wallet.html" class="vt-action"><i class="ph ph-wallet"></i>钱包</a>
+      <a href="coupons.html" class="vt-action"><i class="ph ph-ticket"></i>优惠券</a>
+      <a href="invoice.html" class="vt-action"><i class="ph ph-receipt"></i>发票</a>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-4 flex flex-col gap-2.5">
+
+      <div class="rounded-card border border-line bg-surface px-4 py-1">
+        <a href="plan.html" class="vt-row">
+          <i class="ph ph-crown-simple w-5 text-[15px] text-primary"></i>
+          <div class="flex-1">
+            <p class="text-[12px]">伏特会员</p>
+            <p class="mt-0.5 text-[10px] text-faint">剩余 31 天 · 本月额度 144/200 kWh</p>
+          </div>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </a>
+        <a href="wallet.html" class="vt-row">
+          <i class="ph ph-credit-card w-5 text-[15px] text-primary"></i>
+          <div class="flex-1">
+            <p class="text-[12px]">支付方式</p>
+            <p class="mt-0.5 text-[10px] text-faint">伏特钱包 · 微信支付 · 招行 6688</p>
+          </div>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </a>
+        <a href="history.html" class="vt-row">
+          <i class="ph ph-file-text w-5 text-[15px] text-primary"></i>
+          <div class="flex-1">
+            <p class="text-[12px]">月度账单</p>
+            <p class="mt-0.5 text-[10px] text-faint">12 月共 8 笔 · ¥312.80</p>
+          </div>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </a>
+      </div>
+
+      <div class="rounded-card border border-line bg-surface px-4 py-1">
+        <a href="notifications.html" class="vt-row">
+          <i class="ph ph-bell w-5 text-[15px] text-primary"></i>
+          <span class="flex-1 text-[12px]">消息通知</span>
+          <span class="text-[10px] text-faint">已开启</span>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </a>
+        <a href="support.html" class="vt-row">
+          <i class="ph ph-headset w-5 text-[15px] text-primary"></i>
+          <span class="flex-1 text-[12px]">帮助与报障</span>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </a>
+        <div class="vt-row">
+          <i class="ph ph-shield-check w-5 text-[15px] text-primary"></i>
+          <span class="flex-1 text-[12px]">隐私与账号安全</span>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </div>
+        <div class="vt-row">
+          <i class="ph ph-translate w-5 text-[15px] text-primary"></i>
+          <span class="flex-1 text-[12px]">语言</span>
+          <span class="text-[10px] text-faint">简体中文</span>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </div>
+        <div class="vt-row">
+          <i class="ph ph-info w-5 text-[15px] text-primary"></i>
+          <span class="flex-1 text-[12px]">关于伏特</span>
+          <span class="vt-num text-[10px] text-faint">v1.4.0</span>
+          <i class="ph ph-caret-right text-[11px] text-faint"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="onboarding.html" class="vt-rise vt-rise-5 mt-3 flex items-center justify-center gap-1.5 rounded-field border border-line py-3 text-[11px] text-muted">
+      <i class="ph ph-sign-out"></i> 退出登录
+    </a>
+
+    <p class="mt-4 text-center text-[9.5px] leading-relaxed text-faint">
+      伏特新能源 · 浙ICP备2026011888号<br>
+      演示项目 · 数据均为虚构
+    </p>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab vt-tab-active" aria-current="page"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride 步野 · 状态样式</title>
+<meta name="description" content="加载骨架、空状态、网络异常与训练中断恢复。">
+<meta name="theme-color" content="#F1F7F5">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/sd-theme.css?v=20261228-b1">
+<link rel="stylesheet" href="../design-system/tokens/sd-ui.css?v=20261228-b1">
+<script src="../design-system/tokens/sd.config.js?v=20261228-b1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/sd-shell.js?v=20261228-b1" defer></script>
+</head>
+<body class="sd-app">
+
+<div class="sd-phone">
+  <div class="sd-notch" aria-hidden="true"></div>
+  <div class="sd-ambient" aria-hidden="true"></div>
+
+  <div class="sd-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="sd-screen relative z-10 pb-24">
+
+    <header class="sd-top sd-rise sd-rise-1">
+      <a href="profile.html" class="sd-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">状态样式</p>
+      <span class="size-10" aria-hidden="true"></span>
+    </header>
+
+    <h2 class="sd-rise sd-rise-2 mt-5 text-xs font-semibold tracking-[0.16em] uppercase text-faint">加载骨架</h2>
+
+    <div class="sd-rise sd-rise-2 mt-2.5 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-3">
+        <div class="sd-skel sd-skel-box size-12"></div>
+        <div class="min-w-0 flex-1">
+          <div class="sd-skel h-3.5 w-32"></div>
+          <div class="sd-skel mt-2 h-2.5 w-20"></div>
+        </div>
+      </div>
+      <div class="sd-skel sd-skel-box mt-3.5 h-24 w-full"></div>
+      <div class="mt-3 flex gap-2">
+        <div class="sd-skel h-8 w-20"></div>
+        <div class="sd-skel h-8 w-16"></div>
+      </div>
+    </div>
+
+    <div class="sd-rise sd-rise-3 mt-2.5 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-3">
+        <div class="sd-skel sd-skel-box size-11"></div>
+        <div class="min-w-0 flex-1">
+          <div class="sd-skel h-3 w-24"></div>
+          <div class="sd-skel mt-2 h-2.5 w-16"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sd-rise sd-rise-3 mt-6 text-xs font-semibold tracking-[0.16em] uppercase text-faint">空状态</h2>
+
+    <div class="sd-rise sd-rise-4 mt-2.5 rounded-card border border-dashed border-line bg-surface px-5 py-8 text-center shadow-card">
+      <span class="inline-flex size-14 items-center justify-center rounded-full bg-soft text-[24px] text-faint"><i class="ph ph-footprints"></i></span>
+      <p class="mt-3 text-sm font-semibold">还没有今天的步数</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-faint">戴上设备走一走，或手动添加一次记录</p>
+      <button type="button" class="sd-btn mt-4">
+        <i class="ph ph-plus"></i> 手动记录
+      </button>
+    </div>
+
+    <h2 class="sd-rise sd-rise-4 mt-6 text-xs font-semibold tracking-[0.16em] uppercase text-faint">网络异常</h2>
+
+    <div class="sd-rise sd-rise-5 mt-2.5 rounded-card border border-coral/25 bg-surface px-4 py-4 shadow-card">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-coral/14 text-coral-deep"><i class="ph ph-wifi-slash"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">同步失败，已存为本地草稿</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">这次训练记录不会丢，联网后自动补传。最后一次同步：08:12。</p>
+          <button type="button" class="sd-pill sd-pill-outline mt-2.5 px-3 py-1.5 text-xs"><i class="ph ph-arrows-clockwise"></i> 重试</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sd-rise sd-rise-5 mt-6 text-xs font-semibold tracking-[0.16em] uppercase text-faint">训练中断恢复</h2>
+
+    <div class="sd-rise sd-rise-6 mt-2.5 rounded-card border border-lime/30 bg-lime/12 p-4 shadow-card">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-lime-deep"><i class="ph ph-hourglass"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold text-lime-deep">上次训练没做完</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-soft">唤醒核心 · 哑铃入门，停在 5 / 8 个动作。要从头开始，还是接着练？</p>
+          <div class="mt-3 flex gap-2">
+            <a href="live.html" class="sd-btn flex-1 py-2.5 text-xs"><i class="ph ph-play"></i> 接着练</a>
+            <a href="workout.html" class="sd-btn-ghost flex-1 py-2.5">重新开始</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sd-rise sd-rise-6 mt-6 text-xs font-semibold tracking-[0.16em] uppercase text-faint">即将上线</h2>
+
+    <div class="sd-rise sd-rise-6 mt-2.5 rounded-card border border-line bg-soft p-4">
+      <div class="flex items-center justify-between">
+        <div class="min-w-0 flex-1 pr-3">
+          <p class="text-sm font-semibold">课程离线缓存</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">地铁、健身房没信号也能跟练，正在灰度 20% 用户。</p>
+        </div>
+        <span class="sd-badge sd-badge-violet">灰度中</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

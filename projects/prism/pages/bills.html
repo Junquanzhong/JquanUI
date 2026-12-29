@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 账单</title>
+<meta name="description" content="Prism 棱镜待缴账单：手机、宽带、订阅与生活缴费，支持自动扣款。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">账单</p>
+      <a href="profile.html" class="pr-icon-btn" aria-label="自动扣款设置"><i class="ph ph-gear-six"></i></a>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4">
+      <div class="pr-bankcard pr-billcard" role="group" aria-label="下一笔待缴账单">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="pr-card-meta">手机账单</p>
+            <p class="mt-1 text-sm font-semibold text-ink">138 **** 6021</p>
+          </div>
+          <span class="flex items-center gap-1 rounded-pill bg-white/85 px-2 py-1 text-xs font-semibold text-coral">
+            <i class="ph ph-clock"></i> 还剩 3 天
+          </span>
+        </div>
+        <div class="pr-card-body">
+          <p class="pr-card-meta">应缴金额</p>
+          <p class="pr-amt mt-1">¥2,050<span class="text-base font-semibold text-faint">.00</span></p>
+          <button type="button" class="pr-pill pr-pill-solid mt-2" data-sheet-open="sheet-paybill"><i class="ph ph-check"></i> 立即缴纳</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-3">
+      <h2 class="pr-section-title">本月待缴</h2>
+      <span class="pr-section-link">共 ¥2,324</span>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+
+      <button type="button" class="pr-row w-full text-left" data-sheet-open="sheet-paybill">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-device-mobile"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">手机话费 · 联通</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 31 日到期 <span class="pr-flag">3 天</span></p>
+        </div>
+        <p class="pr-amt-sm shrink-0">¥2,050</p>
+      </button>
+
+      <button type="button" class="pr-row w-full text-left" data-sheet-open="sheet-paybill">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-wifi-high"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">宽带续费 · 电信</p>
+          <p class="mt-0.5 text-xs text-faint">每月 20 日自动扣</p>
+        </div>
+        <p class="pr-amt-sm shrink-0">¥120</p>
+      </button>
+
+      <button type="button" class="pr-row w-full text-left" data-sheet-open="sheet-paybill">
+        <span class="pr-merchant pr-merchant-c"><i class="ph ph-drop"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">水费 · 甬城水务</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 30 日到期</p>
+        </div>
+        <p class="pr-amt-sm shrink-0">¥86</p>
+      </button>
+
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-play-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">Netflix 会员</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 27 日已扣 <span class="pr-flag pr-flag-mint">已完成</span></p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-faint">¥68</p>
+      </a>
+
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-4">
+      <h2 class="pr-section-title">自动扣款</h2>
+      <span class="pr-section-link">3 项已开</span>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="pr-row">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-wifi-high"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">宽带续费</p>
+          <p class="mt-0.5 text-xs text-faint">余额不足时提前 2 天提醒</p>
+        </div>
+        <button type="button" class="pr-switch" role="switch" aria-checked="true" aria-label="宽带自动扣款" data-switch><i></i></button>
+      </div>
+      <div class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-play-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">视频会员</p>
+          <p class="mt-0.5 text-xs text-faint">Netflix · 每月 27 日</p>
+        </div>
+        <button type="button" class="pr-switch" role="switch" aria-checked="true" aria-label="视频会员自动扣款" data-switch><i></i></button>
+      </div>
+      <div class="pr-row">
+        <span class="pr-merchant"><i class="ph ph-heart"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">公益月捐</p>
+          <p class="mt-0.5 text-xs text-faint">每月 1 日 · ¥20</p>
+        </div>
+        <button type="button" class="pr-switch" role="switch" aria-checked="false" aria-label="公益月捐自动扣款" data-switch><i></i></button>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-4 flex items-start gap-2 rounded-field bg-soft px-3.5 py-3">
+      <i class="ph ph-info mt-0.5 text-primary"></i>
+      <p class="text-xs leading-relaxed text-muted">手机账单金额比上月多 ¥32，多出的部分来自国际漫游。要拆开看明细，进手机账单详情。</p>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-5">
+      <h2 class="pr-section-title">已缴记录</h2>
+      <a href="transactions.html" class="pr-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-p"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">电费 · 国网</p>
+          <p class="mt-0.5 text-xs text-faint">11 月 28 日 · 已缴</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-faint">¥186</p>
+      </a>
+      <a href="tx.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-s"><i class="ph ph-device-mobile"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">手机话费 · 联通</p>
+          <p class="mt-0.5 text-xs text-faint">11 月 30 日 · 已缴</p>
+        </div>
+        <p class="pr-amt-sm shrink-0 text-faint">¥2,018</p>
+      </a>
+    </div>
+
+  </main>
+
+  <div class="pr-dock-fade" aria-hidden="true"></div>
+  <nav class="pr-dock" aria-label="主导航">
+    <a href="index.html" class="pr-tab"><i class="ph ph-house pr-tab-icon"></i>首页</a>
+    <a href="transactions.html" class="pr-tab"><i class="ph ph-receipt pr-tab-icon"></i>流水</a>
+    <a href="pay.html" class="pr-dock-fab" aria-label="扫码付款"><i class="ph ph-qr-code"></i></a>
+    <a href="analytics.html" class="pr-tab"><i class="ph ph-chart-line-up pr-tab-icon"></i>统计</a>
+    <a href="profile.html" class="pr-tab"><i class="ph ph-user pr-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="pr-veil" data-open="false"></div>
+  <div class="pr-sheet" id="sheet-paybill" data-open="false" role="dialog" aria-label="缴纳账单">
+    <div class="pr-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">确认缴纳</h2>
+    <div class="mt-3 rounded-field bg-field px-4 py-3">
+      <p class="flex items-center justify-between text-xs"><span class="text-muted">账单</span><span class="font-semibold text-ink">手机话费 · 联通</span></p>
+      <p class="mt-2 flex items-center justify-between text-xs"><span class="text-muted">付款方式</span><span class="font-semibold text-ink">活期钱包 · 2149</span></p>
+      <p class="mt-2 flex items-center justify-between text-xs"><span class="text-muted">应缴</span><span class="pr-amt-sm">¥2,050</span></p>
+    </div>
+    <div class="mt-3 flex gap-2">
+      <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>取消</button>
+      <button type="button" class="pr-btn flex-1" data-sheet-close>确认支付</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

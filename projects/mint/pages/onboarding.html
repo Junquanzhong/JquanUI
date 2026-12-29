@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 创建钱包</title>
+<meta name="description" content="非托管加密钱包，密钥只在你手里。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <span class="flex items-center gap-2 text-sm font-extrabold tracking-[0.2em] text-primary"><i class="ph-fill ph-leaf"></i>MINT</span>
+      <a href="index.html" class="text-xs font-semibold text-faint">稍后</a>
+    </div>
+
+    <div class="mi-rise mi-rise-2 mt-5">
+      <span class="mi-media mi-media-photo block">
+        <img src="../assets/media/flow.jpg" alt="薄荷绿流体玻璃" width="1200" height="900">
+      </span>
+    </div>
+
+    <h1 class="mi-rise mi-rise-3 mt-6 text-[27px] leading-tight font-bold tracking-tight text-ink">你的密钥<br>只在你手里</h1>
+    <p class="mi-rise mi-rise-3 mt-2.5 text-sm leading-relaxed text-muted">没有注册、没有邮箱。助记词本地加密，服务器上没有任何一份副本。</p>
+
+    <ul class="mi-rise mi-rise-4 mt-5 flex flex-col gap-3">
+      <li class="flex items-start gap-3">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><i class="ph ph-shield-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">非托管，签名为本地完成</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">私钥不出设备，我们看不到你的余额</p>
+        </div>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">六条链一个入口</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">以太坊、Solana、Base、Arbitrum、Polygon、Bitcoin</p>
+        </div>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><i class="ph ph-eye-slash"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">授权随时可撤</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-faint">哪个 dApp 拿过你的额度，一目了然</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="h-40" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 px-5 pb-6">
+    <a href="security.html" class="mi-btn w-full py-4"><i class="ph ph-plus"></i> 创建新钱包</a>
+    <a href="security.html" class="mi-btn-ghost mt-2.5 w-full py-3.5"><i class="ph ph-download-simple"></i> 导入已有钱包</a>
+    <p class="mt-4 text-center text-xs leading-relaxed text-faint">继续即表示你已阅读并同意服务条款<br>请务必自行备份助记词，丢失无法找回</p>
+  </div>
+</div>
+
+</body>
+</html>

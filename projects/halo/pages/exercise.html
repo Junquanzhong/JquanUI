@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 运动消耗</title>
+<meta name="description" content="记录运动消耗，看今日净热量与运动对目标的影响。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">运动消耗</h1>
+      <a href="trend.html" class="ha-icon-btn" aria-label="趋势"><i class="ph ph-chart-line-up"></i></a>
+    </header>
+
+    <section class="ha-rise ha-rise-2 mt-3 rounded-card border border-line bg-surface px-4 pb-4 pt-5 shadow-card">
+      <div class="flex justify-center">
+        <div class="ha-ring size-[196px]">
+          <svg viewBox="0 0 120 120" role="img" aria-label="今日运动消耗 80%">
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="52" stroke-width="10" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-mint" cx="60" cy="60" r="52" stroke-width="10" pathLength="100" data-arc="80"/>
+          </svg>
+          <div class="ha-ring-center">
+            <p class="text-[9.5px] tracking-[0.18em] text-faint">已消耗</p>
+            <p class="ha-num mt-1 text-[34px] font-semibold leading-none text-ink">318</p>
+            <p class="mt-1.5 text-xs text-faint">目标 400 kcal</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2 ha-stat-tight">
+        <div class="ha-stat">
+          <span class="ha-stat-k"><i class="ph ph-person-simple-run"></i> 运动</span>
+          <span class="ha-stat-v">42<span class="ha-stat-u"> 分钟</span></span>
+        </div>
+        <div class="ha-stat">
+          <span class="ha-stat-k"><i class="ph ph-sneaker-move"></i> 步数</span>
+          <span class="ha-stat-v">8,240</span>
+        </div>
+        <div class="ha-stat">
+          <span class="ha-stat-k"><i class="ph ph-fire"></i> 净热量</span>
+          <span class="ha-stat-v">968<span class="ha-stat-u"> kcal</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ha-section ha-rise ha-rise-3">
+      <h2 class="ha-section-title">快速记录</h2>
+      <span class="text-xs text-faint">按体重估算</span>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 grid grid-cols-3 gap-2">
+      <button type="button" class="ha-action ha-action-mint" data-sheet-open="ex-sheet"><i class="ph ph-person-simple-run"></i>跑步</button>
+      <button type="button" class="ha-action ha-action-blue" data-sheet-open="ex-sheet"><i class="ph ph-bicycle"></i>骑行</button>
+      <button type="button" class="ha-action ha-action-amber" data-sheet-open="ex-sheet"><i class="ph ph-person-simple-walk"></i>快走</button>
+      <button type="button" class="ha-action ha-action-violet" data-sheet-open="ex-sheet"><i class="ph ph-barbell"></i>力量</button>
+      <button type="button" class="ha-action ha-action-blue" data-sheet-open="ex-sheet"><i class="ph ph-swimming-pool"></i>游泳</button>
+      <button type="button" class="ha-action ha-action-mint" data-sheet-open="ex-sheet"><i class="ph ph-fire"></i>跳绳</button>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">今日运动</h2>
+      <span class="text-xs text-faint">2 条</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-v"><i class="ph ph-person-simple-run"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-sm font-semibold">慢跑
+            <span class="ha-badge ha-badge-mint">有氧</span>
+          </p>
+          <p class="mt-0.5 text-xs text-faint">07:10 · 32 分钟 · 配速 6'12"</p>
+          <div class="ha-bar ha-bar-mint ha-bar-thin mt-2"><i data-bar="80"></i></div>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">318</p>
+          <p class="text-[9px] text-faint">kcal</p>
+        </div>
+      </div>
+
+      <div class="ha-row items-start">
+        <span class="ha-food ha-food-c"><i class="ph ph-person-simple-walk"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-sm font-semibold">通勤步行
+            <span class="ha-badge ha-badge-blue">自动</span>
+          </p>
+          <p class="mt-0.5 text-xs text-faint">08:20 · 2,140 步 · 约 18 分钟</p>
+          <div class="ha-bar ha-bar-thin mt-2"><i data-bar="34"></i></div>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">82</p>
+          <p class="text-[9px] text-faint">kcal</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">今日时间线</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end justify-between gap-1">
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="40"></i></div>
+          <span class="text-[8.5px] text-faint">6</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="100"></i></div>
+          <span class="text-[8.5px] text-faint">8</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="18"></i></div>
+          <span class="text-[8.5px] text-faint">10</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="62"></i></div>
+          <span class="text-[8.5px] text-faint">12</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="30"></i></div>
+          <span class="text-[8.5px] font-semibold text-primary">14</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="12"></i></div>
+          <span class="text-[8.5px] text-faint">16</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center gap-1.5">
+          <div class="ha-vbar"><i data-bar="46"></i></div>
+          <span class="text-[8.5px] text-faint">18</span>
+        </div>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-faint">早间消耗最高，午后久坐 3 小时无活动，建议 15:00 起来走 5 分钟。</p>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-4 rounded-card border border-primary/20 bg-primary-soft p-4">
+      <p class="flex items-start gap-2 text-xs leading-relaxed text-ink">
+        <i class="ph-fill ph-sparkle mt-0.5 shrink-0 text-primary"></i>
+        今天摄入 1,286、消耗 318，净热量 968 kcal，离目标还有余量，晚餐可以正常吃。
+      </p>
+    </div>
+
+  </main>
+
+  <div class="ha-bottom">
+    <button type="button" class="ha-btn w-full" data-sheet-open="ex-sheet"><i class="ph ph-plus"></i> 记录一次运动</button>
+  </div>
+
+  <div class="ha-veil" data-open="false"></div>
+  <div class="ha-sheet" id="ex-sheet" data-open="false" role="dialog" aria-label="记录运动">
+    <div class="ha-sheet-bar" aria-hidden="true"></div>
+    <h3 class="text-sm font-semibold">记录运动</h3>
+    <div class="mt-3 flex flex-col gap-2.5">
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-faint">项目</span>
+          <input type="text" class="ha-field" value="慢跑" aria-label="运动项目">
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-faint">时长（分钟）</span>
+          <div class="flex items-center gap-1.5" data-step="5" data-step-min="5" data-step-max="240">
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="down" aria-label="减少">−</button>
+            <span class="ha-field ha-num flex-1 px-2 py-3 text-center text-sm"><span data-step-value>32</span></span>
+            <button type="button" class="ha-chip ha-chip-off" data-step-dir="up" aria-label="增加">+</button>
+          </div>
+        </label>
+      </div>
+      <div class="flex items-center justify-between rounded-field bg-field px-4 py-3">
+        <span class="text-xs text-muted">预计消耗</span>
+        <span class="ha-num text-[15px] font-semibold text-mint">318 <span class="text-xs font-normal text-faint">kcal</span></span>
+      </div>
+    </div>
+    <button type="button" class="ha-btn mt-3 w-full" data-sheet-close><i class="ph ph-check"></i> 保存</button>
+  </div>
+</div>
+
+</body>
+</html>

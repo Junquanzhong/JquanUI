@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rove 漫行 · 选车</title>
+<meta name="description" content="按车型、座位与动力筛选可用车辆。">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/rv-theme.css?v=20261228-a3">
+<link rel="stylesheet" href="../design-system/tokens/rv-ui.css?v=20261228-a3">
+<script src="../design-system/tokens/rv.config.js?v=20261228-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/rv-shell.js?v=20261228-a3" defer></script>
+</head>
+<body class="rv-app">
+
+<div class="rv-phone">
+  <div class="rv-notch" aria-hidden="true"></div>
+  <div class="rv-ambient" aria-hidden="true"></div>
+
+  <div class="rv-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="rv-screen relative z-10">
+
+    <header class="rv-top rv-rise rv-rise-1">
+      <a href="index.html" class="rv-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">选车</p>
+      <button type="button" class="rv-icon-btn" aria-label="筛选" data-sheet-open="sheet-filter"><i class="ph ph-sliders-horizontal"></i></button>
+    </header>
+
+    <div class="rv-rise rv-rise-2 mt-4 flex items-center gap-2.5 rounded-field border border-line bg-surface px-3.5 py-3">
+      <i class="ph ph-map-pin text-sky"></i>
+      <div class="min-w-0 flex-1">
+        <p class="text-[13px] font-semibold">天一广场店 · 还车同店</p>
+        <p class="mt-0.5 text-[10px] text-faint">今天 14:00 — 明天 16:00 · 1 天 2 小时</p>
+      </div>
+      <a href="booking.html" class="text-[11px] font-semibold text-primary">修改</a>
+    </div>
+
+    <div class="rv-rise rv-rise-2 mt-3 rv-seg" data-seg role="tablist" aria-label="车型类别">
+      <button type="button" role="tab" aria-selected="true">全部</button>
+      <button type="button" role="tab" aria-selected="false">经济</button>
+      <button type="button" role="tab" aria-selected="false">SUV</button>
+      <button type="button" role="tab" aria-selected="false">豪华</button>
+      <button type="button" role="tab" aria-selected="false">纯电</button>
+    </div>
+
+    <div class="rv-rise rv-rise-3 mt-3 rv-rail" data-filter-group="[data-car-list]">
+      <button type="button" class="rv-chip rv-chip-on" data-filter="all">全部 12</button>
+      <button type="button" class="rv-chip rv-chip-off" data-filter="free">免押金</button>
+      <button type="button" class="rv-chip rv-chip-off" data-filter="auto">自动挡</button>
+      <button type="button" class="rv-chip rv-chip-off" data-filter="big">5 座以上</button>
+      <button type="button" class="rv-chip rv-chip-off" data-filter="ev">纯电</button>
+    </div>
+
+    <div class="rv-rise rv-rise-3 mt-4 flex flex-col gap-3" data-car-list>
+
+      <a href="car.html" class="rv-car-card" data-tag="free auto">
+        <span class="rv-car-shot"><img src="../assets/cars/car-compact.jpg" alt="紧凑型轿车" width="1200" height="750"></span>
+        <span class="rv-car-body block">
+          <span class="flex items-start justify-between gap-2">
+            <span>
+              <span class="block text-[15px] font-semibold">Cordova 城市版</span>
+              <span class="mt-1 flex items-center gap-1.5 text-[10px] text-faint">
+                <span class="rv-chip-tag rv-chip-tag-mint">经济</span><span>4 座</span><span>·</span><span>自动</span><span>·</span><span>1.6L</span>
+              </span>
+            </span>
+            <span class="rv-badge rv-badge-mint">有车</span>
+          </span>
+          <span class="mt-2.5 flex items-end justify-between">
+            <span class="rv-price">¥198<span>/天</span></span>
+            <span class="text-[10px] text-faint">免押 · 800m</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="car.html" class="rv-car-card" data-tag="free auto big">
+        <span class="rv-car-shot"><img src="../assets/cars/car-suv.jpg" alt="中型 SUV" width="1200" height="750"></span>
+        <span class="rv-car-body block">
+          <span class="flex items-start justify-between gap-2">
+            <span>
+              <span class="block text-[15px] font-semibold">Terrano 5 座</span>
+              <span class="mt-1 flex items-center gap-1.5 text-[10px] text-faint">
+                <span class="rv-chip-tag">SUV</span><span>5 座</span><span>·</span><span>自动</span><span>·</span><span>2.0T</span>
+              </span>
+            </span>
+            <span class="rv-badge rv-badge-mint">有车</span>
+          </span>
+          <span class="mt-2.5 flex items-end justify-between">
+            <span class="rv-price">¥328<span>/天</span></span>
+            <span class="text-[10px] text-faint">免押 · 1.2km</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="car.html" class="rv-car-card" data-tag="free auto ev">
+        <span class="rv-car-shot"><img src="../assets/cars/car-electric.jpg" alt="纯电 SUV" width="1200" height="750"></span>
+        <span class="rv-car-body block">
+          <span class="flex items-start justify-between gap-2">
+            <span>
+              <span class="block text-[15px] font-semibold">Lumen E-SUV</span>
+              <span class="mt-1 flex items-center gap-1.5 text-[10px] text-faint">
+                <span class="rv-chip-tag rv-chip-tag-mint">纯电</span><span>5 座</span><span>·</span><span>520km</span>
+              </span>
+            </span>
+            <span class="rv-badge rv-badge-sky">充电免</span>
+          </span>
+          <span class="mt-2.5 flex items-end justify-between">
+            <span class="rv-price">¥268<span>/天</span></span>
+            <span class="text-[10px] text-faint">免押 · 2.4km</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="car.html" class="rv-car-card" data-tag="auto big">
+        <span class="rv-car-shot"><img src="../assets/cars/car-coupe.jpg" alt="豪华轿跑" width="1200" height="750"></span>
+        <span class="rv-car-body block">
+          <span class="flex items-start justify-between gap-2">
+            <span>
+              <span class="block text-[15px] font-semibold">Aurelia GT</span>
+              <span class="mt-1 flex items-center gap-1.5 text-[10px] text-faint">
+                <span class="rv-chip-tag rv-chip-tag-amber">豪华</span><span>4 座</span><span>·</span><span>自动</span><span>·</span><span>3.0T</span>
+              </span>
+            </span>
+            <span class="rv-badge rv-badge-amber">仅剩 1 辆</span>
+          </span>
+          <span class="mt-2.5 flex items-end justify-between">
+            <span class="rv-price">¥688<span>/天</span></span>
+            <span class="text-[10px] text-faint">押金 ¥2,000 · 3.6km</span>
+          </span>
+        </span>
+      </a>
+
+      <div class="rv-car-card opacity-60">
+        <span class="rv-car-shot"><img src="../assets/cars/car-compact.jpg" alt="紧凑型轿车" width="1200" height="750"></span>
+        <span class="rv-car-body block">
+          <span class="flex items-start justify-between gap-2">
+            <span>
+              <span class="block text-[15px] font-semibold">Cordova 旅行版</span>
+              <span class="mt-1 flex items-center gap-1.5 text-[10px] text-faint">
+                <span class="rv-chip-tag rv-chip-tag-mint">经济</span><span>5 座</span><span>·</span><span>自动</span><span>·</span><span>1.4T</span>
+              </span>
+            </span>
+            <span class="rv-badge">已租完</span>
+          </span>
+          <span class="mt-2.5 flex items-end justify-between">
+            <span class="rv-price">¥238<span>/天</span></span>
+            <span class="text-[10px] text-faint">明天 10:00 后可用</span>
+          </span>
+        </span>
+      </div>
+
+    </div>
+
+    <p class="rv-rise rv-rise-4 mt-4 text-center text-[10px] text-faint">价格为 24 小时打包价，超出每小时 ¥18</p>
+
+  </main>
+
+  <div class="rv-dock-fade" aria-hidden="true"></div>
+  <div class="absolute inset-x-4 bottom-4 z-30">
+    <a href="booking.html" class="rv-btn w-full shadow-blue"><i class="ph ph-check-circle"></i> 已选 Cordova 城市版 · 去下单</a>
+  </div>
+
+  <div class="rv-veil" data-open="false"></div>
+  <div class="rv-sheet" id="sheet-filter" data-open="false" role="dialog" aria-label="筛选条件">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <div class="flex items-center justify-between">
+      <h2 class="text-md font-semibold">筛选</h2>
+      <button type="button" class="text-[11px] font-semibold text-faint" data-sheet-close>重置</button>
+    </div>
+    <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">取送方式</p>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+      <button type="button" class="rv-opt rv-opt-on"><i class="ph ph-storefront text-sky"></i><span class="text-[12px] font-semibold">门店自取</span></button>
+      <button type="button" class="rv-opt"><i class="ph ph-truck text-faint"></i><span class="text-[12px] font-semibold text-muted">送车上门</span></button>
+    </div>
+    <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">车型</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <button type="button" class="rv-chip rv-chip-on">经济</button>
+      <button type="button" class="rv-chip rv-chip-off">SUV</button>
+      <button type="button" class="rv-chip rv-chip-off">豪华</button>
+      <button type="button" class="rv-chip rv-chip-off">纯电</button>
+      <button type="button" class="rv-chip rv-chip-off">7 座</button>
+    </div>
+    <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">价格上限</p>
+    <div class="mt-2.5">
+      <div class="rv-bar"><i data-bar="46"></i></div>
+      <div class="mt-1.5 flex justify-between text-[10px] text-faint"><span>¥150</span><span class="text-ink">¥420</span><span>¥800</span></div>
+    </div>
+    <div class="mt-5 flex gap-2">
+      <button type="button" class="rv-btn-ghost flex-1" data-sheet-close>取消</button>
+      <button type="button" class="rv-btn flex-1" data-sheet-close>查看 8 辆</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

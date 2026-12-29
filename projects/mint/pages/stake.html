@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 质押</title>
+<meta name="description" content="质押 MINT 拿年化收益，查看锁仓与累计奖励。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">质押</p>
+      <button type="button" class="mi-icon-btn" aria-label="说明" data-sheet-open="sheet-stake"><i class="ph ph-question"></i></button>
+    </div>
+
+    <section class="mi-hero-card mi-rise mi-rise-2 mt-4 p-5" data-maskable>
+      <div class="relative z-10 flex items-center gap-4">
+        <div class="mi-ring-wrap mi-arc-lime shrink-0" data-arc="84">
+          <svg class="mi-arc" width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
+            <circle class="mi-arc-track" cx="44" cy="44" r="37" stroke-width="8"></circle>
+            <circle class="mi-arc-fill" cx="44" cy="44" r="37" stroke-width="8"></circle>
+          </svg>
+          <div class="mi-ring-center">
+            <span class="mi-amount text-[17px] leading-none font-bold text-lime">8.4%</span>
+            <span class="mt-1 text-[9px] font-bold tracking-[0.12em] text-faint">APY</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold text-muted">30 天锁仓年化</p>
+          <p class="mi-amount mt-1.5 text-[24px] leading-none font-bold text-ink" data-count="38.42" data-count-fix="2" data-count-cur="+">+38.42</p>
+          <p class="mt-1.5 text-xs font-semibold text-faint">MINT 累计奖励 · 待领取</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mi-seg mi-rise mi-rise-3 mt-4" role="tablist" aria-label="锁仓期限" data-seg="lock">
+      <button type="button" role="tab" aria-selected="false" data-filter="flex">灵活</button>
+      <button type="button" role="tab" aria-selected="true" data-filter="30">30 天</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="90">90 天</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="180">180 天</button>
+    </div>
+
+    <div class="mi-card mi-rise mi-rise-4 mt-3 p-4">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-semibold text-muted">质押数量</p>
+        <p class="mi-amount text-xs font-semibold text-faint">可用 1,280.00</p>
+      </div>
+      <div class="mt-3 flex items-end gap-2">
+        <span class="mi-amount text-[32px] leading-none font-bold text-ink" id="stake-amt">1,200</span>
+        <span class="pb-1 text-sm font-bold text-muted">MINT</span>
+        <span class="ml-auto flex gap-1.5">
+          <button type="button" class="mi-pill mi-pill-ghost mi-pill-icon text-xs">25%</button>
+          <button type="button" class="mi-pill mi-pill-ghost mi-pill-icon text-xs">50%</button>
+          <button type="button" class="mi-pill mi-pill-teal text-xs">全部</button>
+        </span>
+      </div>
+      <div class="mi-bar mi-bar-lime mt-4"><i data-bar="94"></i></div>
+      <p class="mt-2.5 text-xs font-semibold text-faint">占总余额 93.8%</p>
+    </div>
+
+    <div class="mi-metrics mi-rise mi-rise-4 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">预计年收益</p>
+        <p class="mi-metric-v text-lime">100.8 MINT</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">每日</p>
+        <p class="mi-metric-v">0.276 MINT</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">解锁日期</p>
+        <p class="mi-metric-v">1 月 27 日</p>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-5">
+      <h2 class="mi-section-title">质押中的仓位</h2>
+      <a href="earn.html" class="mi-section-link">收益记录</a>
+    </div>
+
+    <section class="mi-glass mi-rise mi-rise-5 mt-3 p-4" data-maskable>
+      <div class="flex items-center gap-3">
+        <span class="mi-coin mi-coin-mint">M</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold">MINT · 30 天</p>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">1,200 已锁 · 剩余 18 天</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-lime">+32.34</p>
+          <p class="mt-0.5 text-xs font-semibold text-faint">待领取</p>
+        </div>
+      </div>
+      <div class="mt-3.5 flex gap-2">
+        <button type="button" class="mi-btn-lime flex-1 py-3 text-xs" data-copy="claim">领取奖励</button>
+        <a href="send.html" class="mi-btn-ghost flex-1 py-3">追加质押</a>
+      </div>
+    </section>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 px-5 pb-6">
+    <a href="tx.html" class="mi-btn-lime w-full py-4"><i class="ph ph-lightning"></i> 确认质押 1,200 MINT</a>
+  </div>
+
+  <div class="mi-veil" data-open="false"></div>
+  <div class="mi-sheet" id="sheet-stake" data-open="false" role="dialog" aria-label="质押说明">
+    <div class="mi-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">质押怎么算</h2>
+    <div class="mi-steps mt-4">
+      <div class="mi-step mi-step-on">
+        <p class="text-sm font-semibold">存入即开始计息</p>
+        <p class="mt-1 text-xs leading-relaxed text-faint">按秒累积，每天 00:00 结算一次快照。</p>
+      </div>
+      <div class="mi-step mi-step-on">
+        <p class="text-sm font-semibold">奖励可随时领取</p>
+        <p class="mt-1 text-xs leading-relaxed text-faint">领取不解除锁仓，手续费由协议补贴。</p>
+      </div>
+      <div class="mi-step">
+        <p class="text-sm font-semibold">到期自动解锁</p>
+        <p class="mt-1 text-xs leading-relaxed text-faint">到期后本金回到可用余额，不再计息。</p>
+      </div>
+    </div>
+    <button type="button" class="mi-btn mt-5 w-full" data-sheet-close>明白了</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "services": [
+    { "name": "Customer portal", "uptime": "99.99%", "incident": false },
+    { "name": "Field app API", "uptime": "99.97%", "incident": false },
+    { "name": "Sync service", "uptime": "99.92%", "incident": true },
+    { "name": "ERP connectors", "uptime": "99.95%", "incident": false },
+    { "name": "Identity & SSO", "uptime": "100%", "incident": false },
+    { "name": "Media pipeline", "uptime": "99.99%", "incident": false }
+  ],
+  "incidents": [
+    {
+      "tag": "Degraded · 41 min",
+      "tone": "warn",
+      "date": "6 Nov 2026 · 14:02 – 14:43 CET",
+      "title": "Sync queue backlog after connector retry storm",
+      "body": "One ERP connector retried a failing batch without backoff, saturating the queue. Field evidence kept queueing on device; delivery was delayed, nothing was lost.",
+      "fix": "exponential backoff with a jittered cap per connector, deployed 7 Nov. Queue depth now alerts at 40% of capacity."
+    },
+    {
+      "tag": "Partial · 9 min",
+      "tone": "ok",
+      "date": "2 Oct 2026 · 08:11 – 08:20 CET",
+      "title": "Invoice PDF archive timeout for two tenants",
+      "body": "A cold storage region took longer than the 8s budget to serve archive reads. Two tenants saw a spinner instead of a PDF; order data was unaffected.",
+      "fix": "archive reads now pre-warm on portal session start, plus a 20s fallback that streams the document instead of buffering it."
+    }
+  ]
+}

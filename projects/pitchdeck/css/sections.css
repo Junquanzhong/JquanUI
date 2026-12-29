@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Pitch Deck 2026 — deck section effects
+   首页只保留「原子类表达不了」的部分：
+   状态样式（aria / data-*）、组件内部结构（JquanUI tabs）、悬停时的
+   父子联动与关键帧细节。布局、间距、字号、颜色一律回到 index.html 的原子类。
+   ========================================================================== */
+
+/* ---------- 02 · roadmap：年份筛选态 ---------- */
+
+[data-tl-node][aria-pressed="true"] {
+  background: var(--pd-blue);
+  border-color: var(--pd-blue);
+  color: #fff;
+}
+
+[data-tl-node][aria-pressed="true"] [data-tl-dot] {
+  border-color: var(--pd-blue);
+  background: var(--pd-blue);
+  box-shadow: 0 0 0 4px rgba(43, 70, 255, 0.16);
+}
+
+/* 未命中当前年份的里程碑淡出，保留位置避免跳动 */
+[data-milestone][data-dim="on"] {
+  opacity: 0.26;
+}
+
+[data-milestone]:hover h3 {
+  color: var(--pd-blue);
+}
+
+/* 入场错峰：改 --pd-delay，避免同时拖慢悬停过渡 */
+[data-milestone]:nth-child(2) { --pd-delay: 50ms; }
+[data-milestone]:nth-child(3) { --pd-delay: 100ms; }
+[data-milestone]:nth-child(4) { --pd-delay: 150ms; }
+[data-milestone]:nth-child(5) { --pd-delay: 200ms; }
+[data-milestone]:nth-child(6) { --pd-delay: 250ms; }
+
+/* ---------- 03/04 · 图片容器：悬停推近 + 按钮箭头 ---------- */
+
+[data-zoom]:hover > img {
+  transform: scale(1.05);
+}
+
+[data-media-action]:hover > span {
+  transform: translateX(3px);
+}
+
+/* ---------- 05 · partnerships：浅色卡翻成品牌蓝 ---------- */
+
+[data-company] [data-company-mark] {
+  transition: transform var(--pd-dur-3) var(--pd-ease), color var(--pd-dur-3) var(--pd-ease);
+}
+
+[data-company]:hover [data-company-mark] {
+  transform: rotate(90deg) scale(1.06);
+}
+
+[data-company][data-tone="light"]:hover {
+  background: var(--pd-blue);
+  color: #fff;
+}
+
+[data-company][data-tone="light"]:hover [data-company-mark] {
+  color: #fff;
+}
+
+/* ---------- 05 · 箭头文字链 ---------- */
+
+[data-arrow-link]:hover > span {
+  transform: translateX(4px);
+}
+
+/* ---------- 06 · market：倾斜时压暗遮罩 ---------- */
+
+[data-tilt].is-tilting [data-scrim] {
+  opacity: 0.82;
+}
+
+/* ---------- 01 · 翻转卡提示箭头 ---------- */
+
+[data-flip]:hover [data-flip-hint] svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- 07 · JquanUI tabs：蓝色带内的下划线式标签 ---------- */
+
+[data-tech-tabs] [jq-tab-list] {
+  gap: 0;
+  border-bottom: 0;
+  overflow: visible;
+}
+
+[data-tech-tabs] .jq-tab {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 58px;
+  padding: 18px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.58);
+  transition: color var(--pd-dur-2) var(--pd-ease), background var(--pd-dur-2) var(--pd-ease);
+}
+
+[data-tech-tabs] .jq-tab:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-tech-tabs] .jq-tab + .jq-tab {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-tech-tabs] .jq-tab[aria-selected="true"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-tech-tabs] .jq-tab::after {
+  display: none;
+}
+
+[data-tech-tabs] [jq-tab-content] {
+  padding-top: 0;
+}
+
+@media (max-width: 767px) {
+  [data-tech-tabs] [jq-tab-list] {
+    flex-direction: column;
+  }
+
+  [data-tech-tabs] .jq-tab {
+    width: 100%;
+    flex: none;
+    border-left: 0;
+  }
+
+  [data-tech-tabs] .jq-tab + .jq-tab {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}

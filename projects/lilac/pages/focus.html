@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 专注</title>
+<meta name="description" content="开始一段专注，记录你的深度工作时间。">
+<meta name="theme-color" content="#16102E">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app li-live">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10 flex flex-col">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="index.html" class="li-live-ghost li-live-ghost-icon" aria-label="退出专注"><i class="ph ph-x"></i></a>
+      <p class="text-xs font-semibold tracking-[0.16em] text-white/60">专注中 · 线性代数</p>
+      <button type="button" class="li-live-ghost li-live-ghost-icon" aria-label="白噪音"><i class="ph ph-music-notes"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-9 flex flex-col items-center" data-timer>
+      <div class="li-ring-wrap" data-arc="74">
+        <svg class="li-arc li-arc-lime" width="248" height="248" viewBox="0 0 248 248" aria-hidden="true">
+          <circle class="li-arc-track" cx="124" cy="124" r="112" stroke-width="13"></circle>
+          <circle class="li-arc-fill" cx="124" cy="124" r="112" stroke-width="13"></circle>
+        </svg>
+        <div class="li-ring-center">
+          <div class="li-timer li-live-ring"><b data-timer-mm>24</b><span>:</span><b data-timer-ss>58</b></div>
+          <p class="mt-2 text-xs font-semibold text-white/50">今日第 3 段 · 目标 45 分</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center gap-2">
+        <button type="button" class="li-live-pause" data-timer-toggle aria-label="暂停或继续">
+          <i class="ph-fill ph-pause" data-timer-icon></i>
+        </button>
+        <span class="text-xs font-semibold text-white/55" data-timer-label>暂停</span>
+      </div>
+    </div>
+
+    <section class="li-rise li-rise-3 mt-7">
+      <div class="li-seg" data-seg="focus">
+        <button type="button" role="tab" aria-selected="true">25 分钟</button>
+        <button type="button" role="tab" aria-selected="false">45 分钟</button>
+        <button type="button" role="tab" aria-selected="false">60 分钟</button>
+      </div>
+
+      <div class="mt-3 flex items-center justify-center gap-2">
+        <button type="button" class="li-live-ghost"><i class="ph ph-cloud-rain text-sky"></i> 雨声</button>
+        <button type="button" class="li-live-ghost"><i class="ph ph-coffee text-amber"></i> 咖啡馆</button>
+        <button type="button" class="li-live-ghost"><i class="ph ph-piano-keys text-violet"></i> 钢琴</button>
+      </div>
+    </section>
+
+    <div class="li-live-card li-rise li-rise-4 mt-6 flex items-center gap-3 p-3.5">
+      <span class="li-tile-i li-tint-violet"><i class="ph ph-target"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-xs font-semibold text-white/85">本周深度工作时长</p>
+        <p class="mt-0.5 text-[10px] text-white/45">已超额完成目标的 118%</p>
+      </div>
+      <div class="text-right">
+        <p class="li-num text-sm font-bold text-white" data-count="8.4" data-count-dec="1"></p>
+        <p class="text-[10px] font-semibold text-white/45">小时</p>
+      </div>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex items-center justify-center gap-2">
+      <span class="li-live-tip"><i class="ph ph-moon-stars"></i> 已开勿扰</span>
+      <span class="li-live-tip"><i class="ph ph-headphones"></i> 耳机已连接</span>
+    </div>
+
+    <a href="index.html" class="li-rise li-rise-5 mt-5 mb-8 flex items-center justify-center gap-2 rounded-field border border-white/15 py-3 text-xs font-semibold text-white/70">
+      结束并记录这段时间 <i class="ph ph-arrow-right"></i>
+    </a>
+
+  </main>
+</div>
+
+</body>
+</html>

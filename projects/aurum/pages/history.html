@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 交易记录</title>
+<meta name="description" content="曜金 Aurum 交易记录：按月分组、类型筛选、状态与金额一览。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="index.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="text-center">
+        <p class="text-[14px] font-semibold leading-tight">交易记录</p>
+        <p class="au-num text-[10px] text-faint">共 128 笔</p>
+      </div>
+      <button type="button" class="au-icon-btn" aria-label="导出"><i class="ph ph-funnel"></i></button>
+    </header>
+
+    <div class="au-seg au-rise au-rise-2 mt-4">
+      <button type="button" data-seg-group="tx" aria-selected="true">全部</button>
+      <button type="button" data-seg-group="tx" aria-selected="false">转入</button>
+      <button type="button" data-seg-group="tx" aria-selected="false">转出</button>
+      <button type="button" data-seg-group="tx" aria-selected="false">兑换</button>
+    </div>
+
+    <section class="au-rise au-rise-3 mt-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[12px] font-semibold text-muted">今天</h2>
+        <span class="au-num text-[10px] text-faint">+$1,842.60</span>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface px-4">
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-up/12 text-[15px] text-up"><i class="ph ph-arrow-down-left"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">收款 · 林工</span>
+            <span class="block text-[10px] text-faint">10:24 · 已确认</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold text-up">+1,842.60 USDT</span>
+            <span class="au-num block text-[10px] text-faint">$1,842.60</span>
+          </span>
+        </a>
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[15px] text-primary"><i class="ph ph-arrows-left-right"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">兑换 USDT → BTC</span>
+            <span class="block text-[10px] text-faint">09:12 · 已确认</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold">+0.0012 BTC</span>
+            <span class="au-num block text-[10px] text-faint">-$368.20</span>
+          </span>
+        </a>
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-down/12 text-[15px] text-down"><i class="ph ph-arrow-up-right"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">转出 · 0x2c…90ab</span>
+            <span class="block text-[10px] text-faint">08:05 · 打包中 12/24</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold">-120.00 USDT</span>
+            <span class="au-badge au-badge-down mt-0.5">待确认</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[12px] font-semibold text-muted">12 月 24 日</h2>
+        <span class="au-num text-[10px] text-faint">-$1,985.68</span>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface px-4">
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[15px] text-primary"><i class="ph ph-lightning"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">理财申购 · USDT 活期</span>
+            <span class="block text-[10px] text-faint">21:40 · 年化 8.6%</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold">-2,000.00</span>
+            <span class="au-num block text-[10px] text-faint">USDT</span>
+          </span>
+        </a>
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-violet/12 text-[15px] text-violet"><i class="ph ph-gift"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">理财收益发放</span>
+            <span class="block text-[10px] text-faint">08:00 · 自动复投</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold text-up">+14.32</span>
+            <span class="au-num block text-[10px] text-faint">USDT</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[12px] font-semibold text-muted">12 月 20 日</h2>
+        <span class="au-num text-[10px] text-faint">-$3,879.45</span>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface px-4">
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-down/12 text-[15px] text-down"><i class="ph ph-arrow-up-right"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">转出 · 陈会计</span>
+            <span class="block text-[10px] text-faint">16:22 · 已确认 · 白名单</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold">-8,000.00</span>
+            <span class="au-num block text-[10px] text-faint">USDT</span>
+          </span>
+        </a>
+        <a href="tx.html" class="au-row">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[15px] text-primary"><i class="ph ph-arrows-left-right"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">兑换 ETH → USDT</span>
+            <span class="block text-[10px] text-faint">11:08 · 已确认</span>
+          </span>
+          <span class="text-right">
+            <span class="au-num block text-[12px] font-semibold">+4,120.55</span>
+            <span class="au-num block text-[10px] text-faint">USDT</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-5 text-center text-[10px] leading-relaxed text-faint">
+      默认展示近 90 天，可在筛选里调整区间
+    </p>
+    <button type="button" class="au-btn-ghost mt-3 w-full justify-center py-2.5">
+      <i class="ph ph-download-simple"></i> 导出 CSV
+    </button>
+  </main>
+
+  <div class="au-dock-fade" aria-hidden="true"></div>
+
+  <nav class="au-dock" aria-label="主导航">
+    <a href="index.html" class="au-tab">
+      <i class="ph ph-house au-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="market.html" class="au-tab">
+      <i class="ph ph-chart-line-up au-tab-icon"></i>
+      <span>行情</span>
+    </a>
+    <a href="swap.html" class="au-dock-fab" aria-label="兑换">
+      <i class="ph ph-arrows-left-right"></i>
+    </a>
+    <a href="earn.html" class="au-tab">
+      <i class="ph ph-lightning au-tab-icon"></i>
+      <span>理财</span>
+    </a>
+    <a href="me.html" class="au-tab">
+      <i class="ph ph-user au-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

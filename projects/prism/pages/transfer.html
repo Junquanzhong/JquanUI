@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 转账</title>
+<meta name="description" content="Prism 棱镜转账：选择收款人、数字键盘输入金额、备注与免手续费提示。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10 pb-6">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">转账</p>
+      <a href="accounts.html" class="pr-icon-btn" aria-label="切换付款账户"><i class="ph ph-arrows-left-right"></i></a>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4 flex items-center gap-3 rounded-card border border-line bg-surface p-3.5 shadow-card">
+      <span class="pr-merchant pr-merchant-p"><i class="ph ph-user"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">米娅 · 帕克</p>
+        <p class="mt-0.5 flex items-center gap-1.5 text-xs text-faint">
+          <i class="ph ph-bank"></i> 招商银行 · 尾号 6021
+        </p>
+      </div>
+      <button type="button" class="pr-chip pr-chip-off" data-sheet-open="sheet-payee">更换</button>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-6 text-center">
+      <p class="text-xs text-muted">转账金额</p>
+      <div class="pr-pad-amount mt-2">
+        <span class="text-2xl font-semibold text-muted">¥</span>
+        <b data-pad-output data-value="100">0</b>
+        <span class="pr-caret" aria-hidden="true"></span>
+      </div>
+      <p class="mt-2 text-xs text-faint">可用余额 ¥18,642.75 · 今日免手续费</p>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-4 flex gap-2">
+      <button type="button" class="pr-chip pr-chip-off flex-1 justify-center" data-key-quick="100">¥100</button>
+      <button type="button" class="pr-chip pr-chip-off flex-1 justify-center" data-key-quick="500">¥500</button>
+      <button type="button" class="pr-chip pr-chip-off flex-1 justify-center" data-key-quick="1000">¥1,000</button>
+      <button type="button" class="pr-chip pr-chip-off flex-1 justify-center" data-key-quick="2000">¥2,000</button>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-4">
+      <label class="flex items-center gap-2.5 rounded-field border border-line bg-field px-4 py-3">
+        <i class="ph ph-chat-circle-text text-muted"></i>
+        <input type="text" class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint" placeholder="加一句备注（选填）">
+      </label>
+    </div>
+
+    <div class="pr-rise pr-rise-6 mt-4" data-pad="[data-pad-output]">
+      <div class="pr-keypad">
+        <button type="button" class="pr-key" data-key="1">1</button>
+        <button type="button" class="pr-key" data-key="2">2</button>
+        <button type="button" class="pr-key" data-key="3">3</button>
+        <button type="button" class="pr-key" data-key="4">4</button>
+        <button type="button" class="pr-key" data-key="5">5</button>
+        <button type="button" class="pr-key" data-key="6">6</button>
+        <button type="button" class="pr-key" data-key="7">7</button>
+        <button type="button" class="pr-key" data-key="8">8</button>
+        <button type="button" class="pr-key" data-key="9">9</button>
+        <button type="button" class="pr-key pr-key-fn" data-key="clear">清空</button>
+        <button type="button" class="pr-key" data-key="0">0</button>
+        <button type="button" class="pr-key pr-key-fn" data-key="del" aria-label="删除"><i class="ph ph-backspace"></i></button>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-6 mt-4">
+      <a href="tx.html" class="pr-btn w-full">下一步 · 确认转账</a>
+    </div>
+
+  </main>
+<div class="pr-veil" data-open="false"></div>
+<div class="pr-sheet" id="sheet-payee" data-open="false" role="dialog" aria-label="选择收款人">
+  <div class="pr-sheet-bar" aria-hidden="true"></div>
+  <h2 class="mt-1 text-md font-semibold">最近收款人</h2>
+  <div class="mt-2">
+    <a href="transfer.html" class="pr-row">
+      <span class="pr-merchant pr-merchant-m"><i class="ph ph-user"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">阿哲</p>
+        <p class="mt-0.5 text-xs text-faint">建设银行 · 尾号 8842</p>
+      </div>
+      <i class="ph ph-caret-right text-faint"></i>
+    </a>
+    <a href="transfer.html" class="pr-row">
+      <span class="pr-merchant pr-merchant-a"><i class="ph ph-buildings"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">房东 · 王女士</p>
+        <p class="mt-0.5 text-xs text-faint">工商银行 · 尾号 1097</p>
+      </div>
+      <i class="ph ph-caret-right text-faint"></i>
+    </a>
+    <a href="transfer.html" class="pr-row">
+      <span class="pr-merchant pr-merchant-s"><i class="ph ph-briefcase"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">澜图设计 · 对公</p>
+        <p class="mt-0.5 text-xs text-faint">宁波银行 · 尾号 4402</p>
+      </div>
+      <i class="ph ph-caret-right text-faint"></i>
+    </a>
+  </div>
+  <button type="button" class="pr-btn-ghost mt-3 w-full" data-sheet-close>取消</button>
+</div>
+
+</div>
+
+</body>
+</html>

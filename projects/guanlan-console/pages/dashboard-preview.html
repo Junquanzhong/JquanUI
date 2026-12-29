@@ -2,139 +2,216 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>运营总览 | 观澜台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+  <title>Growth cockpit | 观澜台</title>
   <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
   <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
-  <script src="../../../dist/core/JquanUI@Core.js"></script><script src="../../../dist/components/i18n.js"></script>
-  <script src="../scripts/guanlan-controls.js"></script>
-  <script src="../scripts/guanlan-preferences.js?v=20260921-i18n-theme-11" defer></script><script src="../scripts/guanlan-data.js?v=20261115-admin5" defer></script>
-  <script src="../scripts/guanlan-interactions.js?v=20261115-admin13" defer></script>
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../scripts/guanlan-preferences.js?v=20261226-i18n-32" defer></script><script src="../scripts/guanlan-interactions.js?v=20261226-touch" defer></script>
 </head>
 <body class="gl-page overflow-x-hidden">
   <main class="gl-stage">
     <section class="gl-screen">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_88%_8%,rgba(100,200,255,0.22),transparent_30%),radial-gradient(circle_at_12%_90%,rgba(132,107,255,0.16),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.76))]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(132,107,255,0.20),transparent_32%),radial-gradient(circle_at_14%_4%,rgba(100,200,255,0.24),transparent_30%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.74))]"></div>
       <div class="gl-shell">
-        <aside class="gl-sidebar">
-          <a href="dashboard-preview.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a>
-          <nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4">
-            <div class="gl-nav-group"><a class="gl-nav-icon gl-nav-active" href="dashboard-preview.html" title="总览" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Workspace</p><a href="dashboard-preview.html" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem"><i class="ph ph-squares-four"></i>Operations overview</a><a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-house"></i>Workspace home</a><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-stack"></i>Content library</a></div></div>
-            <div class="gl-nav-group"><a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content</p><a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a><a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a><a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a></div></div>
-            <div class="gl-nav-group"><a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Content studio</p><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>New article</a><a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a><a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pencil-simple"></i>Edit current</a></div></div>
-            <div class="gl-nav-group"><a class="gl-nav-icon" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a><div class="gl-flyout-menu" role="menu"><p class="gl-flyout-menu-title">Administration</p><a href="settings.html#workspace-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-buildings"></i>Workspace</a><a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a><a href="settings.html#notifications-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell"></i>Notifications</a></div></div>
-          </nav>
-          <a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a>
-        </aside>
 
-        <section class="gl-content">
-          <header class="gl-toolbar">
+          <aside class="gl-sidebar">
+            <a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a>
+            <nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4">
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon gl-nav-active" href="home.html" title="首页" aria-haspopup="menu" aria-current="true"><i class="ph ph-squares-four text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Workspace</p>
+                  <a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a>
+                  <a href="states.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-layout"></i>States</a>
+                  <a href="dashboard-preview.html" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem" aria-current="page"><i class="ph ph-globe-hemisphere-west"></i>Growth cockpit</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a>
+                  <a href="task-center.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-list-checks"></i>Task center</a>
+                  <a href="notifications.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell-ringing"></i>Notifications</a>
+                  <a href="profile.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-circle"></i>Personal profile</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="list.html" title="内容" aria-haspopup="menu"><i class="ph ph-stack text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content</p>
+                  <a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a>
+                  <a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a>
+                  <a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a>
+                  <a href="editor.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a>
+                  <a href="categories.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-folder-open"></i>Categories</a>
+                  <a href="forms.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-textbox"></i>Forms</a>
+                  <a href="inquiries.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chat-circle-text"></i>Inquiries</a>
+                  <a href="single.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-dashed"></i>Single pages</a>
+                  <a href="orders.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shopping-cart"></i>Orders</a>
+                  <a href="quote.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Quotes</a>
+                  <a href="tags.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-tree-structure"></i>Taxonomy</a>
+                  <a href="seo.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-magnifying-glass"></i>SEO & redirects</a>
+                  <a href="import-export.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-arrows-left-right"></i>Import & export</a>
+                  <a href="recycle-bin.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-trash"></i>Recycle bin</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content studio</p>
+                  <a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>Structured form</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Administration</p>
+                  <a href="settings.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-sliders-horizontal"></i>Configuration</a>
+                  <a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a>
+                  <a href="accounts.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-identification-badge"></i>Accounts</a>
+                  <a href="billing.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-receipt"></i>Billing</a>
+                  <a href="model-designer.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-brackets-curly"></i>Model schema</a>
+                  <a href="media-library.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-images"></i>Media library</a>
+                  <a href="banners.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-image"></i>Banners</a>
+                  <a href="links.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-link-simple"></i>Links</a>
+                  <a href="templates.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-code"></i>Templates</a>
+                  <a href="review-queue.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-checks"></i>Review queue</a>
+                  <a href="audit-log.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-clock-counter-clockwise"></i>Audit log</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="sources.html" title="平台" aria-haspopup="menu"><i class="ph ph-plugs-connected text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Platform</p>
+                  <a href="sources.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-database"></i>Data sources</a>
+                  <a href="api-keys.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-key"></i>API keys</a>
+                  <a href="system-health.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pulse"></i>System health</a>
+                  <a href="integrations.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-puzzle-piece"></i>Integrations</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="members.html" title="成员与安全" aria-haspopup="menu"><i class="ph ph-users-three text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">People</p>
+                  <a href="members.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-list"></i>Members</a>
+                  <a href="permissions.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shield-checkered"></i>Permissions</a>
+                  <a href="security.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-lock-key"></i>Security</a>
+                </div>
+              </div>
+            </nav>
+            <a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a>
+          </aside>
+
+        <section class="gl-content xl:flex xl:flex-col animate-fade-in">
+          <header class="gl-toolbar mb-6 border-b-0 pb-0">
             <div>
-              <p class="gl-kicker mb-3">Workspace / Operations</p>
-              <h1 class="gl-section-title">运营总览</h1>
-              <p class="mt-2 text-sm text-muted">内容、审核、表单和站点流量的实时状态。</p>
+              <p class="gl-kicker mb-3">Workspace / Analytics</p>
+              <h1 class="gl-section-title text-3xl sm:text-4xl">Growth cockpit</h1>
+              <p class="mt-2 text-sm text-muted">区域态势、用户增长与内容覆盖，一屏读完本周经营状态。</p>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="gl-chip bg-mint/12 text-mint"><i class="ph ph-broadcast animate-pulse"></i>Live</span>
-              <button type="button" class="gl-action-soft" data-gl-dashboard-export><i class="ph ph-download-simple"></i><span>导出日报</span></button>
-              <a href="form.html" class="gl-action"><i class="ph ph-plus"></i><span>新建内容</span></a>
+            <div class="flex items-center gap-3">
+              <span class="gl-chip bg-mint/12 text-mint-deep"><i class="ph ph-broadcast"></i>Live · 30s</span>
+              <button type="button" class="gl-action"><i class="ph ph-export"></i><span>Export snapshot</span></button>
             </div>
           </header>
 
-          <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <article class="gl-panel flex items-start justify-between gap-4 p-5">
-              <div><p class="gl-label">今日访问</p><strong class="gl-number mt-2 block text-3xl" data-gl-kpi="visits">24,318</strong><p class="mt-2 text-xs font-bold text-mint"><i class="ph ph-trend-up"></i> 12.4% 较昨日</p></div>
-              <span class="gl-icon bg-primary/10 text-primary"><i class="ph ph-chart-line-up text-xl"></i></span>
+          <div class="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="gl-card p-5">
+              <div class="mb-5 flex items-center justify-between"><span class="gl-label">Total users</span><span class="gl-icon size-9 bg-violet"><i class="ph ph-users-three"></i></span></div>
+              <strong class="gl-number text-3xl">2,431,340</strong>
+              <p class="mt-3 text-xs font-bold text-mint-deep"><i class="ph ph-trend-up mr-1"></i>18.6% <span class="font-medium text-muted">vs last month</span></p>
             </article>
-            <article class="gl-panel flex items-start justify-between gap-4 p-5">
-              <div><p class="gl-label">待审核</p><strong class="gl-number mt-2 block text-3xl" data-gl-kpi="review">7</strong><p class="mt-2 text-xs font-bold text-orange"><i class="ph ph-clock"></i> 2 条超时</p></div>
-              <span class="gl-icon bg-amber/15 text-orange"><i class="ph ph-checks text-xl"></i></span>
+            <article class="gl-card p-5">
+              <div class="mb-5 flex items-center justify-between"><span class="gl-label">Active users</span><span class="gl-icon size-9 bg-primary"><i class="ph ph-user-check"></i></span></div>
+              <strong class="gl-number text-3xl">92,980</strong>
+              <p class="mt-3 text-xs font-bold text-primary"><i class="ph ph-gauge mr-1"></i>27% <span class="font-medium text-muted">Share</span></p>
             </article>
-            <article class="gl-panel flex items-start justify-between gap-4 p-5">
-              <div><p class="gl-label">今日表单</p><strong class="gl-number mt-2 block text-3xl" data-gl-kpi="submissions">18</strong><p class="mt-2 text-xs font-bold text-sky"><i class="ph ph-tray"></i> 3 条未处理</p></div>
-              <span class="gl-icon bg-sky/15 text-sky"><i class="ph ph-clipboard-text text-xl"></i></span>
+            <article class="gl-card p-5">
+              <div class="mb-5 flex items-center justify-between"><span class="gl-label">New users</span><span class="gl-icon size-9 bg-amber"><i class="ph ph-user-plus"></i></span></div>
+              <strong class="gl-number text-3xl">22,652</strong>
+              <p class="mt-3 text-xs font-bold text-orange-deep"><i class="ph ph-target mr-1"></i>67% <span class="font-medium text-muted">of goal</span></p>
             </article>
-            <article class="gl-panel flex items-start justify-between gap-4 p-5">
-              <div><p class="gl-label">已发布内容</p><strong class="gl-number mt-2 block text-3xl" data-gl-kpi="published">13</strong><p class="mt-2 text-xs font-bold text-muted"><i class="ph ph-database"></i> 共 25 条内容</p></div>
-              <span class="gl-icon bg-violet/15 text-violet"><i class="ph ph-stack text-xl"></i></span>
+            <article class="gl-card p-5">
+              <div class="mb-5 flex items-center justify-between"><span class="gl-label">Global reach</span><span class="gl-icon size-9 bg-sky"><i class="ph ph-globe-hemisphere-west"></i></span></div>
+              <strong class="gl-number text-3xl">53.43M</strong>
+              <p class="mt-3 text-xs font-bold text-sky"><i class="ph ph-map-pin mr-1"></i>4 <span class="font-medium text-muted">regions</span></p>
             </article>
           </div>
 
-          <div class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(340px,0.85fr)]">
-            <div class="min-w-0 space-y-4">
-              <section class="gl-form-section p-5">
-                <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-                  <div><h2 class="text-lg font-black text-ink">内容增长趋势</h2><p class="mt-1 text-xs text-muted">最近 30 天的发布量、访问量和表单转化。</p></div>
-                  <div class="flex items-center gap-3"><span class="gl-label">30 天</span><div class="flex items-center gap-4 text-xs font-bold"><span class="flex items-center gap-1.5 text-primary"><span class="size-2 rounded-full bg-primary"></span>发布</span><span class="flex items-center gap-1.5 text-orange"><span class="size-2 rounded-full bg-orange"></span>访问</span><span class="flex items-center gap-1.5 text-mint"><span class="size-2 rounded-full bg-mint"></span>表单</span></div></div>
-                </div>
-                <div class="relative rounded-2xl border border-line/60 bg-white/45 p-4">
-                  <div class="mb-3 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.16em] text-faint"><span>Traffic & content</span><span>Last synced just now</span></div>
-                  <svg viewBox="0 0 860 250" role="img" aria-label="内容增长趋势折线图" class="h-auto w-full overflow-visible">
-                    <g stroke="rgba(86,103,214,0.12)" stroke-width="1"><path d="M20 40 H840"/><path d="M20 90 H840"/><path d="M20 140 H840"/><path d="M20 190 H840"/></g>
-                    <path d="M20 170 C100 160, 130 120, 210 132 S310 92, 390 106 S480 54, 560 72 S680 38, 840 52" fill="none" stroke="#846BFF" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M20 190 C110 184, 150 164, 230 172 S340 142, 420 150 S520 116, 600 128 S720 96, 840 108" fill="none" stroke="#FFC84A" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M20 206 C120 202, 170 190, 250 196 S360 176, 440 184 S550 158, 630 168 S750 146, 840 152" fill="none" stroke="#4DD0A8" stroke-width="3" stroke-linecap="round"/>
-                    <g fill="#846BFF"><circle cx="210" cy="132" r="5"/><circle cx="560" cy="72" r="5"/><circle cx="840" cy="52" r="6"/></g>
-                  </svg>
-                  <div class="mt-2 flex justify-between text-[10px] font-bold text-faint"><span>10-16</span><span>10-23</span><span>10-30</span><span>11-06</span><span>11-15</span></div>
-                </div>
-              </section>
-
-              <div class="grid gap-4 md:grid-cols-2">
-                <section class="gl-form-section p-5">
-                  <div class="mb-4 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-ink">待办审核</h2><p class="mt-1 text-xs text-muted">按优先级排列的发布流程。</p></div><a href="review-queue.html" class="text-xs font-black text-primary">查看全部</a></div>
-                  <div class="space-y-3">
-                    <div class="flex items-center gap-3 rounded-2xl bg-white/60 p-3"><span class="gl-icon size-9 bg-amber/15 text-orange"><i class="ph ph-package"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">Atlas Analytics Suite</p><p class="text-xs text-muted">Alex Wu · 48 分钟前</p></div><span class="gl-status bg-amber/15 text-orange">审核</span></div>
-                    <div class="flex items-center gap-3 rounded-2xl bg-white/60 p-3"><span class="gl-icon size-9 bg-orange/15 text-orange"><i class="ph ph-newspaper"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">Data Quality Playbook</p><p class="text-xs text-muted">Sam Rivera · 昨天</p></div><span class="gl-status bg-amber/15 text-orange">审核</span></div>
-                    <div class="flex items-center gap-3 rounded-2xl bg-white/60 p-3"><span class="gl-icon size-9 bg-violet/15 text-violet"><i class="ph ph-megaphone"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">November release notes</p><p class="text-xs text-muted">Mina Chen · 今天 09:20</p></div><span class="gl-status bg-primary/10 text-primary">草稿</span></div>
-                  </div>
-                </section>
-
-                <section class="gl-form-section p-5">
-                  <div class="mb-4 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-ink">最近内容</h2><p class="mt-1 text-xs text-muted">最新更新的文章与产品。</p></div><a href="list.html" class="text-xs font-black text-primary">内容库</a></div>
-                  <div class="divide-y divide-line/60">
-                    <a href="detail.html?id=CNT-2038" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span class="gl-icon size-8 bg-orange"><i class="ph ph-newspaper"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">Q3 Regional Growth Report</p><p class="text-xs text-muted">CNT-2038 · 12 分钟前</p></div><i class="ph ph-arrow-up-right text-faint"></i></a>
-                    <a href="detail.html?id=PRD-1082" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span class="gl-icon size-8 bg-sky"><i class="ph ph-package"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">Atlas Analytics Suite</p><p class="text-xs text-muted">PRD-1082 · 48 分钟前</p></div><i class="ph ph-arrow-up-right text-faint"></i></a>
-                    <a href="detail.html?id=CNT-2034" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span class="gl-icon size-8 bg-violet"><i class="ph ph-pencil-simple"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-ink">The New Operating Model</p><p class="text-xs text-muted">CNT-2034 · 昨天</p></div><i class="ph ph-arrow-up-right text-faint"></i></a>
-                  </div>
-                </section>
+          <div class="grid gap-5 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_380px]">
+            <article class="gl-panel relative flex min-h-[420px] flex-col overflow-hidden p-5 sm:p-6">
+              <div class="relative z-10 mb-4 flex items-start justify-between gap-4">
+                <div><p class="gl-label mb-1">Coverage map</p><h2 class="text-xl font-black text-ink">Regional activity</h2></div>
+                <span class="gl-chip"><i class="ph ph-globe"></i>Worldwide</span>
               </div>
+
+              <div class="relative min-h-[260px] flex-1">
+                <div class="absolute -bottom-[52%] -right-[26%] aspect-square w-[92%] rounded-full bg-[radial-gradient(circle_at_42%_35%,rgba(255,255,255,0.96),rgba(203,218,247,0.86)_32%,rgba(133,157,240,0.94)_63%,rgba(89,107,232,0.98)_100%)] shadow-[0_28px_80px_rgba(77,_91,_160,0.18)]"></div>
+                <div class="absolute -bottom-[52%] -right-[26%] aspect-square w-[92%] rounded-full border border-white/55 bg-[repeating-linear-gradient(60deg,rgba(255,255,255,0.42)_0_2px,transparent_2px_18px),repeating-linear-gradient(120deg,rgba(255,255,255,0.32)_0_2px,transparent_2px_18px)] opacity-70"></div>
+
+                <div class="gl-map-marker left-[40%] top-[10%]"><span class="gl-icon size-9 bg-violet"><i class="ph ph-bank"></i></span><span><span class="block text-xs text-muted">Toronto</span>53,430,001</span></div>
+                <div class="gl-map-marker left-[28%] top-[36%]"><span class="gl-icon size-9 bg-sky"><i class="ph ph-buildings"></i></span><span><span class="block text-xs text-muted">Memphis</span>12,320,300</span></div>
+                <div class="gl-map-marker left-[56%] top-[50%]"><span class="gl-icon size-9 bg-orange"><i class="ph ph-factory"></i></span><span><span class="block text-xs text-muted">Manaus</span>23,180,290</span></div>
+                <div class="gl-map-marker right-[20%] bottom-[10%]"><span class="gl-icon size-9 bg-mint"><i class="ph ph-storefront"></i></span><span><span class="block text-xs text-muted">Sao Paulo</span>41,790,031</span></div>
+
+                <article class="gl-card absolute bottom-0 left-0 hidden w-52 p-4 sm:block">
+                  <div class="mb-2 flex items-center justify-between"><span class="gl-label">Trend</span><strong class="text-ink">92,980</strong></div>
+                  <svg viewBox="0 0 190 64" role="img" aria-label="趋势折线" class="h-14 w-full overflow-visible">
+                    <path d="M2 48 C30 46, 35 16, 65 24 S108 44, 132 20 S162 42, 188 46" fill="none" stroke="#846BFF" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M2 52 C22 50, 40 31, 62 33 S99 39, 122 35 S156 48, 188 51" fill="none" stroke="#FFC84A" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </article>
+              </div>
+
+              <div class="relative z-10 mt-4 flex flex-wrap items-center gap-2">
+                <span class="gl-chip"><i class="ph ph-map-trifold"></i>4 regions</span>
+                <span class="gl-chip"><i class="ph ph-warehouse"></i>12 hubs</span>
+                <span class="gl-chip bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>All routes healthy</span>
+              </div>
+            </article>
+
+            <div class="flex flex-col gap-5 xl:min-h-0">
+              <article class="gl-panel flex flex-1 flex-col p-5 sm:p-6">
+                <div class="mb-4 flex items-center justify-between"><div><p class="gl-label mb-1">Top markets</p><h2 class="text-lg font-black text-ink">Most engaged</h2></div><button type="button" class="text-xs font-bold text-primary">See all</button></div>
+                <div class="flex flex-1 flex-col justify-between gap-2.5">
+                  <div>
+                    <div class="mb-1 flex items-center justify-between text-xs font-bold text-ink"><span>United States</span><span class="text-muted">58,546</span></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line/60"><span class="block h-full w-full rounded-full bg-violet"></span></div>
+                  </div>
+                  <div>
+                    <div class="mb-1 flex items-center justify-between text-xs font-bold text-ink"><span>China</span><span class="text-muted">44,768</span></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line/60"><span class="block h-full w-3/4 rounded-full bg-primary"></span></div>
+                  </div>
+                  <div>
+                    <div class="mb-1 flex items-center justify-between text-xs font-bold text-ink"><span>India</span><span class="text-muted">34,788</span></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line/60"><span class="block h-full w-7/12 rounded-full bg-orange"></span></div>
+                  </div>
+                  <div>
+                    <div class="mb-1 flex items-center justify-between text-xs font-bold text-ink"><span>France</span><span class="text-muted">23,769</span></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line/60"><span class="block h-full w-5/12 rounded-full bg-amber"></span></div>
+                  </div>
+                  <div>
+                    <div class="mb-1 flex items-center justify-between text-xs font-bold text-ink"><span>Spain</span><span class="text-muted">12,400</span></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line/60"><span class="block h-full w-1/5 rounded-full bg-mint"></span></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gl-panel p-5 sm:p-6">
+                <div class="mb-3 flex items-center justify-between"><div><p class="gl-label mb-1">Month over month</p><h2 class="text-lg font-black text-ink">Monthly new users</h2></div><span class="gl-status bg-mint/12 text-mint-deep">+23%</span></div>
+                <table class="w-full table-fixed text-sm">
+                  <caption class="sr-only">月度新增用户</caption>
+                  <thead><tr class="border-b border-line/70 text-xs text-faint"><th class="py-1.5 text-left font-black">Month</th><th class="py-1.5 text-right font-black">New</th><th class="py-1.5 text-right font-black">Total</th></tr></thead>
+                  <tbody class="text-muted">
+                    <tr class="border-b border-line/50"><td class="py-1.5 font-bold text-ink">January</td><td class="py-1.5 text-right">8,430</td><td class="py-1.5 text-right">21,320</td></tr>
+                    <tr class="border-b border-line/50"><td class="py-1.5 font-bold text-ink">February</td><td class="py-1.5 text-right">12,543</td><td class="py-1.5 text-right">44,313</td></tr>
+                    <tr><td class="py-1.5 font-bold text-ink">March</td><td class="py-1.5 text-right">15,208</td><td class="py-1.5 text-right">61,904</td></tr>
+                  </tbody>
+                </table>
+              </article>
             </div>
-
-            <aside class="min-w-0 space-y-4">
-              <section class="gl-panel relative overflow-hidden p-5">
-                <div class="relative z-10 flex items-start justify-between gap-3">
-                  <div><p class="gl-kicker mb-2">Realtime network</p><h2 class="text-xl font-black text-ink">区域访问态势</h2><p class="mt-1 text-xs text-muted">全球节点流量与内容分发状态。</p></div>
-                  <span class="gl-chip bg-white/70 text-primary"><span class="size-1.5 rounded-full bg-mint animate-pulse"></span>LIVE</span>
-                </div>
-                <div class="relative mt-3 h-[300px] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_48%,rgba(132,107,255,0.16),transparent_58%)]">
-                  <canvas id="dashboard-globe" width="760" height="600" class="h-full w-full" aria-label="动态全球节点装饰"></canvas>
-                  <div class="pointer-events-none absolute left-3 top-3"><span class="gl-status bg-white/80 text-primary shadow-soft"><i class="ph ph-map-pin"></i>上海 · 42ms</span></div>
-                  <div class="pointer-events-none absolute right-3 top-16"><span class="gl-status bg-white/80 text-sky shadow-soft"><i class="ph ph-map-pin"></i>Frankfurt · 68ms</span></div>
-                  <div class="pointer-events-none absolute bottom-3 left-3"><span class="gl-status bg-white/80 text-orange shadow-soft"><i class="ph ph-map-pin"></i>Virginia · 91ms</span></div>
-                </div>
-                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div class="rounded-xl bg-white/60 px-2 py-2"><p class="text-[10px] font-black uppercase tracking-wider text-faint">Nodes</p><p class="mt-1 text-lg font-black text-ink">24</p></div>
-                  <div class="rounded-xl bg-white/60 px-2 py-2"><p class="text-[10px] font-black uppercase tracking-wider text-faint">Req/s</p><p class="mt-1 text-lg font-black text-primary" data-gl-kpi="rps">1,286</p></div>
-                  <div class="rounded-xl bg-white/60 px-2 py-2"><p class="text-[10px] font-black uppercase tracking-wider text-faint">Uptime</p><p class="mt-1 text-lg font-black text-mint">99.98%</p></div>
-                </div>
-              </section>
-
-              <section class="gl-form-section p-5">
-                <div class="mb-4 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-ink">区域分布</h2><p class="mt-1 text-xs text-muted">按访问来源排序。</p></div><span class="gl-label">This week</span></div>
-                <div class="space-y-3">
-                  <div><div class="mb-1 flex items-center justify-between text-xs font-bold"><span class="text-ink">中国</span><span class="text-muted">44.7%</span></div><div class="h-2 overflow-hidden rounded-full bg-primary/10"><div class="h-full w-[78%] rounded-full bg-primary"></div></div></div>
-                  <div><div class="mb-1 flex items-center justify-between text-xs font-bold"><span class="text-ink">北美</span><span class="text-muted">24.2%</span></div><div class="h-2 overflow-hidden rounded-full bg-sky/10"><div class="h-full w-[56%] rounded-full bg-sky"></div></div></div>
-                  <div><div class="mb-1 flex items-center justify-between text-xs font-bold"><span class="text-ink">欧洲</span><span class="text-muted">18.6%</span></div><div class="h-2 overflow-hidden rounded-full bg-violet/10"><div class="h-full w-[42%] rounded-full bg-violet"></div></div></div>
-                  <div><div class="mb-1 flex items-center justify-between text-xs font-bold"><span class="text-ink">亚太其他</span><span class="text-muted">12.5%</span></div><div class="h-2 overflow-hidden rounded-full bg-orange/10"><div class="h-full w-[31%] rounded-full bg-orange"></div></div></div>
-                </div>
-                <a href="audit-log.html" class="mt-5 inline-flex items-center gap-2 text-xs font-black text-primary">查看站点审计 <i class="ph ph-arrow-up-right"></i></a>
-              </section>
-            </aside>
           </div>
         </section>
       </div>
     </section>
   </main>
+  <script src="../scripts/guanlan-command.js?v=20261226-e" defer></script>
 </body>
 </html>

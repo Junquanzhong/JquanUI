@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 比特币</title>
+<meta name="description" content="曜金 Aurum 币种详情：价格、K 线周期切换、持仓盈亏与链上数据。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10 pb-32">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="market.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="flex items-center gap-2">
+        <span class="au-coin au-coin-btc au-coin-sm">₿</span>
+        <div>
+          <p class="text-[13px] font-semibold leading-tight">比特币</p>
+          <p class="text-[10px] text-faint">BTC / USDT</p>
+        </div>
+      </div>
+      <button type="button" class="au-icon-btn" aria-label="加入自选"><i class="ph ph-star"></i></button>
+    </header>
+
+    <section class="au-rise au-rise-2 mt-5">
+      <p class="au-num text-[32px] font-semibold leading-none tracking-tight">$306,860.42</p>
+      <p class="mt-2 flex items-center gap-2 text-[11px]">
+        <span class="au-badge au-badge-up"><i class="ph ph-trend-up"></i> +2.14%</span>
+        <span class="au-num text-faint">+$6,428.10 · 24h</span>
+      </p>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-4">
+      <div class="au-kline">
+        <div data-series-view="intraday" hidden>
+          <svg viewBox="0 0 320 150" role="img" aria-label="比特币日内分时图">
+            <defs>
+              <linearGradient id="auFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D8FF3E" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#D8FF3E" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,110 L16,104 L32,108 L48,96 L64,100 L80,88 L96,92 L112,78 L128,84 L144,72 L160,76 L176,64 L192,70 L208,58 L224,62 L240,50 L256,56 L272,44 L288,48 L304,38 L304,150 L0,150 Z" fill="url(#auFill)"/>
+            <polyline points="0,110 16,104 32,108 48,96 64,100 80,88 96,92 112,78 128,84 144,72 160,76 176,64 192,70 208,58 224,62 240,50 256,56 272,44 288,48 304,38" fill="none" stroke="#D8FF3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="0" y1="38" x2="304" y2="38" stroke="#D8FF3E" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div data-series-view="day">
+          <svg viewBox="0 0 320 150" role="img" aria-label="比特币日线 K 图">
+            <polyline points="14,111 33,107 52,103 71,98 90,93 109,89 128,84 147,78 166,72 185,66 204,61 223,57 242,52 261,47 280,43 299,38" fill="none" stroke="rgba(216,255,62,0.55)" stroke-width="1.4" stroke-linejoin="round"/>
+            <g stroke-width="1" opacity="0.75">
+              <line x1="14" y1="96" x2="14" y2="124" stroke="#4ADE80"/>
+              <line x1="33" y1="98" x2="33" y2="116" stroke="#FF6B5E"/>
+              <line x1="52" y1="88" x2="52" y2="118" stroke="#4ADE80"/>
+              <line x1="71" y1="90" x2="71" y2="106" stroke="#FF6B5E"/>
+              <line x1="90" y1="78" x2="90" y2="106" stroke="#4ADE80"/>
+              <line x1="109" y1="80" x2="109" y2="98" stroke="#FF6B5E"/>
+              <line x1="128" y1="76" x2="128" y2="98" stroke="#4ADE80"/>
+              <line x1="147" y1="64" x2="147" y2="90" stroke="#4ADE80"/>
+              <line x1="166" y1="66" x2="166" y2="84" stroke="#FF6B5E"/>
+              <line x1="185" y1="58" x2="185" y2="84" stroke="#4ADE80"/>
+              <line x1="204" y1="60" x2="204" y2="76" stroke="#FF6B5E"/>
+              <line x1="223" y1="48" x2="223" y2="76" stroke="#4ADE80"/>
+              <line x1="242" y1="50" x2="242" y2="68" stroke="#FF6B5E"/>
+              <line x1="261" y1="40" x2="261" y2="68" stroke="#4ADE80"/>
+              <line x1="280" y1="42" x2="280" y2="58" stroke="#FF6B5E"/>
+              <line x1="299" y1="28" x2="299" y2="58" stroke="#4ADE80"/>
+            </g>
+            <g>
+              <rect x="9.5" y="104" width="9" height="14" rx="1.5" fill="#4ADE80"/>
+              <rect x="28.5" y="104" width="9" height="6" rx="1.5" fill="#FF6B5E"/>
+              <rect x="47.5" y="96" width="9" height="14" rx="1.5" fill="#4ADE80"/>
+              <rect x="66.5" y="96" width="9" height="4" rx="1.5" fill="#FF6B5E"/>
+              <rect x="85.5" y="86" width="9" height="14" rx="1.5" fill="#4ADE80"/>
+              <rect x="104.5" y="86" width="9" height="6" rx="1.5" fill="#FF6B5E"/>
+              <rect x="123.5" y="84" width="9" height="8" rx="1.5" fill="#4ADE80"/>
+              <rect x="142.5" y="72" width="9" height="12" rx="1.5" fill="#4ADE80"/>
+              <rect x="161.5" y="72" width="9" height="6" rx="1.5" fill="#FF6B5E"/>
+              <rect x="180.5" y="66" width="9" height="12" rx="1.5" fill="#4ADE80"/>
+              <rect x="199.5" y="66" width="9" height="4" rx="1.5" fill="#FF6B5E"/>
+              <rect x="218.5" y="56" width="9" height="14" rx="1.5" fill="#4ADE80"/>
+              <rect x="237.5" y="56" width="9" height="6" rx="1.5" fill="#FF6B5E"/>
+              <rect x="256.5" y="48" width="9" height="14" rx="1.5" fill="#4ADE80"/>
+              <rect x="275.5" y="48" width="9" height="4" rx="1.5" fill="#FF6B5E"/>
+              <rect x="294.5" y="36" width="9" height="16" rx="1.5" fill="#4ADE80"/>
+            </g>
+          </svg>
+        </div>
+
+        <div data-series-view="month" hidden>
+          <svg viewBox="0 0 320 150" role="img" aria-label="比特币月线 K 图">
+            <polyline points="20,110 51,106 82,102 113,89 144,91 175,84 206,68 237,66 268,55 299,45" fill="none" stroke="rgba(216,255,62,0.55)" stroke-width="1.4" stroke-linejoin="round"/>
+            <g stroke-width="1" opacity="0.75">
+              <line x1="20" y1="92" x2="20" y2="126" stroke="#4ADE80"/>
+              <line x1="51" y1="98" x2="51" y2="120" stroke="#FF6B5E"/>
+              <line x1="82" y1="84" x2="82" y2="118" stroke="#4ADE80"/>
+              <line x1="113" y1="78" x2="113" y2="100" stroke="#4ADE80"/>
+              <line x1="144" y1="80" x2="144" y2="102" stroke="#FF6B5E"/>
+              <line x1="175" y1="66" x2="175" y2="102" stroke="#4ADE80"/>
+              <line x1="206" y1="54" x2="206" y2="80" stroke="#4ADE80"/>
+              <line x1="237" y1="58" x2="237" y2="78" stroke="#FF6B5E"/>
+              <line x1="268" y1="42" x2="268" y2="78" stroke="#4ADE80"/>
+              <line x1="299" y1="32" x2="299" y2="58" stroke="#4ADE80"/>
+            </g>
+            <g>
+              <rect x="13" y="100" width="14" height="20" rx="2" fill="#4ADE80"/>
+              <rect x="44" y="100" width="14" height="12" rx="2" fill="#FF6B5E"/>
+              <rect x="75" y="92" width="14" height="20" rx="2" fill="#4ADE80"/>
+              <rect x="106" y="86" width="14" height="6" rx="2" fill="#4ADE80"/>
+              <rect x="137" y="86" width="14" height="10" rx="2" fill="#FF6B5E"/>
+              <rect x="168" y="74" width="14" height="22" rx="2" fill="#4ADE80"/>
+              <rect x="199" y="62" width="14" height="12" rx="2" fill="#4ADE80"/>
+              <rect x="230" y="62" width="14" height="8" rx="2" fill="#FF6B5E"/>
+              <rect x="261" y="50" width="14" height="20" rx="2" fill="#4ADE80"/>
+              <rect x="292" y="40" width="14" height="10" rx="2" fill="#4ADE80"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mt-1 flex items-center justify-between px-1 text-[9px] text-faint">
+          <span>09:30</span>
+          <span>13:00</span>
+          <span>17:00</span>
+          <span>21:00</span>
+          <span>收盘</span>
+        </div>
+      </div>
+
+      <div class="au-seg mt-3">
+        <button type="button" data-seg-group="kd" data-series="intraday" aria-selected="false">日内</button>
+        <button type="button" data-seg-group="kd" data-series="day" aria-selected="true">7 天</button>
+        <button type="button" data-seg-group="kd" data-series="month" aria-selected="false">1 月</button>
+      </div>
+    </section>
+
+    <section class="au-lime-edge au-rise au-rise-4 mt-5 rounded-card px-4 py-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[10px] text-muted">我的持仓</p>
+          <p class="au-num mt-1 text-[19px] font-semibold">0.1842 BTC</p>
+          <p class="au-num mt-0.5 text-[11px] text-faint">≈ $56,522.18 · 成本 $48,120.00</p>
+        </div>
+        <span class="au-badge au-badge-up">+17.46%</span>
+      </div>
+      <div class="mt-3.5 flex items-center justify-between text-[10px] text-faint">
+        <span>浮盈 +$8,402.18</span>
+        <span>占总资产 44%</span>
+      </div>
+      <div class="au-bar mt-2"><i class="block w-[44%]"></i></div>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-5">
+      <h2 class="au-section-title">市场数据</h2>
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">24h 最高</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">$309,412</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">24h 最低</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">$298,204</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">24h 成交</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">$38.6B</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">流通市值</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">$6.06T</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">流通量</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">19.74M</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-[10px] text-faint">市值占比</p>
+          <p class="au-num mt-1 text-[12px] font-semibold">26.0%</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-6 mt-5">
+      <h2 class="au-section-title">关于比特币</h2>
+      <p class="mt-2 text-[12px] leading-relaxed text-muted">
+        比特币是首个去中心化数字货币，由中本聪于 2009 年发布。总量恒定 2100 万枚，每 4 年产量减半一次，被广泛视为"数字黄金"。
+      </p>
+      <div class="mt-3 flex items-center gap-2">
+        <a href="tx.html" class="au-chip au-chip-off"><i class="ph ph-link"></i> 链上浏览器</a>
+        <a href="history.html" class="au-chip au-chip-off"><i class="ph ph-clock-counter-clockwise"></i> 我的记录</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="au-bottom">
+    <div class="grid grid-cols-2 gap-2.5">
+      <a href="swap.html" class="au-btn-ghost justify-center py-3.5">卖出</a>
+      <a href="swap.html" class="au-btn">买入 BTC</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

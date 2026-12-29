@@ -1,0 +1,571 @@
+/* ==========================================================================
+   Inner pages (pricing · about · contact)
+   Atomic utilities carry layout, spacing, type scale and colour.
+   This file only holds what atoms cannot express: brand aura, price card
+   states, comparison table behaviour, form feedback, marquee, clocks.
+   ========================================================================== */
+
+/* ---------- page shell ---------- */
+
+.in-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--pd-header-h) + clamp(48px, 6vw, 88px));
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+.in-hero::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 62vw;
+  height: 62vw;
+  max-width: 860px;
+  max-height: 860px;
+  background: radial-gradient(circle at 60% 40%, rgba(43, 70, 255, 0.12), rgba(43, 70, 255, 0) 62%);
+  pointer-events: none;
+}
+
+.in-hero--band {
+  background:
+    radial-gradient(120% 90% at 82% 0%, rgba(43, 70, 255, 0.1), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #fbfbfe 0%, #ffffff 62%);
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.in-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--pd-navy);
+}
+
+.in-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform var(--pd-dur-5) var(--pd-ease);
+}
+
+.in-art:hover img {
+  transform: scale(1.06);
+}
+
+.in-art figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 20px 16px;
+  background: linear-gradient(180deg, rgba(5, 9, 28, 0), rgba(5, 9, 28, 0.72));
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.in-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pd-blue);
+}
+
+.in-kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- fluid display type (clamp is not expressible as a static atom) ---------- */
+
+/* ---------- shared card ---------- */
+
+/* ---------- pricing ---------- */
+
+.price-toggle[data-billing="annual"] .price-toggle__thumb {
+  transform: translateX(100%);
+}
+
+.price-toggle button {
+  position: relative;
+  z-index: 1;
+  padding: 9px 18px;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--pd-muted);
+  cursor: pointer;
+  transition: color var(--pd-dur-2) var(--pd-ease);
+}
+
+.price-toggle button[aria-pressed="true"] {
+  color: var(--pd-ink);
+}
+
+.price-toggle button em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pd-blue);
+}
+
+.price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 26px 30px;
+  border: 1px solid var(--pd-line);
+  border-radius: 6px;
+  background: #fff;
+  transition: transform var(--pd-dur-3) var(--pd-ease), box-shadow var(--pd-dur-3) var(--pd-ease), border-color var(--pd-dur-3) var(--pd-ease);
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  border-color: #cfd5ea;
+  box-shadow: 0 40px 70px -50px rgba(10, 16, 45, 0.7);
+}
+
+.price-card--featured {
+  border-color: transparent;
+  background: var(--pd-blue);
+  color: #fff;
+  box-shadow: 0 50px 90px -60px rgba(27, 47, 209, 0.9);
+}
+
+.price-card--featured:hover {
+  box-shadow: 0 56px 100px -58px rgba(27, 47, 209, 0.95);
+}
+
+.price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-size: clamp(38px, 3.4vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-amount small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+
+.price-amount.is-bumped {
+  animation: price-bump var(--pd-dur-3) var(--pd-ease);
+}
+
+@keyframes price-bump {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.price-list li {
+  display: flex;
+  gap: 10px;
+}
+
+.price-list li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 7px;
+  margin-top: 6px;
+  border-left: 1.6px solid var(--pd-blue);
+  border-bottom: 1.6px solid var(--pd-blue);
+  transform: rotate(-45deg);
+}
+
+.price-card--featured .price-list {
+  border-top-color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.price-card--featured .price-list li::before {
+  border-color: #fff;
+}
+
+.price-card--featured .price-note,
+.price-card--featured .price-amount small,
+.price-card--featured .in-label {
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 1;
+}
+
+.price-card--featured .pd-btn.pd-btn--light:hover {
+  background: #fff;
+}
+
+/* comparison table */
+
+.cmp-table caption {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pd-muted);
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--pd-line);
+  vertical-align: middle;
+}
+
+.cmp-table thead th {
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pd-muted);
+  background: #fbfbfe;
+}
+
+.cmp-table tbody th {
+  font-weight: 500;
+  color: var(--pd-ink);
+}
+
+.cmp-table td {
+  color: var(--pd-muted);
+}
+
+.cmp-table tbody tr:last-child th,
+.cmp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cmp-table tbody tr:hover th,
+.cmp-table tbody tr:hover td {
+  background: rgba(43, 70, 255, 0.035);
+}
+
+.cmp-table .cmp-yes {
+  color: var(--pd-ink);
+}
+
+.cmp-table .cmp-dash {
+  color: #b9bece;
+}
+
+/* ---------- about ---------- */
+
+.tl-row {
+  position: relative;
+  display: grid;
+  gap: 10px 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--pd-line);
+  transition: padding-left var(--pd-dur-3) var(--pd-ease), background var(--pd-dur-3) var(--pd-ease);
+}
+
+.tl-row:hover {
+  padding-left: 10px;
+  background: linear-gradient(90deg, rgba(43, 70, 255, 0.04), rgba(43, 70, 255, 0));
+}
+
+.tl-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--pd-blue);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--pd-dur-3) var(--pd-ease);
+}
+
+.tl-row:hover::before {
+  transform: scaleY(1);
+}
+
+.team-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 120% at 20% 0%, #3d55ff 0%, #1b2fd1 48%, #0a1230 100%);
+  color: #fff;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.team-tile--mist {
+  background: var(--pd-mist);
+  color: var(--pd-ink);
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 56px;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- contact ---------- */
+
+.in-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--pd-line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--pd-muted);
+  cursor: pointer;
+  transition: border-color var(--pd-dur-2) var(--pd-ease), color var(--pd-dur-2) var(--pd-ease), background var(--pd-dur-2) var(--pd-ease);
+}
+
+.in-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.in-chip:hover {
+  border-color: #c8cee2;
+  color: var(--pd-ink);
+}
+
+.pd-form .in-chip {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pd-muted);
+}
+
+.pd-form .in-chip:hover {
+  color: var(--pd-ink);
+}
+
+.in-chip:has(input:checked) {
+  border-color: var(--pd-blue);
+  background: rgba(43, 70, 255, 0.06);
+  color: var(--pd-ink);
+}
+
+/* filter buttons (aria-pressed) share the same look as checked radios */
+.in-chip[aria-pressed="true"] {
+  border-color: var(--pd-blue);
+  background: rgba(43, 70, 255, 0.06);
+  color: var(--pd-ink);
+}
+
+.in-chip--static {
+  cursor: default;
+}
+
+.in-chip--static:hover {
+  border-color: var(--pd-line);
+  color: var(--pd-muted);
+}
+
+.in-chip:has(input:focus-visible) {
+  outline: 2px solid var(--pd-blue);
+  outline-offset: 2px;
+}
+
+.in-success {
+  display: none;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid rgba(43, 70, 255, 0.24);
+  border-radius: 6px;
+  background: rgba(43, 70, 255, 0.05);
+}
+
+.in-success[data-state="on"] {
+  display: flex;
+}
+
+.in-success p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2b3046;
+}
+
+/* ---------- shared band ---------- */
+
+.in-band::before {
+  content: "";
+  position: absolute;
+  inset: -60% -20% auto;
+  height: 120%;
+  background: radial-gradient(46% 60% at 78% 18%, rgba(255, 255, 255, 0.26), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- faq ---------- */
+
+.in-faq details {
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.in-faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 2px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.in-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.in-faq summary span {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 6px;
+}
+
+.in-faq summary span::before,
+.in-faq summary span::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--pd-dur-3) var(--pd-ease);
+}
+
+.in-faq summary span::after {
+  transform: rotate(90deg);
+}
+
+.in-faq details[open] summary span::after {
+  transform: rotate(0deg);
+}
+
+.in-faq p {
+  margin: 0;
+  padding: 0 2px 22px;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--pd-muted);
+}
+
+/* ---------- motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track,
+  .price-amount.is-bumped {
+    animation: none;
+  }
+
+  .price-card,
+  .in-art img,
+  .tl-row {
+    transition: none;
+  }
+}
+
+/* sticky column: positioning the engine cannot express with atoms */
+
+@media (min-width: 1024px) {
+  .in-side.in-side {
+    position: sticky;
+    top: calc(var(--pd-header-h) + 32px);
+  }
+}
+
+@media (max-width: 720px) {
+  .in-hero {
+    padding-top: calc(var(--pd-header-h) + 40px);
+  }
+  .price-card {
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* keep the four plan chips on one row on small phones */
+  .in-chip {
+    padding: 6px 10px;
+    font-size: 12px;
+    letter-spacing: 0.005em;
+  }
+
+  .in-chip-row.in-chip-row {
+    gap: 5px;
+  }
+}
+
+/* pinned first column — the measure label must stay visible while a wide
+   table is scrolled sideways on a phone */
+@media (max-width: 860px) {
+  .cmp-table--pinned th:first-child,
+  .cmp-table--pinned td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 108px;
+    padding-right: 12px;
+    background: #fff;
+    box-shadow: 1px 0 0 var(--pd-line);
+  }
+  .cmp-table--pinned thead th:first-child {
+    background: #fbfbfe;
+  }
+  .cmp-table--pinned tbody tr:hover th:first-child {
+    background: #f7f8ff;
+  }
+}

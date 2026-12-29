@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+  <title>Orders | Guanlan Console</title>
+  <link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+  <script src="../design-system/tokens/guanlan-jquan.config.js"></script>
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script><script src="../../../dist/components/i18n.js"></script>
+  <script src="../../../dist/components/overlayManager.js"></script><script src="../../../dist/components/select.js"></script>
+  <script src="../scripts/guanlan-controls.js" defer></script>
+  <script src="../scripts/guanlan-preferences.js?v=20261226-i18n-32" defer></script><script src="../scripts/guanlan-interactions.js?v=20261226-touch" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      JquanUI.use(JquanUIComponents.overlayManager);
+      JquanUI.use(JquanUIComponents.select);
+    });
+  </script>
+</head>
+<body class="gl-page overflow-x-hidden">
+  <main class="gl-stage">
+    <section class="gl-screen">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_90%_8%,rgba(100,200,255,0.2),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(238,245,255,0.72))]"></div>
+      <div class="gl-shell">
+
+          <aside class="gl-sidebar">
+            <a href="home.html" class="grid size-9 place-items-center rounded-full bg-[conic-gradient(from_20deg,#FF6F86,#846BFF,#64C8FF,#FF6F86)] p-1 shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)]" aria-label="观澜台首页"><span class="size-full rounded-full bg-white"></span></a>
+            <nav aria-label="主导航" class="flex gap-2 lg:flex-col lg:gap-4">
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="home.html" title="首页" aria-haspopup="menu"><i class="ph ph-squares-four text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Workspace</p>
+                  <a href="home.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-squares-four"></i>Overview</a>
+                  <a href="states.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-layout"></i>States</a>
+                  <a href="dashboard-preview.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-globe-hemisphere-west"></i>Growth cockpit</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chart-line-up"></i>Growth report</a>
+                  <a href="task-center.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-list-checks"></i>Task center</a>
+                  <a href="notifications.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-bell-ringing"></i>Notifications</a>
+                  <a href="profile.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-circle"></i>Personal profile</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon gl-nav-active" href="list.html" title="内容" aria-haspopup="menu" aria-current="true"><i class="ph ph-stack text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content</p>
+                  <a href="list.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-files"></i>All content</a>
+                  <a href="list.html?type=article" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-newspaper"></i>Articles</a>
+                  <a href="list.html?type=product" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-package"></i>Products</a>
+                  <a href="editor.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-plus-circle"></i>New article</a>
+                  <a href="categories.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-folder-open"></i>Categories</a>
+                  <a href="forms.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-textbox"></i>Forms</a>
+                  <a href="inquiries.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-chat-circle-text"></i>Inquiries</a>
+                  <a href="single.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-dashed"></i>Single pages</a>
+                  <a href="orders.html" class="gl-flyout-menu-link gl-flyout-menu-active" role="menuitem" aria-current="page"><i class="ph ph-shopping-cart"></i>Orders</a>
+                  <a href="quote.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Quotes</a>
+                  <a href="tags.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-tree-structure"></i>Taxonomy</a>
+                  <a href="seo.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-magnifying-glass"></i>SEO & redirects</a>
+                  <a href="import-export.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-arrows-left-right"></i>Import & export</a>
+                  <a href="recycle-bin.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-trash"></i>Recycle bin</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="form.html" title="内容工作台" aria-haspopup="menu"><i class="ph ph-pencil-simple-line text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Content studio</p>
+                  <a href="form.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-plus"></i>Structured form</a>
+                  <a href="detail.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-file-text"></i>Open report</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="settings.html" title="配置中心" aria-haspopup="menu"><i class="ph ph-sliders-horizontal text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Administration</p>
+                  <a href="settings.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-sliders-horizontal"></i>Configuration</a>
+                  <a href="settings.html#members-panel" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-users-three"></i>Members & roles</a>
+                  <a href="accounts.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-identification-badge"></i>Accounts</a>
+                  <a href="billing.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-receipt"></i>Billing</a>
+                  <a href="model-designer.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-brackets-curly"></i>Model schema</a>
+                  <a href="media-library.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-images"></i>Media library</a>
+                  <a href="banners.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-image"></i>Banners</a>
+                  <a href="links.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-link-simple"></i>Links</a>
+                  <a href="templates.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-code"></i>Templates</a>
+                  <a href="review-queue.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-checks"></i>Review queue</a>
+                  <a href="audit-log.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-clock-counter-clockwise"></i>Audit log</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="sources.html" title="平台" aria-haspopup="menu"><i class="ph ph-plugs-connected text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">Platform</p>
+                  <a href="sources.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-database"></i>Data sources</a>
+                  <a href="api-keys.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-key"></i>API keys</a>
+                  <a href="system-health.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-pulse"></i>System health</a>
+                  <a href="integrations.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-puzzle-piece"></i>Integrations</a>
+                </div>
+              </div>
+              <div class="gl-nav-group">
+                <a class="gl-nav-icon" href="members.html" title="成员与安全" aria-haspopup="menu"><i class="ph ph-users-three text-xl"></i></a>
+                <div class="gl-flyout-menu" role="menu">
+                  <p class="gl-flyout-menu-title">People</p>
+                  <a href="members.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-user-list"></i>Members</a>
+                  <a href="permissions.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-shield-checkered"></i>Permissions</a>
+                  <a href="security.html" class="gl-flyout-menu-link" role="menuitem"><i class="ph ph-lock-key"></i>Security</a>
+                </div>
+              </div>
+            </nav>
+            <a href="login.html" class="hidden size-10 items-center justify-center rounded-full bg-white text-faint shadow-[0_16px_40px_rgba(86,_103,_214,_0.12)] lg:inline-flex" title="退出"><i class="ph ph-sign-out text-xl"></i></a>
+          </aside>
+        <section class="gl-content animate-fade-in">
+          <header class="gl-toolbar">
+            <div>
+              <p class="gl-kicker mb-3">Content / Orders</p>
+              <h1 class="gl-section-title">Orders</h1>
+              <p class="mt-2 text-sm text-muted">Quotes, orders and revenue in one ledger — every line traces back to an inquiry.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-3">
+              <button type="button" class="gl-action-soft"><i class="ph ph-export"></i><span>Export CSV</span></button>
+              <button type="button" class="gl-action"><i class="ph ph-plus"></i><span>New order</span></button>
+            </div>
+          </header>
+
+          <div class="mt-4 grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <section class="gl-panel p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.08em] text-muted">Open orders</p>
+              <p class="mt-2 text-3xl font-black text-ink">12</p>
+              <p class="mt-1.5 flex items-center gap-1 text-xs text-mint-deep"><i class="ph ph-trend-up"></i><span>4 more than last week</span></p>
+            </section>
+            <section class="gl-panel p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.08em] text-muted">Awaiting payment</p>
+              <p class="mt-2 text-3xl font-black text-ink">3</p>
+              <p class="mt-1.5 flex items-center gap-1 text-xs text-orange-deep"><i class="ph ph-clock-countdown"></i><span>$42,800 outstanding</span></p>
+            </section>
+            <section class="gl-panel p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.08em] text-muted">Shipped this week</p>
+              <p class="mt-2 text-3xl font-black text-ink">28</p>
+              <p class="mt-1.5 flex items-center gap-1 text-xs text-primary"><i class="ph ph-package"></i><span>96% on time</span></p>
+            </section>
+            <section class="gl-panel p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.08em] text-muted">Revenue MTD</p>
+              <p class="mt-2 text-3xl font-black text-ink">$184,200</p>
+              <p class="mt-1.5 flex items-center gap-1 text-xs text-mint-deep"><i class="ph ph-chart-line-up"></i><span>12.4% vs last month</span></p>
+            </section>
+          </div>
+
+          <section class="gl-panel mt-4 p-4">
+            <div class="flex flex-wrap items-end gap-3">
+              <label class="min-w-40 flex-1"><span class="gl-field-label"><i class="ph ph-funnel"></i>Status</span>
+                <select class="gl-input mt-2" data-jq-select data-select-clearable="false" aria-label="Status">
+                  <option value="all">All statuses</option>
+                  <option value="open">Open</option>
+                  <option value="paid">Paid</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="min-w-40 flex-1"><span class="gl-field-label"><i class="ph ph-storefront"></i>Channel</span>
+                <select class="gl-input mt-2" data-jq-select data-select-clearable="false" aria-label="Channel">
+                  <option value="all">All channels</option>
+                  <option value="site">Website form</option>
+                  <option value="mail">Email</option>
+                  <option value="fair">Trade fair</option>
+                </select>
+              </label>
+              <label class="min-w-52 flex-[1.4]"><span class="gl-field-label"><i class="ph ph-magnifying-glass"></i>Search</span>
+                <input class="gl-input mt-2" type="search" placeholder="Order number, customer or SKU" aria-label="Search orders" />
+              </label>
+              <button type="button" class="gl-action-soft"><i class="ph ph-arrows-clockwise"></i><span>Reset</span></button>
+            </div>
+          </section>
+
+          <section class="gl-panel mt-4 overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+              <div class="flex items-center gap-2"><h2 class="text-sm font-black text-ink">Recent orders</h2><span class="gl-chip bg-primary/10 text-primary">41</span></div>
+              <div class="flex items-center gap-2 text-xs text-muted"><i class="ph ph-arrow-clockwise"></i><span>Synced 2 min ago</span></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-gl-sortable class="gl-table w-full min-w-[760px] table-fixed">
+                <colgroup><col class="w-28" /><col class="w-64" /><col class="w-36" /><col class="w-20" /><col class="w-28" /><col class="w-28" /><col class="w-28" /><col /></colgroup>
+                <thead class="gl-table-head">
+                  <tr><th class="px-5 py-4 whitespace-nowrap">Order no.</th><th class="px-5 py-4 whitespace-nowrap">Ordering customer</th><th class="px-5 py-4 whitespace-nowrap">Channel</th><th class="px-5 py-4 text-right whitespace-nowrap">Items</th><th class="px-5 py-4 text-right whitespace-nowrap">Total</th><th class="px-5 py-4 whitespace-nowrap">Status</th><th class="px-5 py-4 whitespace-nowrap">Placed</th><th class="text-right px-5 py-4 whitespace-nowrap">Actions</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="gl-table-row bg-primary/5"><td class="font-mono text-xs text-ink px-5 py-4">GL-24118</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky/15 text-sky text-xs font-black">NS</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Northline Systems</span><span class="block truncate text-xs text-muted">Reykjavík · DAP</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Website form</td><td class="text-sm text-muted px-5 py-4">14</td><td class="text-sm font-bold text-ink px-5 py-4">$28,640</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-amber/15 text-orange-deep"><i class="ph ph-clock-countdown"></i>Awaiting</span></td><td class="text-xs text-muted px-5 py-4">12/22</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24117</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-violet/15 text-violet text-xs font-black">KW</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Kessler Werkstoffe</span><span class="block truncate text-xs text-muted">Stuttgart · FOB</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Email</td><td class="text-sm text-muted px-5 py-4">6</td><td class="text-sm font-bold text-ink px-5 py-4">$9,180</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>Paid</span></td><td class="text-xs text-muted px-5 py-4">12/21</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24116</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-mint/15 text-mint-deep text-xs font-black">HM</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Harbour Marine</span><span class="block truncate text-xs text-muted">Rotterdam · CIF</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Trade fair</td><td class="text-sm text-muted px-5 py-4">32</td><td class="text-sm font-bold text-ink px-5 py-4">$61,400</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-primary/10 text-primary"><i class="ph ph-package"></i>Shipped</span></td><td class="text-xs text-muted px-5 py-4">12/19</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24115</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-amber/15 text-orange-deep text-xs font-black">BT</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Bengal Textiles</span><span class="block truncate text-xs text-muted">Dhaka · EXW</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Email</td><td class="text-sm text-muted px-5 py-4">3</td><td class="text-sm font-bold text-ink px-5 py-4">$2,460</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>Paid</span></td><td class="text-xs text-muted px-5 py-4">12/18</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24114</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-rose/15 text-rose-deep text-xs font-black">SF</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Sierra Foods</span><span class="block truncate text-xs text-muted">Valencia · DDP</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Website form</td><td class="text-sm text-muted px-5 py-4">9</td><td class="text-sm font-bold text-ink px-5 py-4">$12,050</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-amber/15 text-orange-deep"><i class="ph ph-clock-countdown"></i>Awaiting</span></td><td class="text-xs text-muted px-5 py-4">12/17</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24113</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary text-xs font-black">ML</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Meridian Labs</span><span class="block truncate text-xs text-muted">Busan · FOB</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Email</td><td class="text-sm text-muted px-5 py-4">1</td><td class="text-sm font-bold text-ink px-5 py-4">$890</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-faint/15 text-muted"><i class="ph ph-prohibit"></i>Cancelled</span></td><td class="text-xs text-muted px-5 py-4">12/15</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24112</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-violet/15 text-violet text-xs font-black">KW</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Kessler Werkstoffe</span><span class="block truncate text-xs text-muted">Stuttgart · FOB</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Email</td><td class="text-sm text-muted px-5 py-4">8</td><td class="text-sm font-bold text-ink px-5 py-4">$11,240</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>Paid</span></td><td class="text-xs text-muted px-5 py-4">12/14</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24111</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-rose/15 text-rose-deep text-xs font-black">SF</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Sierra Foods</span><span class="block truncate text-xs text-muted">Valencia · DDP</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Trade fair</td><td class="text-sm text-muted px-5 py-4">22</td><td class="text-sm font-bold text-ink px-5 py-4">$36,900</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-primary/10 text-primary"><i class="ph ph-package"></i>Shipped</span></td><td class="text-xs text-muted px-5 py-4">12/12</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24110</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary text-xs font-black">ML</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Meridian Labs</span><span class="block truncate text-xs text-muted">Busan · FOB</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Website form</td><td class="text-sm text-muted px-5 py-4">4</td><td class="text-sm font-bold text-ink px-5 py-4">$3,480</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>Paid</span></td><td class="text-xs text-muted px-5 py-4">12/11</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24109</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-mint/15 text-mint-deep text-xs font-black">HM</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Harbour Marine</span><span class="block truncate text-xs text-muted">Rotterdam · CIF</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Email</td><td class="text-sm text-muted px-5 py-4">18</td><td class="text-sm font-bold text-ink px-5 py-4">$27,300</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-amber/15 text-orange-deep"><i class="ph ph-clock-countdown"></i>Awaiting</span></td><td class="text-xs text-muted px-5 py-4">12/09</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24108</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-amber/15 text-orange-deep text-xs font-black">BT</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Bengal Textiles</span><span class="block truncate text-xs text-muted">Dhaka · EXW</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Website form</td><td class="text-sm text-muted px-5 py-4">7</td><td class="text-sm font-bold text-ink px-5 py-4">$5,120</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-mint/12 text-mint-deep"><i class="ph ph-check-circle"></i>Paid</span></td><td class="text-xs text-muted px-5 py-4">12/08</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                  <tr class="gl-table-row"><td class="font-mono text-xs text-ink px-5 py-4">GL-24107</td><td class="px-5 py-4"><span class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky/15 text-sky text-xs font-black">NS</span><span class="min-w-0"><span class="block truncate text-sm font-bold text-ink">Northline Systems</span><span class="block truncate text-xs text-muted">Reykjavík · DAP</span></span></span></td><td class="truncate text-xs text-muted px-5 py-4">Trade fair</td><td class="text-sm text-muted px-5 py-4">26</td><td class="text-sm font-bold text-ink px-5 py-4">$44,600</td><td class="px-5 py-4 whitespace-nowrap"><span class="gl-status bg-faint/15 text-muted"><i class="ph ph-prohibit"></i>Cancelled</span></td><td class="text-xs text-muted px-5 py-4">12/05</td><td class="px-5 py-4"><span class="flex items-center justify-end gap-1"><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Edit order"><i class="ph ph-pencil-simple"></i></button><button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary" title="Open detail"><i class="ph ph-arrow-up-right"></i></button></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div data-gl-pager data-page-size="6" class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
+              <span class="text-xs text-muted"><span data-gl-page-label="1">Showing 1 to 6 of 41 orders</span><span data-gl-page-label="2" class="hidden">Showing 7 to 12 of 41 orders</span></span>
+              <div class="flex items-center gap-2"><button type="button" data-gl-page-prev class="gl-action-soft px-3 py-2 text-xs"><i class="ph ph-caret-left"></i><span>Previous</span></button><button type="button" data-gl-page-next class="gl-action-soft px-3 py-2 text-xs"><span>Next</span><i class="ph ph-caret-right"></i></button></div>
+            </div>
+          </section>
+
+          <section class="gl-panel mt-4 flex flex-wrap items-center justify-between gap-3 p-4">
+            <p class="flex items-center gap-2 text-xs text-muted"><i class="ph ph-info text-base text-primary"></i><span>Orders are tax-exclusive until the invoice is issued; currency follows the customer record.</span></p>
+            <button type="button" class="gl-action-soft"><i class="ph ph-gear"></i><span>Ledger settings</span></button>
+          </section>
+        </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="../scripts/guanlan-command.js?v=20261226-e" defer></script>
+  <span hidden aria-hidden="true" class="bg-muted/35 translate-x-0"></span>
+  <script src="../scripts/guanlan-table.js?v=20261226-b" defer></script>
+  <div class="hidden ml-1 opacity-0 opacity-40 cursor-pointer cursor-not-allowed select-none" aria-hidden="true"></div>
+</body>
+</html>
+

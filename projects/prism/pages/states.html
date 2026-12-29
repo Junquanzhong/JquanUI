@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 状态</title>
+<meta name="description" content="Prism 棱镜各类状态：加载骨架、空态、断网、权限受限与服务错误。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="profile.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">状态样式</p>
+      <a href="index.html" class="pr-icon-btn" aria-label="回到首页"><i class="ph ph-house"></i></a>
+    </header>
+
+    <p class="pr-rise pr-rise-2 mt-4 text-xs leading-relaxed text-muted">五类边界状态：加载、空、断网、权限、服务异常。骨架与空态用同一套间距，切换时不跳版。</p>
+
+    <div class="pr-rise pr-rise-3 mt-4 rounded-card border border-line bg-surface p-4 shadow-card">
+      <p class="pr-eyebrow">01 · 加载中</p>
+      <div class="mt-3 flex items-center gap-3">
+        <span class="pr-skel size-10 shrink-0 rounded-full"></span>
+        <div class="min-w-0 flex-1">
+          <span class="pr-skel block w-[62%]"></span>
+          <span class="pr-skel mt-2 block w-[42%]" data-skel-delay></span>
+        </div>
+        <span class="pr-skel w-12"></span>
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        <span class="pr-skel size-10 shrink-0 rounded-full"></span>
+        <div class="min-w-0 flex-1">
+          <span class="pr-skel block w-[52%]"></span>
+          <span class="pr-skel mt-2 block w-[36%]" data-skel-delay></span>
+        </div>
+        <span class="pr-skel w-12"></span>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-8 text-center shadow-card">
+      <span class="pr-merchant pr-merchant-m mx-auto"><i class="ph ph-receipt"></i></span>
+      <p class="mt-3 text-sm font-semibold">还没有交易</p>
+      <p class="mt-1 text-xs leading-relaxed text-faint">第一笔转账或扫码付款之后，这里会按日期排好每一笔。</p>
+      <a href="transfer.html" class="pr-btn-ghost mt-3 inline-flex">去转一笔</a>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-8 text-center shadow-card">
+      <span class="pr-merchant pr-merchant-c mx-auto"><i class="ph ph-wifi-slash"></i></span>
+      <p class="mt-3 text-sm font-semibold">网络断开了</p>
+      <p class="mt-1 text-xs leading-relaxed text-faint">已缓存最近 30 天的流水，联网后自动刷新余额。</p>
+      <button type="button" class="pr-btn mt-3 inline-flex"><i class="ph ph-arrow-clockwise"></i> 重新连接</button>
+    </div>
+
+    <div class="pr-rise pr-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-8 text-center shadow-card">
+      <span class="pr-merchant pr-merchant-a mx-auto"><i class="ph ph-lock-simple"></i></span>
+      <p class="mt-3 text-sm font-semibold">需要完成实名</p>
+      <p class="mt-1 text-xs leading-relaxed text-faint">单笔超过 ¥5,000 或大额转账前，要先补全身份信息。</p>
+      <a href="onboarding.html" class="pr-btn mt-3 inline-flex">去认证</a>
+    </div>
+
+    <div class="pr-rise pr-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-8 text-center shadow-card">
+      <span class="pr-merchant pr-merchant-p mx-auto"><i class="ph ph-warning-circle"></i></span>
+      <p class="mt-3 text-sm font-semibold">服务暂时不可用</p>
+      <p class="mt-1 text-xs leading-relaxed text-faint">账务核心在 09:12 出现波动，已定位并在恢复。金额不会丢失。</p>
+      <div class="mt-3 flex items-center justify-center gap-2">
+        <a href="index.html" class="pr-btn-ghost">稍后再说</a>
+        <a href="support.html" class="pr-btn">联系客服</a>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-6 mt-4 flex items-start gap-2 rounded-field bg-soft px-3.5 py-3">
+      <i class="ph ph-info mt-0.5 text-primary"></i>
+      <p class="text-xs leading-relaxed text-muted">错误文案统一说清三件事：发生了什么、数据是否安全、下一步做什么。不要出现「未知错误」这类空话。</p>
+    </div>
+
+  </main>
+
+  <div class="pr-dock-fade" aria-hidden="true"></div>
+  <nav class="pr-dock" aria-label="主导航">
+    <a href="index.html" class="pr-tab"><i class="ph ph-house pr-tab-icon"></i>首页</a>
+    <a href="transactions.html" class="pr-tab"><i class="ph ph-receipt pr-tab-icon"></i>流水</a>
+    <a href="pay.html" class="pr-dock-fab" aria-label="扫码付款"><i class="ph ph-qr-code"></i></a>
+    <a href="analytics.html" class="pr-tab"><i class="ph ph-chart-line-up pr-tab-icon"></i>统计</a>
+    <a href="profile.html" class="pr-tab"><i class="ph ph-user pr-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

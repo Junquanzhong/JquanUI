@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 学习助手</title>
+<meta name="description" content="让助手根据你的进度与错题安排今天的学习。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10 pb-40">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="index.html" class="li-icon-btn" aria-label="返回"><i class="ph ph-arrow-left"></i></a>
+      <div class="text-center">
+        <p class="text-sm font-semibold">学习助手</p>
+        <p class="mt-0.5 text-[10px] font-semibold text-faint">已读你的 386 道练习</p>
+      </div>
+      <button type="button" class="li-icon-btn" aria-label="历史会话"><i class="ph ph-clock-counter-clockwise"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-4 flex justify-end">
+      <div class="li-bubble li-bubble-b bg-primary px-4 py-2.5 text-sm text-white shadow-violet">
+        <p>今天只剩 45 分钟，先学什么？</p>
+      </div>
+    </div>
+
+    <div class="li-rise li-rise-3 mt-3 flex gap-2">
+      <span class="li-avatar size-8 text-[11px]">L</span>
+      <div class="min-w-0 flex-1">
+        <div class="li-bubble li-bubble-a border border-line bg-surface px-4 py-3 text-xs leading-relaxed text-ink-soft shadow-card">
+          <p>45 分钟刚好一段番茄 + 一组练习。你昨天的向量空间自测 14/20，错的 6 题里有 4 题都出在基变换，先补这块最快见效。</p>
+        </div>
+
+        <div class="li-card mt-2.5">
+          <p class="text-[11px] font-semibold text-muted">建议这样安排</p>
+          <div class="mt-2.5 flex items-center gap-2.5">
+            <span class="li-ord li-ord-on">1</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold">第 4 讲 · 基变换与坐标变换</p>
+              <p class="mt-0.5 text-[10px] text-faint">19 分钟视频 · 1.5 倍速约 13 分钟</p>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center gap-2.5">
+            <span class="li-ord li-ord-lime">2</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold">基变换专项 8 题</p>
+              <p class="mt-0.5 text-[10px] text-faint">约 20 分钟 · 从错题里抽的原题</p>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center gap-2.5">
+            <span class="li-ord">3</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold">口述复盘 3 分钟</p>
+              <p class="mt-0.5 text-[10px] text-faint">合上笔记讲一遍变换矩阵怎么求</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="course.html" class="li-btn-ghost"><i class="ph ph-play"></i> 看视频</a>
+            <a href="quiz.html" class="li-btn"><i class="ph ph-pencil-simple"></i> 直接练习</a>
+          </div>
+        </div>
+
+        <p class="mt-2.5 ml-1 text-[10px] font-semibold text-faint">助手 · 基于你的学习数据生成</p>
+      </div>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex gap-2 overflow-x-auto pb-1">
+      <button type="button" class="li-chip">下周计划怎么排？</button>
+      <button type="button" class="li-chip">政治还来得及吗？</button>
+      <button type="button" class="li-chip">帮我出一组题</button>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4">
+      <p class="li-eyebrow mb-2">本周洞察</p>
+      <div class="li-quote">
+        <p class="text-xs leading-relaxed text-ink-soft">你的高效时段在上午 9–11 点，但这周有 3 天把数学排到了晚上。把难的科目往前挪，同等时间能多出约 15% 的有效练习。</p>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="li-composer">
+    <div class="flex items-center gap-2 rounded-field border border-line bg-surface p-2 shadow-float">
+      <button type="button" class="li-icon-btn size-9 border-0 shadow-none" aria-label="添加附件"><i class="ph ph-plus"></i></button>
+      <input class="min-w-0 flex-1 bg-transparent px-1 text-sm outline-none placeholder:text-faint" type="text" placeholder="问点什么，比如「明天先学哪科」" aria-label="输入问题">
+      <button type="button" class="li-pill li-pill-teal li-pill-icon" aria-label="发送"><i class="ph ph-paper-plane-tilt"></i></button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

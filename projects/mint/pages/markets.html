@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 行情</title>
+<meta name="description" content="代币涨跌榜、市场情绪与自选。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <div>
+        <p class="mi-eyebrow">24h 成交 $48.2B</p>
+        <p class="mt-1 text-md font-semibold">行情</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" class="mi-icon-btn" aria-label="搜索"><i class="ph ph-magnifying-glass"></i></button>
+        <a href="profile.html" class="mi-icon-btn" aria-label="我的"><i class="ph ph-user"></i></a>
+      </div>
+    </div>
+
+    <section class="mi-glass mi-rise mi-rise-2 mt-4 p-4">
+      <div class="flex items-center gap-3">
+        <div class="mi-ring-wrap shrink-0" data-arc="68">
+          <svg class="mi-arc mi-arc-lime" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+            <circle class="mi-arc-track" cx="36" cy="36" r="30" stroke-width="7"></circle>
+            <circle class="mi-arc-fill" cx="36" cy="36" r="30" stroke-width="7"></circle>
+          </svg>
+          <div class="mi-ring-center">
+            <span class="mi-amount text-[15px] leading-none font-bold text-lime">68</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold">市场情绪 · 贪婪</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">较昨日 +6，资金连续 4 天净流入，但 MINT 的做多拥挤度已到 82%。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mi-seg mi-rise mi-rise-3 mt-4" role="tablist" aria-label="行情筛选" data-seg="mkt">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="gain">涨幅</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="loss">跌幅</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="watch">自选</button>
+    </div>
+
+    <div class="mt-3 flex flex-col gap-2.5">
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-3" data-seg-key="mkt" data-tag="gain watch">
+        <span class="mi-coin mi-coin-mint">M</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Mint</p>
+            <span class="mi-badge mi-badge-primary">MINT</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">$0.8421 · 量 $4.28M</p>
+        </div>
+        <svg viewBox="0 0 76 30" class="mi-spark" role="img" aria-label="Mint 走势">
+          <polyline points="0,24 10,20 20,22 30,14 40,16 50,9 60,11 76,4" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <span class="mi-badge mi-badge-up">+12.4%</span>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-4" data-seg-key="mkt" data-tag="gain">
+        <span class="mi-coin mi-coin-sol">◎</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Solana</p>
+            <span class="mi-badge mi-badge-ink">SOL</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">$198.42 · 量 $3.1B</p>
+        </div>
+        <svg viewBox="0 0 76 30" class="mi-spark" role="img" aria-label="Solana 走势">
+          <polyline points="0,22 10,16 20,18 30,12 40,14 50,7 60,9 76,3" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <span class="mi-badge mi-badge-up">+5.10%</span>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-4" data-seg-key="mkt" data-tag="watch">
+        <span class="mi-coin mi-coin-eth">Ξ</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Ethereum</p>
+            <span class="mi-badge mi-badge-ink">ETH</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">$2,706.9 · 量 $8.4B</p>
+        </div>
+        <svg viewBox="0 0 76 30" class="mi-spark" role="img" aria-label="Ethereum 走势">
+          <polyline points="0,22 10,18 20,20 30,12 40,15 50,8 60,10 76,5" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <span class="mi-badge mi-badge-up">+3.82%</span>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-5" data-seg-key="mkt" data-tag="loss">
+        <span class="mi-coin mi-coin-btc">₿</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Bitcoin</p>
+            <span class="mi-badge mi-badge-ink">BTC</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">$66,661.0 · 量 $21.6B</p>
+        </div>
+        <svg viewBox="0 0 76 30" class="mi-spark" role="img" aria-label="Bitcoin 走势">
+          <polyline points="0,8 10,12 20,10 30,16 40,14 50,20 60,18 76,23" fill="none" stroke="#FF5D7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <span class="mi-badge mi-badge-down">-1.06%</span>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-5" data-seg-key="mkt" data-tag="watch">
+        <span class="mi-coin mi-coin-usdc">$</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">USD Coin</p>
+            <span class="mi-badge mi-badge-ink">USDC</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">$1.000 · 量 $6.9B</p>
+        </div>
+        <svg viewBox="0 0 76 30" class="mi-spark" role="img" aria-label="USDC 走势">
+          <polyline points="0,15 10,14 20,16 30,15 40,15 50,14 60,15 76,15" fill="none" stroke="#55705F" stroke-width="1.8" stroke-linecap="round"></polyline>
+        </svg>
+        <span class="mi-badge mi-badge-ink">0.00%</span>
+      </a>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-6 mt-5">
+      <h2 class="mi-section-title">涨幅榜前三</h2>
+      <span class="mi-section-link">24h</span>
+    </div>
+
+    <div class="mi-metrics mi-rise mi-rise-6 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">Mint</p>
+        <p class="mi-metric-v text-up">+12.4%</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">Solana</p>
+        <p class="mi-metric-v text-up">+5.1%</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">Ethereum</p>
+        <p class="mi-metric-v text-up">+3.8%</p>
+      </div>
+    </div>
+
+    <p class="mi-rise mi-rise-6 mt-4 text-center text-xs text-faint">行情聚合自 6 个数据源，仅供演示</p>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <nav class="mi-dock" aria-label="主导航">
+    <a href="index.html" class="mi-tab"><i class="ph ph-wallet mi-tab-icon"></i>资产</a>
+    <a href="markets.html" class="mi-tab mi-tab-active"><i class="ph-fill ph-chart-line-up mi-tab-icon"></i>行情</a>
+    <a href="scan.html" class="mi-dock-fab" aria-label="扫码"><i class="ph ph-qr-code"></i></a>
+    <a href="nft.html" class="mi-tab"><i class="ph ph-image-square mi-tab-icon"></i>藏品</a>
+    <a href="profile.html" class="mi-tab"><i class="ph ph-user mi-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

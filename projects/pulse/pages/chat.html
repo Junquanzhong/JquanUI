@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 对话</title>
+<meta name="description" content="脉冲 Pulse 对话页：玻璃气泡、多模态生成结果、建议追问与语音输入。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-center gap-3 px-5 pb-3 pt-1">
+    <a href="index.html" class="pl-icon-btn" aria-label="返回">
+      <i class="ph ph-caret-left"></i>
+    </a>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[14px] font-semibold">Pulse 4</p>
+      <p class="flex items-center gap-1 text-[10px] text-faint">
+        <span class="size-1.5 rounded-full bg-mint"></span> 上下文 8.2k · 12 条
+      </p>
+    </div>
+    <a href="settings.html" class="pl-icon-btn size-9" aria-label="对话设置">
+      <i class="ph ph-gear-six text-[15px]"></i>
+    </a>
+  </header>
+
+  <main class="pl-screen relative z-10 pt-1">
+
+    <p class="mx-auto mb-4 w-fit rounded-pill border border-line bg-surface/60 px-3 py-1 text-[10px] text-faint">今天 21:04</p>
+
+    <div class="flex gap-2.5 pl-rise pl-rise-2">
+      <span class="pl-orb pl-orb-avatar mt-0.5 shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <p class="pl-bubble-in">晚上好，我是 Pulse。想聊工作、写点东西，还是直接让我生成一张图？</p>
+        <p class="pl-bubble-meta">21:04</p>
+      </div>
+    </div>
+
+    <div class="mt-5 pl-rise pl-rise-3">
+      <p class="pl-bubble-out">上季度复购率掉了 6 个点，帮我拆一下可能的原因，按优先级排。</p>
+      <p class="pl-bubble-meta text-right">21:05</p>
+    </div>
+
+    <div class="mt-5 flex gap-2.5 pl-rise pl-rise-4">
+      <span class="pl-orb pl-orb-avatar mt-0.5 shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <div class="pl-bubble-in">
+          先按「能不能用数据证伪」排，别从猜测开始。<br>
+          1. <b class="font-semibold text-ink">分母变了</b>：新客占比若从 32% 涨到 48%，复购率会被结构性拉低，先看新老客拆分。<br>
+          2. <b class="font-semibold text-ink">首单到二单的间隔</b>：看 P50 天数是 21 天还是 40 天，超过品类自然周期就是体验问题。<br>
+          3. <b class="font-semibold text-ink">渠道质量</b>：信息流渠道二单率通常比老客推荐低 15–20 个点。<br>
+          4. <b class="font-semibold text-ink">履约</b>：退换货率、差评关键词、客服首次响应时长。
+        </div>
+        <p class="pl-bubble-meta">21:05 · 用了 4 秒</p>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <button type="button" data-fill="按这个顺序给我一个 SQL 口径，我用数仓跑" class="pl-chip pl-chip-off">给我 SQL 口径</button>
+          <button type="button" data-fill="帮我做一页汇报用的结论页" class="pl-chip pl-chip-off">做一页汇报</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 pl-rise pl-rise-5">
+      <p class="pl-bubble-out">第 2 点帮我看下，这是我们的首单到二单分布。</p>
+      <div class="pl-file mt-1.5">
+        <span class="pl-file-thumb"><i class="ph ph-chart-line-up"></i></span>
+        <span class="min-w-0">
+          <span class="block truncate text-[11px] font-medium text-ink">repurchase-p50.png</span>
+          <span class="block text-[10px] text-faint">图表 · 148 KB</span>
+        </span>
+      </div>
+      <p class="pl-bubble-meta text-right">21:06</p>
+    </div>
+
+    <div class="mt-5 flex gap-2.5">
+      <span class="pl-orb pl-orb-avatar mt-0.5 shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <div class="pl-bubble-in">
+          P50 落在 <b class="font-semibold text-ink">38 天</b>，明显长于你品类的自然周期（约 21 天）。分布是双峰：21 天内占 41%，35–45 天占 33%，中间是空的。<br>
+          双峰通常意味着「有一批人被唤醒过」——建议拉一下这批人是否收到过二次触达。
+        </div>
+        <p class="pl-bubble-meta">21:06</p>
+      </div>
+    </div>
+
+    <div class="mt-5 pl-rise pl-rise-6">
+      <p class="pl-bubble-out">顺便用这张图的配色，生成 4 张秋季新品海报，竖版。</p>
+      <p class="pl-bubble-meta text-right">21:07</p>
+    </div>
+
+    <div class="mt-5 flex gap-2.5">
+      <span class="pl-orb pl-orb-avatar mt-0.5 shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0 flex-1">
+        <div class="pl-bubble-in w-full">
+          <p class="mb-2.5 text-[11px] text-muted">3:4 竖版 · 沿用图表配色 · 4 张</p>
+          <div class="pl-gen" id="chat-gen">
+            <span data-tone="1"></span>
+            <span data-tone="2"></span>
+            <span data-tone="3"></span>
+            <span data-tone="4"></span>
+          </div>
+          <div class="mt-2.5 flex items-center gap-2">
+            <a href="vision.html" class="pl-chip pl-chip-off"><i class="ph ph-magic-wand"></i> 精修</a>
+            <a href="library.html" class="pl-chip pl-chip-off"><i class="ph ph-download-simple"></i> 存到素材库</a>
+          </div>
+        </div>
+        <p class="pl-bubble-meta">21:07 · 已用 4 张额度</p>
+      </div>
+    </div>
+
+    <div class="mt-5 flex gap-2.5">
+      <span class="pl-orb pl-orb-avatar mt-0.5 shrink-0" aria-hidden="true"></span>
+      <div class="pl-typing" aria-label="正在输入"><i></i><i></i><i></i></div>
+    </div>
+
+  </main>
+
+  <div class="pl-bottom">
+    <div class="pl-scroll-x flex gap-1.5 overflow-x-auto px-4 pb-2 pt-1">
+      <button type="button" data-fill="把上面 4 个原因缩成一页 PPT 结构" class="pl-chip pl-chip-off h-8">缩成一页 PPT</button>
+      <button type="button" data-fill="换成英文，语气正式一点" class="pl-chip pl-chip-off h-8">翻译成英文</button>
+      <button type="button" data-fill="再给我一组更冷的配色" class="pl-chip pl-chip-off h-8">换一组配色</button>
+      <a href="states.html" class="pl-chip pl-chip-off h-8">生成失败怎么办</a>
+    </div>
+
+    <div class="pl-composer" data-composer>
+      <button type="button" class="grid size-9 shrink-0 place-items-center rounded-full text-muted" aria-label="添加附件">
+        <i class="ph ph-plus text-[17px]"></i>
+      </button>
+      <textarea class="pl-input" rows="1" placeholder="发消息，或按住说话" data-autosize></textarea>
+      <a href="voice.html" class="grid size-9 shrink-0 place-items-center rounded-full text-muted" aria-label="语音输入">
+        <i class="ph ph-microphone text-[17px]"></i>
+      </a>
+      <button type="button" class="pl-send" aria-disabled="true" aria-label="发送">
+        <i class="ph ph-paper-plane-tilt"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+

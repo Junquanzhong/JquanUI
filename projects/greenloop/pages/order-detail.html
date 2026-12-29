@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>订单详情 · 绿循 GreenLoop</title>
+<meta name="description" content="查看回收订单进度、回收员信息、现场称重凭证与结算金额。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <a href="orders.html" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="返回订单列表">
+      <i class="ph ph-caret-left text-xl"></i>
+    </a>
+    <p class="text-sm font-semibold">订单详情</p>
+    <button type="button" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="更多操作">
+      <i class="ph ph-dots-three text-xl"></i>
+    </button>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <section class="mt-1 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="flex items-center gap-2 text-base font-semibold text-primary">
+            <i class="ph ph-truck"></i>回收员正在路上
+          </p>
+          <p class="mt-1.5 text-[11px] text-muted dark:text-[#9BB0A4]">预计 14:20 到达 · 迟到请联系回收员</p>
+        </div>
+        <span class="gl-chip gl-chip-live">进行中</span>
+      </div>
+
+      <ol class="gl-steps" aria-label="订单进度：已下单、已接单、上门中、已完成">
+        <li class="gl-step" data-done="true">已下单</li>
+        <li class="gl-step" data-done="true">已接单</li>
+        <li class="gl-step" data-done="true" data-current="true">上门中</li>
+        <li class="gl-step">已完成</li>
+      </ol>
+    </section>
+
+    <section class="mt-3 flex items-center gap-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <span class="gl-avatar size-11">陈</span>
+      <div class="min-w-0 flex-1">
+        <p class="flex items-center gap-2 text-[13px] font-medium">
+          陈立 · 回收员
+          <span class="inline-flex items-center gap-0.5 text-[11px] text-amber-deep dark:text-[#F3C179]">
+            <i class="ph-fill ph-star"></i>4.9
+          </span>
+        </p>
+        <p class="mt-1 text-[11px] text-muted dark:text-[#9BB0A4]">已完成 1,286 单 · 江北片区 · 统一工服与工牌</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" class="gl-icon-btn size-9" aria-label="发消息"><i class="ph ph-chat-circle-dots text-base"></i></button>
+        <button type="button" class="gl-icon-btn size-9 bg-primary text-white shadow-none dark:bg-primary dark:text-white" aria-label="拨打回收员电话"><i class="ph ph-phone text-base"></i></button>
+      </div>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">品类与预估</h2>
+      <ul class="gl-list mt-2">
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[13px]"><i class="ph ph-newspaper text-muted"></i>废纸板 · 3.2 kg</span>
+          <span class="text-[13px] font-medium">¥3.84</span>
+        </li>
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[13px]"><i class="ph ph-drop text-muted"></i>塑料瓶 · 0.8 kg</span>
+          <span class="text-[13px] font-medium">¥3.04</span>
+        </li>
+        <li class="gl-row border-b border-line dark:border-[#27392F]">
+          <span class="text-[11px] text-muted dark:text-[#9BB0A4]">预估合计 · 4.0 kg</span>
+          <span class="text-[13px] font-semibold text-primary">¥6.88</span>
+        </li>
+      </ul>
+      <p class="mt-2 flex items-center gap-1.5 text-[10px] text-muted dark:text-[#9BB0A4]">
+        <i class="ph ph-info"></i>最终金额以现场称重结果为准，多退少补
+      </p>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[13px] font-semibold">现场称重凭证</h2>
+        <span class="gl-chip gl-chip-mute">已开称待确认</span>
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <div class="overflow-hidden rounded-field" aria-hidden="true">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23E7EFE6'/%3E%3Crect x='26' y='54' width='28' height='62' rx='3' fill='%23C0D3C1'/%3E%3Crect x='58' y='44' width='30' height='72' rx='3' fill='%23AAC5AD'/%3E%3Crect x='92' y='66' width='22' height='50' rx='3' fill='%23C0D3C1'/%3E%3C/svg%3E" alt="" class="h-full w-full object-cover">
+        </div>
+        <div class="overflow-hidden rounded-field" aria-hidden="true">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23EDF2EC'/%3E%3Crect x='34' y='76' width='72' height='26' rx='6' fill='%23B9CCBB'/%3E%3Crect x='48' y='66' width='44' height='12' rx='6' fill='%23D3E0D3'/%3E%3Ccircle cx='62' cy='89' r='5' fill='%23EDF2EC'/%3E%3Ccircle cx='80' cy='89' r='5' fill='%23EDF2EC'/%3E%3C/svg%3E" alt="" class="h-full w-full object-cover">
+        </div>
+        <button type="button" class="gl-upload aspect-auto">
+          <i class="ph ph-plus text-lg"></i>
+          补拍
+        </button>
+      </div>
+      <p class="mt-2.5 text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">陈师傅已上传电子秤读数与整包照片，确认无误后进入结算。</p>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">上门信息</h2>
+      <div class="mt-2 grid gap-2 text-[12px]">
+        <p class="flex items-start justify-between gap-4">
+          <span class="text-muted dark:text-[#9BB0A4]">订单号</span>
+          <span class="font-medium">GL20261227-0418</span>
+        </p>
+        <p class="flex items-start justify-between gap-4">
+          <span class="text-muted dark:text-[#9BB0A4]">预约时段</span>
+          <span class="font-medium">今天 13:00 - 15:00</span>
+        </p>
+        <p class="flex items-start justify-between gap-4">
+          <span class="shrink-0 text-muted dark:text-[#9BB0A4]">地址</span>
+          <span class="text-right font-medium">云鹭湾 3 期 12 幢 1802</span>
+        </p>
+        <p class="flex items-start justify-between gap-4">
+          <span class="text-muted dark:text-[#9BB0A4]">备注</span>
+          <span class="text-right font-medium">纸箱已压平，放门口即可</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">这笔回收的环保贡献</h2>
+      <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-field bg-surface-soft py-2.5 dark:bg-[#1A2A22]">
+          <p class="text-base font-semibold text-primary">8.2<span class="ml-0.5 text-[10px] font-normal text-muted">kg</span></p>
+          <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">碳减排</p>
+        </div>
+        <div class="rounded-field bg-surface-soft py-2.5 dark:bg-[#1A2A22]">
+          <p class="text-base font-semibold text-primary">+34</p>
+          <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">获得积分</p>
+        </div>
+        <div class="rounded-field bg-surface-soft py-2.5 dark:bg-[#1A2A22]">
+          <p class="text-base font-semibold text-primary">2<span class="ml-0.5 text-[10px] font-normal text-muted">棵</span></p>
+          <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">等效植树</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gl-actionbar flex items-center gap-2.5">
+    <button type="button" class="gl-btn-soft px-5">取消订单</button>
+    <a href="orders.html" class="gl-btn flex-1">确认称重结果</a>
+  </div>
+</div>
+
+</body>
+</html>

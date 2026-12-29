@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 状态</title>
+<meta name="description" content="加载骨架、空态、断网与权限被拒四种界面状态。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="profile.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">界面状态</h1>
+      <span class="w-9"></span>
+    </header>
+
+    <div class="ha-section ha-rise ha-rise-2">
+      <h2 class="ha-section-title">加载中</h2>
+      <span class="text-xs text-faint">骨架屏</span>
+    </div>
+
+    <div class="ha-rise ha-rise-2 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-3">
+        <div class="ha-skeleton h-11 w-11 rounded-field"></div>
+        <div class="min-w-0 flex-1">
+          <div class="ha-skeleton h-2.5 w-3/5 rounded-pill"></div>
+          <div class="ha-skeleton mt-2 h-2 w-4/5 rounded-pill"></div>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-col gap-2">
+        <div class="ha-skeleton h-2.5 w-full rounded-pill"></div>
+        <div class="ha-skeleton h-2.5 w-[86%] rounded-pill"></div>
+        <div class="ha-skeleton h-2.5 w-[62%] rounded-pill"></div>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-3">
+      <h2 class="ha-section-title">空态</h2>
+      <span class="text-xs text-faint">还没有记录</span>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 rounded-card border border-dashed border-line bg-surface px-6 py-8 text-center">
+      <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-soft text-[26px] text-faint"><i class="ph ph-bowl-food"></i></span>
+      <p class="mt-3 text-sm font-semibold">今天还没有记录</p>
+      <p class="mx-auto mt-1 max-w-[220px] text-xs leading-relaxed text-faint">拍一张餐盘，或者从常吃清单里挑两样，30 秒就能记完一餐。</p>
+      <a href="scan.html" class="ha-btn mt-4"><i class="ph ph-camera"></i> 拍餐记录</a>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">断网</h2>
+      <span class="text-xs text-faint">离线可用</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card ha-note ha-note-warn px-4 py-4">
+      <p class="flex items-center gap-2 text-sm font-semibold text-ink"><i class="ph-fill ph-warning-circle text-amber"></i> 现在没有网络</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-muted">已切换到离线模式，记下的餐会先存在本机，联网后自动同步。上次同步 09:12。</p>
+      <div class="mt-3 flex gap-2">
+        <button type="button" class="ha-chip ha-chip-off"><i class="ph ph-arrows-clockwise"></i> 重试同步</button>
+        <span class="ha-chip ha-chip-off">待同步 3 条</span>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">权限被拒</h2>
+      <span class="text-xs text-faint">相机 / 健康数据</span>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-4">
+      <p class="flex items-center gap-2 text-sm font-semibold text-ink"><i class="ph-fill ph-lock-simple text-coral"></i> 相机权限没开</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-muted">拍餐识别需要相机权限。你也可以先手动添加，或者在系统设置里打开。</p>
+      <div class="mt-3 flex gap-2">
+        <a href="add.html" class="ha-chip ha-chip-off">手动添加</a>
+        <button type="button" class="ha-chip ha-chip-on">去设置</button>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">错误</h2>
+      <span class="text-xs text-faint">识别失败</span>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card ha-note ha-note-danger px-4 py-4">
+      <p class="flex items-center gap-2 text-sm font-semibold text-ink"><i class="ph-fill ph-x-circle text-coral"></i> 这张没认出来</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-muted">光线太暗或角度偏了。把餐盘放平、从上往下拍，识别率会高很多。</p>
+      <div class="mt-3 flex gap-2">
+        <a href="scan.html" class="ha-chip ha-chip-on">重新拍</a>
+        <a href="add.html" class="ha-chip ha-chip-off">手动添加</a>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="ha-dock-fade" aria-hidden="true"></div>
+  <nav class="ha-dock" aria-label="主导航">
+    <a href="index.html" class="ha-tab"><i class="ph ph-house ha-tab-icon"></i>今日</a>
+    <a href="diary.html" class="ha-tab"><i class="ph ph-notebook ha-tab-icon"></i>日记</a>
+    <a href="scan.html" class="ha-dock-fab" aria-label="拍餐记录"><i class="ph ph-camera"></i></a>
+    <a href="trend.html" class="ha-tab"><i class="ph ph-chart-line-up ha-tab-icon"></i>趋势</a>
+    <a href="profile.html" class="ha-tab"><i class="ph ph-user ha-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 通知</title>
+<meta name="description" content="复习提醒、计划变更与系统消息。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="index.html" class="li-icon-btn" aria-label="返回"><i class="ph ph-arrow-left"></i></a>
+      <p class="text-sm font-semibold">通知</p>
+      <button type="button" class="text-[11px] font-semibold text-primary" data-read-all>全部已读</button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-4">
+      <div class="li-seg" data-seg="ntf">
+        <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="review">复习</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="plan">计划</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="sys">系统</button>
+      </div>
+    </div>
+
+    <p class="li-eyebrow li-rise li-rise-3 mt-5">今天</p>
+
+    <div class="li-rise li-rise-3 mt-2 flex flex-col gap-2.5">
+
+      <a href="review.html" class="li-card relative flex items-start gap-3" data-seg-key="ntf" data-tag="review">
+        <span class="li-set-i li-tint-coral"><i class="ph ph-cards"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">该复习了：12 题到期</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">其中 4 题是 7 天前的错题，现在复习记得最牢。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">08:30</p>
+        </div>
+        <span class="li-dot-unread"></span>
+      </a>
+
+      <a href="focus.html" class="li-card relative flex items-start gap-3" data-seg-key="ntf" data-tag="plan">
+        <span class="li-set-i li-tint-violet"><i class="ph ph-timer"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">专注满 42 分钟，进度 70%</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">再一段番茄就完成今日目标了。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">10:12</p>
+        </div>
+        <span class="li-dot-unread"></span>
+      </a>
+
+      <a href="calendar.html" class="li-card flex items-start gap-3" data-seg-key="ntf" data-tag="plan">
+        <span class="li-set-i li-tint-lime"><i class="ph-fill ph-fire"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">连续打卡 12 天 🎉</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">再坚持 8 天解锁「月度全勤」徽章。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">07:00</p>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="li-eyebrow li-rise li-rise-4 mt-5">更早</p>
+
+    <div class="li-rise li-rise-4 mt-2 flex flex-col gap-2.5">
+
+      <a href="course.html" class="li-card flex items-start gap-3" data-seg-key="ntf" data-tag="plan">
+        <span class="li-set-i li-tint-sky"><i class="ph ph-book-open"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">课程更新：向量空间新增 2 讲</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">陈其老师补了基变换的例题精讲，共 26 分钟。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">昨天 19:40</p>
+        </div>
+      </a>
+
+      <a href="result.html" class="li-card flex items-start gap-3" data-seg-key="ntf" data-tag="review">
+        <span class="li-set-i li-tint-amber"><i class="ph ph-chart-line-up"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">周报已生成：本周学习 8.4 小时</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">数学进步最明显，政治连续两周落后，建议调前安排。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">昨天 08:00</p>
+        </div>
+      </a>
+
+      <div class="li-card flex items-start gap-3" data-seg-key="ntf" data-tag="sys">
+        <span class="li-set-i li-tint-teal"><i class="ph ph-gear"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">v1.2.0 已更新</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-muted">新增学习热力图与基变换专项练习，修了 3 个计时问题。</p>
+          <p class="mt-1.5 text-[10px] font-semibold text-faint">12 月 26 日</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab li-tab-active"><i class="ph-fill ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab"><i class="ph ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

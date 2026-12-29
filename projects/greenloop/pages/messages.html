@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>消息 · 绿循 GreenLoop</title>
+<meta name="description" content="回收员消息、系统通知与社区回收群会话。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <span class="size-9" aria-hidden="true"></span>
+    <p class="text-sm font-semibold">消息</p>
+    <button type="button" class="text-[11px] text-muted dark:text-[#9BB0A4]">全部已读</button>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <button type="button" class="mt-1 flex items-start gap-3 rounded-card bg-primary/8 p-3.5 dark:bg-primary/15 w-full text-left" aria-label="系统通知：12 月社区回收日">
+      <span class="gl-quick-icon shrink-0 bg-primary text-white dark:bg-primary dark:text-white"><i class="ph ph-megaphone"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="flex items-center gap-2 text-[13px] font-medium">
+          12 月社区回收日
+          <span class="gl-chip gl-chip-live">系统</span>
+        </p>
+        <p class="mt-1 text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">本周六 09:00-15:00 在云鹭湾中庭，现场称重额外赠送 10% 积分，家电可预约拆机。</p>
+      </div>
+      <span class="mt-0.5 text-[10px] text-faint dark:text-[#6C8277]">昨天</span>
+    </button>
+
+    <div class="mt-4 divide-y-0 rounded-card bg-surface px-4 shadow-card dark:bg-[#14211B]">
+      <a href="chat.html" class="gl-msg">
+        <span class="gl-avatar size-11">陈</span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-[13px] font-medium">
+            陈立 · 回收员
+            <span class="inline-flex items-center gap-1 text-[10px] text-primary"><span class="size-1.5 rounded-full bg-primary"></span>在线</span>
+          </p>
+          <p class="mt-1 truncate text-[11px] text-muted dark:text-[#9BB0A4]">我已经到小区门口了，麻烦开一下门禁</p>
+        </div>
+        <div class="flex shrink-0 flex-col items-end gap-1.5">
+          <span class="text-[10px] text-faint dark:text-[#6C8277]">9:38</span>
+          <span class="gl-unread">1</span>
+        </div>
+      </a>
+
+      <a href="chat.html" class="gl-msg">
+        <span class="gl-avatar size-11 bg-sky/15 text-sky dark:bg-sky/20 dark:text-sky"><i class="ph ph-headset text-lg"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-medium">绿循客服</p>
+          <p class="mt-1 truncate text-[11px] text-muted dark:text-[#9BB0A4]">您反馈的称重差异已核实，差价 1.20 元已退回余额</p>
+        </div>
+        <div class="flex shrink-0 flex-col items-end gap-1.5">
+          <span class="text-[10px] text-faint dark:text-[#6C8277]">昨天</span>
+          <span class="gl-unread">1</span>
+        </div>
+      </a>
+
+      <a href="chat.html" class="gl-msg">
+        <span class="gl-avatar size-11 bg-leaf/20 text-primary-deep dark:bg-leaf/25 dark:text-[#8FE0AE]"><i class="ph ph-users-three text-lg"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-medium">云鹭湾回收互助群</p>
+          <p class="mt-1 truncate text-[11px] text-muted dark:text-[#9BB0A4]">王先生：有人要纸箱吗？我这边攒了一堆</p>
+        </div>
+        <span class="shrink-0 text-[10px] text-faint dark:text-[#6C8277]">周三</span>
+      </a>
+
+      <a href="mall.html" class="gl-msg">
+        <span class="gl-avatar size-11 bg-amber/15 text-amber-deep dark:bg-amber/20 dark:text-[#F3C179]"><i class="ph ph-gift text-lg"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-medium">积分商城</p>
+          <p class="mt-1 truncate text-[11px] text-muted dark:text-[#9BB0A4]">你的 1,280 积分可兑换 5L 食用油，本周限量 200 份</p>
+        </div>
+        <span class="shrink-0 text-[10px] text-faint dark:text-[#6C8277]">12/24</span>
+      </a>
+    </div>
+
+    <p class="mt-5 text-center text-[10px] text-faint dark:text-[#6C8277]">消息仅保留最近 90 天</p>
+  </main>
+
+  <nav class="gl-tabbar" aria-label="主导航">
+    <a href="index.html" class="gl-tab"><i class="ph ph-house gl-tab-icon"></i><span>首页</span></a>
+    <a href="orders.html" class="gl-tab"><i class="ph ph-receipt gl-tab-icon"></i><span>订单</span></a>
+    <a href="scan.html" class="gl-scan" aria-label="扫码回收"><i class="ph ph-scan"></i></a>
+    <a href="messages.html" class="gl-tab gl-tab-active" aria-current="page"><i class="ph ph-chat-circle gl-tab-icon"></i><span>消息</span></a>
+    <a href="profile.html" class="gl-tab"><i class="ph ph-user gl-tab-icon"></i><span>我的</span></a>
+  </nav>
+</div>
+
+</body>
+</html>

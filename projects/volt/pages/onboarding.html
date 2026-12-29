@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 添加车辆</title>
+<meta name="description" content="伏特 Volt 首次引导：三步绑定爱车、开启定位与通知，立刻开始充电。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+  <div class="vt-dots" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10 pb-32">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary">
+        <i class="ph-fill ph-lightning"></i> 伏特 Volt
+      </span>
+      <a href="index.html" class="text-[11px] text-faint">跳过</a>
+    </header>
+
+    <div class="vt-rise vt-rise-2 mt-5 flex items-center gap-1.5">
+      <span class="h-1 flex-1 rounded-full bg-primary"></span>
+      <span class="h-1 flex-1 rounded-full bg-white/10"></span>
+      <span class="h-1 flex-1 rounded-full bg-white/10"></span>
+    </div>
+    <p class="vt-rise vt-rise-2 mt-2 text-[10px] text-faint">第 1 步 / 共 3 步 · 添加车辆</p>
+
+    <h1 class="vt-rise vt-rise-2 mt-5 text-[23px] font-semibold leading-snug">先添加你的爱车<br>后续推荐更准确的功率</h1>
+    <p class="vt-rise vt-rise-2 mt-2 text-[11px] leading-relaxed text-muted">绑定车型可自动匹配最大充电功率与电池曲线，并同步表显续航。</p>
+
+    <div class="vt-section vt-rise vt-rise-3">
+      <h2 class="vt-section-title">选择品牌</h2>
+    </div>
+
+    <div class="vt-rail vt-rise vt-rise-3 mt-3">
+      <button type="button" class="vt-chip vt-chip-on">极氪</button>
+      <button type="button" class="vt-chip vt-chip-off">小鹏</button>
+      <button type="button" class="vt-chip vt-chip-off">特斯拉</button>
+      <button type="button" class="vt-chip vt-chip-off">蔚来</button>
+      <button type="button" class="vt-chip vt-chip-off">比亚迪</button>
+      <button type="button" class="vt-chip vt-chip-off">理想</button>
+      <button type="button" class="vt-chip vt-chip-off">其他</button>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">选择车型</h2>
+      <span class="vt-section-link">极氪 · 4 款</span>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 flex flex-col gap-2.5" data-radio-group>
+      <div class="vt-gun vt-gun-on" data-radio-item aria-checked="true" role="button" tabindex="0">
+        <span class="vt-gun-ico"><i class="ph ph-car"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">极氪 001 · 猎装版</p>
+          <p class="mt-0.5 text-[10px] text-faint">100 kWh · 峰值 480 kW</p>
+        </div>
+        <span class="vt-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="vt-gun" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-gun-ico"><i class="ph ph-car"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">极氪 007</p>
+          <p class="mt-0.5 text-[10px] text-faint">75 kWh · 峰值 500 kW</p>
+        </div>
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </div>
+      <div class="vt-gun" data-radio-item aria-checked="false" role="button" tabindex="0">
+        <span class="vt-gun-ico"><i class="ph ph-car"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12.5px] font-semibold">极氪 X</p>
+          <p class="mt-0.5 text-[10px] text-faint">66 kWh · 峰值 150 kW</p>
+        </div>
+        <span class="vt-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </div>
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-5">
+      <h2 class="vt-section-title">常充电区域</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-5 mt-3 flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
+      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary"><i class="ph ph-map-pin"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[12px] font-semibold">宁波 · 鄞州区</p>
+        <p class="mt-0.5 text-[10px] text-faint">用于推荐附近空闲站点</p>
+      </div>
+      <span class="vt-chip vt-chip-off">修改</span>
+    </div>
+
+    <div class="vt-rise vt-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="vt-row">
+        <i class="ph ph-navigation-arrow w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px]">允许使用定位</p>
+          <p class="mt-0.5 text-[10px] text-faint">仅在充电时获取，后台不留存轨迹</p>
+        </div>
+        <button type="button" class="vt-switch" data-switch aria-checked="true" role="switch" aria-label="定位"><i></i></button>
+      </div>
+      <div class="vt-row">
+        <i class="ph ph-bell w-5 text-[15px] text-primary"></i>
+        <div class="flex-1">
+          <p class="text-[12px]">充电完成与占位提醒</p>
+          <p class="mt-0.5 text-[10px] text-faint">避免产生超时占位费</p>
+        </div>
+        <button type="button" class="vt-switch" data-switch aria-checked="true" role="switch" aria-label="通知"><i></i></button>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="vt-bottom">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="vt-btn-ghost shrink-0 px-4"><i class="ph ph-caret-left"></i> 返回</a>
+      <a href="index.html" class="vt-btn flex-1">下一步 · 绑定支付</a>
+    </div>
+    <p class="mt-2 text-center text-[9.5px] text-faint">继续即表示同意《用户协议》与《隐私政策》</p>
+  </div>
+</div>
+
+</body>
+</html>

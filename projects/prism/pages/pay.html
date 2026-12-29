@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism 棱镜 · 付款码</title>
+<meta name="description" content="Prism 棱镜付款码：当面扫码付款、收款码切换、最近付款商户。">
+<meta name="theme-color" content="#F5F3FE">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/prism-theme.css?v=20261228-r6">
+<link rel="stylesheet" href="../design-system/tokens/prism-bank.css?v=20261228-r6">
+<script src="../design-system/tokens/prism.config.js?v=20261228-r6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pr-shell.js?v=20261228-r6" defer></script>
+</head>
+<body class="pr-app">
+
+<div class="pr-phone">
+  <div class="pr-notch" aria-hidden="true"></div>
+  <div class="pr-ambient" aria-hidden="true"></div>
+
+  <div class="pr-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pr-screen relative z-10">
+
+    <header class="pr-top pr-rise pr-rise-1">
+      <a href="index.html" class="pr-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">收付款</p>
+      <a href="card.html" class="pr-icon-btn" aria-label="切换付款卡"><i class="ph ph-credit-card"></i></a>
+    </header>
+
+    <div class="pr-rise pr-rise-2 mt-4">
+      <div class="pr-seg" data-seg role="tablist" aria-label="收付款类型">
+        <button type="button" role="tab" aria-selected="true">付款码</button>
+        <button type="button" role="tab" aria-selected="false">收款码</button>
+      </div>
+    </div>
+
+    <div class="pr-rise pr-rise-3 mt-4 flex flex-col items-center rounded-card border border-line bg-surface px-5 py-6 shadow-card">
+      <p class="text-xs text-muted">当前付款卡 · 尾号 2149</p>
+      <p class="pr-amt-sm mt-1">余额 ¥18,642.75</p>
+      <div class="pr-qr mt-4" data-qr="prism-pay-2149"></div>
+      <p class="mt-3 flex items-center gap-1.5 text-xs text-faint">
+        <i class="ph ph-arrows-clockwise"></i> 每 60 秒自动刷新 · 剩余 42 秒
+      </p>
+      <div class="mt-4 flex w-full gap-2.5">
+        <a href="scan.html" class="pr-pill border border-line bg-surface text-ink"><i class="ph ph-scan"></i> 扫一扫</a>
+        <button type="button" class="pr-pill pr-pill-solid" data-sheet-open="sheet-limit"><i class="ph ph-sliders"></i> 单笔限额</button>
+      </div>
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-4">
+      <h2 class="pr-section-title">常用付款方式</h2>
+      <a href="card.html" class="pr-section-link">管理 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rise pr-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+
+      <a href="card.html" class="pr-row">
+        <span class="pr-merchant"><i class="ph ph-credit-card"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">Prism 借记卡 · 2149</p>
+          <p class="mt-0.5 text-xs text-faint">默认 · 余额支付</p>
+        </div>
+        <span class="pr-flag pr-flag-violet">首选</span>
+      </a>
+
+      <a href="accounts.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-m"><i class="ph ph-wallet"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">活期钱包</p>
+          <p class="mt-0.5 text-xs text-faint">¥3,240.50</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+
+      <a href="accounts.html" class="pr-row">
+        <span class="pr-merchant pr-merchant-a"><i class="ph ph-piggy-bank"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">储蓄账户</p>
+          <p class="mt-0.5 text-xs text-faint">¥12,000.00 · 年化 2.1%</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+
+    </div>
+
+    <div class="pr-section pr-rise pr-rise-5">
+      <h2 class="pr-section-title">最近付款</h2>
+      <a href="transactions.html" class="pr-section-link">全部 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="pr-rail pr-rise pr-rise-5 mt-3" role="list">
+      <a href="tx.html" class="w-[104px] shrink-0 rounded-card border border-line bg-surface px-3 py-3 text-center" role="listitem">
+        <span class="pr-merchant pr-merchant-p mx-auto"><i class="ph ph-coffee"></i></span>
+        <p class="mt-2 truncate text-xs font-semibold">蓝瓶咖啡</p>
+        <p class="mt-0.5 text-xs text-faint">-¥38</p>
+      </a>
+      <a href="tx.html" class="w-[104px] shrink-0 rounded-card border border-line bg-surface px-3 py-3 text-center" role="listitem">
+        <span class="pr-merchant pr-merchant-c mx-auto"><i class="ph ph-fork-knife"></i></span>
+        <p class="mt-2 truncate text-xs font-semibold">小馆子</p>
+        <p class="mt-0.5 text-xs text-faint">-¥168</p>
+      </a>
+      <a href="tx.html" class="w-[104px] shrink-0 rounded-card border border-line bg-surface px-3 py-3 text-center" role="listitem">
+        <span class="pr-merchant pr-merchant-s mx-auto"><i class="ph ph-airplane"></i></span>
+        <p class="mt-2 truncate text-xs font-semibold">携程</p>
+        <p class="mt-0.5 text-xs text-faint">-¥1,280</p>
+      </a>
+      <a href="tx.html" class="w-[104px] shrink-0 rounded-card border border-line bg-surface px-3 py-3 text-center" role="listitem">
+        <span class="pr-merchant pr-merchant-m mx-auto"><i class="ph ph-storefront"></i></span>
+        <p class="mt-2 truncate text-xs font-semibold">盒马鲜生</p>
+        <p class="mt-0.5 text-xs text-faint">-¥236</p>
+      </a>
+    </div>
+
+  </main>
+<div class="pr-veil" data-open="false"></div>
+<div class="pr-sheet" id="sheet-limit" data-open="false" role="dialog" aria-label="单笔限额">
+  <div class="pr-sheet-bar" aria-hidden="true"></div>
+  <h2 class="mt-1 text-md font-semibold">单笔限额</h2>
+  <p class="mt-1.5 text-xs leading-relaxed text-muted">当前单笔 5,000 元、日累计 20,000 元。调低即时生效，调高需要人脸验证。</p>
+  <div class="mt-3 rounded-field bg-field px-4 py-3">
+    <p class="flex items-center justify-between text-xs">
+      <span class="text-muted">单笔</span>
+      <span class="pr-amt-sm">¥5,000</span>
+    </p>
+    <div class="pr-bar mt-2"><i data-bar="50"></i></div>
+  </div>
+  <div class="mt-3 flex gap-2">
+    <button type="button" class="pr-btn-ghost flex-1" data-sheet-close>保持默认</button>
+    <button type="button" class="pr-btn flex-1" data-sheet-close>去调整</button>
+  </div>
+</div>
+
+
+  <div class="pr-dock-fade" aria-hidden="true"></div>
+  <nav class="pr-dock" aria-label="主导航">
+    <a href="index.html" class="pr-tab"><i class="ph ph-house pr-tab-icon"></i>首页</a>
+    <a href="transactions.html" class="pr-tab"><i class="ph ph-receipt pr-tab-icon"></i>流水</a>
+    <a href="pay.html" class="pr-dock-fab" aria-label="扫码付款" aria-current="page"><i class="ph ph-qr-code"></i></a>
+    <a href="analytics.html" class="pr-tab"><i class="ph ph-chart-line-up pr-tab-icon"></i>统计</a>
+    <a href="profile.html" class="pr-tab"><i class="ph ph-user pr-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮光 Lumen · 正在播放</title>
+<meta name="description" content="浮光 Lumen 播放页：模糊光雾背景、唱片纹路封面、实时歌词与完整播放控制。">
+<meta name="theme-color" content="#0B0910">
+<script>try{var t=localStorage.getItem("lp-theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/lumen-theme.css?v=20261227-a4">
+<script src="../design-system/tokens/lumen.config.js?v=20261227-a1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/lp-shell.js?v=20261227-a1" defer></script>
+</head>
+<body class="lp-app">
+
+<div class="lp-phone">
+  <div class="lp-notch" aria-hidden="true"></div>
+  <div class="lp-ambient" aria-hidden="true"></div>
+
+  <div class="lp-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <div class="relative z-10 flex min-h-0 flex-1 flex-col px-6 pb-7">
+
+    <header class="lp-rise lp-rise-1 flex items-center justify-between">
+      <a href="index.html" class="lp-icon-btn" aria-label="收起播放器">
+        <i class="ph ph-caret-down text-lg"></i>
+      </a>
+      <div class="text-center">
+        <p class="lp-eyebrow">正在播放</p>
+        <p class="mt-0.5 text-[11px] text-muted">深夜通勤 · 32 首</p>
+      </div>
+      <button type="button" class="lp-icon-btn" aria-label="更多：加入歌单、下载、查看专辑">
+        <i class="ph ph-dots-three text-lg"></i>
+      </button>
+    </header>
+
+    <div class="lp-rise lp-rise-2 mt-7 flex justify-center">
+      <div class="lp-cover lp-breathe size-[254px] rounded-[26px]" data-art="4" data-ring="1" aria-label="专辑封面：夜航"></div>
+    </div>
+
+    <div class="lp-rise lp-rise-3 mt-7 flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="truncate text-[24px] font-semibold leading-tight tracking-tight">夜航西飞</h1>
+        <p class="mt-1.5 truncate text-[13px] text-muted">林岸 · 夜航 · 2026</p>
+      </div>
+      <button type="button" class="lp-icon-btn mt-0.5 shrink-0 border-transparent bg-transparent text-accent" aria-pressed="true" aria-label="已收藏，点击取消">
+        <i class="ph-fill ph-heart text-xl"></i>
+      </button>
+    </div>
+
+    <div class="lp-rise lp-rise-4 mt-6">
+      <div class="lp-progress" role="progressbar" aria-valuemin="0" aria-valuemax="248" aria-valuenow="138" aria-label="播放进度">
+        <i></i><b></b>
+      </div>
+      <div class="mt-2 flex items-center justify-between text-[10px] tabular-nums text-faint">
+        <span>2:18</span>
+        <span>-1:50</span>
+      </div>
+    </div>
+
+    <div class="lp-rise lp-rise-5 mt-3 flex items-center justify-between">
+      <button type="button" class="lp-ctrl" aria-pressed="false" aria-label="单曲循环">
+        <i class="ph ph-repeat"></i>
+      </button>
+      <button type="button" class="lp-ctrl" aria-label="上一首">
+        <i class="ph ph-skip-back"></i>
+      </button>
+      <button type="button" class="lp-play" data-play-toggle aria-pressed="false" aria-label="暂停">
+        <i class="ph ph-pause"></i>
+      </button>
+      <button type="button" class="lp-ctrl" aria-label="下一首">
+        <i class="ph ph-skip-forward"></i>
+      </button>
+      <a href="queue.html" class="lp-ctrl" aria-label="播放队列，还有 31 首">
+        <i class="ph ph-list-dashes"></i>
+      </a>
+    </div>
+
+    <div class="lp-rise lp-rise-6 mt-auto">
+      <div class="lp-card bg-transparent p-0">
+        <div class="lp-lyrics">
+          <p class="lp-lyric" data-on="0">风把窗吹成一片海</p>
+          <p class="lp-lyric" data-on="1">我在三万英尺之外想你</p>
+          <p class="lp-lyric" data-on="0">云层是没人收拾的床</p>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-between border-t border-line pt-4">
+        <a href="album.html" class="inline-flex items-center gap-1.5 text-[11px] text-muted">
+          <i class="ph ph-vinyl-record"></i> 查看专辑
+        </a>
+        <button type="button" class="inline-flex items-center gap-1.5 text-[11px] text-muted">
+          <i class="ph ph-waveform"></i> 无损音质
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 text-[11px] text-muted">
+          <i class="ph ph-share-network"></i> 分享
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

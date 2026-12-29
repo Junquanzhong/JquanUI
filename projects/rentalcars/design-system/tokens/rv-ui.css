@@ -1,0 +1,464 @@
+/* Rove 漫行 · 租车专用组件
+   车型渲染图、车型卡、取车码、手机钥匙、倒计时在这里。
+   注意：凡是 background 简写落在 <button> 上的，一律加 body.rv-app 前缀，否则被按钮 UA 样式吃掉。 */
+
+/* ---------- 胶囊（hero 内） ---------- */
+body.rv-app .rv-pill {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #F2F4F9;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0B1220;
+  transition: transform 0.16s ease;
+}
+body.rv-app .rv-pill:active { transform: scale(0.97); }
+body.rv-app .rv-pill.rv-pill-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+body.rv-app .rv-pill.rv-pill-icon {
+  flex: none;
+  width: 46px;
+  padding: 12px 0;
+}
+body.rv-app .rv-pill.rv-pill-solid {
+  background: linear-gradient(135deg, #4C82FF, #2F6BFF 60%, #1E4FD8);
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(47, 107, 255, 0.38);
+}
+
+/* ---------- 车型主视觉 ---------- */
+.rv-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #06070A;
+  border: 1px solid var(--rv-line);
+}
+.rv-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rv-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0) 46%, rgba(7, 8, 11, 0.78) 86%, rgba(7, 8, 11, 0.96) 100%);
+}
+.rv-media-wide { aspect-ratio: 16 / 10; }
+.rv-media-photo { aspect-ratio: 16 / 11; }
+.rv-media-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 14px 16px;
+}
+
+/* 车型列表卡 */
+.rv-car-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--rv-line);
+  background: var(--rv-surface);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+}
+.rv-car-card:active { transform: scale(0.985); border-color: rgba(127, 212, 255, 0.28); }
+.rv-car-card > .rv-car-shot {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+  background: #05060A;
+}
+.rv-car-card > .rv-car-shot > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv-car-card:active > .rv-car-shot > img { transform: scale(1.04); }
+.rv-car-card > .rv-car-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0) 52%, rgba(16, 19, 25, 0.9) 100%);
+}
+.rv-car-body { padding: 12px 14px 14px; }
+
+/* 车型标签 */
+.rv-chip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 212, 255, 0.2);
+  background: rgba(127, 212, 255, 0.08);
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #9FD8F5;
+}
+.rv-chip-tag-mint {
+  border-color: rgba(43, 217, 168, 0.24);
+  background: rgba(43, 217, 168, 0.08);
+  color: #7FE9C6;
+}
+.rv-chip-tag-amber {
+  border-color: rgba(255, 184, 77, 0.24);
+  background: rgba(255, 184, 77, 0.08);
+  color: #FFD08A;
+}
+
+/* ---------- 价格 ---------- */
+.rv-price {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--rv-ink);
+}
+.rv-price > span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--rv-faint);
+  letter-spacing: 0;
+}
+.rv-price-lg {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- 参数格 ---------- */
+.rv-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: var(--rv-soft);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.rv-stat-k {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  color: var(--rv-faint);
+}
+.rv-stat-v {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-ink);
+}
+.rv-stat-u { font-size: 9.5px; font-weight: 400; color: var(--rv-faint); }
+
+/* ---------- 取车流程 ---------- */
+.rv-flow {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.rv-flow::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 13px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(47, 107, 255, 0.5), rgba(127, 212, 255, 0.4) 60%, rgba(35, 40, 54, 0) 100%);
+}
+.rv-flow-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.rv-flow-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--rv-line);
+  background: #0B0E14;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--rv-faint);
+}
+.rv-flow-done .rv-flow-dot {
+  border-color: rgba(47, 107, 255, 0.6);
+  background: rgba(47, 107, 255, 0.18);
+  color: #8FB4FF;
+}
+.rv-flow-now .rv-flow-dot {
+  border-color: transparent;
+  background: linear-gradient(150deg, #4C82FF, #1E4FD8);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.16), 0 8px 18px rgba(47, 107, 255, 0.42);
+}
+.rv-flow-label { font-size: 9.5px; font-weight: 600; color: var(--rv-faint); }
+.rv-flow-now .rv-flow-label { color: var(--rv-ink); }
+.rv-flow-done .rv-flow-label { color: var(--rv-muted); }
+
+/* ---------- 倒计时 ---------- */
+.rv-timer {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.rv-timer-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 46px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(127, 212, 255, 0.08);
+  border: 1px solid rgba(127, 212, 255, 0.16);
+}
+.rv-timer-num { font-size: 22px; font-weight: 600; line-height: 1; color: var(--rv-ink); }
+.rv-timer-cap { font-size: 9px; letter-spacing: 0.08em; color: var(--rv-faint); }
+.rv-timer-colon { font-size: 20px; font-weight: 600; color: var(--rv-faint); }
+
+/* ---------- 手机钥匙 ---------- */
+.rv-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 52px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.rv-app .rv-key-unlocked {
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.24) 0%, transparent 60%),
+    linear-gradient(150deg, #4C82FF 0%, #2F6BFF 52%, #123CA8 100%);
+  box-shadow:
+    0 0 0 10px rgba(47, 107, 255, 0.1),
+    0 0 0 22px rgba(47, 107, 255, 0.05),
+    0 26px 60px rgba(47, 107, 255, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+body.rv-app .rv-key-locked {
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
+    linear-gradient(150deg, #2A3040 0%, #1A1F2B 60%, #12161F 100%);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.03),
+    0 0 0 22px rgba(255, 255, 255, 0.015),
+    0 24px 54px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+.rv-key:active { transform: scale(0.965); }
+.rv-key-ring {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  border: 1px dashed rgba(127, 212, 255, 0.22);
+  animation: rv-spin 22s linear infinite;
+}
+.rv-key-ring-2 {
+  inset: -18px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.08);
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+@keyframes rv-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 控制四键 */
+body.rv-app .rv-keygrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+body.rv-app .rv-keybtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 11px;
+  border-radius: 16px;
+  border: 1px solid var(--rv-line);
+  background: var(--rv-surface);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--rv-muted);
+  transition: transform 0.18s ease, border-color 0.2s, color 0.2s;
+}
+body.rv-app .rv-keybtn > i { font-size: 20px; color: #8FB4FF; }
+body.rv-app .rv-keybtn:active {
+  transform: scale(0.95);
+  border-color: rgba(47, 107, 255, 0.6);
+  color: var(--rv-ink);
+}
+body.rv-app .rv-keybtn-on {
+  border-color: rgba(47, 107, 255, 0.62);
+  background: #10203C;
+  color: var(--rv-ink);
+}
+
+/* ---------- 取车码 ---------- */
+.rv-qr {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  padding: 12px;
+  border-radius: 22px;
+  background: #F2F4F9;
+  color: #0B1220;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.rv-qr svg { display: block; width: 100%; height: 100%; }
+.rv-qr-sm { width: 96px; height: 96px; padding: 8px; border-radius: 14px; }
+
+/* ---------- 地图 ---------- */
+.rv-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--rv-line);
+  background:
+    radial-gradient(60% 40% at 60% 30%, rgba(47, 107, 255, 0.18) 0%, transparent 70%),
+    linear-gradient(160deg, #0B1018 0%, #080B11 60%, #06080C 100%);
+}
+.rv-map svg { display: block; width: 100%; height: 100%; }
+.rv-pin {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 212, 255, 0.4);
+  background: rgba(11, 16, 24, 0.92);
+  color: var(--rv-sky);
+  font-size: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+}
+.rv-pin-on {
+  border-color: transparent;
+  background: linear-gradient(150deg, #4C82FF, #1E4FD8);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 6px rgba(47, 107, 255, 0.16), 0 10px 22px rgba(47, 107, 255, 0.42);
+}
+
+/* ---------- 车辆状态条 ---------- */
+.rv-vstate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(43, 217, 168, 0.2);
+  background: rgba(43, 217, 168, 0.07);
+  padding: 10px 12px;
+}
+.rv-vstate-warn {
+  border-color: rgba(255, 184, 77, 0.24);
+  background: rgba(255, 184, 77, 0.07);
+}
+
+/* ---------- 保险方案卡 ---------- */
+body.rv-app .rv-plan {
+  display: block;
+  border-radius: 18px;
+  border: 1.5px solid var(--rv-line);
+  background: var(--rv-surface);
+  padding: 14px;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+body.rv-app .rv-plan-on {
+  border-color: rgba(47, 107, 255, 0.7);
+  background: #101A2E;
+  box-shadow: 0 10px 26px rgba(47, 107, 255, 0.14);
+}
+
+/* ---------- 证件卡 ---------- */
+.rv-license {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--rv-line);
+  background:
+    radial-gradient(70% 60% at 84% 6%, rgba(127, 212, 255, 0.16) 0%, transparent 66%),
+    linear-gradient(150deg, #101724 0%, #0B1018 60%, #080C12 100%);
+  padding: 16px 16px 18px;
+}
+.rv-license::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  top: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 212, 255, 0.14);
+}
+
+/* ---------- 底部操作条 ---------- */
+.rv-bottombar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--rv-line);
+  background: rgba(16, 19, 25, 0.92);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.rv-car-card > .rv-car-shot { height: 118px; }
+
+/* ---------- 图片渐隐遮罩（引导页等） ---------- */
+.rv-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0.78) 0%, rgba(7, 8, 11, 0.12) 38%, rgba(7, 8, 11, 0.94) 100%);
+  pointer-events: none;
+}
+
+/* 骨架矩形块 */
+.rv-skel-box { border-radius: 12px; }

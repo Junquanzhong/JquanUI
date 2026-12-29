@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 收益</title>
+<meta name="description" content="质押收益曲线、月度结算与累计回报。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">收益</p>
+      <a href="stake.html" class="mi-icon-btn" aria-label="去质押"><i class="ph ph-lightning"></i></a>
+    </div>
+
+    <section class="mi-hero-card mi-rise mi-rise-2 mt-4 p-5" data-maskable>
+      <div class="relative z-10">
+        <div class="flex items-center gap-2">
+          <p class="text-xs font-semibold text-muted">累计收益</p>
+          <span class="mi-net ml-auto">年化 8.4%</span>
+        </div>
+        <p class="mi-amount mt-2 text-[33px] leading-none font-bold text-lime" data-count="482.16" data-count-dec data-count-fix="2" data-count-cur="+$">+$482.16</p>
+        <p class="mt-2 text-xs font-semibold text-faint">本月 +$38.42 · 昨日 +$1.28</p>
+
+        <div class="mi-vbars mt-4">
+          <div class="mi-vbar"><i data-bar="32"></i></div>
+          <div class="mi-vbar"><i data-bar="46"></i></div>
+          <div class="mi-vbar"><i data-bar="38"></i></div>
+          <div class="mi-vbar"><i data-bar="58"></i></div>
+          <div class="mi-vbar"><i data-bar="52"></i></div>
+          <div class="mi-vbar"><i data-bar="64"></i></div>
+          <div class="mi-vbar mi-vbar-on"><i data-bar="88"></i></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs font-semibold text-faint">
+          <span>6 月</span>
+          <span>8 月</span>
+          <span>10 月</span>
+          <span>12 月</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mi-metrics mi-rise mi-rise-3 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">质押本金</p>
+        <p class="mi-metric-v">1,200 MINT</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">待领取</p>
+        <p class="mi-metric-v text-lime">32.34</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">日均</p>
+        <p class="mi-metric-v">$1.28</p>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4">
+      <h2 class="mi-section-title">结算明细</h2>
+      <button type="button" class="mi-section-link">导出</button>
+    </div>
+
+    <div class="mi-rise mi-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="mi-row">
+        <i class="ph ph-check-circle text-lime"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">今日结算</p>
+          <p class="mt-0.5 text-xs text-faint">今天 00:00 · 区块 28,405,120</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-lime">+0.276</p>
+      </div>
+      <div class="mi-row">
+        <i class="ph ph-check-circle text-lime"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">昨日结算</p>
+          <p class="mt-0.5 text-xs text-faint">12 月 27 日 · 区块 28,376,884</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-lime">+0.275</p>
+      </div>
+      <div class="mi-row">
+        <i class="ph ph-check-circle text-lime"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">12 月 26 日</p>
+          <p class="mt-0.5 text-xs text-faint">区块 28,348,602</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-lime">+0.274</p>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-5 mt-5">
+      <h2 class="mi-section-title">同期对比</h2>
+      <span class="mi-section-link">近 6 个月</span>
+    </div>
+
+    <div class="mi-rise mi-rise-5 mt-3 rounded-card border border-line bg-surface p-4">
+      <div class="flex items-center justify-between text-xs font-semibold">
+        <span class="text-muted">持有 MINT</span>
+        <span class="text-lime">8.4%</span>
+      </div>
+      <div class="mi-bar mi-bar-lime mt-2"><i data-bar="84"></i></div>
+      <div class="mt-3 flex items-center justify-between text-xs font-semibold">
+        <span class="text-muted">稳定币理财</span>
+        <span class="text-sky">3.6%</span>
+      </div>
+      <div class="mi-bar mi-bar-sky mt-2"><i data-bar="36"></i></div>
+      <div class="mt-3 flex items-center justify-between text-xs font-semibold">
+        <span class="text-muted">活期存放</span>
+        <span class="text-faint">0.0%</span>
+      </div>
+      <div class="mi-bar mt-2"><i data-bar="2"></i></div>
+    </div>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 px-5 pb-6">
+    <button type="button" class="mi-btn-lime w-full py-4" data-copy="claim"><i class="ph ph-hand-coins"></i> 领取 32.34 MINT</button>
+  </div>
+</div>
+
+</body>
+</html>

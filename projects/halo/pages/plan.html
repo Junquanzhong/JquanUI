@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 目标设置</title>
+<meta name="description" content="设定减脂、维持或增肌目标，自动算出每日热量与三大营养素分配。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="profile.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">我的目标</h1>
+      <span class="w-9"></span>
+    </header>
+
+    <section class="ha-hero ha-rise ha-rise-2 mt-3 px-5 py-5">
+      <p class="text-xs tracking-[0.18em] text-white/70">每日热量预算</p>
+      <p class="ha-num mt-1.5 text-[36px] font-semibold leading-none">2,000<span class="ml-1 text-sm font-normal text-white/70">kcal</span></p>
+      <div class="mt-3 flex items-center gap-2">
+        <span class="rounded-pill bg-white/20 px-2.5 py-1 text-xs font-semibold">减脂 · 温和</span>
+        <span class="rounded-pill bg-white/20 px-2.5 py-1 text-xs">每周 −0.5 kg</span>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-white/75">按 68.4 kg、日常活动量中等、每周训练 3 次估算，预计 03/18 达到 65.0 kg。</p>
+    </section>
+
+    <div class="ha-section ha-rise ha-rise-3">
+      <h2 class="ha-section-title">目标方向</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-3 mt-3 flex flex-col gap-2" data-radio-group>
+      <button type="button" class="ha-opt ha-opt-on" data-radio-item data-radio-card aria-checked="true">
+        <span class="ha-food ha-food-v"><i class="ph ph-trend-down"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">减脂</span>
+          <span class="mt-0.5 block text-xs text-faint">热量缺口 300–500 kcal，保留肌肉</span>
+        </span>
+        <span class="ha-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+      </button>
+      <button type="button" class="ha-opt" data-radio-item data-radio-card aria-checked="false">
+        <span class="ha-food ha-food-p"><i class="ph ph-scales"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">维持</span>
+          <span class="mt-0.5 block text-xs text-faint">保持当前体重，稳定作息与饮食</span>
+        </span>
+        <span class="ha-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </button>
+      <button type="button" class="ha-opt" data-radio-item data-radio-card aria-checked="false">
+        <span class="ha-food ha-food-c"><i class="ph ph-trend-up"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">增肌</span>
+          <span class="mt-0.5 block text-xs text-faint">热量盈余 200–300 kcal，蛋白优先</span>
+        </span>
+        <span class="ha-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </button>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">节奏</h2>
+      <span class="text-xs text-faint">越激进越难坚持</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface p-3 shadow-card">
+      <div class="ha-seg" data-seg>
+        <button type="button" data-key="week" aria-selected="false">温和 −0.25</button>
+        <button type="button" data-key="month" aria-selected="true">标准 −0.5</button>
+        <button type="button" data-key="year" aria-selected="false">激进 −0.75</button>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">热量怎么来的</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <div class="ha-row">
+        <span class="ha-food ha-food-w"><i class="ph ph-heartbeat"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">基础代谢</p>
+          <p class="mt-0.5 text-xs text-faint">Mifflin-St Jeor 公式</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">1,586</p>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-p"><i class="ph ph-person-simple-run"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">日常与运动</p>
+          <p class="mt-0.5 text-xs text-faint">活动系数 1.4</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold">+620</p>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-f"><i class="ph ph-arrow-down-right"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">减脂缺口</p>
+          <p class="mt-0.5 text-xs text-faint">标准节奏</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold text-coral">−206</p>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-v"><i class="ph ph-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">每日目标</p>
+          <p class="mt-0.5 text-xs text-faint">取整到 50</p>
+        </div>
+        <p class="ha-num shrink-0 text-sm font-semibold text-primary">2,000</p>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">营养素分配</h2>
+      <span class="text-xs text-faint">30 / 45 / 25</span>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex flex-col gap-3">
+        <div>
+          <p class="flex items-center justify-between text-xs">
+            <span class="font-medium text-ink">蛋白质 30%</span>
+            <span class="ha-num text-faint">150 g · 2.2 g/kg</span>
+          </p>
+          <div class="ha-bar mt-1.5"><i data-bar="30"></i></div>
+        </div>
+        <div>
+          <p class="flex items-center justify-between text-xs">
+            <span class="font-medium text-ink">碳水 45%</span>
+            <span class="ha-num text-faint">225 g</span>
+          </p>
+          <div class="ha-bar ha-bar-amber mt-1.5"><i data-bar="45"></i></div>
+        </div>
+        <div>
+          <p class="flex items-center justify-between text-xs">
+            <span class="font-medium text-ink">脂肪 25%</span>
+            <span class="ha-num text-faint">56 g</span>
+          </p>
+          <div class="ha-bar ha-bar-coral mt-1.5"><i data-bar="25"></i></div>
+        </div>
+      </div>
+      <p class="mt-3 text-[9.5px] leading-relaxed text-faint">减脂期蛋白按体重 2.0–2.4 g/kg 设置，可减少肌肉流失；碳水留给训练日。</p>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">提醒</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <div class="ha-row">
+        <span class="ha-food ha-food-w"><i class="ph ph-bell"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">餐前提醒</p>
+          <p class="mt-0.5 text-xs text-faint">11:30 / 17:30</p>
+        </div>
+        <button type="button" class="ha-switch" role="switch" aria-checked="true" aria-label="餐前提醒" data-switch><i></i></button>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-v"><i class="ph ph-drop"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">喝水提醒</p>
+          <p class="mt-0.5 text-xs text-faint">每 90 分钟 · 14:00 加强</p>
+        </div>
+        <button type="button" class="ha-switch" role="switch" aria-checked="true" aria-label="喝水提醒" data-switch><i></i></button>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-c"><i class="ph ph-scales"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">称重提醒</p>
+          <p class="mt-0.5 text-xs text-faint">每天早上 07:00</p>
+        </div>
+        <button type="button" class="ha-switch" role="switch" aria-checked="false" aria-label="称重提醒" data-switch><i></i></button>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="ha-bottom">
+    <button type="button" class="ha-btn w-full"><i class="ph ph-check"></i> 保存目标</button>
+  </div>
+</div>
+
+</body>
+</html>

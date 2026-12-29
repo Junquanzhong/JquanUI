@@ -1,0 +1,25 @@
+{
+  "name": "澄光编辑台 Clarity Editorial",
+  "short_name": "Clarity",
+  "description": "一份中性冷淡风的博客与内容编辑台。",
+  "lang": "zh-CN",
+  "start_url": "./pages/dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#F7F9FC",
+  "icons": [
+    {
+      "src": "./assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

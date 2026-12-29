@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rove 漫行 · 账单与发票</title>
+<meta name="description" content="查看消费账单、押金状态并申请开票。">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/rv-theme.css?v=20261228-a3">
+<link rel="stylesheet" href="../design-system/tokens/rv-ui.css?v=20261228-a3">
+<script src="../design-system/tokens/rv.config.js?v=20261228-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/rv-shell.js?v=20261228-a3" defer></script>
+</head>
+<body class="rv-app">
+
+<div class="rv-phone">
+  <div class="rv-notch" aria-hidden="true"></div>
+  <div class="rv-ambient" aria-hidden="true"></div>
+
+  <div class="rv-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="rv-screen relative z-10">
+
+    <header class="rv-top rv-rise rv-rise-1">
+      <a href="profile.html" class="rv-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">账单与发票</p>
+      <button type="button" class="rv-icon-btn" aria-label="开票帮助" data-sheet-open="sheet-inv"><i class="ph ph-question"></i></button>
+    </header>
+
+    <div class="rv-rise rv-rise-2 mt-4 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="rv-eyebrow">今年累计</p>
+          <p class="mt-1.5 flex items-baseline gap-1"><span class="rv-price-lg text-[32px]">12,860</span><span class="text-[12px] font-semibold text-faint">.40</span></p>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] text-faint">已开票</p>
+          <p class="mt-1 text-[12px] font-semibold text-mint">¥9,420</p>
+          <p class="mt-1 text-[10px] text-faint">待开票</p>
+          <p class="mt-0.5 text-[12px] font-semibold text-amber">¥1,094</p>
+        </div>
+      </div>
+      <div class="mt-3.5 grid grid-cols-3 gap-2">
+        <div class="rounded-field border border-line bg-soft px-2.5 py-2">
+          <p class="text-[10px] text-faint">本月订单</p>
+          <p class="mt-1 text-[13px] font-semibold">3 单</p>
+        </div>
+        <div class="rounded-field border border-line bg-soft px-2.5 py-2">
+          <p class="text-[10px] text-faint">押金在途</p>
+          <p class="mt-1 text-[13px] font-semibold text-sky">¥2,000</p>
+        </div>
+        <div class="rounded-field border border-line bg-soft px-2.5 py-2">
+          <p class="text-[10px] text-faint">优惠减免</p>
+          <p class="mt-1 text-[13px] font-semibold text-mint">¥386</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-rise rv-rise-3 mt-4 rv-seg" data-seg role="tablist" aria-label="账单分类">
+      <button type="button" role="tab" aria-selected="true">全部</button>
+      <button type="button" role="tab" aria-selected="false">待开票 1</button>
+      <button type="button" role="tab" aria-selected="false">押金</button>
+      <button type="button" role="tab" aria-selected="false">退款</button>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-4">
+      <h2 class="rv-section-title">2026 年 12 月</h2>
+      <span class="rv-section-link">共 2 笔</span>
+    </div>
+
+    <div class="rv-rise rv-rise-4 mt-3 flex flex-col gap-2.5">
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card">
+        <div class="flex items-start gap-3">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-soft text-sky"><i class="ph ph-car-profile"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold">Aurelia GT · 1.5 天</p>
+            <p class="mt-0.5 text-[10px] text-faint">12 月 28 日 · 天一广场店 · 订单 R26024</p>
+          </div>
+          <span class="rv-badge rv-badge-amber">待开票</span>
+        </div>
+        <div class="mt-3 flex items-end justify-between border-t border-line pt-3">
+          <p class="text-[10px] text-faint">含保障 ¥132 · 优惠 -¥100</p>
+          <p class="text-[15px] font-semibold">¥1,094</p>
+        </div>
+        <button type="button" class="rv-btn mt-3 w-full py-2.5 text-[12px]" data-sheet-open="sheet-new"><i class="ph ph-receipt"></i> 申请开票</button>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card">
+        <div class="flex items-start gap-3">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-soft text-amber"><i class="ph ph-shield-check"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold">押金冻结</p>
+            <p class="mt-0.5 text-[10px] text-faint">12 月 28 日 · 招商银行 · 解冻后退回原卡</p>
+          </div>
+          <span class="rv-badge rv-badge-sky">冻结中</span>
+        </div>
+        <div class="mt-3 flex items-end justify-between border-t border-line pt-3">
+          <p class="text-[10px] text-faint">还车验车通过后 1–3 个工作日解冻</p>
+          <p class="text-[15px] font-semibold text-sky">¥2,000</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-5">
+      <h2 class="rv-section-title">2026 年 11 月</h2>
+      <span class="rv-section-link">共 2 笔</span>
+    </div>
+
+    <div class="rv-rise rv-rise-5 mt-3 flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 rounded-card border border-line bg-surface p-4 shadow-card">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-soft text-mint"><i class="ph ph-receipt"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">Nova E · 2 天</p>
+          <p class="mt-0.5 text-[10px] text-faint">11 月 18 日 · 江北机场店 · 已开电子普票</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[13px] font-semibold">¥960</p>
+          <button type="button" class="mt-1 text-[10px] font-semibold text-primary">下载</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 rounded-card border border-line bg-surface p-4 shadow-card">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-soft text-muted"><i class="ph ph-arrows-clockwise"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">押金解冻退回</p>
+          <p class="mt-0.5 text-[10px] text-faint">11 月 20 日 · 已退回招商银行 8832</p>
+        </div>
+        <p class="text-[13px] font-semibold text-mint">+¥2,000</p>
+      </div>
+    </div>
+
+    <p class="rv-rise rv-rise-6 mt-4 text-center text-[10px] text-faint">近 3 年账单均可查询，更早请联系客服调取</p>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="rv-dock-fade" aria-hidden="true"></div>
+  <nav class="rv-dock" aria-label="主导航">
+    <a href="index.html" class="rv-tab"><i class="ph ph-house rv-tab-icon"></i>首页</a>
+    <a href="cars.html" class="rv-tab"><i class="ph ph-car-profile rv-tab-icon"></i>车型</a>
+    <a href="unlock.html" class="rv-dock-fab" aria-label="手机钥匙"><i class="ph ph-key"></i></a>
+    <a href="trips.html" class="rv-tab"><i class="ph ph-receipt rv-tab-icon"></i>行程</a>
+    <a href="profile.html" class="rv-tab rv-tab-active"><i class="ph ph-user rv-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="rv-veil" data-open="false"></div>
+  <div class="rv-sheet" id="sheet-new" data-open="false" role="dialog" aria-label="申请开票">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">申请开票</h2>
+    <p class="mt-1.5 text-[11px] text-faint">订单 R26024 · ¥1,094 · 电子发票 24 小时内送达</p>
+    <div class="mt-3 flex flex-col gap-2.5" data-radio-group>
+      <button type="button" class="rv-opt rv-opt-on" data-radio aria-checked="true">
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-[13px] font-semibold">个人 · 电子普通发票</span>
+          <span class="mt-0.5 block text-[10px] text-faint">抬头「个人」，发至手机号邮箱</span>
+        </span>
+        <span class="rv-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+      </button>
+      <button type="button" class="rv-opt" data-radio aria-checked="false">
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-[13px] font-semibold">企业 · 增值税专票</span>
+          <span class="mt-0.5 block text-[10px] text-faint">需填写公司名称、税号与开户行</span>
+        </span>
+        <span class="rv-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </button>
+    </div>
+    <div class="mt-3 flex flex-col gap-2">
+      <input class="rv-field" type="email" value="zhong@rove.cn" aria-label="收件邮箱">
+      <input class="rv-field" type="text" placeholder="备注（选填）" aria-label="备注">
+    </div>
+    <button type="button" class="rv-btn mt-4 w-full" data-sheet-close>提交申请</button>
+  </div>
+
+  <div class="rv-sheet" id="sheet-inv" data-open="false" role="dialog" aria-label="开票说明">
+    <div class="rv-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">开票说明</h2>
+    <div class="mt-3 flex flex-col gap-3">
+      <div class="flex items-start gap-2.5">
+        <span class="rv-flow-dot">1</span>
+        <p class="text-[12px] leading-relaxed text-muted">行程结束后即可开票，单笔订单只能开一张，多单可合并。</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <span class="rv-flow-dot">2</span>
+        <p class="text-[12px] leading-relaxed text-muted">押金与优惠部分不计入票面金额，票面为实付租金与保障费。</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <span class="rv-flow-dot">3</span>
+        <p class="text-[12px] leading-relaxed text-muted">专票需在开具后 90 天内申请红冲，逾期只能换开普票。</p>
+      </div>
+    </div>
+    <button type="button" class="rv-btn mt-5 w-full" data-sheet-close>知道了</button>
+  </div>
+</div>
+
+</body>
+</html>

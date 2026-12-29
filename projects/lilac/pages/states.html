@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 状态样例</title>
+<meta name="description" content="加载、空、错误与离线四种状态的统一写法。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <a href="profile.html" class="li-icon-btn" aria-label="返回"><i class="ph ph-arrow-left"></i></a>
+      <div class="min-w-0 flex-1">
+        <h1 class="text-md font-semibold">状态样例</h1>
+        <p class="mt-0.5 text-[10px] font-semibold text-faint">四种边界状态的统一写法</p>
+      </div>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-5 flex items-center justify-between">
+      <p class="li-eyebrow">01 · 加载中</p>
+      <span class="li-badge li-badge-teal">骨架屏</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-2 mt-2.5">
+      <div class="flex items-center gap-3">
+        <div class="li-skel size-10 rounded-full shrink-0"></div>
+        <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+          <div class="li-skel h-3 w-24"></div>
+          <div class="li-skel h-2.5 w-40"></div>
+        </div>
+      </div>
+      <div class="mt-3.5 flex flex-col gap-2">
+        <div class="li-skel h-2.5 w-56"></div>
+        <div class="li-skel h-2.5 w-48"></div>
+        <div class="li-skel h-2.5 w-32"></div>
+      </div>
+      <div class="mt-3.5 li-skel li-skel-box h-24"></div>
+    </div>
+    <p class="li-rise li-rise-2 mt-2 text-[10px] leading-relaxed text-faint">占位条按 24 / 32 / 40 / 48 / 56 五档宽度取值，避免加载前后布局跳动；图片位用 li-skel-box 换掉胶囊圆角。</p>
+
+    <div class="li-rise li-rise-3 mt-6 flex items-center justify-between">
+      <p class="li-eyebrow">02 · 空状态</p>
+      <span class="li-badge li-badge-violet">错题本为空</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-3 mt-2.5 py-8 text-center">
+      <span class="li-ach-medal mx-auto"><i class="ph ph-cards"></i></span>
+      <p class="mt-3 text-sm font-semibold">这里还没有错题</p>
+      <p class="mt-1 text-[11px] leading-relaxed text-muted">做一组练习，错的题会自动收进来<br>并按记忆曲线排期</p>
+      <a href="quiz.html" class="li-btn mt-4">去练一组</a>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-6 flex items-center justify-between">
+      <p class="li-eyebrow">03 · 加载失败</p>
+      <span class="li-badge li-badge-coral">同步失败</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-4 mt-2.5 py-7 text-center">
+      <span class="inline-flex size-12 items-center justify-center rounded-full li-tint-coral mx-auto"><i class="ph ph-wifi-slash text-[22px]"></i></span>
+      <p class="mt-3 text-sm font-semibold">没能连上服务器</p>
+      <p class="mt-1 text-[11px] leading-relaxed text-muted">你的练习记录还留在本地<br>网络恢复后会自动同步</p>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button type="button" class="li-btn-ghost"><i class="ph ph-wifi-high"></i> 检查网络</button>
+        <button type="button" class="li-btn"><i class="ph ph-arrows-clockwise"></i> 重试</button>
+      </div>
+    </div>
+
+    <div class="li-rise li-rise-5 mt-6 flex items-center justify-between">
+      <p class="li-eyebrow">04 · 离线</p>
+      <span class="li-badge li-badge-amber">只读模式</span>
+    </div>
+
+    <div class="li-rise li-rise-5 mt-2.5 flex items-center gap-2.5 rounded-field bg-amber/12 px-3.5 py-3">
+      <i class="ph ph-cloud-slash text-amber-deep"></i>
+      <p class="flex-1 text-[11px] leading-relaxed text-amber-deep">当前处于离线状态，计时与笔记仍可用，云同步暂停。</p>
+    </div>
+
+    <div class="li-card li-rise li-rise-5 mt-2.5 opacity-60">
+      <div class="flex items-center justify-between">
+        <span class="li-badge li-badge-violet">线性代数</span>
+        <span class="text-[10px] font-semibold text-faint">缓存于 12 月 27 日</span>
+      </div>
+      <p class="mt-2 text-sm font-semibold">特征值与特征向量 · 一页纸笔记</p>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-muted">离线可读，暂不能编辑与同步。</p>
+    </div>
+
+    <p class="li-rise li-rise-6 mt-3 text-[10px] leading-relaxed text-faint">离线时保留最近 30 天的笔记与错题；超出范围的内容在联网后按需拉取。</p>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab"><i class="ph ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab"><i class="ph ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

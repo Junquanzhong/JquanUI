@@ -1,0 +1,391 @@
+/* =========================================================
+   motion.css — 视觉增强层（光标 / 视差 / 3D / 首屏 WebGL）
+   只承载原子类与组件无法表达的形态与动画；布局与间距仍走原子类。
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   0. 跨文档视图过渡（Chrome 126+，同源才生效）
+   页面之间换成淡入 + 轻微上浮，替掉白屏闪断。
+   页头页脚在多数页面是同一份标记，命名后保持静止不跟着淡。
+   --------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+header.pd-header {
+  view-transition-name: pd-header;
+}
+
+::view-transition-old(root) {
+  animation: pd-vt-out var(--pd-dur-2) var(--pd-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: pd-vt-in var(--pd-dur-3) var(--pd-ease) both;
+}
+
+::view-transition-group(pd-header) {
+  animation-duration: var(--pd-dur-2);
+}
+
+@keyframes pd-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pd-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(pd-header) {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   1. 自定义光标（仅在精细指针设备启用）
+   --------------------------------------------------------- */
+
+.pd-cursor,
+.pd-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4000;
+  pointer-events: none;
+  border-radius: 999px;
+  opacity: 0;
+  will-change: transform;
+}
+
+.pd-cursor {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  mix-blend-mode: difference;
+  transition:
+    width var(--pd-dur-2) var(--pd-ease),
+    height var(--pd-dur-2) var(--pd-ease),
+    margin var(--pd-dur-2) var(--pd-ease),
+    opacity var(--pd-dur-2) var(--pd-ease),
+    background-color var(--pd-dur-2) var(--pd-ease);
+}
+
+/* 圆点尺寸变化只走 width/height/margin：
+   不用 scale 属性，避免它作用到 translate 位移上把点拉向视口左上角 */
+.pd-cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition:
+    width var(--pd-dur-2) var(--pd-ease),
+    height var(--pd-dur-2) var(--pd-ease),
+    margin var(--pd-dur-2) var(--pd-ease),
+    opacity var(--pd-dur-2) var(--pd-ease);
+}
+
+html.pd-cursor-ready .pd-cursor,
+html.pd-cursor-ready .pd-cursor-dot {
+  opacity: 1;
+}
+
+/* 原生光标让位：文本类控件保留系统 I 形光标 */
+html.pd-cursor-ready,
+html.pd-cursor-ready * {
+  cursor: none !important;
+}
+
+html.pd-cursor-ready input,
+html.pd-cursor-ready textarea,
+html.pd-cursor-ready select {
+  cursor: auto !important;
+}
+
+/* top layer 内的光标（灯箱等 dialog）：节点被搬进 dialog 才不被遮罩盖住。
+   那里的底是照片，difference 混合会跟画面打架，改成实白描边 + 暗色光晕，
+   在雪白和纯黑两种照片上都读得出来。 */
+dialog .pd-cursor {
+  mix-blend-mode: normal;
+  border-color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(6, 10, 26, 0.42),
+    0 0 14px rgba(6, 10, 26, 0.32);
+}
+
+dialog .pd-cursor-dot {
+  mix-blend-mode: normal;
+  box-shadow: 0 0 0 1px rgba(6, 10, 26, 0.42);
+}
+
+html.pd-cursor-ready input[type="text"],
+html.pd-cursor-ready input[type="email"],
+html.pd-cursor-ready input[type="search"],
+html.pd-cursor-ready input[type="tel"],
+html.pd-cursor-ready textarea {
+  cursor: text !important;
+}
+
+/* 可点态：环放大并留出中心 */
+html.pd-cursor-hover .pd-cursor {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+html.pd-cursor-hover .pd-cursor-dot {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+}
+
+/* 文本态：环收成细竖线 */
+html.pd-cursor-text .pd-cursor {
+  width: 2px;
+  height: 26px;
+  margin: -13px 0 0 -1px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+html.pd-cursor-text .pd-cursor-dot {
+  opacity: 0;
+}
+
+/* 按下：瞬间收紧，给以力反馈 */
+html.pd-cursor-down .pd-cursor {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+
+/* 离开视口时隐去 */
+html.pd-cursor-off .pd-cursor,
+html.pd-cursor-off .pd-cursor-dot {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------
+   2. 磁吸（细微位移，不改变文档流）
+   --------------------------------------------------------- */
+
+/* 用独立的 translate 属性，避免与元素自身的悬浮 transform 互相覆盖 */
+[data-magnetic] {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate var(--pd-dur-3) var(--pd-ease);
+}
+
+[data-magnetic].is-magnet {
+  transition: translate var(--pd-dur-1) linear;
+}
+
+/* ---------------------------------------------------------
+   3. 3D 倾斜 + 跟随光斑
+   --------------------------------------------------------- */
+
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tz: 0px;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, 0, var(--tz));
+  transform-style: preserve-3d;
+  transition: transform var(--pd-dur-3) var(--pd-ease), box-shadow var(--pd-dur-3) var(--pd-ease);
+}
+
+[data-tilt].is-tilting {
+  z-index: 3;
+  transition: transform var(--pd-dur-1) linear, box-shadow var(--pd-dur-3) var(--pd-ease);
+}
+
+/* 与入场动画共存：入场结束后由倾斜接管 transform，避免两条规则互相覆盖 */
+html.js [data-reveal][data-tilt].is-revealed {
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, 0, var(--tz));
+  transition:
+    transform var(--pd-dur-3) var(--pd-ease),
+    opacity var(--pd-dur-4) var(--pd-ease),
+    filter var(--pd-dur-4) var(--pd-ease);
+}
+
+html.js [data-reveal][data-tilt].is-revealed.is-tilting {
+  transition: transform var(--pd-dur-1) linear;
+}
+
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    46% 46% at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.16) 42%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity var(--pd-dur-3) var(--pd-ease);
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+/* 图片卡倾斜时内容随之浮起，形成层深 */
+[data-tilt] [data-tilt-raise] {
+  transform: translateZ(34px);
+  transition: transform var(--pd-dur-3) var(--pd-ease);
+}
+
+/* ---------------------------------------------------------
+   4. 滚动视差（JS 写入 --py，纯位移，不占用 transform 主属性）
+   --------------------------------------------------------- */
+
+[data-parallax] {
+  translate: 0 var(--py, 0px);
+  will-change: translate;
+}
+
+/* 图片视差：容器裁切 + 轻微放大，位移时不露边 */
+[data-parallax].parallax-cover {
+  scale: 1.1;
+}
+
+/* ---------------------------------------------------------
+   5. 3D 翻转卡（双面）
+   --------------------------------------------------------- */
+
+[data-flip] {
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+[data-flip] [data-flip-inner] {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--pd-dur-4) var(--pd-ease);
+}
+
+[data-flip]:hover [data-flip-inner],
+[data-flip][data-flipped="on"] [data-flip-inner],
+[data-flip]:focus-visible [data-flip-inner] {
+  transform: rotateY(180deg);
+}
+
+[data-flip] [data-flip-face] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+[data-flip] [data-flip-face="back"] {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+[data-flip]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------
+   6. 首屏 WebGL 图层
+   --------------------------------------------------------- */
+
+/* 首屏图层：canvas 绝对铺满，出图后与原图交叉淡入 */
+[data-hero-webgl] > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--pd-dur-5) var(--pd-ease);
+}
+
+[data-hero-webgl] > img {
+  transition: opacity var(--pd-dur-4) var(--pd-ease);
+}
+
+[data-hero-webgl][data-webgl="on"] > canvas {
+  opacity: 1;
+}
+
+[data-hero-webgl][data-webgl="on"] > img {
+  opacity: 0;
+}
+
+/* 画布之上留一层极淡的光晕，让文字与动态背景衔接 */
+[data-hero-webgl]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(43, 70, 255, 0.28) 0%, rgba(7, 11, 29, 0) 62%);
+  transition: opacity var(--pd-dur-5) var(--pd-ease);
+}
+
+[data-hero-webgl][data-webgl="on"]::after {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   7. 降级：低动效偏好 / 触屏
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-webgl] > canvas {
+    display: none;
+  }
+
+  [data-tilt] {
+    transform: none !important;
+  }
+
+  [data-magnetic] {
+    translate: none !important;
+  }
+
+  [data-tilt]::after {
+    display: none;
+  }
+
+  [data-flip] [data-flip-inner] {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-tilt]::after {
+    display: none;
+  }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 优惠券</title>
+<meta name="description" content="伏特 Volt 优惠券：充电满减、服务费折扣与夜充活动券，支持兑换码。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="me.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">优惠券</h1>
+      <a href="support.html" class="vt-icon-btn" aria-label="规则"><i class="ph ph-question"></i></a>
+    </header>
+
+    <div class="vt-seg vt-rise vt-rise-2 mt-4" data-seg>
+      <button type="button" aria-selected="true">可用 4</button>
+      <button type="button" aria-selected="false">已用 12</button>
+      <button type="button" aria-selected="false">已过期 3</button>
+    </div>
+
+    <div class="vt-rise vt-rise-3 mt-4 flex flex-col gap-3">
+
+      <div class="vt-coupon">
+        <div class="vt-coupon-l">
+          <p class="vt-num text-[26px] font-semibold leading-none text-primary">¥8</p>
+          <p class="text-[9.5px] text-faint">满 30 可用</p>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+          <p class="text-[12.5px] font-semibold">充电满减券</p>
+          <p class="text-[10px] text-faint">全站点通用 · 不与夜充折扣叠加</p>
+          <p class="mt-0.5 text-[9.5px] text-faint">有效期至 2027-01-10</p>
+        </div>
+      </div>
+
+      <div class="vt-coupon">
+        <div class="vt-coupon-l">
+          <p class="text-[22px] font-semibold leading-none text-primary">5<span class="text-[12px]">折</span></p>
+          <p class="text-[9.5px] text-faint">服务费</p>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+          <p class="text-[12.5px] font-semibold">服务费折扣券</p>
+          <p class="text-[10px] text-faint">单笔最高抵 ¥15 · 仅限快充桩</p>
+          <p class="mt-0.5 text-[9.5px] text-faint">有效期至 2026-12-31</p>
+        </div>
+      </div>
+
+      <div class="vt-coupon">
+        <div class="vt-coupon-l">
+          <p class="vt-num text-[20px] font-semibold leading-none text-volt">0.39</p>
+          <p class="text-[9.5px] text-faint">元/kWh</p>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+          <p class="flex items-center gap-1.5 text-[12.5px] font-semibold">夜充专享价 <span class="vt-badge vt-badge-busy">剩 3 天</span></p>
+          <p class="text-[10px] text-faint">23:00–07:00 · 江南路充电广场</p>
+          <p class="mt-0.5 text-[9.5px] text-faint">有效期至 2026-12-31</p>
+        </div>
+      </div>
+
+      <div class="vt-coupon">
+        <div class="vt-coupon-l">
+          <p class="vt-num text-[20px] font-semibold leading-none text-primary">2h</p>
+          <p class="text-[9.5px] text-faint">免费停车</p>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+          <p class="text-[12.5px] font-semibold">停车抵扣券</p>
+          <p class="text-[10px] text-faint">鄞州万达 P2 · 出场扫码核销</p>
+          <p class="mt-0.5 text-[9.5px] text-faint">有效期至 2027-02-28</p>
+        </div>
+      </div>
+
+      <div class="vt-coupon vt-coupon-off">
+        <div class="vt-coupon-l">
+          <p class="vt-num text-[26px] font-semibold leading-none">¥5</p>
+          <p class="text-[9.5px] text-faint">满 20 可用</p>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3.5 py-3">
+          <p class="text-[12.5px] font-semibold">新人首充券</p>
+          <p class="text-[10px] text-faint">已于 2026-12-01 使用</p>
+          <p class="mt-0.5 text-[9.5px] text-faint">已用</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="vt-section vt-rise vt-rise-4">
+      <h2 class="vt-section-title">兑换优惠码</h2>
+    </div>
+
+    <div class="vt-rise vt-rise-4 mt-3 flex items-center gap-2">
+      <label class="flex flex-1 items-center gap-2 rounded-field border border-line bg-field px-3.5 py-3">
+        <i class="ph ph-ticket text-[15px] text-faint"></i>
+        <input type="text" placeholder="输入 8 位兑换码" class="w-full bg-transparent text-[13px] uppercase tracking-widest text-ink outline-none placeholder:tracking-normal placeholder:text-faint">
+      </label>
+      <button type="button" class="vt-btn shrink-0 px-5">兑换</button>
+    </div>
+
+    <p class="vt-rise vt-rise-5 mt-3 flex items-start gap-2 text-[9.5px] leading-relaxed text-faint">
+      <i class="ph ph-info mt-0.5 shrink-0 text-[12px]"></i>
+      每笔充电订单限用一张；优惠券不可转赠、不可兑现，退款时按实付金额退回。
+    </p>
+
+    <a href="plan.html" class="vt-rise vt-rise-5 mt-4 flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
+      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary"><i class="ph ph-crown-simple"></i></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[12px] font-semibold">开通会员，服务费常年 5 折</p>
+        <p class="mt-0.5 text-[10px] text-faint">比领券更省 · ¥19/月起</p>
+      </div>
+      <i class="ph ph-caret-right text-[11px] text-faint"></i>
+    </a>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab vt-tab-active" aria-current="page"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

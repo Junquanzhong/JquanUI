@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 藏品</title>
+<meta name="description" content="链上藏品网格、地板价与在售状态。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <div>
+        <p class="mi-eyebrow">4 件 · 地板价 $1,240</p>
+        <p class="mt-1 text-md font-semibold">我的藏品</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" class="mi-icon-btn" aria-label="搜索"><i class="ph ph-magnifying-glass"></i></button>
+        <a href="profile.html" class="mi-icon-btn" aria-label="我的"><i class="ph ph-user"></i></a>
+      </div>
+    </div>
+
+    <div class="mi-seg mi-rise mi-rise-2 mt-4" role="tablist" aria-label="藏品筛选" data-seg="nft">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="list">在售</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="hidden">已隐藏</button>
+    </div>
+
+    <div class="mi-rise mi-rise-2 mt-3 grid grid-cols-2 gap-3">
+      <a href="nft.html" class="mi-nft" data-seg-key="nft" data-tag="list">
+        <span class="block">
+          <img class="mi-nft-img" src="../assets/media/leaf.jpg" alt="Mint 创世叶脉" width="800" height="800">
+        </span>
+        <div class="mi-nft-body">
+          <div class="flex items-center gap-1.5">
+            <p class="min-w-0 truncate text-xs font-bold">Mint 创世叶脉</p>
+            <span class="mi-badge mi-badge-primary ml-auto">在售</span>
+          </div>
+          <p class="mi-amount mt-1.5 text-xs font-semibold text-faint">地板价 $420</p>
+        </div>
+      </a>
+
+      <a href="nft.html" class="mi-nft" data-seg-key="nft" data-tag="all">
+        <span class="block">
+          <img class="mi-nft-img" src="../assets/media/crystal.jpg" alt="薄荷晶体 #07" width="800" height="800">
+        </span>
+        <div class="mi-nft-body">
+          <div class="flex items-center gap-1.5">
+            <p class="min-w-0 truncate text-xs font-bold">薄荷晶体 #07</p>
+            <span class="mi-badge mi-badge-ink ml-auto">持有</span>
+          </div>
+          <p class="mi-amount mt-1.5 text-xs font-semibold text-faint">地板价 $380</p>
+        </div>
+      </a>
+
+      <a href="nft.html" class="mi-nft" data-seg-key="nft" data-tag="all">
+        <span class="block">
+          <img class="mi-nft-img" src="../assets/media/ripple.jpg" alt="波纹 #01" width="800" height="800">
+        </span>
+        <div class="mi-nft-body">
+          <div class="flex items-center gap-1.5">
+            <p class="min-w-0 truncate text-xs font-bold">波纹 #01</p>
+            <span class="mi-badge mi-badge-lime ml-auto">稀有</span>
+          </div>
+          <p class="mi-amount mt-1.5 text-xs font-semibold text-faint">地板价 $290</p>
+        </div>
+      </a>
+
+      <a href="nft.html" class="mi-nft" data-seg-key="nft" data-tag="hidden">
+        <span class="block">
+          <img class="mi-nft-img" src="../assets/media/flow.jpg" alt="流体 #03" width="1200" height="900">
+        </span>
+        <div class="mi-nft-body">
+          <div class="flex items-center gap-1.5">
+            <p class="min-w-0 truncate text-xs font-bold">流体 #03</p>
+            <span class="mi-badge mi-badge-ink ml-auto">已隐藏</span>
+          </div>
+          <p class="mi-amount mt-1.5 text-xs font-semibold text-faint">地板价 $150</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4 mt-5">
+      <h2 class="mi-section-title">铸造中的系列</h2>
+      <a href="markets.html" class="mi-section-link">去市场</a>
+    </div>
+
+    <div class="mi-rise mi-rise-5 mt-3 rounded-card border border-line bg-surface p-4">
+      <div class="flex items-center gap-3">
+        <span class="mi-coin mi-coin-lime">L</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold">Lime Foliage 第二批</p>
+          <p class="mt-0.5 text-xs font-semibold text-faint">已铸造 420 / 1,000 · 08:00 开售</p>
+        </div>
+        <span class="mi-badge mi-badge-lime">即将</span>
+      </div>
+      <div class="mi-bar mt-3"><i data-bar="42"></i></div>
+    </div>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <nav class="mi-dock" aria-label="主导航">
+    <a href="index.html" class="mi-tab"><i class="ph ph-wallet mi-tab-icon"></i>资产</a>
+    <a href="markets.html" class="mi-tab"><i class="ph ph-chart-line-up mi-tab-icon"></i>行情</a>
+    <a href="scan.html" class="mi-dock-fab" aria-label="扫码"><i class="ph ph-qr-code"></i></a>
+    <a href="nft.html" class="mi-tab mi-tab-active"><i class="ph-fill ph-image-square mi-tab-icon"></i>藏品</a>
+    <a href="profile.html" class="mi-tab"><i class="ph ph-user mi-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

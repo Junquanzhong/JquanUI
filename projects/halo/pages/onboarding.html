@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 开始</title>
+<meta name="description" content="三步完成设置：定目标、填身体数据、选记录方式。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-32">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="flex items-center gap-1.5">
+        <span class="h-1.5 w-6 rounded-pill bg-primary"></span>
+        <span class="h-1.5 w-1.5 rounded-pill bg-line"></span>
+        <span class="h-1.5 w-1.5 rounded-pill bg-line"></span>
+      </div>
+      <a href="index.html" class="text-xs font-medium text-muted">跳过</a>
+    </header>
+
+    <section class="ha-rise ha-rise-2 mt-4 flex justify-center">
+      <div class="ha-ring size-[208px]">
+        <svg viewBox="0 0 120 120" role="img" aria-label="示例：三层营养环">
+          <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="54" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+          <circle class="ha-arc ha-arc-blue" cx="60" cy="60" r="54" stroke-width="7" pathLength="100" data-arc="78"/>
+          <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="42" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+          <circle class="ha-arc ha-arc-amber ha-arc-p2" cx="60" cy="60" r="42" stroke-width="7" pathLength="100" data-arc="64"/>
+          <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="30" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+          <circle class="ha-arc ha-arc-mint ha-arc-p3" cx="60" cy="60" r="30" stroke-width="7" pathLength="100" data-arc="88"/>
+        </svg>
+        <div class="ha-ring-center">
+          <i class="ph-fill ph-sparkle text-[18px] text-primary"></i>
+          <p class="mt-1 text-[9px] text-faint">3 步完成</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ha-rise ha-rise-3 mt-4 text-center">
+      <h1 class="text-[24px] font-semibold leading-snug tracking-tight text-ink">先定一个目标<br>后面都跟着它算</h1>
+      <p class="mx-auto mt-2 max-w-[262px] text-xs leading-relaxed text-muted">衡光会按你的身高体重、活动量和目标方向，算出每天的吃饭预算。</p>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-5 flex flex-col gap-2" data-radio-group>
+      <button type="button" class="ha-opt ha-opt-on" data-radio-item aria-checked="true">
+        <span class="ha-food ha-food-v"><i class="ph ph-trend-down"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">减脂瘦一点</span>
+          <span class="mt-0.5 block text-xs text-faint">每周 −0.5 kg，保住肌肉</span>
+        </span>
+        <span class="ha-radio" aria-checked="true"><i class="ph ph-check"></i></span>
+      </button>
+      <button type="button" class="ha-opt" data-radio-item aria-checked="false">
+        <span class="ha-food ha-food-p"><i class="ph ph-scales"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">保持现状</span>
+          <span class="mt-0.5 block text-xs text-faint">吃得更规律，体重不掉</span>
+        </span>
+        <span class="ha-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </button>
+      <button type="button" class="ha-opt" data-radio-item aria-checked="false">
+        <span class="ha-food ha-food-c"><i class="ph ph-trend-up"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">增肌壮一点</span>
+          <span class="mt-0.5 block text-xs text-faint">热量小盈余，蛋白优先</span>
+        </span>
+        <span class="ha-radio" aria-checked="false"><i class="ph ph-check"></i></span>
+      </button>
+    </div>
+
+    <p class="ha-rise ha-rise-5 mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-faint">
+      <i class="ph ph-info mt-0.5 shrink-0"></i>
+      目标随时能改，改完历史数据不会重算，只影响之后的目标线。
+    </p>
+
+  </main>
+
+  <div class="ha-bottom">
+    <a href="diary.html" class="ha-btn w-full">下一步 · 填身体数据 <i class="ph ph-arrow-right"></i></a>
+    <p class="mt-2 text-center text-[9px] text-faint">也可以先用示例数据逛逛</p>
+  </div>
+</div>
+
+</body>
+</html>

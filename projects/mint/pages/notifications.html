@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 通知</title>
+<meta name="description" content="转账、奖励与安全提醒的集中收件箱。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">通知</p>
+      <button type="button" class="mi-icon-btn" aria-label="设置"><i class="ph ph-sliders-horizontal"></i></button>
+    </div>
+
+    <div class="mi-seg mi-rise mi-rise-2 mt-4" role="tablist" aria-label="通知分类" data-seg="ntf">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="tx">交易</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="safe">安全</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="promo">活动</button>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-3 mt-4">
+      <h2 class="mi-section-title">今天</h2>
+      <button type="button" class="mi-section-link">全部已读</button>
+    </div>
+
+    <div class="mi-rise mi-rise-3 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="approvals.html" class="mi-row" data-seg-key="ntf" data-tag="safe">
+        <span class="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-amber/15 text-[15px] text-amber">
+          <i class="ph ph-warning-circle"></i>
+          <span class="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary"></span>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">检测到无限额度授权</p>
+          <p class="mt-0.5 text-xs text-faint">mintswap.xyz 申请了你全部 MINT · 8 分钟前</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <a href="tx.html" class="mi-row" data-seg-key="ntf" data-tag="tx">
+        <span class="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] text-primary">
+          <i class="ph ph-arrow-down-left"></i>
+          <span class="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary"></span>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">收到 520 MINT</p>
+          <p class="mt-0.5 text-xs text-faint">0x31b2…8f04 · 今天 09:22</p>
+        </div>
+        <span class="mi-amount text-sm font-bold text-up">+520</span>
+      </a>
+      <a href="stake.html" class="mi-row" data-seg-key="ntf" data-tag="tx">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lime/15 text-[15px] text-lime"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">质押奖励已入账</p>
+          <p class="mt-0.5 text-xs text-faint">+6.24 MINT · 今天 00:00</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4">
+      <h2 class="mi-section-title">更早</h2>
+      <span class="mi-section-link">12 月 26 日</span>
+    </div>
+
+    <div class="mi-rise mi-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="nft.html" class="mi-row" data-seg-key="ntf" data-tag="promo">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-violet/15 text-[15px] text-violet"><i class="ph ph-sparkle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">Lime Foliage 第二批开售</p>
+          <p class="mt-0.5 text-xs text-faint">420 / 1,000 已铸造 · 明天 08:00</p>
+        </div>
+        <span class="mi-badge mi-badge-violet">预告</span>
+      </a>
+      <a href="security.html" class="mi-row" data-seg-key="ntf" data-tag="safe">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky/15 text-[15px] text-sky"><i class="ph ph-devices"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">新设备只读登录</p>
+          <p class="mt-0.5 text-xs text-faint">Windows · 宁波 · 12 月 26 日 19:04</p>
+        </div>
+        <span class="mi-badge mi-badge-ink">已确认</span>
+      </a>
+      <a href="coin.html" class="mi-row" data-seg-key="ntf" data-tag="tx">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] text-primary"><i class="ph ph-check-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">兑换已完成</p>
+          <p class="mt-0.5 text-xs text-faint">1,200 MINT → 1,178.42 USDC · 27 日 08:40</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+    </div>
+
+    <p class="mi-rise mi-rise-5 mt-4 text-center text-xs text-faint">只保留 30 天，更早的通知自动归档</p>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 px-5 pb-6">
+    <a href="index.html" class="mi-btn-ghost w-full py-3.5">回到资产</a>
+  </div>
+</div>
+
+</body>
+</html>

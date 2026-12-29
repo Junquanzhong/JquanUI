@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>状态示例 · 绿循 GreenLoop</title>
+<meta name="description" content="空态、网络错误态与骨架屏在移动端的呈现规范。">
+<meta name="theme-color" content="#16B45A">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <a href="index.html" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="返回首页">
+      <i class="ph ph-caret-left text-xl"></i>
+    </a>
+    <p class="text-sm font-semibold">状态示例</p>
+    <span class="size-9" aria-hidden="true"></span>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <section class="mt-2 rounded-card bg-surface p-5 text-center shadow-card dark:bg-[#14211B]">
+      <span class="mx-auto grid size-16 place-items-center rounded-full bg-surface-soft text-2xl text-faint dark:bg-[#1A2A22] dark:text-[#6C8277]">
+        <i class="ph ph-package"></i>
+      </span>
+      <p class="mt-3 text-[13px] font-medium">还没有回收订单</p>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">预约第一次上门回收，完成后这里会出现记录与环保账单。</p>
+      <a href="order.html" class="gl-btn mt-4">预约回收</a>
+      <p class="mt-2 text-[10px] text-faint dark:text-[#6C8277]">空态 · 主操作明确，不使用彩色插图堆量</p>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-5 text-center shadow-card dark:bg-[#14211B]">
+      <span class="mx-auto grid size-16 place-items-center rounded-full bg-danger/10 text-2xl text-danger">
+        <i class="ph ph-wifi-slash"></i>
+      </span>
+      <p class="mt-3 text-[13px] font-medium">网络不给力</p>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">订单已保存在本地，恢复网络后会自动同步，无需重复提交。</p>
+      <button type="button" class="gl-btn-soft mx-auto mt-4 px-5 py-2.5"><i class="ph ph-arrow-clockwise"></i>重试</button>
+      <p class="mt-2 text-[10px] text-faint dark:text-[#6C8277]">错误态 · 说明后果与兜底，不只报错</p>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]" aria-busy="true" aria-label="订单加载中">
+      <div class="flex items-center gap-3">
+        <span class="gl-skeleton size-11 rounded-full"></span>
+        <div class="flex-1">
+          <span class="gl-skeleton block h-3" data-w="40"></span>
+          <span class="gl-skeleton mt-2 block h-2.5" data-w="60"></span>
+        </div>
+        <span class="gl-skeleton h-5 w-12 rounded-pill"></span>
+      </div>
+      <span class="gl-skeleton mt-4 block h-2.5" data-w="100"></span>
+      <span class="gl-skeleton mt-2 block h-2.5" data-w="80"></span>
+      <div class="mt-4 flex gap-2">
+        <span class="gl-skeleton h-9 flex-1 rounded-field"></span>
+        <span class="gl-skeleton h-9 flex-1 rounded-field"></span>
+      </div>
+      <p class="mt-3 text-[10px] text-faint dark:text-[#6C8277]">骨架屏 · 结构与真实卡片一致，避免加载完成时跳动</p>
+    </section>
+
+    <section class="mt-3 rounded-card border border-dashed border-line p-4 text-center dark:border-[#27392F]">
+      <p class="text-[11px] text-muted dark:text-[#9BB0A4]">长列表到底：</p>
+      <p class="mt-1 text-[11px] text-faint dark:text-[#6C8277]">—— 已经到底了 ——</p>
+      <p class="mt-2 text-[10px] text-faint dark:text-[#6C8277]">列表末尾 · 明确的终止提示，不无限加载</p>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

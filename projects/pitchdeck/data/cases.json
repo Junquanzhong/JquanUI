@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "slug": "northline",
+      "no": "01",
+      "client": "Northline",
+      "meta": {
+        "title": "Northline — Case study — Pitch Deck Studio",
+        "desc": "How Northline replaced a shared inbox and two spreadsheets with one customer portal: pilot live in six weeks, 900 users by week eleven, status calls down 41%.",
+        "image": "expansion-acrylic.jpg",
+        "imageAlt": "Layered blue acrylic and glass — the material study behind the Northline portal."
+      },
+      "hero": {
+        "kicker": "Case study 01 — Northline",
+        "lines": ["One shared inbox", "became one record", "of the plant."],
+        "lede": "Northline runs three plants and nine hundred people on two nightly ERP exports and a mailbox. We rebuilt the customer-facing half of that into a single portal — pilot live in six weeks, all nine hundred users by week eleven.",
+        "facts": [
+          { "k": "Client", "v": "Northline" },
+          { "k": "Sector", "v": "Precision parts" },
+          { "k": "Scope", "v": "Customer + partner" },
+          { "k": "Timeline", "v": "11 weeks" }
+        ],
+        "image": {
+          "src": "./assets/expansion-acrylic.jpg",
+          "srcset": "./assets/expansion-acrylic-640.jpg 640w, ./assets/expansion-acrylic-1280.jpg 1280w, ./assets/expansion-acrylic.jpg 1600w",
+          "sizes": "(min-width: 1024px) 46vw, 100vw",
+          "alt": "Layered blue acrylic and glass sheets catching raking light",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Week two: the order record redrawn as three stacked layers — status, documents, price."
+        }
+      },
+      "strip": [
+        { "prefix": "−", "count": "41", "suffix": "%", "label": "Inbound status calls,<br>measured in week two" },
+        { "count": "900", "label": "Users on one portal,<br>no second migration" },
+        { "count": "96.4", "suffix": "%", "label": "Order lines acknowledged<br>inside the promised window" },
+        { "count": "3", "label": "Tools retired: one inbox,<br>two spreadsheets" }
+      ],
+      "problem": {
+        "no": "01 — The problem",
+        "lines": ["The answer existed.", "Nobody outside", "the building could see it."],
+        "p1": "Four days of audit produced one chart. Forty-one percent of everything arriving at support was the same question — where is my order — asked four different ways across email, phone and WhatsApp.",
+        "p2": "The data was already in the ERP. What was missing was a surface where a customer, a reseller and a field engineer could all read the same record without calling anyone.",
+        "items": [
+          { "n": "01", "strong": "2,140 status emails a month", "text": "answered by hand, most of them after the customer had already called." },
+          { "n": "02", "strong": "Three sources, merged nightly", "text": "two ERP exports plus a reseller sheet, reconciled by one person in a spreadsheet." },
+          { "n": "03", "strong": "Partner orders re-keyed by hand", "text": "roughly forty minutes each, and the price was re-checked from memory." }
+        ],
+        "quote": "“We did not need a better inbox. We needed the customer to stop needing us to read it out loud.”",
+        "by": "Operations director · Northline"
+      },
+      "build": {
+        "no": "02 — What we built",
+        "lines": ["Three surfaces,", "one order record."],
+        "lede": "Nothing was rebuilt per audience. Each surface reads the same record; what changes is which fields it may write back.",
+        "cards": [
+          { "n": "01", "title": "Customer portal", "desc": "Order status, documents, delivery windows — read from the ERP, never re-typed.", "href": "product-portal.html", "cta": "Product page" },
+          { "n": "02", "title": "Partner ordering", "desc": "Reseller pricing resolved server-side, so the same rule holds at 11pm and at month end.", "href": "product-portal.html", "cta": "Product page" },
+          { "n": "03", "title": "Field service", "desc": "Visit evidence, offline notes and signatures that sync when the van gets signal.", "href": "product-field.html", "cta": "Product page" }
+        ]
+      },
+      "weeks": {
+        "no": "03 — The eleven weeks",
+        "lines": ["Six weeks to a", "real pilot. Five", "more to scale."],
+        "lede": "The pilot ran beside the old process on purpose. Nothing was switched off until the pilot cohort had used the portal for a full order cycle.",
+        "rows": [
+          { "w": "W0", "title": "Audit", "desc": "Six interviews, 2,140 emails read by subject line, one chart. Scope decided on day four." },
+          { "w": "W1–2", "title": "Model the record", "desc": "One order record, three surfaces. Price logic moved server-side; the ERP stayed where it was." },
+          { "w": "W3–4", "title": "Build both surfaces", "desc": "Customer portal and partner ordering shipped on the same record, with documents attached." },
+          { "w": "W5", "title": "Pilot, twenty people", "desc": "One plant, one product family. The mailbox stayed on, and every call was logged against a reason." },
+          { "w": "W6", "title": "Pilot goes live", "desc": "Email switched off for the cohort. Status calls fell 41% in the second week — the number on this page." },
+          { "w": "W7–11", "title": "Scale by segment", "desc": "Nine segments, nine hundred users, one migration. Field service followed in the same record." }
+        ]
+      },
+      "result": {
+        "no": "04 — The result",
+        "quote": "“We replaced a shared inbox and two spreadsheets with one portal. The status calls stopped in the second week.”",
+        "by": "Operations director · Northline",
+        "pairs": [
+          { "k": "Before", "v": "2,140 manual status replies / month" },
+          { "k": "After", "v": "Portal answers first; replies fall 41%" },
+          { "k": "Unchanged", "v": "The ERP, the price rules, the schedule" },
+          { "k": "Retired", "v": "One mailbox, two spreadsheets" }
+        ],
+        "note": "What we did not change is the part worth saying out loud: the portal reads from the ERP and writes back through one API. It never becomes a second source of truth — which is why the rollback plan was a single afternoon."
+      },
+      "next": {
+        "no": "05 — Two more",
+        "lines": ["Different start,", "same shape."]
+      },
+      "cta": {
+        "kicker": "Your version",
+        "lines": ["Bring the inbox", "you want to retire."],
+        "para": "Send one export of open orders and a week of support subjects. We will show the same records inside a portal, with your branding, in the meeting."
+      },
+      "card": { "quote": "“We replaced a shared inbox and two spreadsheets with one portal. The status calls stopped in the second week.”", "metric": "−41%", "meta": "Northline · manufacturing · 900 users" }
+    },
+    {
+      "slug": "vantage",
+      "no": "02",
+      "client": "Vantage",
+      "meta": {
+        "title": "Vantage — Case study — Pitch Deck Studio",
+        "desc": "How Vantage moved 240 resellers off email ordering: pricing resolved server-side, orders taken at 11pm, 2.4× the order volume with the same team.",
+        "image": "funding-silk.jpg",
+        "imageAlt": "Deep blue silk folds — the material study behind the Vantage partner portal."
+      },
+      "hero": {
+        "kicker": "Case study 02 — Vantage",
+        "lines": ["240 resellers", "stopped emailing", "their orders."],
+        "lede": "Vantage distributes in eight countries and took every order by email until last spring. We moved pricing and ordering into one partner portal — the price rules never left the server, and the order desk stopped reading PDFs at midnight.",
+        "facts": [
+          { "k": "Client", "v": "Vantage" },
+          { "k": "Sector", "v": "Distribution" },
+          { "k": "Scope", "v": "Partner ordering" },
+          { "k": "Timeline", "v": "9 weeks" }
+        ],
+        "image": {
+          "src": "./assets/funding-silk.jpg",
+          "srcset": "./assets/funding-silk-640.jpg 640w, ./assets/funding-silk-1280.jpg 1280w, ./assets/funding-silk.jpg 1600w",
+          "sizes": "(min-width: 1024px) 46vw, 100vw",
+          "alt": "Deep blue silk fabric folded into soft ridges",
+          "w": 1600,
+          "h": 1200,
+          "caption": "Pricing as a surface, not a document: one rule set, resolved per reseller at order time."
+        }
+      },
+      "strip": [
+        { "prefix": "+", "count": "2.4", "suffix": "×", "label": "Order volume, same<br>headcount on the desk" },
+        { "count": "240", "label": "Resellers ordering<br>without an email" },
+        { "count": "68", "suffix": "%", "label": "Orders placed outside<br>09:00–17:00" },
+        { "count": "0", "label": "Price disputes opened<br>since go-live" }
+      ],
+      "problem": {
+        "no": "01 — The problem",
+        "lines": ["Every price list", "was a document", "that aged overnight."],
+        "p1": "Vantage sells through resellers, and resellers order the way they always have: a PDF, a phone call, an email with a photo of a handwritten sheet. Ninety percent of orders arrived between 8am and 6pm, because that was when someone was there to answer.",
+        "p2": "Pricing lived in four spreadsheets maintained by two people. By the time a quote reached a reseller it could be a week old, and nobody could prove which version won.",
+        "items": [
+          { "n": "01", "strong": "3,100 order emails a quarter", "text": "each one re-keyed into the ERP by hand, with the price checked against a spreadsheet." },
+          { "n": "02", "strong": "Four price lists, two owners", "text": "and no audit trail when a reseller disputed a total three weeks later." },
+          { "n": "03", "strong": "A 5pm cutoff", "text": "that lost the orders placed at 11pm by resellers in the next time zone." }
+        ],
+        "quote": "“Our resellers were not asking for a nicer form. They were asking to order after dinner, at the price we had already promised.”",
+        "by": "Commercial director · Vantage"
+      },
+      "build": {
+        "no": "02 — What we built",
+        "lines": ["One price rule,", "resolved at the", "moment of order."],
+        "lede": "The portal never ships a price list. It asks the pricing service what this reseller pays for this line, now — then writes the order back through the same API the desk uses.",
+        "cards": [
+          { "n": "01", "title": "Reseller sign-in", "desc": "One account per partner, scoped to their contract, currency and delivery region — no shared logins.", "href": "product-portal.html", "cta": "Product page" },
+          { "n": "02", "title": "Live price resolution", "desc": "Tier, rebate and freight resolved server-side at order time, with the rule version stored on the line.", "href": "product-portal.html", "cta": "Product page" },
+          { "n": "03", "title": "Order desk view", "desc": "The same records the reseller sees, plus the override trail — so a dispute is a lookup, not an investigation.", "href": "enterprise.html", "cta": "Platform page" }
+        ]
+      },
+      "weeks": {
+        "no": "03 — The nine weeks",
+        "lines": ["Two weeks of", "pricing, then", "seven of proof."],
+        "lede": "We spent longer on the rules than on the screens, because the screens were the easy half. The pilot ran with six resellers who had complained the most.",
+        "rows": [
+          { "w": "W0", "title": "Map the rules", "desc": "Four spreadsheets, 61 conditions, one owner who knew which cells were load-bearing." },
+          { "w": "W1–2", "title": "Price service", "desc": "Rules moved behind an API with a version on every result. The spreadsheets became read-only." },
+          { "w": "W3–4", "title": "Ordering surface", "desc": "Catalogue, cart and order history for resellers; the desk kept its old screen and read the same API." },
+          { "w": "W5", "title": "Six-reseller pilot", "desc": "Chosen for impatience, not enthusiasm. Their complaints set the backlog for the next month." },
+          { "w": "W6–7", "title": "Cutoff removed", "desc": "Orders accepted around the clock; anything unusual queued for a morning review instead of being rejected." },
+          { "w": "W8–9", "title": "Full rollout", "desc": "240 partners invited in three waves. Email ordering was switched off per partner, not per market." }
+        ]
+      },
+      "result": {
+        "no": "04 — The result",
+        "quote": "“Resellers order at 11pm now. Nobody on our team has to be awake for it, and the pricing rules still hold.”",
+        "by": "Commercial director · Vantage",
+        "pairs": [
+          { "k": "Before", "v": "3,100 order emails re-keyed per quarter" },
+          { "k": "After", "v": "2.4× order volume, same desk headcount" },
+          { "k": "Unchanged", "v": "Contract terms, credit limits, the ERP" },
+          { "k": "Retired", "v": "Four price spreadsheets, the 5pm cutoff" }
+        ],
+        "note": "The part we watched hardest was not volume but disputes. Every line stores the rule version that priced it, so a three-week-old argument is settled by opening the order — which is the real reason the desk stopped emailing."
+      },
+      "next": {
+        "no": "05 — Two more",
+        "lines": ["Different start,", "same shape."]
+      },
+      "cta": {
+        "kicker": "Your version",
+        "lines": ["Bring the price list", "your team argues about."],
+        "para": "Send the spreadsheet and one recent dispute. We will turn the rules into a service and show the same order priced two ways — before and after — in the meeting."
+      },
+      "card": { "quote": "“Resellers order at 11pm now. Nobody on our team has to be awake for it, and the pricing rules still hold.”", "metric": "+2.4×", "meta": "Vantage · distribution · 240 partners" }
+    },
+    {
+      "slug": "helio",
+      "no": "03",
+      "client": "Helio Group",
+      "meta": {
+        "title": "Helio Group — Case study — Pitch Deck Studio",
+        "desc": "How Helio Group took one field service record from a twenty-person pilot to fourteen markets in eight weeks, and retired the WhatsApp reporting habit.",
+        "image": "studio-desk.jpg",
+        "imageAlt": "Overhead view of a white studio desk with wireframe prints and a blue marker."
+      },
+      "hero": {
+        "kicker": "Case study 03 — Helio Group",
+        "lines": ["A twenty-person pilot", "became fourteen", "markets."],
+        "lede": "Helio Group services equipment across fourteen markets, and every market reported visits its own way: a spreadsheet, a photo album, a WhatsApp thread. One record and one offline-capable field app replaced all of it — eight weeks from pilot to every region.",
+        "facts": [
+          { "k": "Client", "v": "Helio Group" },
+          { "k": "Sector", "v": "Field services" },
+          { "k": "Scope", "v": "Field + customer" },
+          { "k": "Timeline", "v": "8 weeks" }
+        ],
+        "image": {
+          "src": "./assets/studio-desk.jpg",
+          "srcset": "./assets/studio-desk-640.jpg 640w, ./assets/studio-desk-1280.jpg 1280w, ./assets/studio-desk.jpg 1600w",
+          "sizes": "(min-width: 1024px) 46vw, 100vw",
+          "alt": "White desk from above with printed wireframes, a blue marker and a ceramic cup",
+          "w": 1600,
+          "h": 1200,
+          "caption": "One visit, one record: the paper checklist the app replaced, week one."
+        }
+      },
+      "strip": [
+        { "prefix": "", "count": "6", "suffix": " wks", "label": "Pilot to first two<br>regions live" },
+        { "count": "1400", "suffix": "", "label": "Visits a week, all<br>on one record" },
+        { "count": "14", "label": "Markets on the same<br>schema, no forks" },
+        { "count": "0", "label": "Second migration<br>after go-live" }
+      ],
+      "problem": {
+        "no": "01 — The problem",
+        "lines": ["Fourteen markets,", "fourteen versions", "of the truth."],
+        "p1": "A visit ended with a paper checklist, three photos on a phone and a message to the regional manager. By the time anyone assembled a service history, the engineer was already at the next site — and the customer had called twice.",
+        "p2": "Each market had built its own workaround, which meant the group could not answer a simple question across borders: how many visits did we close this week, and which of them are still missing evidence?",
+        "items": [
+          { "n": "01", "strong": "Nine reporting formats", "text": "across fourteen markets, none of them queryable across borders." },
+          { "n": "02", "strong": "Evidence that arrived late", "text": "photos in chat threads, matched to visits by memory, often after invoicing." },
+          { "n": "03", "strong": "No offline story", "text": "in half the sites, which is exactly where the signal dies." }
+        ],
+        "quote": "“The pilot was twenty people. By week eight it was every region, and nobody asked for the old tool back.”",
+        "by": "Group service director · Helio Group"
+      },
+      "build": {
+        "no": "02 — What we built",
+        "lines": ["One visit record,", "written in the van", "and read everywhere."],
+        "lede": "The field app writes offline and merges additively when it reconnects; the customer surface reads the same visit. Nothing is re-keyed at the end of the day.",
+        "cards": [
+          { "n": "01", "title": "Field app", "desc": "Checklists, photos and signatures captured offline, queued locally, merged when the van gets signal.", "href": "product-field.html", "cta": "Product page" },
+          { "n": "02", "title": "Service history", "desc": "Every visit readable by asset and by site, across markets, without exporting anything.", "href": "product-field.html", "cta": "Product page" },
+          { "n": "03", "title": "Customer view", "desc": "The site manager sees the next visit, the last report and the open actions under Helio's brand.", "href": "product-portal.html", "cta": "Product page" }
+        ]
+      },
+      "weeks": {
+        "no": "03 — The eight weeks",
+        "lines": ["One market first.", "Then the schema,", "then the rest."],
+        "lede": "We refused to fork. Every market had a wish, and every wish had to fit the same schema or wait — that rule is why fourteen markets took eight weeks instead of a year.",
+        "rows": [
+          { "w": "W0", "title": "Pick the hardest market", "desc": "The one with the worst signal and the loudest manager, so the offline path was tested on day one." },
+          { "w": "W1–2", "title": "One schema", "desc": "Nine formats collapsed into one visit record: site, asset, checklist, evidence, signature, time." },
+          { "w": "W3–4", "title": "Offline first", "desc": "Local queue, additive merge, conflict banner for the two fields that can disagree." },
+          { "w": "W5", "title": "Twenty-person pilot", "desc": "One region, one equipment family, paper checklist kept in parallel for a week." },
+          { "w": "W6", "title": "Paper retired", "desc": "Checklist off, evidence required at close. Invoicing stopped waiting for photos." },
+          { "w": "W7–8", "title": "Fourteen markets", "desc": "Rolled out by region with local training, same schema, zero forks. Customer view switched on per contract." }
+        ]
+      },
+      "result": {
+        "no": "04 — The result",
+        "quote": "“We stopped assembling the week on Friday. The week is already there when Friday arrives.”",
+        "by": "Group service director · Helio Group",
+        "pairs": [
+          { "k": "Before", "v": "Nine reporting formats, monthly assembly" },
+          { "k": "After", "v": "1,400 visits a week, queryable by asset" },
+          { "k": "Unchanged", "v": "The engineers' route, the SLAs, the pricing" },
+          { "k": "Retired", "v": "Paper checklists, chat-thread evidence" }
+        ],
+        "note": "The honest cost: engineers lost the habit of explaining a visit in a message. The first two weeks of pilot were slower, not faster — the checklist forced the fields that people used to skip. We kept the friction on purpose."
+      },
+      "next": {
+        "no": "05 — Two more",
+        "lines": ["Different start,", "same shape."]
+      },
+      "cta": {
+        "kicker": "Your version",
+        "lines": ["Send us the visit", "report nobody trusts."],
+        "para": "One market, one checklist and one week of evidence is enough for us to show the same visit as a record your customer can read — offline included."
+      },
+      "card": { "quote": "“The pilot was twenty people. By week eight it was every region, and nobody asked for the old tool back.”", "metric": "6 wks", "meta": "Helio Group · services · 14 markets" }
+    }
+  ]
+}

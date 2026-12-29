@@ -1,0 +1,70 @@
+{
+  "products": [
+    {
+      "label": "Customer portal",
+      "badge": "Live",
+      "title": "The page your customer opens instead of writing.",
+      "desc": "Order status, reorders, invoices and proof of delivery in one branded place under your own subdomain.",
+      "bullets": [
+        "Order and shipment tracking",
+        "Reorder in two clicks",
+        "Invoice and credit-note archive"
+      ],
+      "href": "product-portal.html",
+      "cta": "Explore the portal",
+      "img": {
+        "src": "./assets/market-glass.jpg",
+        "srcset": "./assets/market-glass-640.jpg 640w, ./assets/market-glass.jpg 1100w",
+        "sizes": "(max-width: 900px) 100vw, 50vw",
+        "alt": "Abstract blue glass column",
+        "w": 1100,
+        "h": 1466
+      },
+      "tilt": 4
+    },
+    {
+      "label": "Field service",
+      "badge": "Live",
+      "title": "A phone that keeps working in the basement.",
+      "desc": "Visits, checklists, photo evidence and customer sign-off — recorded offline, reconciled when the van regains signal.",
+      "bullets": [
+        "Offline-first, 30 days of local work",
+        "Photo and signature evidence",
+        "Visit history on the customer record"
+      ],
+      "href": "product-field.html",
+      "cta": "Explore field service",
+      "img": {
+        "src": "./assets/expansion-acrylic.jpg",
+        "srcset": "./assets/expansion-acrylic-640.jpg 640w, ./assets/expansion-acrylic-1280.jpg 1280w, ./assets/expansion-acrylic.jpg 1600w",
+        "sizes": "(max-width: 900px) 100vw, 50vw",
+        "alt": "Stacked blue acrylic waves on white",
+        "w": 1600,
+        "h": 900
+      },
+      "tilt": 4
+    },
+    {
+      "label": "Data layer",
+      "badge": "Included",
+      "title": "The object model both surfaces obey.",
+      "desc": "Customers, orders, items, visits and invoices are one graph. Everything you see is a view over it — including your ERP sync.",
+      "bullets": [
+        "One schema, versioned",
+        "ERP and PIM connectors",
+        "90-day audit on every field"
+      ],
+      "href": "enterprise.html#modules",
+      "cta": "See the platform",
+      "img": {
+        "src": "./assets/funding-silk.jpg",
+        "srcset": "./assets/funding-silk-640.jpg 640w, ./assets/funding-silk-1280.jpg 1280w, ./assets/funding-silk.jpg 1600w",
+        "sizes": "(max-width: 900px) 100vw, 50vw",
+        "alt": "Deep navy silk folds",
+        "w": 1600,
+        "h": 900
+      },
+      "tilt": 4
+    }
+  ]
+}

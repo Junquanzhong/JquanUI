@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 环保年报 · 绿循 GreenLoop</title>
+<meta name="description" content="2026 年度回收报告：回收重量、碳减排、品类分布与月度趋势。">
+<meta name="theme-color" content="#0C1611">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <a href="profile.html" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="返回我的">
+      <i class="ph ph-caret-left text-xl"></i>
+    </a>
+    <p class="text-sm font-semibold">2026 环保年报</p>
+    <button type="button" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="分享年报">
+      <i class="ph ph-share-network text-xl"></i>
+    </button>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <section class="gl-hero gl-rise gl-rise-1 mt-1 px-5 pb-5 pt-6 text-center">
+      <p class="text-[11px] font-medium tracking-[0.18em] text-white/70">YOUR GREEN YEAR</p>
+      <h1 class="mt-2 text-xl font-semibold">林女士的 2026</h1>
+      <div class="gl-ring mx-auto mt-5" data-pct="68">
+        <span class="text-center">
+          <span class="block text-xl font-semibold leading-none text-primary-deep dark:text-[#8FE0AE]">82.4</span>
+          <span class="mt-1 block text-[9px] text-primary-deep dark:text-[#8FE0AE]">kg 减碳</span>
+        </span>
+      </div>
+      <p class="mt-4 text-[11px] leading-relaxed text-white/80">
+        这一年，你把 128.6 kg 废品送回了循环，<br>相当于 2 棵冷杉生长 10 年的固碳量。
+      </p>
+    </section>
+
+    <section class="mt-3 grid grid-cols-3 gap-2.5">
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">128.6<span class="text-[10px] font-normal"> kg</span></p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">回收重量</p>
+      </div>
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">26</p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">完成订单</p>
+      </div>
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">1,280</p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">累计积分</p>
+      </div>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[13px] font-semibold">月度回收量</h2>
+        <span class="text-[10px] text-muted dark:text-[#9BB0A4]">单位 kg</span>
+      </div>
+      <div class="gl-chart mt-4" data-months="true" role="img" aria-label="1 到 12 月回收量，12 月最高 18.4 公斤">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span data-on="true"></span>
+      </div>
+      <div class="mt-2 flex justify-between text-[10px] text-faint dark:text-[#6C8277]">
+        <span>1 月</span><span>6 月</span><span>12 月</span>
+      </div>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">你的回收构成</h2>
+      <ul class="gl-list mt-2">
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-newspaper text-muted"></i>废纸板</span>
+          <span class="flex items-center gap-3">
+            <span class="gl-bar" data-v="46"><i></i></span>
+            <span class="w-10 text-right text-[11px] font-medium">46%</span>
+          </span>
+        </li>
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-drop text-muted"></i>塑料瓶</span>
+          <span class="flex items-center gap-3">
+            <span class="gl-bar" data-v="28"><i></i></span>
+            <span class="w-10 text-right text-[11px] font-medium">28%</span>
+          </span>
+        </li>
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-t-shirt text-muted"></i>旧衣物</span>
+          <span class="flex items-center gap-3">
+            <span class="gl-bar" data-v="16"><i></i></span>
+            <span class="w-10 text-right text-[11px] font-medium">16%</span>
+          </span>
+        </li>
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-nut text-muted"></i>金属与其他</span>
+          <span class="flex items-center gap-3">
+            <span class="gl-bar" data-v="10"><i></i></span>
+            <span class="w-10 text-right text-[11px] font-medium">10%</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-3 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">今年的三个高光</h2>
+      <div class="mt-3 grid gap-2.5">
+        <div class="flex items-center gap-3 rounded-field bg-surface-soft px-3 py-2.5 dark:bg-[#1A2A22]">
+          <i class="ph ph-medal text-lg text-primary"></i>
+          <p class="text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">连续 30 天预约回收，拿到「坚持」徽章</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-field bg-surface-soft px-3 py-2.5 dark:bg-[#1A2A22]">
+          <i class="ph ph-trophy text-lg text-primary"></i>
+          <p class="text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">云鹭湾小区回收量排名第 4</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-field bg-surface-soft px-3 py-2.5 dark:bg-[#1A2A22]">
+          <i class="ph ph-plant text-lg text-primary"></i>
+          <p class="text-[11px] leading-relaxed text-muted dark:text-[#9BB0A4]">用积分兑换了 3 件再生产品，闭环了一次</p>
+        </div>
+      </div>
+    </section>
+
+    <a href="index.html" class="gl-btn mt-4">继续 2027</a>
+    <p class="mt-3 mb-2 text-center text-[10px] text-faint dark:text-[#6C8277]">数据统计区间 2026.01 - 2026.12</p>
+  </main>
+
+  <nav class="gl-tabbar" aria-label="主导航">
+    <a href="index.html" class="gl-tab"><i class="ph ph-house gl-tab-icon"></i><span>首页</span></a>
+    <a href="orders.html" class="gl-tab"><i class="ph ph-receipt gl-tab-icon"></i><span>订单</span></a>
+    <a href="scan.html" class="gl-scan" aria-label="扫码回收"><i class="ph ph-scan"></i></a>
+    <a href="messages.html" class="gl-tab"><i class="ph ph-chat-circle gl-tab-icon"></i><span>消息</span></a>
+    <a href="profile.html" class="gl-tab gl-tab-active" aria-current="page"><i class="ph ph-user gl-tab-icon"></i><span>我的</span></a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 今日</title>
+<meta name="description" content="衡光 Halo：移动优先的卡路里与营养记录 App 演示，雾蓝白配蓝色渐变、三层营养环与 AI 拍餐识别。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <div>
+        <p class="ha-eyebrow">12 月 27 日 · 周日</p>
+        <h1 class="ha-title mt-1">今天吃得不错</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="achievements.html" class="ha-icon-btn" aria-label="连续打卡"><i class="ph ph-flame"></i></a>
+        <a href="profile.html" class="ha-avatar">JQ</a>
+      </div>
+    </header>
+
+    <section class="ha-hero ha-rise ha-rise-2 mt-4 px-5 pb-5 pt-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs font-medium text-white/75">今日摄入</p>
+          <p class="ha-num mt-1 text-[27px] font-semibold leading-none">1,286<span class="ml-1 text-sm font-normal text-white/70">/ 2,000 kcal</span></p>
+        </div>
+        <span class="inline-flex items-center gap-1 rounded-pill bg-white/20 px-2.5 py-1 text-xs font-semibold">
+          <i class="ph ph-trend-down"></i> 还剩 714
+        </span>
+      </div>
+
+      <div class="mt-4 flex justify-center">
+        <div class="ha-ring size-[188px]">
+          <svg viewBox="0 0 120 120" role="img" aria-label="今日热量 64%">
+            <circle class="ha-arc ha-arc-track-light" cx="60" cy="60" r="52" stroke-width="9" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-white" cx="60" cy="60" r="52" stroke-width="9" pathLength="100" data-arc="64"/>
+          </svg>
+          <div class="ha-ring-center">
+            <p class="text-xs tracking-[0.2em] text-white/65">已摄入</p>
+            <p class="ha-num mt-1 text-[34px] font-semibold leading-none">1,286</p>
+            <p class="mt-1.5 text-xs text-white/75">目标 2,000 kcal</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-field bg-white/14 px-2 py-2">
+          <p class="text-[9.5px] text-white/70">蛋白质</p>
+          <p class="ha-num mt-0.5 text-sm font-semibold">72<span class="text-[9px] font-normal text-white/70">/110 g</span></p>
+        </div>
+        <div class="rounded-field bg-white/14 px-2 py-2">
+          <p class="text-[9.5px] text-white/70">碳水</p>
+          <p class="ha-num mt-0.5 text-sm font-semibold">168<span class="text-[9px] font-normal text-white/70">/240 g</span></p>
+        </div>
+        <div class="rounded-field bg-white/14 px-2 py-2">
+          <p class="text-[9.5px] text-white/70">脂肪</p>
+          <p class="ha-num mt-0.5 text-sm font-semibold">38<span class="text-[9px] font-normal text-white/70">/65 g</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ha-rise ha-rise-3 mt-4 grid grid-cols-4 gap-2">
+      <a href="scan.html" class="ha-action ha-action-blue"><i class="ph ph-camera"></i>拍餐记录</a>
+      <a href="add.html" class="ha-action ha-action-amber"><i class="ph ph-plus"></i>手动添加</a>
+      <a href="exercise.html" class="ha-action ha-action-mint"><i class="ph ph-person-simple-run"></i>记运动</a>
+      <a href="weight.html" class="ha-action ha-action-violet"><i class="ph ph-scales"></i>记体重</a>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">今日三餐</h2>
+      <a href="diary.html" class="ha-section-link">饮食日记 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface shadow-card px-4 py-1">
+
+      <a href="meal.html" class="ha-row">
+        <span class="ha-food ha-food-c"><i class="ph ph-bowl-food"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-sm font-semibold">早餐
+            <span class="ha-badge ha-badge-mint">已记录</span>
+          </p>
+          <p class="mt-0.5 truncate text-xs text-faint">全麦吐司 · 水煮蛋 · 无糖豆浆</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">428</p>
+          <p class="text-[9px] text-faint">kcal</p>
+        </div>
+      </a>
+
+      <a href="meal.html" class="ha-row">
+        <span class="ha-food ha-food-p"><i class="ph ph-fish"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-sm font-semibold">午餐
+            <span class="ha-badge ha-badge-blue">AI 识别</span>
+          </p>
+          <p class="mt-0.5 truncate text-xs text-faint">糙米饭 · 香煎鸡胸 · 西兰花</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">652</p>
+          <p class="text-[9px] text-faint">kcal</p>
+        </div>
+      </a>
+
+      <a href="scan.html" class="ha-row">
+        <span class="ha-food"><i class="ph ph-plus"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">晚餐</p>
+          <p class="mt-0.5 text-xs text-faint">还没记录 · 建议 420–520 kcal</p>
+        </div>
+        <span class="ha-chip ha-chip-off">添加</span>
+      </a>
+
+      <a href="add.html" class="ha-row">
+        <span class="ha-food ha-food-w"><i class="ph ph-coffee"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">加餐</p>
+          <p class="mt-0.5 text-xs text-faint">美式咖啡 · 一小把杏仁</p>
+        </div>
+        <div class="shrink-0 text-right">
+          <p class="ha-num text-sm font-semibold">206</p>
+          <p class="text-[9px] text-faint">kcal</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">营养素构成</h2>
+      <a href="trend.html" class="ha-section-link">趋势 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-4">
+        <div class="ha-ring size-[116px]">
+          <svg viewBox="0 0 120 120" role="img" aria-label="蛋白质 65%、碳水 70%、脂肪 58%">
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="52" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-blue" cx="60" cy="60" r="52" stroke-width="7" pathLength="100" data-arc="65"/>
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="40" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-amber" cx="60" cy="60" r="40" stroke-width="7" pathLength="100" data-arc="70"/>
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="28" stroke-width="7" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-coral" cx="60" cy="60" r="28" stroke-width="7" pathLength="100" data-arc="58"/>
+          </svg>
+          <div class="ha-ring-center">
+            <p class="text-[9px] text-faint">达标</p>
+            <p class="ha-num text-[15px] font-semibold">64<span class="text-[9px] font-normal text-faint">%</span></p>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1 flex flex-col gap-2.5">
+          <div>
+            <p class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-[8px] text-primary"></i> 蛋白质</span>
+              <span class="ha-num font-semibold">72 / 110 g</span>
+            </p>
+            <div class="ha-bar ha-bar-thin mt-1.5"><i data-bar="65"></i></div>
+          </div>
+          <div>
+            <p class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-[8px] text-amber"></i> 碳水</span>
+              <span class="ha-num font-semibold">168 / 240 g</span>
+            </p>
+            <div class="ha-bar ha-bar-thin ha-bar-amber mt-1.5"><i data-bar="70"></i></div>
+          </div>
+          <div>
+            <p class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-[8px] text-coral"></i> 脂肪</span>
+              <span class="ha-num font-semibold">38 / 65 g</span>
+            </p>
+            <div class="ha-bar ha-bar-thin ha-bar-coral mt-1.5"><i data-bar="58"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">喝水与消耗</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 grid grid-cols-2 gap-3">
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card">
+        <p class="flex items-center gap-1.5 text-xs text-faint"><i class="ph ph-drop"></i> 喝水</p>
+        <p class="ha-num mt-1 text-[19px] font-semibold">1,400<span class="ml-0.5 text-xs font-normal text-faint">/2000 ml</span></p>
+        <div class="mt-3 flex gap-1.5">
+          <button type="button" class="ha-cup ha-cup-full" data-cup aria-label="第 1 杯"><i></i></button>
+          <button type="button" class="ha-cup ha-cup-full" data-cup aria-label="第 2 杯"><i></i></button>
+          <button type="button" class="ha-cup ha-cup-full" data-cup aria-label="第 3 杯"><i></i></button>
+          <button type="button" class="ha-cup ha-cup-full" data-cup aria-label="第 4 杯"><i></i></button>
+          <button type="button" class="ha-cup ha-cup-empty" data-cup aria-label="第 5 杯"><i></i></button>
+          <button type="button" class="ha-cup ha-cup-empty" data-cup aria-label="第 6 杯"><i></i></button>
+        </div>
+      </div>
+      <a href="exercise.html" class="rounded-card border border-line bg-surface p-4 shadow-card">
+        <p class="flex items-center gap-1.5 text-xs text-faint"><i class="ph ph-fire"></i> 运动消耗</p>
+        <p class="ha-num mt-1 text-[19px] font-semibold text-mint">318<span class="ml-0.5 text-xs font-normal text-faint">kcal</span></p>
+        <p class="mt-3 flex items-center gap-1 text-xs text-muted"><i class="ph ph-person-simple-run"></i> 慢跑 32 分钟</p>
+      </a>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">连续打卡</h2>
+      <a href="achievements.html" class="ha-section-link">12 天 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 flex items-center justify-between rounded-card border border-line bg-surface px-4 py-3.5 shadow-card">
+      <span class="ha-day ha-day-on"><i class="ph-fill ph-check"></i>一</span>
+      <span class="ha-day ha-day-on"><i class="ph-fill ph-check"></i>二</span>
+      <span class="ha-day ha-day-on"><i class="ph-fill ph-check"></i>三</span>
+      <span class="ha-day ha-day-half"><i class="ph ph-check"></i>四</span>
+      <span class="ha-day ha-day-on"><i class="ph-fill ph-check"></i>五</span>
+      <span class="ha-day ha-day-on"><i class="ph-fill ph-check"></i>六</span>
+      <span class="ha-day"><i class="ph ph-minus"></i>日</span>
+    </div>
+
+  </main>
+
+  <div class="ha-dock-fade" aria-hidden="true"></div>
+  <nav class="ha-dock" aria-label="主导航">
+    <a href="index.html" class="ha-tab ha-tab-active" aria-current="page"><i class="ph ph-house ha-tab-icon"></i>今日</a>
+    <a href="diary.html" class="ha-tab"><i class="ph ph-notebook ha-tab-icon"></i>日记</a>
+    <a href="scan.html" class="ha-dock-fab" aria-label="拍餐记录"><i class="ph ph-camera"></i></a>
+    <a href="trend.html" class="ha-tab"><i class="ph ph-chart-line-up ha-tab-icon"></i>趋势</a>
+    <a href="profile.html" class="ha-tab"><i class="ph ph-user ha-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

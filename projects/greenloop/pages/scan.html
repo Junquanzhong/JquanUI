@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扫码回收 · 绿循 GreenLoop</title>
+<meta name="description" content="扫描回收袋二维码开箱投放，或由回收员扫码批量收运。">
+<meta name="theme-color" content="#0C1611">
+<script>try{if(localStorage.getItem("gl-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <a href="index.html" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="关闭扫码">
+      <i class="ph ph-x text-xl"></i>
+    </a>
+    <p class="text-sm font-semibold">扫码回收</p>
+    <button type="button" class="text-[11px] text-muted dark:text-[#9BB0A4]">帮助</button>
+  </header>
+
+  <main class="gl-screen px-5 pb-6">
+
+    <div class="gl-scanbox mt-2 shadow-float" role="img" aria-label="扫码取景框，正在搜索二维码">
+      <span class="gl-corner gl-corner-tl"></span>
+      <span class="gl-corner gl-corner-tr"></span>
+      <span class="gl-corner gl-corner-bl"></span>
+      <span class="gl-corner gl-corner-br"></span>
+      <span class="gl-scanline"></span>
+      <p class="absolute inset-x-0 bottom-8 text-center text-[11px] text-white/70">把二维码放进框内，自动识别</p>
+    </div>
+
+    <div class="mt-4 flex items-center justify-center gap-8">
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted dark:text-[#9BB0A4]">
+        <span class="gl-icon-btn size-11"><i class="ph ph-flashlight text-lg"></i></span>
+        打开手电
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted dark:text-[#9BB0A4]">
+        <span class="gl-icon-btn size-11"><i class="ph ph-image text-lg"></i></span>
+        从相册选
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1.5 text-[10px] text-muted dark:text-[#9BB0A4]">
+        <span class="gl-icon-btn size-11"><i class="ph ph-keyboard text-lg"></i></span>
+        输入编号
+      </button>
+    </div>
+
+    <section class="mt-5 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <h2 class="text-[13px] font-semibold">两种扫码场景</h2>
+      <ul class="gl-list mt-2">
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-user text-primary"></i>居民端</span>
+          <span class="text-[11px] text-muted dark:text-[#9BB0A4]">扫回收袋码，开箱投放并计重</span>
+        </li>
+        <li class="gl-row">
+          <span class="flex items-center gap-2 text-[12px]"><i class="ph ph-truck text-primary"></i>回收员端</span>
+          <span class="text-[11px] text-muted dark:text-[#9BB0A4]">扫订单码，批量收运与交接确认</span>
+        </li>
+      </ul>
+      <p class="mt-2.5 flex items-start gap-1.5 text-[10px] leading-relaxed text-muted dark:text-[#9BB0A4]">
+        <i class="ph ph-shield-check mt-0.5 text-primary"></i>
+        识别成功后会在本机确认，不会上传你的相册内容。
+      </p>
+    </section>
+
+    <a href="collector.html" class="gl-btn-soft mt-4 w-full py-3">以回收员身份进入工作台</a>
+  </main>
+</div>
+
+</body>
+</html>

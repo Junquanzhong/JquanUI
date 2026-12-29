@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮光 Lumen · 状态示例</title>
+<meta name="description" content="浮光 Lumen 状态示例：空态、网络错误、骨架屏与加载更多。">
+<meta name="theme-color" content="#0B0910">
+<script>try{var t=localStorage.getItem("lp-theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/lumen-theme.css?v=20261227-a4">
+<script src="../design-system/tokens/lumen.config.js?v=20261227-a1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/lp-shell.js?v=20261227-a1" defer></script>
+</head>
+<body class="lp-app">
+
+<div class="lp-phone">
+  <div class="lp-notch" aria-hidden="true"></div>
+
+  <div class="lp-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="lp-screen">
+
+    <header class="lp-top lp-rise lp-rise-1">
+      <a href="index.html" class="lp-icon-btn" aria-label="返回发现">
+        <i class="ph ph-caret-left text-lg"></i>
+      </a>
+      <h1 class="text-[15px] font-semibold">状态示例</h1>
+      <span class="size-10" aria-hidden="true"></span>
+    </header>
+
+    <!-- 空态 -->
+    <section class="lp-rise lp-rise-2 mt-5 rounded-card border border-line bg-surface p-6 text-center" aria-labelledby="empty-title">
+      <span class="inline-flex size-14 items-center justify-center rounded-full border border-line text-2xl text-faint">
+        <i class="ph ph-music-notes-simple"></i>
+      </span>
+      <h2 id="empty-title" class="mt-4 text-[15px] font-semibold">还没有播放记录</h2>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-faint">播一首之后这里会出现「继续收听」，<br>收藏和歌单也会慢慢长出来。</p>
+      <a href="index.html" class="lp-btn mx-auto mt-4 w-auto px-6 py-2.5 text-[12px]">去发现音乐</a>
+      <p class="mt-4 text-[10px] text-faint">空态：说清下一步，不放插画堆叠</p>
+    </section>
+
+    <!-- 错误态 -->
+    <section class="mt-4 rounded-card border border-line bg-surface p-6 text-center" aria-labelledby="err-title">
+      <span class="inline-flex size-14 items-center justify-center rounded-full border border-line text-2xl text-danger">
+        <i class="ph ph-wifi-slash"></i>
+      </span>
+      <h2 id="err-title" class="mt-4 text-[15px] font-semibold">网络不给力</h2>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-faint">已缓存 36 首可以离线播放，<br>恢复网络后自动同步播放进度。</p>
+      <button type="button" class="lp-btn-soft mx-auto mt-4 px-5 py-2.5">
+        <i class="ph ph-arrows-clockwise"></i> 重新加载
+      </button>
+      <p class="mt-4 text-[10px] text-faint">错误态：给结果与退路，不只报错</p>
+    </section>
+
+    <!-- 骨架屏 -->
+    <section class="mt-4" aria-labelledby="sk-title">
+      <h2 id="sk-title" class="lp-eyebrow">骨架屏</h2>
+      <div class="mt-3 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="lp-skeleton size-12 rounded-[12px]"></div>
+          <div class="flex-1 space-y-2">
+            <div class="lp-skeleton h-3 w-[62%] rounded-pill"></div>
+            <div class="lp-skeleton h-2.5 w-[40%] rounded-pill"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="lp-skeleton size-12 rounded-[12px]"></div>
+          <div class="flex-1 space-y-2">
+            <div class="lp-skeleton h-3 w-[74%] rounded-pill"></div>
+            <div class="lp-skeleton h-2.5 w-[34%] rounded-pill"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="lp-skeleton size-12 rounded-[12px]"></div>
+          <div class="flex-1 space-y-2">
+            <div class="lp-skeleton h-3 w-[52%] rounded-pill"></div>
+            <div class="lp-skeleton h-2.5 w-[46%] rounded-pill"></div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-[10px] text-faint">骨架：结构与真实卡片一致，避免加载完成时跳动</p>
+    </section>
+
+    <!-- 加载更多 -->
+    <section class="mt-6" aria-labelledby="more-title">
+      <h2 id="more-title" class="lp-eyebrow">加载更多</h2>
+      <div class="mt-3 flex items-center justify-center gap-2 py-6 text-[11px] text-faint" role="status">
+        <i class="ph ph-circle-notch lp-spin text-base text-primary"></i>
+        正在加载接下来的 20 首…
+      </div>
+      <div class="flex items-center gap-3 text-[10px] text-faint">
+        <span class="h-px flex-1 bg-line"></span>
+        已经到底了
+        <span class="h-px flex-1 bg-line"></span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 资产明细</title>
+<meta name="description" content="按链查看全部代币、单价与占比。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <div>
+        <p class="mi-eyebrow">12 项 · 6 条链</p>
+        <p class="mt-1 text-md font-semibold">资产明细</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" class="mi-icon-btn" aria-label="筛选" data-sheet-open="sheet-filter"><i class="ph ph-funnel"></i></button>
+        <button type="button" class="mi-icon-btn" aria-label="搜索"><i class="ph ph-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <section class="mi-glass mi-rise mi-rise-2 mt-4 p-4" data-maskable>
+      <div class="flex items-center gap-4">
+        <div class="mi-ring-wrap shrink-0" data-arc="58">
+          <svg class="mi-arc" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+            <circle class="mi-arc-track" cx="48" cy="48" r="40" stroke-width="9"></circle>
+            <circle class="mi-arc-fill" cx="48" cy="48" r="40" stroke-width="9"></circle>
+          </svg>
+          <div class="mi-ring-center">
+            <span class="mi-amount text-[15px] leading-none font-bold text-ink">58%</span>
+            <span class="mt-1 text-[9px] font-bold tracking-[0.14em] text-faint">MINT</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold text-muted">合计折合</p>
+          <p class="mi-amount mt-1 text-[22px] leading-none font-bold text-ink">$12,847.36</p>
+          <div class="mt-2.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold"><span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-xs text-primary"></i>Mint</span><span class="mi-amount text-ink">58%</span></div>
+            <div class="flex items-center justify-between text-xs font-semibold"><span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-xs text-amber"></i>Bitcoin</span><span class="mi-amount text-ink">44%</span></div>
+            <div class="flex items-center justify-between text-xs font-semibold"><span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-xs text-sky"></i>Ethereum</span><span class="mi-amount text-ink">26%</span></div>
+            <div class="flex items-center justify-between text-xs font-semibold"><span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-xs text-faint"></i>Stable</span><span class="mi-amount text-ink">14%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mi-seg mi-rise mi-rise-3 mt-4" role="tablist" aria-label="按类别筛选" data-seg="assets">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="token">代币</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="stable">稳定币</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="zero">零余额</button>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-3">
+      <h2 class="mi-section-title">代币</h2>
+      <span class="mi-section-link">按价值排序</span>
+    </div>
+
+    <div class="mt-3 flex flex-col gap-2.5">
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-4" data-maskable data-seg-key="assets" data-tag="token">
+        <span class="mi-coin mi-coin-mint">M</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Mint</p>
+            <span class="mi-badge mi-badge-primary">MINT</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">2,480.00 · 单价 $0.8421</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-ink">$2,088.41</p>
+          <p class="mi-amount mt-0.5 text-xs font-bold text-up">+12.4%</p>
+        </div>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-4" data-maskable data-seg-key="assets" data-tag="token">
+        <span class="mi-coin mi-coin-btc">₿</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Bitcoin</p>
+            <span class="mi-badge mi-badge-ink">BTC</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">0.0842 · 单价 $66,661.0</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-ink">$5,612.80</p>
+          <p class="mi-amount mt-0.5 text-xs font-bold text-down">-1.06%</p>
+        </div>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-5" data-maskable data-seg-key="assets" data-tag="token">
+        <span class="mi-coin mi-coin-eth">Ξ</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Ethereum</p>
+            <span class="mi-badge mi-badge-ink">ETH</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">1.2140 · 单价 $2,706.9</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-ink">$3,286.15</p>
+          <p class="mi-amount mt-0.5 text-xs font-bold text-up">+3.82%</p>
+        </div>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-5" data-maskable data-seg-key="assets" data-tag="token stable">
+        <span class="mi-coin mi-coin-usdc">$</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">USD Coin</p>
+            <span class="mi-badge mi-badge-ink">USDC</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">1,860.00 · 锚定 1.00</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-ink">$1,860.00</p>
+          <p class="mi-amount mt-0.5 text-xs font-bold text-faint">0.00%</p>
+        </div>
+      </a>
+
+      <a href="coin.html" class="mi-asset mi-rise mi-rise-6" data-maskable data-seg-key="assets" data-tag="token zero">
+        <span class="mi-coin mi-coin-sol">◎</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <p class="text-sm font-bold">Solana</p>
+            <span class="mi-badge mi-badge-ink">SOL</span>
+          </div>
+          <p class="mi-amount mt-0.5 text-xs font-semibold text-faint">0.000 · 单价 $198.42</p>
+        </div>
+        <div class="text-right">
+          <p class="mi-amount text-sm font-bold text-ink">$0.00</p>
+          <p class="mi-amount mt-0.5 text-xs font-bold text-up">+5.10%</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="mi-rise mi-rise-6 mt-4 text-center text-xs text-faint">都放在一条时间线上久了会乱，所以按链分开看</p>
+
+    <div class="h-24" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <nav class="mi-dock" aria-label="主导航">
+    <a href="index.html" class="mi-tab mi-tab-active"><i class="ph-fill ph-wallet mi-tab-icon"></i>资产</a>
+    <a href="markets.html" class="mi-tab"><i class="ph ph-chart-line-up mi-tab-icon"></i>行情</a>
+    <a href="scan.html" class="mi-dock-fab" aria-label="扫码"><i class="ph ph-qr-code"></i></a>
+    <a href="nft.html" class="mi-tab"><i class="ph ph-image-square mi-tab-icon"></i>藏品</a>
+    <a href="profile.html" class="mi-tab"><i class="ph ph-user mi-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="mi-veil" data-open="false"></div>
+  <div class="mi-sheet" id="sheet-filter" data-open="false" role="dialog" aria-label="筛选">
+    <div class="mi-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">筛选</h2>
+    <p class="mt-3 text-xs font-semibold text-faint">按链</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <span class="mi-pill mi-pill-primary">以太坊</span>
+      <span class="mi-pill mi-pill-outline">Solana</span>
+      <span class="mi-pill mi-pill-outline">Base</span>
+      <span class="mi-pill mi-pill-outline">Arbitrum</span>
+      <span class="mi-pill mi-pill-outline">Bitcoin</span>
+    </div>
+    <p class="mt-4 text-xs font-semibold text-faint">隐藏项</p>
+    <div class="mt-2 rounded-card border border-line bg-surface px-4 py-1">
+      <div class="mi-row">
+        <p class="min-w-0 flex-1 text-sm font-semibold">隐藏零余额代币</p>
+        <button type="button" class="mi-switch" role="switch" aria-checked="true" data-switch aria-label="隐藏零余额"><i></i></button>
+      </div>
+      <div class="mi-row">
+        <p class="min-w-0 flex-1 text-sm font-semibold">隐藏价值低于 $1</p>
+        <button type="button" class="mi-switch" role="switch" aria-checked="false" data-switch aria-label="隐藏小额"><i></i></button>
+      </div>
+    </div>
+    <button type="button" class="mi-btn mt-4 w-full" data-sheet-close>应用筛选</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮光 Lumen · 播放队列</title>
+<meta name="description" content="浮光 Lumen 播放队列：当前曲目、接下来 31 首与随机循环切换。">
+<meta name="theme-color" content="#0B0910">
+<script>try{var t=localStorage.getItem("lp-theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/lumen-theme.css?v=20261227-a4">
+<script src="../design-system/tokens/lumen.config.js?v=20261227-a1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/lp-shell.js?v=20261227-a1" defer></script>
+</head>
+<body class="lp-app">
+
+<div class="lp-phone">
+  <div class="lp-notch" aria-hidden="true"></div>
+
+  <div class="lp-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="lp-screen">
+
+    <header class="lp-top lp-rise lp-rise-1">
+      <a href="player.html" class="lp-icon-btn" aria-label="返回播放页">
+        <i class="ph ph-caret-down text-lg"></i>
+      </a>
+      <div class="text-center">
+        <p class="text-[15px] font-semibold">播放队列</p>
+        <p class="mt-0.5 text-[10px] text-faint">来自「深夜通勤」</p>
+      </div>
+      <button type="button" class="text-[11px] text-muted">清空</button>
+    </header>
+
+    <!-- 当前播放 -->
+    <section class="lp-rise lp-rise-2 mt-5" aria-labelledby="now-title">
+      <h2 id="now-title" class="lp-eyebrow">正在播放</h2>
+      <div class="lp-card mt-3 flex items-center gap-3 border border-primary">
+        <div class="lp-cover size-14 shrink-0 rounded-[12px]" data-art="4" data-ring="1" aria-hidden="true"></div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[14px] font-medium">夜航西飞</p>
+          <p class="mt-0.5 truncate text-[11px] text-faint">林岸 · 夜航</p>
+          <div class="lp-progress lp-progress-thin mt-2" data-p="62"><i></i></div>
+        </div>
+        <button type="button" class="lp-ctrl text-white" data-play-toggle aria-pressed="false" aria-label="暂停">
+          <i class="ph-fill ph-pause"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 接下来 -->
+    <section class="mt-5" aria-labelledby="next-title">
+      <div class="lp-section mt-0">
+        <h2 id="next-title" class="lp-section-title">接下来</h2>
+        <span class="lp-section-link">31 首 · 2 小时 08 分</span>
+      </div>
+
+      <ul class="mt-2 divide-y divide-line">
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="2" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">潮汐来信</p>
+              <p class="truncate text-[11px] text-faint">苏也 · 潮汐</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">4:12</span>
+          </button>
+        </li>
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="5" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">深海回声</p>
+              <p class="truncate text-[11px] text-faint">苏也 · 潮汐</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">3:26</span>
+          </button>
+        </li>
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="3" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">城市坠落</p>
+              <p class="truncate text-[11px] text-faint">银河旅社 · 城市坠落</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">5:02</span>
+          </button>
+        </li>
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="6" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">玻璃温室</p>
+              <p class="truncate text-[11px] text-faint">陈默 · 温室</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">4:37</span>
+          </button>
+        </li>
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="7" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">慢速列车</p>
+              <p class="truncate text-[11px] text-faint">白鸽计划 · 慢速列车</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">3:11</span>
+          </button>
+        </li>
+        <li class="flex items-center gap-3">
+          <i class="ph ph-dots-six-vertical shrink-0 text-[15px] text-faint"></i>
+          <button type="button" class="lp-track flex-1">
+            <div class="lp-cover size-10 rounded-[9px]" data-art="8" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p class="lp-track-name truncate text-[13px] font-medium">霓虹沼泽</p>
+              <p class="truncate text-[11px] text-faint">KAI · 单曲</p>
+            </div>
+            <span class="text-[10px] tabular-nums text-faint">6:04</span>
+          </button>
+        </li>
+      </ul>
+      <p class="mt-3 text-center text-[10px] text-faint">拖动可调整顺序</p>
+    </section>
+
+  </main>
+
+  <div class="flex shrink-0 items-center justify-between gap-2 border-t border-line px-5 py-3">
+    <button type="button" class="lp-chip lp-chip-off" aria-pressed="false"><i class="ph ph-shuffle"></i> 随机</button>
+    <button type="button" class="lp-chip lp-chip-on" aria-pressed="true"><i class="ph ph-repeat"></i> 列表循环</button>
+    <a href="playlist.html" class="lp-chip lp-chip-off"><i class="ph ph-list-dashes"></i> 查看歌单</a>
+  </div>
+</div>
+
+</body>
+</html>

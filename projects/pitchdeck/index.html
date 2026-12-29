@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="pd-i18n-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch Deck 2026 — Growth, Roadmap &amp; Market</title>
+  <meta name="description" content="A 2026 pitch deck presentation: growth metrics, roadmap timeline, funding, expansion planning, partnerships, target market, product mockups and SWOT analysis.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2b46ff">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource-variable/inter@5.0.20/index.css">
+  <link rel="stylesheet" href="./css/main.css?v=2e4309b3">
+  <link rel="stylesheet" href="./css/motion.css?v=f25b1728">
+  <link rel="stylesheet" href="./css/overlay.css?v=e8a1ee29">
+  <link rel="stylesheet" href="./css/sections.css?v=ffc99f5a">
+
+  <!-- 1. theme tokens -->
+  <script src="./js/jquan-config.js?v=87f9a90b"></script>
+  <!-- 2. atomic engine (components are imported on demand in js/main.js) -->
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Pitch Deck Studio",
+    "url": "https://pitchdeck.studio/",
+    "logo": "https://pitchdeck.studio/assets/favicon.svg",
+    "description": "A portal layer for manufacturers: one production record, three surfaces, live in six weeks.",
+    "email": "hello@pitchdeck.studio",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rotterdam",
+      "addressCountry": "NL"
+    },
+    "sameAs": [
+      "https://pitchdeck.studio/system.html",
+      "https://pitchdeck.studio/showcase.html"
+    ]
+  }
+  </script>
+  <!-- seo:generated -->
+  <link rel="canonical" href="https://pitchdeck.studio/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pitch Deck Studio">
+  <meta property="og:title" content="Pitch Deck 2026 — Growth, Roadmap &amp; Market">
+  <meta property="og:description" content="A 2026 pitch deck presentation: growth metrics, roadmap timeline, funding, expansion planning, partnerships, target market, product mockups and SWOT analysis.">
+  <meta property="og:url" content="https://pitchdeck.studio/index.html">
+  <meta property="og:image" content="https://pitchdeck.studio/assets/hero-ribbon.jpg">
+  <meta property="og:image:alt" content="Pitch Deck Studio — blue ribbon fold on light grey.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pitch Deck 2026 — Growth, Roadmap &amp; Market">
+  <meta name="twitter:description" content="A 2026 pitch deck presentation: growth metrics, roadmap timeline, funding, expansion planning, partnerships, target market, product mockups and SWOT analysis.">
+  <meta name="twitter:image" content="https://pitchdeck.studio/assets/hero-ribbon.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/jquanui@4.75.0/dist/print.css">
+  <link rel="stylesheet" href="./css/print.css?v=b6779ced">
+</head>
+
+<body class="bg-white text-ink" data-components="overlayManager modal toast tooltip tabs">
+
+  <div class="pd-progress" aria-hidden="true"><span id="pdProgressBar"></span></div>
+
+  <header class="pd-header" id="pdHeader">
+    <div class="shell flex h-[72px] items-center justify-between gap-4">
+      <a class="pd-brand inline-flex items-center gap-[10px]" href="#cover" aria-label="Pitch Deck — back to cover">
+        <svg class="pd-mark text-brand [transition:transform_var(--pd-dur-3)_var(--pd-ease)]" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 15V5l7 7 7-7v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="pd-brand-name text-xs font-[600] tracking-[0.14em] uppercase whitespace-nowrap">Pitch Deck</span>
+      </a>
+
+      <nav class="pd-nav text-sm" aria-label="Deck sections">
+        <a class="pd-nav-link" href="#roadmap" data-nav>Roadmap</a>
+        <a class="pd-nav-link" href="#funding" data-nav>Funding</a>
+        <a class="pd-nav-link" href="#expansion" data-nav>Expansion</a>
+        <a class="pd-nav-link" href="#partners" data-nav>Partners</a>
+        <a class="pd-nav-link" href="#market" data-nav>Market</a>
+        <a class="pd-nav-link" href="#product" data-nav>Product</a>
+        <span class="pd-nav-sep" aria-hidden="true"></span>
+        <div class="pd-menu pd-menu--right" data-nav-menu>
+          <button class="pd-nav-link pd-nav-trigger" type="button" aria-expanded="false" aria-controls="navSite">Site<svg class="pd-nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pd-menu-panel">
+            <div class="pd-menu-card grid grid-cols-3 gap-[14px_24px] w-[700px] max-w-[calc(100vw_-_40px)]">
+              <div class="grid gap-[1px] [align-content:start]">
+                <p class="m-0 mb-1 pl-3 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Products</p>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="products.html">Overview</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="product-portal.html">Customer portal</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="product-field.html">Field app</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="integrations.html">Integrations</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="industries.html">Industries</a>
+                <p class="m-0 mb-1 pl-3 text-xs uppercase tracking-[0.16em] text-muted mt-[10px] leading-normal">Cases</p>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="cases.html">All case studies</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="case-northline.html">Northline</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="case-vantage.html">Vantage</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="case-helio.html">Helio Group</a>
+              </div>
+              <div class="grid gap-[1px] [align-content:start]">
+                <p class="m-0 mb-1 pl-3 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Platform</p>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="enterprise.html">Overview</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="trust.html">Trust &amp; security</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="status.html">System status</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="changelog.html">Changelog</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="system.html">How this site is built</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="showcase.html">The build, audited</a>
+                <p class="m-0 mb-1 pl-3 text-xs uppercase tracking-[0.16em] text-muted mt-[10px] leading-normal">Buy</p>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="pricing.html">Pricing</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="contact.html">Contact</a>
+              </div>
+              <div class="grid gap-[1px] [align-content:start]">
+                <p class="m-0 mb-1 pl-3 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Company</p>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="about.html">About</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="careers.html">Careers</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="partners.html">Partners</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="gallery.html">Honours &amp; studios</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="photos.html">Photo library</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="news.html">Newsroom</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="legal.html">Legal</a>
+                <a class="block rounded-md px-3 py-[6px] text-sm text-[#3f455c] no-underline [transition:background_120ms_var(--pd-ease),color_120ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:text-ink" href="404.html">404 page</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span class="pd-count" id="pdCount" aria-live="polite">01 / 08</span>
+        <div class="pd-lang inline-flex items-center gap-[2px] rounded-full border border-line bg-white/70 p-[2px]" role="group" aria-label="Language">
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] tracking-[0.02em] text-muted [transition:color_.2s_var(--pd-ease),background_.2s_var(--pd-ease)] aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white hover:text-ink" type="button" data-i18n-switcher="zh-CN" aria-pressed="false">中文</button>
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] tracking-[0.02em] text-muted [transition:color_.2s_var(--pd-ease),background_.2s_var(--pd-ease)] aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white hover:text-ink" type="button" data-i18n-switcher="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="pd-btn pd-btn--dark" type="button" data-open-contact>Book a call</button>
+        <button class="pd-menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="pdDrawer">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pd-drawer" id="pdDrawer" data-open="off">
+      <nav aria-label="Deck sections">
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#roadmap" data-nav>Roadmap <span>02</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#funding" data-nav>Funding <span>03</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#expansion" data-nav>Expansion <span>04</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#partners" data-nav>Partners <span>05</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#market" data-nav>Market <span>06</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#product" data-nav>Product <span>07</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_var(--pd-dur-2)_var(--pd-ease),padding-left_var(--pd-dur-2)_var(--pd-ease)]" href="#swot" data-nav>SWOT <span>08</span></a>
+      </nav>
+      <p class="m-0 mb-1 mt-[22px] text-xs uppercase tracking-[0.16em] text-muted leading-normal">The site</p>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="products.html">Products</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="product-portal.html">Customer portal</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="product-field.html">Field app</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="integrations.html">Integrations</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="industries.html">Industries</a>
+      <p class="m-0 mb-1 mt-[22px] text-xs uppercase tracking-[0.16em] text-muted mt-[14px] leading-normal">Platform</p>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="enterprise.html">Platform overview</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="trust.html">Trust &amp; security</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="status.html">System status</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="changelog.html">Changelog</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="system.html">How this site is built</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="showcase.html">The build, audited</a>
+      <p class="m-0 mb-1 mt-[22px] text-xs uppercase tracking-[0.16em] text-muted mt-[14px] leading-normal">Cases</p>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="cases.html">All case studies</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-northline.html">Northline</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-vantage.html">Vantage</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-helio.html">Helio Group</a>
+      <p class="m-0 mb-1 mt-[22px] text-xs uppercase tracking-[0.16em] text-muted mt-[14px] leading-normal">Company</p>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="about.html">About</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="careers.html">Careers</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="partners.html">Partners</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="gallery.html">Honours &amp; studios</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="photos.html">Photo library</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="news.html">Newsroom</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="pricing.html">Pricing</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="legal.html">Legal</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="contact.html">Contact</a>
+      <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="404.html">404</a>
+      <div class="pd-drawer-foot flex flex-wrap items-center gap-[10px] [margin-top:18px]">
+        <button class="pd-btn pd-btn--dark" type="button" data-open-contact>Book a call</button>
+        <div class="pd-lang inline-flex items-center gap-[2px] rounded-full border border-line p-[2px]" role="group" aria-label="Language">
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] text-muted aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white" type="button" data-i18n-switcher="zh-CN" aria-pressed="false">中文</button>
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] text-muted aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white" type="button" data-i18n-switcher="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="pdMain">
+
+    <!-- 01 · Cover / Growth -->
+    <section id="cover" data-section data-label="Cover" class="pt-[104px] pb-[8px] max-lg:pt-[92px] max-lg:pb-[6px]">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+
+        <figure class="relative m-0 overflow-hidden bg-[#070b1d] [aspect-ratio:4/5] sm:[aspect-ratio:16/11] lg:[aspect-ratio:2.35/1]" data-reveal data-hero-webgl>
+          <img class="block h-full w-full object-cover [transform:scale(1.02)]" src="./assets/hero-ribbon.jpg" srcset="./assets/hero-ribbon-640.jpg 640w, ./assets/hero-ribbon-1280.jpg 1280w, ./assets/hero-ribbon.jpg 1800w" sizes="100vw" alt="Abstract translucent blue glass ribbons on a deep navy field" width="1800" height="1013" fetchpriority="high">
+          <canvas aria-hidden="true"></canvas>
+          <span class="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(5,9,28,0.58)_0%,rgba(5,9,28,0)_32%,rgba(5,9,28,0.18)_60%,rgba(5,9,28,0.78)_100%)]" aria-hidden="true"></span>
+
+          <div class="absolute inset-x-[22px] top-[22px] z-[3] flex items-start justify-between gap-4 max-sm:inset-x-4 max-sm:top-4 max-sm:flex-col max-sm:gap-[10px]">
+            <div class="text-white">
+              <p class="m-0 mb-[7px] text-xs tracking-[0.22em] text-white/70 leading-normal">2026</p>
+              <p class="m-0 text-sm font-medium text-white leading-normal">Pitch Deck Presentation</p>
+            </div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/94 px-4 py-[10px] text-xs font-medium whitespace-nowrap text-ink shadow-[0_14px_34px_-18px_rgba(4,8,30,0.7)] transition-[transform,background-color] duration-[400ms] hover:translate-y-[-2px] hover:bg-white max-sm:gap-[6px] max-sm:px-3 max-sm:py-2 max-sm:text-xs" data-magnetic data-tips="We grow with founders who compound, not campaign.">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="flex-none text-brand">
+                <path d="M7 1.2 8.6 5.4 12.8 7l-4.2 1.6L7 12.8 5.4 8.6 1.2 7l4.2-1.6L7 1.2Z" fill="currentColor"/>
+              </svg>
+              Grow Exponentially With Us
+            </span>
+          </div>
+
+          <figcaption class="absolute bottom-6 left-6 z-[3] m-0 max-w-[340px] max-sm:inset-x-4 max-sm:bottom-[18px] max-sm:max-w-none" data-parallax="-16">
+            <p class="m-0 text-sm leading-relaxed text-white/80 max-sm:text-xs">A pitch deck is a strategic presentation designed to communicate a business idea clearly, confidently and persuasively to investors.</p>
+          </figcaption>
+
+          <span class="absolute right-6 bottom-5 z-[3] text-xs tracking-[0.18em] text-white/45 max-sm:hidden" aria-hidden="true">01</span>
+        </figure>
+
+        <div class="mt-4 grid grid-cols-2 gap-[clamp(10px,1vw,14px)] lg:grid-cols-[minmax(0,1.62fr)_minmax(0,0.82fr)_minmax(0,0.82fr)] xl:grid-cols-[minmax(0,1.5fr)_minmax(0,0.85fr)_minmax(0,0.85fr)]">
+          <div class="col-span-full flex items-end lg:col-span-1">
+            <h1 class="m-0 text-[clamp(60px,8.4vw,140px)] font-semibold leading-[0.84] tracking-[-0.045em]">Growth</h1>
+          </div>
+
+          <div class="relative flex min-h-[106px] flex-col gap-[26px] rounded bg-mist p-0 transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_24px_46px_-34px_rgba(10,16,45,0.65)] sm:min-h-[clamp(124px,10.5vw,168px)]" data-flip data-flip-label="Success rate — show how it is measured">
+            <div data-flip-inner>
+              <div data-flip-face>
+                <p class="m-0 flex items-baseline justify-between gap-3 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-muted">
+                  <span>Success rate</span>
+                  <span class="inline-flex items-center gap-[5px] text-xs tracking-[0.16em] opacity-50 max-sm:opacity-70" aria-hidden="true" data-flip-hint>
+                    <em class="not-italic max-sm:hidden">flip</em>
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" class="transition-transform duration-[600ms]">
+                      <path d="M2 4.2 5 7.2l3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </p>
+                <p class="m-0 text-[clamp(34px,3.2vw,52px)] font-semibold leading-none tracking-[-0.04em] tabular-nums"><span data-count="90">0</span><span class="ml-[2px] opacity-85">%</span></p>
+              </div>
+              <div data-flip-face="back">
+                <p class="m-0 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-muted">Success rate</p>
+                <p class="m-0 text-xs leading-relaxed text-muted">Measured on signed renewals across 96 engagements since 2023 — not on pitches delivered.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex min-h-[106px] flex-col gap-[26px] rounded bg-brand p-0 text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_24px_46px_-34px_rgba(10,16,45,0.65)] sm:min-h-[clamp(124px,10.5vw,168px)]" data-flip data-flip-label="Projects done — show where they shipped">
+            <div data-flip-inner>
+              <div data-flip-face>
+                <p class="m-0 flex items-baseline justify-between gap-3 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-white/72">
+                  <span>Projects done</span>
+                  <span class="inline-flex items-center gap-[5px] text-xs tracking-[0.16em] opacity-50 max-sm:opacity-70" aria-hidden="true" data-flip-hint>
+                    <em class="not-italic max-sm:hidden">flip</em>
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" class="transition-transform duration-[600ms]">
+                      <path d="M2 4.2 5 7.2l3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </p>
+                <p class="m-0 text-[clamp(34px,3.2vw,52px)] font-semibold leading-none tracking-[-0.04em] tabular-nums"><span data-count="400">0</span><span class="ml-[2px] opacity-85">+</span></p>
+              </div>
+              <div data-flip-face="back">
+                <p class="m-0 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-white/72">Projects done</p>
+                <p class="m-0 text-xs leading-relaxed text-white/85">From two-person sprints to multi-region rollouts, shipped across 14 markets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4 border-t border-line pt-4 text-xs uppercase tracking-[0.16em] text-muted leading-normal">
+          <span>Pitch Deck Presentation — 2026</span>
+          <span class="tabular-nums">01</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Roadmap -->
+    <section id="roadmap" data-section data-label="Roadmap" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+        <header class="flex flex-wrap items-end justify-between gap-8" data-reveal>
+          <div>
+            <p class="m-0 mb-3 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-muted">02 — Roadmap</p>
+            <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Roadmap Timeline</h2>
+          </div>
+        </header>
+
+        <div class="relative mt-10 pt-2 max-lg:mt-8" data-reveal data-timeline>
+          <div class="absolute inset-x-0 top-[10px] h-[2px] overflow-hidden rounded-sm bg-line max-md:hidden" aria-hidden="true">
+            <span class="block h-full w-0 bg-brand transition-[width] duration-[800ms]" id="timelineFill"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-[10px] md:grid-cols-4" role="group" aria-label="Highlight milestones by year">
+            <button class="relative rounded-lg border border-line bg-white px-[11px] py-[9px] text-left text-xs font-medium text-muted transition-[color,background-color,border-color] duration-300 hover:border-[#cdd2e0] hover:text-ink md:mt-7 md:px-[14px] md:text-sm" type="button" data-year="2026" data-tl-node aria-pressed="true">
+              <span class="absolute top-[-29px] left-[14px] hidden h-[11px] w-[11px] rounded-full border-2 border-[#c9cdda] bg-white transition-[background-color,border-color,box-shadow] duration-300 md:block" aria-hidden="true" data-tl-dot></span>
+              2026
+            </button>
+            <button class="relative rounded-lg border border-line bg-white px-[11px] py-[9px] text-left text-xs font-medium text-muted transition-[color,background-color,border-color] duration-300 hover:border-[#cdd2e0] hover:text-ink md:mt-7 md:px-[14px] md:text-sm" type="button" data-year="2027" data-tl-node aria-pressed="false">
+              <span class="absolute top-[-29px] left-[14px] hidden h-[11px] w-[11px] rounded-full border-2 border-[#c9cdda] bg-white transition-[background-color,border-color,box-shadow] duration-300 md:block" aria-hidden="true" data-tl-dot></span>
+              2027
+            </button>
+            <button class="relative rounded-lg border border-line bg-white px-[11px] py-[9px] text-left text-xs font-medium text-muted transition-[color,background-color,border-color] duration-300 hover:border-[#cdd2e0] hover:text-ink md:mt-7 md:px-[14px] md:text-sm" type="button" data-year="2028" data-tl-node aria-pressed="false">
+              <span class="absolute top-[-29px] left-[14px] hidden h-[11px] w-[11px] rounded-full border-2 border-[#c9cdda] bg-white transition-[background-color,border-color,box-shadow] duration-300 md:block" aria-hidden="true" data-tl-dot></span>
+              2028
+            </button>
+            <button class="relative rounded-lg border border-line bg-white px-[11px] py-[9px] text-left text-xs font-medium text-muted transition-[color,background-color,border-color] duration-300 hover:border-[#cdd2e0] hover:text-ink md:mt-7 md:px-[14px] md:text-sm" type="button" data-year="2029" data-tl-node aria-pressed="false">
+              <span class="absolute top-[-29px] left-[14px] hidden h-[11px] w-[11px] rounded-full border-2 border-[#c9cdda] bg-white transition-[background-color,border-color,box-shadow] duration-300 md:block" aria-hidden="true" data-tl-dot></span>
+              2029
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-9 grid grid-cols-1 gap-[22px] md:grid-cols-3 md:gap-[30px_26px] xl:grid-cols-4 xl:gap-[34px_30px]">
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2026" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Made a deal</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Closed the first enterprise contract and turned it into a twelve month committed runway.</p>
+          </article>
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2027" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Growing team</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Doubled product and go-to-market headcount without losing the speed that won the first deals.</p>
+          </article>
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2028" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Expand more</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Opened two regional hubs and localised the platform into three operating languages.</p>
+          </article>
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2029" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Best company</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Ranked first in category on adoption, retention and the willingness of buyers to recommend us.</p>
+          </article>
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2026" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Collaboration</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Partnered with three platforms so builders we could never reach alone can ship on our engine.</p>
+          </article>
+          <article class="border-t border-line pt-[14px] transition-[opacity,transform,border-color] duration-500 hover:translate-y-[-3px] hover:border-t-brand" data-year="2028" data-milestone data-reveal>
+            <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 leading-normal">Scale up</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Moved from project revenue to a repeatable, compounding growth engine with predictable payback.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Funding -->
+    <section id="funding" data-section data-label="Funding" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+        <div class="grid grid-cols-2 items-start gap-[clamp(10px,1.1vw,16px)] lg:grid-cols-[minmax(0,1.1fr)_auto_auto] xl:grid-cols-[minmax(0,1.25fr)_auto_auto]" data-reveal>
+          <h2 class="col-span-full m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance] lg:col-span-1">Funding Capital &amp;<br>Use of Funds</h2>
+          <div class="flex min-h-[clamp(122px,9vw,152px)] flex-col justify-between gap-[26px] rounded bg-mist p-[16px_18px_18px] transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_24px_46px_-34px_rgba(10,16,45,0.65)] lg:w-[168px] xl:w-[clamp(170px,13vw,208px)]">
+            <p class="m-0 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-muted">Success rate</p>
+            <p class="m-0 text-[clamp(34px,3.2vw,52px)] font-semibold leading-none tracking-[-0.04em] tabular-nums">70<span class="ml-[2px] opacity-85">%</span></p>
+          </div>
+          <div class="flex min-h-[clamp(122px,9vw,152px)] flex-col justify-between gap-[26px] rounded bg-brand p-[16px_18px_18px] text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_24px_46px_-34px_rgba(10,16,45,0.65)] lg:w-[168px] xl:w-[clamp(170px,13vw,208px)]">
+            <p class="m-0 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-white/72">Total raise</p>
+            <p class="m-0 text-[clamp(34px,3.2vw,52px)] font-semibold leading-none tracking-[-0.04em] tabular-nums">$45<span class="ml-[2px] opacity-85">M</span></p>
+          </div>
+        </div>
+
+        <figure class="relative mt-8 m-0 overflow-hidden bg-[#070b1d] [aspect-ratio:4/3] md:[aspect-ratio:2.6/1]" data-reveal data-zoom>
+          <img class="h-full w-full object-cover [transform:scale(1.01)] transition-transform duration-[1400ms]" src="./assets/funding-silk.jpg" srcset="./assets/funding-silk-640.jpg 640w, ./assets/funding-silk-1280.jpg 1280w, ./assets/funding-silk.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Deep navy silk folds catching royal blue light" width="1600" height="900" loading="lazy" data-parallax="22">
+          <span class="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(4,8,26,0.52),rgba(4,8,26,0)_46%,rgba(4,8,26,0.4))]" aria-hidden="true"></span>
+          <figcaption class="absolute bottom-[18px] left-5 m-0 max-w-[320px] text-xs leading-relaxed text-white/75 max-sm:inset-x-[14px] max-sm:bottom-[14px] max-sm:max-w-none max-sm:pr-[92px] max-sm:text-xs">Twenty four months of runway, allocated by conviction rather than by habit.</figcaption>
+          <button class="absolute right-5 bottom-[18px] inline-flex h-[34px] items-center gap-2 rounded-full border border-white/40 bg-white/[0.07] px-[14px] text-xs text-white backdrop-blur-[6px] transition-[background-color,color,border-color] duration-300 hover:border-white hover:bg-white hover:text-ink max-sm:top-3 max-sm:right-3 max-sm:bottom-auto max-sm:h-[30px] max-sm:px-3 max-sm:text-xs" type="button" data-open-allocation data-media-action>
+            View allocation
+            <span class="transition-transform duration-[350ms]" aria-hidden="true">→</span>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 · Expansion -->
+    <section id="expansion" data-section data-label="Expansion" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+        <figure class="relative m-0 overflow-hidden bg-[#e9edf6] [aspect-ratio:4/5] md:[aspect-ratio:2.5/1]" data-reveal data-zoom>
+          <img class="h-full w-full object-cover transition-transform duration-[1400ms]" src="./assets/expansion-acrylic.jpg" srcset="./assets/expansion-acrylic-640.jpg 640w, ./assets/expansion-acrylic-1280.jpg 1280w, ./assets/expansion-acrylic.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Stacked translucent royal blue acrylic waves" width="1600" height="900" loading="lazy" data-parallax="26">
+          <div class="absolute inset-x-[14px] bottom-[14px] rounded bg-brand p-[14px] text-white shadow-[0_30px_60px_-30px_rgba(16,26,90,0.75)] transition-transform duration-500 hover:translate-y-[-3px] md:inset-x-auto md:top-[18px] md:right-[18px] md:bottom-auto md:w-[252px] md:p-[16px_18px]" data-tips="Median expansion revenue added by accounts in their second year.">
+            <p class="m-0 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-white/72">Market leader</p>
+            <p class="mt-[6px] mb-[10px] flex items-start gap-[2px] text-4xl font-semibold leading-none tracking-[-0.03em] md:text-[40px]">125<span class="mt-1 text-[0.58em] opacity-85">%</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="mt-[6px] ml-auto opacity-85">
+                <path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </p>
+            <p class="m-0 text-xs leading-relaxed text-white/72">Signed annual contract value added by existing accounts in year two.</p>
+          </div>
+        </figure>
+
+        <div class="mt-9 grid grid-cols-1 items-start gap-[30px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+          <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Expansion<br>Planning</h2>
+          <div class="grid grid-cols-2 gap-6 md:gap-9 max-md:grid-cols-1">
+            <div data-reveal>
+              <span class="inline-flex h-[22px] items-center justify-center rounded-full bg-brand px-[9px] text-xs font-semibold tracking-[0.04em] text-white">01</span>
+              <h3 class="mt-3 mb-[6px] text-xs font-semibold uppercase tracking-[0.16em] leading-normal">Product ideas</h3>
+              <p class="m-0 text-sm leading-relaxed text-muted">Ship the two modules buyers already ask for in every enterprise deal review.</p>
+            </div>
+            <div data-reveal>
+              <span class="inline-flex h-[22px] items-center justify-center rounded-full bg-brand px-[9px] text-xs font-semibold tracking-[0.04em] text-white">02</span>
+              <h3 class="mt-3 mb-[6px] text-xs font-semibold uppercase tracking-[0.16em] leading-normal">Unit economics</h3>
+              <p class="m-0 text-sm leading-relaxed text-muted">Hold payback under eleven months while entering adjacent segments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Partnerships -->
+    <section id="partners" data-section data-label="Partners" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-[clamp(20px,3.4vw,48px)] lg:grid-cols-2 lg:gap-12 xl:gap-9">
+        <div class="grid grid-cols-2 gap-2 sm:gap-[10px]">
+          <article class="flex min-h-[148px] flex-col justify-between gap-[14px] rounded bg-brand p-[14px] text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-4px] hover:shadow-[0_30px_60px_-34px_rgba(14,20,60,0.6)] sm:min-h-[170px] sm:gap-[18px] sm:p-4 md:min-h-[196px]" data-tone="blue" data-company data-reveal>
+            <h3 class="m-0 text-xs font-semibold uppercase tracking-[0.16em] opacity-86 leading-normal">Company 01</h3>
+            <span class="inline-flex h-11 w-11 items-center justify-center text-white" data-company-mark aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26">
+                <circle cx="13" cy="7" r="4.6" fill="currentColor" opacity=".92"/>
+                <circle cx="7" cy="16.5" r="4.6" fill="currentColor" opacity=".72"/>
+                <circle cx="19" cy="16.5" r="4.6" fill="currentColor" opacity=".72"/>
+              </svg>
+            </span>
+            <p class="m-0 text-xs leading-relaxed opacity-84 max-sm:text-xs">Platform integration that puts our engine in front of forty thousand builders.</p>
+          </article>
+
+          <article class="flex min-h-[148px] flex-col justify-between gap-[14px] rounded bg-[#eceef5] p-[14px] text-ink transition-[transform,box-shadow,background-color,color] duration-500 hover:translate-y-[-4px] hover:shadow-[0_30px_60px_-34px_rgba(14,20,60,0.6)] sm:min-h-[170px] sm:gap-[18px] sm:p-4 md:min-h-[196px]" data-tone="light" data-company data-reveal>
+            <h3 class="m-0 text-xs font-semibold uppercase tracking-[0.16em] opacity-86 leading-normal">Company 02</h3>
+            <span class="inline-flex h-11 w-11 items-center justify-center text-brand" data-company-mark aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26">
+                <g fill="currentColor"><circle cx="7" cy="7" r="2.4"/><circle cx="13" cy="7" r="2.4"/><circle cx="19" cy="7" r="2.4"/><circle cx="7" cy="13" r="2.4"/><circle cx="13" cy="13" r="2.4"/><circle cx="19" cy="13" r="2.4"/><circle cx="7" cy="19" r="2.4"/><circle cx="13" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></g>
+              </svg>
+            </span>
+            <p class="m-0 text-xs leading-relaxed opacity-84 max-sm:text-xs">Co-sell motion across mid-market accounts with a shared pipeline and shared targets.</p>
+          </article>
+
+          <article class="flex min-h-[148px] flex-col justify-between gap-[14px] rounded bg-[#eceef5] p-[14px] text-ink transition-[transform,box-shadow,background-color,color] duration-500 hover:translate-y-[-4px] hover:shadow-[0_30px_60px_-34px_rgba(14,20,60,0.6)] sm:min-h-[170px] sm:gap-[18px] sm:p-4 md:min-h-[196px]" data-tone="light" data-company data-reveal>
+            <h3 class="m-0 text-xs font-semibold uppercase tracking-[0.16em] opacity-86 leading-normal">Company 03</h3>
+            <span class="inline-flex h-11 w-11 items-center justify-center text-brand" data-company-mark aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26">
+                <path d="M13 3 15.6 10.4 23 13l-7.4 2.6L13 23l-2.6-7.4L3 13l7.4-2.6L13 3Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <p class="m-0 text-xs leading-relaxed opacity-84 max-sm:text-xs">Data partnership that sharpens the benchmark models behind every forecast.</p>
+          </article>
+
+          <article class="flex min-h-[148px] flex-col justify-between gap-[14px] rounded bg-brand p-[14px] text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-4px] hover:shadow-[0_30px_60px_-34px_rgba(14,20,60,0.6)] sm:min-h-[170px] sm:gap-[18px] sm:p-4 md:min-h-[196px]" data-tone="blue" data-company data-reveal>
+            <h3 class="m-0 text-xs font-semibold uppercase tracking-[0.16em] opacity-86 leading-normal">Company 04</h3>
+            <span class="inline-flex h-11 w-11 items-center justify-center text-white" data-company-mark aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26">
+                <rect x="3" y="3" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M13 8v10M8 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <p class="m-0 text-xs leading-relaxed opacity-84 max-sm:text-xs">Regional reseller covering the APAC enterprise segment with local support.</p>
+          </article>
+        </div>
+
+        <div data-reveal>
+          <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Partnerships and<br>Collaborations</h2>
+          <p class="mt-[18px] m-0 max-w-[42ch] text-[clamp(15px,1.06vw,17px)] leading-relaxed text-muted [text-wrap:pretty] lg:max-w-[56ch] xl:max-w-[42ch]">Partnerships turn a single product into an ecosystem. We choose partners who bring distribution, data or credibility we cannot build alone — and we give them the same engine we run on.</p>
+          <a class="mt-[26px] inline-flex w-fit items-center gap-[10px] border-b border-transparent text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-[color,border-color] duration-300 hover:border-brand hover:text-brand" href="#market" data-arrow-link>We grow when our partners grow <span class="transition-transform duration-[350ms]" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Target market -->
+    <section id="market" data-section data-label="Market" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-[26px] px-[clamp(20px,3.4vw,48px)] lg:grid-cols-[minmax(260px,310px)_1fr] lg:gap-9 xl:grid-cols-[minmax(280px,340px)_1fr] xl:gap-[clamp(32px,3.6vw,64px)]">
+        <div class="flex flex-col justify-between gap-[22px] lg:gap-10">
+          <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Target<br>Market</h2>
+          <div class="flex flex-wrap items-end justify-between gap-6 lg:block">
+            <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink leading-normal" aria-hidden="true">Start narrow, then expand</p>
+            <p class="mt-3 m-0 max-w-[46ch] text-[clamp(15px,1.06vw,17px)] leading-relaxed text-muted [text-wrap:pretty] lg:mt-3 lg:max-w-[30ch]">We start with teams that already feel the pain every week, then expand into the departments that eventually pay for it.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-[10px] sm:grid-cols-3">
+          <article class="relative flex min-h-[210px] flex-col justify-between overflow-hidden bg-[#081026] bg-[url('./assets/market-glass.jpg')] bg-cover bg-center p-4 text-white sm:min-h-[300px] md:min-h-[340px]" data-reveal data-tilt="6">
+            <span class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,26,0.22),rgba(4,8,26,0.7)_58%,rgba(4,8,26,0.95))] transition-opacity duration-500" aria-hidden="true" data-scrim></span>
+            <span class="relative text-xs tracking-[0.18em] text-white/70">01</span>
+            <div class="relative">
+              <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Local</h3>
+              <p class="m-0 text-xs leading-relaxed text-white/70">Seed-stage teams in one city, buying speed over scope.</p>
+            </div>
+          </article>
+          <article class="relative flex min-h-[210px] flex-col justify-between overflow-hidden bg-[#081026] bg-[url('./assets/market-glass.jpg')] bg-cover bg-center p-4 text-white [background-position:36%_62%] sm:min-h-[300px] md:min-h-[340px]" data-reveal data-tilt="6">
+            <span class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,26,0.22),rgba(4,8,26,0.7)_58%,rgba(4,8,26,0.95))] transition-opacity duration-500" aria-hidden="true" data-scrim></span>
+            <span class="relative text-xs tracking-[0.18em] text-white/70">02</span>
+            <div class="relative">
+              <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Regional</h3>
+              <p class="m-0 text-xs leading-relaxed text-white/70">Multi-site operators standardising process across markets.</p>
+            </div>
+          </article>
+          <article class="relative flex min-h-[210px] flex-col justify-between overflow-hidden bg-[#081026] bg-[url('./assets/market-glass.jpg')] bg-cover bg-center p-4 text-white [background-position:68%_26%] sm:min-h-[300px] md:min-h-[340px]" data-reveal data-tilt="6">
+            <span class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,26,0.22),rgba(4,8,26,0.7)_58%,rgba(4,8,26,0.95))] transition-opacity duration-500" aria-hidden="true" data-scrim></span>
+            <span class="relative text-xs tracking-[0.18em] text-white/70">03</span>
+            <div class="relative">
+              <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Global</h3>
+              <p class="m-0 text-xs leading-relaxed text-white/70">Enterprises replacing three legacy tools with one platform.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Technology & product mockups -->
+    <section id="product" data-section data-label="Product" class="py-[clamp(56px,6vw,96px)] pb-0 max-lg:py-[60px] max-lg:pb-0">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+        <div class="grid grid-cols-1 items-center justify-items-start gap-10 lg:grid-cols-[1fr_auto]">
+          <div class="max-w-[54ch] lg:max-w-[480px]" data-reveal>
+            <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Technology &amp;<br>Product Mockups</h2>
+            <p class="mt-4 mb-0 max-w-[54ch] text-[clamp(15px,1.06vw,17px)] leading-relaxed text-muted [text-wrap:pretty]">One engine, three surfaces. The same data model powers the workspace, the public API and the mobile review flow your buyers actually open.</p>
+            <ul class="mt-[26px] list-none border-t border-line p-0">
+              <li class="flex justify-between gap-4 border-b border-line py-3 text-sm text-[#2b3046] transition-[color,padding-left] duration-300 hover:pl-[6px] hover:text-brand leading-normal"><span>Realtime collaboration</span><span class="text-xs tracking-[0.14em] text-muted">01</span></li>
+              <li class="flex justify-between gap-4 border-b border-line py-3 text-sm text-[#2b3046] transition-[color,padding-left] duration-300 hover:pl-[6px] hover:text-brand leading-normal"><span>Open API &amp; SDK</span><span class="text-xs tracking-[0.14em] text-muted">02</span></li>
+              <li class="flex justify-between gap-4 border-b border-line py-3 text-sm text-[#2b3046] transition-[color,padding-left] duration-300 hover:pl-[6px] hover:text-brand leading-normal"><span>Audit-grade history</span><span class="text-xs tracking-[0.14em] text-muted">03</span></li>
+            </ul>
+          </div>
+
+          <div class="relative mx-auto w-[min(300px,100%)] rounded-[44px] bg-[#0a0f1e] p-[10px] shadow-[0_50px_90px_-44px_rgba(10,16,40,0.65),inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:w-[300px] lg:w-[272px] xl:w-[clamp(272px,21vw,320px)]" data-reveal>
+            <div class="relative flex flex-col overflow-hidden rounded-[36px] bg-[linear-gradient(170deg,#141f45,#0a1230_52%,#1c2c6e)] p-[22px_16px_18px] text-white [aspect-ratio:9/15.5] sm:[aspect-ratio:9/19]">
+              <div class="absolute top-[10px] left-1/2 z-[2] h-5 w-[72px] -translate-x-1/2 rounded-full bg-[#050813]" aria-hidden="true"></div>
+              <div class="mt-[26px] flex flex-1 flex-col gap-1">
+                <p class="m-0 text-[9px] uppercase tracking-[0.2em] text-white/55">Quarter to date</p>
+                <p class="mt-[2px] mb-0 text-3xl font-semibold leading-[1.1] tracking-[-0.03em]">$2.84M</p>
+                <p class="m-0 text-xs text-[#8ef0c0] leading-normal">+18.4% vs last quarter</p>
+                <div class="mt-[22px] flex h-[150px] items-end gap-[6px] rounded-xl border border-white/[0.08] bg-white/[0.06] p-[10px] sm:h-24" aria-hidden="true">
+                  <span class="h-[38%] flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                  <span class="h-[54%] flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                  <span class="h-[46%] flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                  <span class="h-[68%] flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                  <span class="h-[82%] flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                  <span class="h-full flex-1 rounded-[4px_4px_2px_2px] bg-[linear-gradient(180deg,#8ea0ff,#2b46ff)]"></span>
+                </div>
+                <div class="mt-auto flex flex-col gap-2 pt-[18px]">
+                  <div class="flex items-center gap-2 rounded-lg bg-white/[0.05] px-[10px] py-[9px] text-xs text-white/80 leading-normal"><span class="h-[6px] w-[6px] flex-none rounded-full bg-[#7d94ff]"></span><span>Enterprise</span><span class="ml-auto text-white tabular-nums">62%</span></div>
+                  <div class="flex items-center gap-2 rounded-lg bg-white/[0.05] px-[10px] py-[9px] text-xs text-white/80 leading-normal"><span class="h-[6px] w-[6px] flex-none rounded-full bg-[#7d94ff]"></span><span>Mid-market</span><span class="ml-auto text-white tabular-nums">27%</span></div>
+                  <div class="flex items-center gap-2 rounded-lg bg-white/[0.05] px-[10px] py-[9px] text-xs text-white/80 leading-normal"><span class="h-[6px] w-[6px] flex-none rounded-full bg-[#7d94ff]"></span><span>Self-serve</span><span class="ml-auto text-white tabular-nums">11%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-brand py-[34px] pb-10 text-white">
+        <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+          <div data-tech-tabs jq-tabs>
+            <div jq-tab-list>
+              <button class="jq-tab" type="button" jq-tab><span class="text-xs tracking-[0.14em] opacity-70">01</span><span class="text-xs font-semibold uppercase tracking-[0.16em]">New innovation</span></button>
+              <button class="jq-tab" type="button" jq-tab><span class="text-xs tracking-[0.14em] opacity-70">02</span><span class="text-xs font-semibold uppercase tracking-[0.16em]">Quick growth</span></button>
+              <button class="jq-tab" type="button" jq-tab><span class="text-xs tracking-[0.14em] opacity-70">03</span><span class="text-xs font-semibold uppercase tracking-[0.16em]">Developing ideas</span></button>
+            </div>
+            <div jq-tab-content>
+              <div jq-tab-panel>
+                <p class="mt-[18px] mb-0 max-w-[540px] text-xs leading-[1.75] text-white/80 sm:text-sm">Realtime collaboration on every record, with conflict-free edits, instant publish and a review trail your auditors can read.</p>
+              </div>
+              <div jq-tab-panel>
+                <p class="mt-[18px] mb-0 max-w-[540px] text-xs leading-[1.75] text-white/80 sm:text-sm">Templates and automations that let a two-person team run a workflow that used to need a department.</p>
+              </div>
+              <div jq-tab-panel>
+                <p class="mt-[18px] mb-0 max-w-[540px] text-xs leading-[1.75] text-white/80 sm:text-sm">An open API and SDK so partners can build on the same primitives our own product is built on.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · SWOT -->
+    <section id="swot" data-section data-label="SWOT" class="py-[clamp(56px,6vw,96px)] pb-[8px] max-lg:py-[60px] max-lg:pb-[6px]">
+      <div class="mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+        <header class="flex flex-wrap items-end justify-between gap-8" data-reveal>
+          <div>
+            <p class="m-0 mb-3 text-[clamp(11px,0.82vw,12.5px)] font-[560] uppercase tracking-[0.145em] text-muted">08 — Analysis</p>
+            <h2 class="m-0 text-[clamp(34px,3.9vw,64px)] font-semibold leading-none tracking-[-0.032em] [text-wrap:balance]">Our SWOT Analysis</h2>
+          </div>
+          <p class="m-0 max-w-[54ch] text-[clamp(15px,1.06vw,17px)] leading-relaxed text-muted [text-wrap:pretty]">Where we are strong, where we are thin, and which of the two we are fixing this year.</p>
+        </header>
+
+        <div class="mt-9 grid grid-cols-1 gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+          <article class="flex min-h-[176px] flex-col gap-[6px] md:min-h-[200px] rounded bg-brand p-[18px] text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_26px_50px_-34px_rgba(10,16,45,0.6)] lg:col-start-1 lg:row-start-1" data-reveal>
+            <span class="text-3xl font-semibold leading-none tracking-[-0.02em]">S</span>
+            <h3 class="mt-auto mb-0 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Strength</h3>
+            <p class="m-0 text-sm leading-relaxed text-white/76">We own the workflow layer with the fastest time-to-first-value in the category.</p>
+          </article>
+          <article class="flex min-h-[176px] flex-col gap-[6px] md:min-h-[200px] rounded bg-mist p-[18px] transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_26px_50px_-34px_rgba(10,16,45,0.6)] lg:col-start-2 lg:row-start-1" data-reveal>
+            <span class="text-3xl font-semibold leading-none tracking-[-0.02em]">W</span>
+            <h3 class="mt-auto mb-0 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Weakness</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">Brand awareness stays thin outside our two strongest regions.</p>
+          </article>
+          <figure class="relative m-0 h-[200px] overflow-hidden bg-[#0a1230] md:col-span-full md:h-[220px] lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-auto" data-reveal>
+            <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] hover:scale-[1.05]" src="./assets/market-glass.jpg" srcset="./assets/market-glass-640.jpg 640w, ./assets/market-glass.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" width="1100" height="1466">
+          </figure>
+          <article class="flex min-h-[176px] flex-col gap-[6px] md:min-h-[200px] rounded bg-brand p-[18px] text-white transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_26px_50px_-34px_rgba(10,16,45,0.6)] lg:col-start-1 lg:row-start-2" data-reveal>
+            <span class="text-3xl font-semibold leading-none tracking-[-0.02em]">O</span>
+            <h3 class="mt-auto mb-0 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Opportunity</h3>
+            <p class="m-0 text-sm leading-relaxed text-white/76">Incumbents still sell suites; buyers want one job done exceptionally well.</p>
+          </article>
+          <article class="flex min-h-[176px] flex-col gap-[6px] md:min-h-[200px] rounded bg-mist p-[18px] transition-[transform,box-shadow] duration-500 hover:translate-y-[-3px] hover:shadow-[0_26px_50px_-34px_rgba(10,16,45,0.6)] lg:col-start-2 lg:row-start-2" data-reveal>
+            <span class="text-3xl font-semibold leading-none tracking-[-0.02em]">T</span>
+            <h3 class="mt-auto mb-0 text-xs font-semibold uppercase tracking-[0.18em] leading-normal">Threat</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted">A platform player could bundle a similar workflow into their base tier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-[clamp(64px,7vw,112px)] overflow-hidden bg-brand pt-[clamp(56px,5.4vw,88px)] pb-7 text-white max-lg:mt-16">
+    <span class="pointer-events-none absolute inset-x-[-10%] top-[-50%] h-[90%] bg-[radial-gradient(58%_60%_at_72%_0%,rgba(255,255,255,0.3),transparent_68%)]" aria-hidden="true"></span>
+    <div class="relative mx-auto w-full max-w-[1400px] px-[clamp(20px,3.4vw,48px)]">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <h2 class="m-0 text-[clamp(40px,5.6vw,96px)] font-semibold leading-none tracking-[-0.04em]">Let's build<br>the next chapter.</h2>
+        <div class="flex flex-col items-start gap-[14px]">
+          <button class="pd-btn pd-btn--light" type="button" data-open-contact>Book a call</button>
+          <button class="footer-mail inline-flex items-center gap-2 [padding:0_0_4px] border-0 [border-bottom:1px_solid_rgba(255,255,255,0.3)] bg-transparent text-sm text-[rgba(255,255,255,0.88)] cursor-pointer [transition:border-color_var(--pd-dur-2)_var(--pd-ease),color_var(--pd-dur-2)_var(--pd-ease)]" type="button" data-copy-email>
+            hello@pitchdeck.studio
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <rect x="1.5" y="3.5" width="7" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M5 1.5h7.5V9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mt-[52px] flex flex-wrap gap-[10px_26px] border-t border-white/[0.16] pt-[22px] text-xs text-white/60" aria-label="Site">
+        <a class="transition-colors duration-300 hover:text-white" href="products.html">Products</a>
+        <a class="transition-colors duration-300 hover:text-white" href="product-portal.html">Customer portal</a>
+        <a class="transition-colors duration-300 hover:text-white" href="product-field.html">Field service</a>
+        <a class="transition-colors duration-300 hover:text-white" href="enterprise.html">Platform</a>
+        <a class="transition-colors duration-300 hover:text-white" href="pricing.html">Pricing</a>
+        <a class="transition-colors duration-300 hover:text-white" href="news.html">Newsroom</a>
+        <a class="transition-colors duration-300 hover:text-white" href="about.html">About</a>
+        <a class="transition-colors duration-300 hover:text-white" href="gallery.html">Gallery</a>
+        <a class="transition-colors duration-300 hover:text-white" href="contact.html">Contact</a>
+        <a class="transition-colors duration-300 hover:text-white" href="status.html">Status</a>
+      </nav>
+
+      <div class="mt-[22px] flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.22] pt-5 text-xs text-white/70 leading-normal">
+        <span>© 2026 Pitch Deck Studio</span>
+        <span>UI built with the JquanUI 4.75 atomic engine</span>
+        <a class="transition-colors duration-300 hover:text-white" href="#cover">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/site.js?v=a07d4835"></script>
+  <script src="./js/i18n-site.js?v=e0f6c4b3"></script>
+  <script src="./js/main.js?v=463e247c"></script>
+  <script src="./js/vendor/three.min.js"></script>
+  <script src="./js/hero-webgl.js?v=4b3921ce"></script>
+  <script src="./js/cursor.js?v=d5a8da0f"></script>
+  <script src="./js/motion.js?v=1c404c76"></script>
+</body>
+</html>
+
+
+
+
+
+

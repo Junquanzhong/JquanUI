@@ -1,0 +1,644 @@
+/* =========================================================================
+   collection.css — products / news / gallery / status / 404 + site footer
+   Only what the JquanUI atoms cannot express: pseudo elements, transition
+   choreography, sticky bars, native dialog, repeating gradients.
+   Layout, spacing, colour and type come from atoms in the markup.
+   ========================================================================= */
+
+:root {
+  --pd-ok: #12855b;
+  --pd-warn: #c98a00;
+}
+
+/* ---------- site footer (shared sitemap) ---------- */
+
+/* ---------- product cards ---------- */
+
+.pl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--pd-line);
+  border-radius: 6px;
+  background: #fff;
+  transition: transform var(--pd-dur-3) var(--pd-ease), border-color var(--pd-dur-3) var(--pd-ease),
+    box-shadow var(--pd-dur-3) var(--pd-ease);
+}
+
+.pl-card:hover {
+  transform: translateY(-4px);
+  border-color: #c8d0ee;
+  box-shadow: 0 44px 72px -58px rgba(10, 16, 45, 0.8);
+}
+
+.pl-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--pd-mist);
+}
+
+.pl-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--pd-dur-5) var(--pd-ease);
+}
+
+.pl-card:hover .pl-card__media img {
+  transform: scale(1.045);
+}
+
+.pl-link svg {
+  transition: transform var(--pd-dur-2) var(--pd-ease);
+}
+
+.pl-card:hover .pl-link svg,
+.pl-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- product detail: sticky section bar ---------- */
+
+.pd-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.pd-subnav a {
+  position: relative;
+  flex: none;
+  padding-block: 15px;
+  font-size: 14px;
+  color: var(--pd-muted);
+  transition: color var(--pd-dur-2) var(--pd-ease);
+}
+
+.pd-subnav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  background: var(--pd-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--pd-dur-3) var(--pd-ease);
+}
+
+.pd-subnav a:hover,
+.pd-subnav a[data-active="on"] {
+  color: var(--pd-ink);
+}
+
+.pd-subnav a[data-active="on"]::after {
+  transform: scaleX(1);
+}
+
+/* keep anchored sections clear of the sticky bar + header.
+   选择器带上 section 提高特异性，覆盖 main.css 里通用的 section[id] 规则 */
+section[data-spy] {
+  scroll-margin-top: calc(var(--pd-header-h) + 68px);
+}
+
+/* ---------- spec list ---------- */
+
+/* product shot: bar chart drawn in CSS so the markup stays short */
+
+.shot-chart span {
+  flex: 1;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #a7b5ff, #2b46ff);
+  transform-origin: bottom;
+  animation: shot-grow var(--pd-dur-4) var(--pd-ease) both;
+}
+
+.shot-chart span:nth-child(1) { height: 38%; animation-delay: 0.05s; }
+.shot-chart span:nth-child(2) { height: 54%; animation-delay: 0.1s; }
+.shot-chart span:nth-child(3) { height: 46%; animation-delay: 0.15s; }
+.shot-chart span:nth-child(4) { height: 68%; animation-delay: 0.2s; }
+.shot-chart span:nth-child(5) { height: 60%; animation-delay: 0.25s; }
+.shot-chart span:nth-child(6) { height: 82%; animation-delay: 0.3s; }
+.shot-chart span:nth-child(7) { height: 72%; animation-delay: 0.35s; }
+.shot-chart span:nth-child(8) { height: 100%; animation-delay: 0.4s; }
+
+@keyframes shot-grow {
+  from { transform: scaleY(0.06); }
+  to { transform: scaleY(1); }
+}
+
+.spec-row {
+  display: grid;
+  gap: 6px 24px;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  padding-block: 16px;
+  border-top: 1px solid var(--pd-line);
+  transition: background var(--pd-dur-2) var(--pd-ease), padding-inline var(--pd-dur-2) var(--pd-ease);
+}
+
+.spec-row:last-child {
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.spec-row:hover {
+  background: var(--pd-mist);
+  padding-inline: 12px;
+}
+
+@media (max-width: 560px) {
+  .spec-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- news ---------- */
+
+.news-feature {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--pd-line);
+  border-radius: 6px;
+  background: #fff;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  transition: border-color var(--pd-dur-3) var(--pd-ease), box-shadow var(--pd-dur-3) var(--pd-ease);
+}
+
+.news-feature:hover {
+  border-color: #c8d0ee;
+  box-shadow: 0 40px 70px -60px rgba(10, 16, 45, 0.8);
+}
+
+.news-feature__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.news-feature__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--pd-dur-5) var(--pd-ease);
+}
+
+.news-feature:hover .news-feature__media img {
+  transform: scale(1.04);
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 84px;
+  gap: 8px 20px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-top: 1px solid var(--pd-line);
+  transition: background var(--pd-dur-2) var(--pd-ease), padding-inline var(--pd-dur-2) var(--pd-ease);
+}
+
+.news-item:last-child {
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.news-item:hover {
+  background: var(--pd-mist);
+  padding-inline: 14px;
+}
+
+.news-item__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.news-item {
+  position: relative;
+}
+
+.news-item__more svg {
+  transition: transform var(--pd-dur-2) var(--pd-ease);
+}
+
+.news-item:hover .news-item__more {
+  color: var(--pd-blue);
+}
+
+.news-item:hover .news-item__more svg {
+  transform: translateX(3px);
+}
+
+.news-item[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .news-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .news-feature__media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .news-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .news-item__more.news-item__more {
+    display: none;
+  }
+}
+
+/* ---------- article ---------- */
+
+.article-prose > * + * {
+  margin-top: 1.15em;
+}
+
+.article-prose h2 {
+  margin-top: 1.9em;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 580;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  color: var(--pd-ink);
+}
+
+.article-prose blockquote {
+  margin: 1.9em 0;
+  padding: 4px 0 4px 24px;
+  border-left: 2px solid var(--pd-blue);
+  font-size: 21px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--pd-ink);
+}
+
+.article-prose ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.article-prose li {
+  padding-left: 0.15em;
+}
+
+/* Markers are pseudo-elements: no atom can colour them. */
+.article-prose li::marker {
+  color: var(--pd-blue);
+}
+
+.article-prose li + li {
+  margin-top: 0.4em;
+}
+
+.article-prose figure {
+  margin: 2em 0;
+}
+
+.article-prose figure img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.article-prose figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--pd-muted);
+}
+
+.article-prose h3 {
+  margin-top: 1.7em;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 560;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--pd-ink);
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 1px solid var(--pd-line);
+  margin: 2.4em 0;
+}
+
+.article-prose a {
+  color: var(--pd-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* small tinted tags — atoms cannot express the tinted border + fill pair */
+
+/* ---------- gallery ---------- */
+
+.gl-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 216px;
+  grid-auto-flow: dense;
+}
+
+.gl-tile {
+  position: relative;
+  grid-column: span 1;
+  grid-row: span 1;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pd-mist);
+  cursor: zoom-in;
+}
+
+.gl-tile--wide {
+  grid-column: span 2;
+}
+
+.gl-tile--big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* compact strip (product detail proof blocks): 2-up, intrinsic ratio */
+.gl-mini > .gl-tile {
+  grid-column: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.gl-mini > .gl-tile.col-span-2 {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.gl-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--pd-dur-5) var(--pd-ease), filter var(--pd-dur-3) var(--pd-ease);
+}
+
+.gl-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 29, 0) 45%, rgba(7, 11, 29, 0.72) 100%);
+  opacity: 0;
+  transition: opacity var(--pd-dur-3) var(--pd-ease);
+}
+
+.gl-cap {
+  position: absolute;
+  inset: auto 16px 14px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--pd-dur-3) var(--pd-ease), transform var(--pd-dur-3) var(--pd-ease);
+}
+
+.gl-cap span {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.gl-tile:hover img {
+  transform: scale(1.05);
+}
+
+.gl-tile:hover::after,
+.gl-tile:hover .gl-cap {
+  opacity: 1;
+  transform: none;
+}
+
+.gl-tile:focus-visible {
+  outline: 2px solid var(--pd-blue);
+  outline-offset: 3px;
+}
+
+.gl-tile[hidden] {
+  display: none;
+}
+
+/* Always-legible captions: the photo library is browsed on touch too, where
+   there is no hover to reveal a label. Pseudo-elements only — no atom reaches them. */
+.gl-tile--captioned::after {
+  opacity: 0.86;
+}
+
+.gl-tile--captioned .gl-cap {
+  opacity: 1;
+  transform: none;
+}
+
+.gl-tile--captioned:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .gl-tile--captioned .gl-cap {
+    inset: auto 10px 9px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .gl-tile--captioned .gl-cap span:last-child {
+    display: none;
+  }
+}
+
+/* lightbox — native dialog */
+
+.gl-box::backdrop {
+  background: rgba(5, 8, 20, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.gl-box__cap span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gl-box__btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.gl-box__nav:hover {
+  background: rgba(43, 70, 255, 0.9);
+}
+
+.gl-box__nav--prev {
+  left: 0;
+}
+
+.gl-box__nav--next {
+  right: 0;
+}
+
+@media (max-width: 1100px) {
+  .gl-grid {
+    grid-auto-rows: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .gl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 158px;
+  }
+
+  .gl-tile--big,
+  .gl-tile--wide {
+    grid-column: span 2;
+  }
+
+  .gl-tile--big {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .gl-grid {
+    grid-auto-rows: 132px;
+  }
+
+  .gl-box__nav.gl-box__nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* no hover on touch: keep the scrim on so captions stay legible */
+  .gl-tile::after {
+    opacity: 0.8;
+  }
+
+  .gl-cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- status ---------- */
+
+.st-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pd-ok);
+}
+
+.st-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 1px solid var(--pd-ok);
+  opacity: 0;
+  animation: st-pulse 2.4s var(--pd-ease) infinite;
+}
+
+@keyframes st-pulse {
+  0% { opacity: 0.55; transform: scale(0.6); }
+  70% { opacity: 0; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.st-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.2fr) 92px;
+  gap: 12px 26px;
+  align-items: center;
+  padding-block: 18px;
+  border-top: 1px solid var(--pd-line);
+}
+
+.st-row:last-child {
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.st-bar {
+  height: 26px;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(18, 133, 91, 0.7) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.st-bar--has-incident {
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(18, 133, 91, 0.7) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(90deg, transparent 0 74%, rgba(201, 138, 0, 0.95) 74% 78%, transparent 78%);
+}
+
+@media (max-width: 760px) {
+  .st-row {
+    grid-template-columns: minmax(0, 1fr) 78px;
+  }
+
+  .st-bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .st-uptime.st-uptime {
+    justify-self: end;
+  }
+
+  .st-hint.st-hint {
+    display: none;
+  }
+}
+
+/* incident timeline */
+
+.st-incident::before {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--pd-warn);
+}
+
+/* ---------- 404 ---------- */
+
+.e404 > .shell {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-card,
+  .pl-card__media img,
+  .news-feature__media img,
+  .gl-tile img,
+  .st-dot::after {
+    transition: none;
+    animation: none;
+  }
+}

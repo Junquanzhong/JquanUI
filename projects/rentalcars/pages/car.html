@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rove 漫行 · 车型详情</title>
+<meta name="description" content="Aurelia GT 车型详情：参数、车辆亮点、门店与价格。">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/rv-theme.css?v=20261228-a3">
+<link rel="stylesheet" href="../design-system/tokens/rv-ui.css?v=20261228-a3">
+<script src="../design-system/tokens/rv.config.js?v=20261228-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/rv-shell.js?v=20261228-a3" defer></script>
+</head>
+<body class="rv-app">
+
+<div class="rv-phone">
+  <div class="rv-notch" aria-hidden="true"></div>
+  <div class="rv-ambient" aria-hidden="true"></div>
+
+  <div class="rv-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="rv-screen relative z-10">
+
+    <header class="rv-top rv-rise rv-rise-1">
+      <a href="cars.html" class="rv-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">车型详情</p>
+      <div class="flex items-center gap-2">
+        <button type="button" class="rv-icon-btn" aria-label="收藏"><i class="ph ph-heart"></i></button>
+      </div>
+    </header>
+
+    <div class="rv-rise rv-rise-2 mt-3 rv-media rv-media-photo">
+      <img src="../assets/cars/car-coupe.jpg" alt="Aurelia GT 轿跑" width="1200" height="750">
+      <span class="absolute bottom-3 right-3 z-10 rv-badge rv-badge-blue">1 / 4</span>
+    </div>
+
+    <div class="rv-rail rv-rise rv-rise-2 mt-2.5">
+      <span class="h-11 w-16 overflow-hidden rounded-[10px] border border-primary">
+        <img class="h-full w-full object-cover" src="../assets/cars/car-coupe.jpg" alt="外观一" width="1200" height="750">
+      </span>
+      <span class="h-11 w-16 overflow-hidden rounded-[10px] border border-line opacity-70">
+        <img class="h-full w-full object-cover" src="../assets/cars/car-suv.jpg" alt="外观二" width="1200" height="750">
+      </span>
+      <span class="h-11 w-16 overflow-hidden rounded-[10px] border border-line opacity-70">
+        <img class="h-full w-full object-cover" src="../assets/cars/car-electric.jpg" alt="外观三" width="1200" height="750">
+      </span>
+      <span class="inline-flex h-11 w-16 items-center justify-center rounded-[10px] border border-line bg-surface text-[10px] text-faint">内饰 2 张</span>
+    </div>
+
+    <section class="rv-rise rv-rise-3 mt-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1 class="text-[22px] font-semibold leading-tight tracking-tight">Aurelia GT</h1>
+          <div class="mt-1.5 flex items-center gap-1.5">
+            <span class="rv-chip-tag rv-chip-tag-amber">豪华</span>
+            <span class="rv-chip-tag">双门四座</span>
+            <span class="rv-chip-tag rv-chip-tag-mint">免押</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="flex items-center justify-end gap-1 text-[12px] font-semibold"><i class="ph-fill ph-star text-amber"></i> 4.9</p>
+          <p class="mt-0.5 text-[10px] text-faint">126 次评价</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rv-rise rv-rise-3 mt-4 grid grid-cols-4 gap-2">
+      <div class="rv-stat"><span class="rv-stat-k"><i class="ph ph-users"></i>座位</span><span class="rv-stat-v">4</span></div>
+      <div class="rv-stat"><span class="rv-stat-k"><i class="ph ph-gear-six"></i>变速箱</span><span class="rv-stat-v">AT</span></div>
+      <div class="rv-stat"><span class="rv-stat-k"><i class="ph ph-gauge"></i>零百</span><span class="rv-stat-v">4.2<span class="rv-stat-u">s</span></span></div>
+      <div class="rv-stat"><span class="rv-stat-k"><i class="ph ph-suitcase"></i>后备箱</span><span class="rv-stat-v">310<span class="rv-stat-u">L</span></span></div>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-4">
+      <h2 class="rv-section-title">车辆亮点</h2>
+    </div>
+
+    <div class="rv-rise rv-rise-4 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary-soft text-[15px] text-sky"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">3.0T 双涡轮</p>
+          <p class="mt-0.5 text-[11px] leading-relaxed text-muted">480 马力，四驱，运动排气可切换静音模式。</p>
+        </div>
+      </div>
+      <div class="mt-3.5 flex items-start gap-3">
+        <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary-soft text-[15px] text-sky"><i class="ph ph-steering-wheel"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">后轮转向</p>
+          <p class="mt-0.5 text-[11px] leading-relaxed text-muted">低速掉头半径 4.9m，市区停车比紧凑车还轻松。</p>
+        </div>
+      </div>
+      <div class="mt-3.5 flex items-start gap-3">
+        <span class="inline-flex size-8 items-center justify-center rounded-[10px] bg-primary-soft text-[15px] text-sky"><i class="ph ph-snowflake"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">座椅通风加热</p>
+          <p class="mt-0.5 text-[11px] leading-relaxed text-muted">主副驾 3 档，方向盘加热，宁波冬天够用。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-section rv-rise rv-rise-5">
+      <h2 class="rv-section-title">取还信息</h2>
+      <a href="station.html" class="rv-section-link">门店详情 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="rv-rise rv-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <a href="station.html" class="rv-row">
+        <span class="inline-flex size-10 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-storefront"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">天一广场店</p>
+          <p class="mt-0.5 truncate text-[11px] text-faint">中山东路 188 号 B1 层 P3 区 · 距你 3.6km</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <div class="rv-row">
+        <span class="inline-flex size-10 items-center justify-center rounded-[12px] bg-soft text-sky"><i class="ph ph-calendar-blank"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold">今天 14:00 取 · 明天 16:00 还</p>
+          <p class="mt-0.5 text-[11px] text-faint">1 天 2 小时 · 含 200km 免费里程</p>
+        </div>
+        <a href="booking.html" class="text-[11px] font-semibold text-primary">改</a>
+      </div>
+    </div>
+
+    <div class="rv-rise rv-rise-6 mt-4 flex items-start gap-2.5 rounded-field border border-line bg-soft px-3.5 py-3">
+      <i class="ph ph-info mt-0.5 text-sky"></i>
+      <p class="text-[11px] leading-relaxed text-muted">取车需出示本人驾照与身份证，押金在还车后 3 个工作日内解冻。超里程 ¥2/km。</p>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="rv-dock-fade" aria-hidden="true"></div>
+  <div class="rv-bottombar">
+    <div class="min-w-0">
+      <p class="flex items-baseline gap-1"><span class="rv-price-lg">¥688</span><span class="text-[11px] text-faint">/天</span></p>
+      <p class="mt-0.5 text-[10px] text-faint">押金 ¥2,000 · 免押可用</p>
+    </div>
+    <a href="booking.html" class="rv-btn flex-1">立即预订</a>
+  </div>
+</div>
+
+</body>
+</html>

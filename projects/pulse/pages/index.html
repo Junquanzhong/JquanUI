@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 首页</title>
+<meta name="description" content="脉冲 Pulse：移动优先的 AI 助手演示，玻璃拟态、全息语音球与多模态生成。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="pl-screen relative z-10">
+
+    <header class="pl-top pl-rise pl-rise-1">
+      <div>
+        <p class="pl-eyebrow">Pulse · 脉冲</p>
+        <h1 class="mt-1 text-[25px] font-semibold leading-tight tracking-tight">晚上好，我在</h1>
+      </div>
+      <a href="profile.html" class="pl-icon-btn" aria-label="我的">
+        <i class="ph ph-user"></i>
+      </a>
+    </header>
+
+    <section class="pl-glass pl-rise pl-rise-2 mt-4 rounded-card px-5 pb-5 pt-5 text-center">
+      <div class="relative mx-auto flex size-[188px] items-center justify-center">
+        <span class="pl-orb-halo" aria-hidden="true"></span>
+        <span class="pl-orb-ring" aria-hidden="true"></span>
+        <div class="pl-orb" aria-hidden="true"></div>
+      </div>
+      <p class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-mint">
+        <i class="ph ph-seal-check"></i>
+        在线 · 随时可打断
+      </p>
+      <p class="mt-1 text-[19px] font-semibold tracking-tight">想说点什么？</p>
+      <p class="mt-1 text-[12px] leading-relaxed text-muted">语音、文字、截图都行，我在听。</p>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <a href="voice.html" class="pl-btn justify-center">
+          <i class="ph ph-waveform"></i> 说话
+        </a>
+        <a href="chat.html" class="pl-btn-ghost justify-center border-primary/40 bg-primary/12 text-primary">
+          <i class="ph ph-chat-circle-dots"></i> 打字
+        </a>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-3">
+      <div class="pl-section">
+        <h2 class="pl-section-title">试试这样问</h2>
+        <a href="chat.html" class="pl-section-link">全部</a>
+      </div>
+      <div class="pl-rail mt-3">
+        <button type="button" data-fill="帮我写一条新品发布的朋友圈文案，调性轻松" class="pl-chip pl-chip-off h-9 border-primary/25 bg-primary/10 text-primary">
+          <i class="ph ph-pencil-simple"></i> 写文案
+        </button>
+        <button type="button" data-fill="把这张产品图做成电商主图，保持白底" class="pl-chip pl-chip-off h-9">
+          <i class="ph ph-magic-wand"></i> 改图
+        </button>
+        <button type="button" data-fill="这张截图里的报错是什么意思，怎么修" class="pl-chip pl-chip-off h-9">
+          <i class="ph ph-image"></i> 读截图
+        </button>
+        <button type="button" data-fill="用一句话解释什么是向量数据库" class="pl-chip pl-chip-off h-9">
+          <i class="ph ph-cpu"></i> 讲概念
+        </button>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-4">
+      <div class="pl-section">
+        <h2 class="pl-section-title">能力</h2>
+        <a href="library.html" class="pl-section-link">我的素材</a>
+      </div>
+      <div class="mt-3 grid grid-cols-4 gap-2">
+        <a href="chat.html" class="pl-card flex flex-col items-center gap-1.5 px-2 py-3 active:bg-surface-soft">
+          <i class="ph ph-sparkle text-[17px] text-cyan"></i>
+          <span class="text-[11px] font-medium">写作</span>
+        </a>
+        <a href="vision.html" class="pl-card flex flex-col items-center gap-1.5 px-2 py-3 active:bg-surface-soft">
+          <i class="ph ph-images text-[17px] text-violet"></i>
+          <span class="text-[11px] font-medium">图像</span>
+        </a>
+        <a href="vision.html" class="pl-card flex flex-col items-center gap-1.5 px-2 py-3 active:bg-surface-soft">
+          <i class="ph ph-video-camera text-[17px] text-primary"></i>
+          <span class="text-[11px] font-medium">视频</span>
+        </a>
+        <a href="agents.html" class="pl-card flex flex-col items-center gap-1.5 px-2 py-3 active:bg-surface-soft">
+          <i class="ph ph-squares-four text-[17px] text-amber"></i>
+          <span class="text-[11px] font-medium">助手</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-5">
+      <div class="pl-section">
+        <h2 class="pl-section-title">最近</h2>
+        <a href="history.html" class="pl-section-link">历史</a>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <a href="chat.html" class="pl-row border-t-0">
+          <span class="pl-avatar bg-cyan/15 text-cyan"><i class="ph ph-chart-line-up"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">上季度复购率下滑怎么拆解</span>
+            <span class="block truncate text-[11px] text-faint">8 条消息 · 12 分钟前</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </a>
+        <a href="vision.html" class="pl-row">
+          <span class="pl-avatar bg-violet/15 text-violet"><i class="ph ph-images"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">生成 4 张秋季新品海报</span>
+            <span class="block truncate text-[11px] text-faint">图像 · 今天 09:24</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="pl-row">
+          <span class="pl-avatar bg-mint/15 text-mint"><i class="ph ph-translate"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">把客诉邮件翻成英文并软化语气</span>
+            <span class="block truncate text-[11px] text-faint">6 条消息 · 昨天</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-5 text-center text-[10px] leading-relaxed text-faint">Pulse 会记住本次会话的上下文</p>
+  </main>
+
+  <div class="pl-dock-fade" aria-hidden="true"></div>
+
+  <nav class="pl-dock" aria-label="主导航">
+    <a href="index.html" class="pl-tab pl-tab-active" aria-current="page">
+      <i class="ph-fill ph-house pl-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="history.html" class="pl-tab">
+      <i class="ph ph-chat-circle-dots pl-tab-icon"></i>
+      <span>会话</span>
+    </a>
+    <a href="voice.html" class="pl-dock-fab" aria-label="语音对话">
+      <i class="ph ph-waveform"></i>
+    </a>
+    <a href="vision.html" class="pl-tab">
+      <i class="ph ph-images pl-tab-icon"></i>
+      <span>创作</span>
+    </a>
+    <a href="profile.html" class="pl-tab">
+      <i class="ph ph-user pl-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>
+
+
+
+
+

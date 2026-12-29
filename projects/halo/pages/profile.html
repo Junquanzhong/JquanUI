@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 我的</title>
+<meta name="description" content="个人资料、目标、设备同步与偏好设置。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <h1 class="ha-title">我的</h1>
+      <a href="states.html" class="ha-icon-btn" aria-label="通知"><i class="ph ph-bell"></i></a>
+    </header>
+
+    <section class="ha-hero ha-rise ha-rise-2 mt-3 px-5 py-5">
+      <div class="flex items-center gap-3.5">
+        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/22 text-[19px] font-semibold ring-2 ring-white/40">JQ</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[16px] font-semibold">芥末绿</p>
+          <p class="mt-0.5 text-xs text-white/75">减脂中 · 已坚持 12 天</p>
+        </div>
+        <a href="onboarding.html" class="rounded-pill bg-white/20 px-2.5 py-1.5 text-xs font-semibold">编辑</a>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-field bg-white/14 py-2">
+          <p class="ha-num text-[15px] font-semibold">68.4</p>
+          <p class="mt-0.5 text-[9px] text-white/70">体重 kg</p>
+        </div>
+        <div class="rounded-field bg-white/14 py-2">
+          <p class="ha-num text-[15px] font-semibold">2,000</p>
+          <p class="mt-0.5 text-[9px] text-white/70">每日目标</p>
+        </div>
+        <div class="rounded-field bg-white/14 py-2">
+          <p class="ha-num text-[15px] font-semibold">86</p>
+          <p class="mt-0.5 text-[9px] text-white/70">记录天数</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ha-rise ha-rise-3 mt-3 grid grid-cols-2 gap-2">
+      <a href="achievements.html" class="ha-action ha-action-blue"><i class="ph ph-medal"></i>成就徽章</a>
+      <a href="plan.html" class="ha-action ha-action-mint"><i class="ph ph-target"></i>调整目标</a>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">身体数据</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <a href="weight.html" class="ha-row">
+        <span class="ha-food ha-food-p"><i class="ph ph-scales"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">体重与体成分</span>
+          <span class="mt-0.5 block text-xs text-faint">68.4 kg · 体脂 18.6%</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </a>
+      <a href="plan.html" class="ha-row">
+        <span class="ha-food ha-food-c"><i class="ph ph-heartbeat"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">基础代谢与活动量</span>
+          <span class="mt-0.5 block text-xs text-faint">BMR 1,586 · 活动系数 1.4</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </a>
+      <a href="trend.html" class="ha-row">
+        <span class="ha-food ha-food-v"><i class="ph ph-chart-line-up"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">营养缺口</span>
+          <span class="mt-0.5 block text-xs text-faint">本周纤维最低 42%</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </a>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">设备与同步</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <div class="ha-row">
+        <span class="ha-food ha-food-w"><i class="ph ph-watch"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">运动手表</p>
+          <p class="mt-0.5 text-xs text-faint">10 分钟前同步 · 步数与消耗</p>
+        </div>
+        <span class="ha-badge ha-badge-mint">已连接</span>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food ha-food-p"><i class="ph ph-scales"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">体脂秤</p>
+          <p class="mt-0.5 text-xs text-faint">今早 07:02 同步</p>
+        </div>
+        <span class="ha-badge ha-badge-mint">已连接</span>
+      </div>
+      <button type="button" class="ha-row">
+        <span class="ha-food"><i class="ph ph-plus"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">添加设备</span>
+          <span class="mt-0.5 block text-xs text-faint">支持 HealthKit、Health Connect</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </button>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">设置</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-1 shadow-card">
+      <div class="ha-row">
+        <span class="ha-food"><i class="ph ph-bell"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">提醒</p>
+          <p class="mt-0.5 text-xs text-faint">餐前 / 喝水 / 称重</p>
+        </div>
+        <button type="button" class="ha-switch" role="switch" aria-checked="true" aria-label="提醒" data-switch><i></i></button>
+      </div>
+      <div class="ha-row">
+        <span class="ha-food"><i class="ph ph-translate"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">单位</p>
+          <p class="mt-0.5 text-xs text-faint">公制 · kcal</p>
+        </div>
+        <button type="button" class="ha-switch" role="switch" aria-checked="false" aria-label="英制单位" data-switch><i></i></button>
+      </div>
+      <button type="button" class="ha-row">
+        <span class="ha-food"><i class="ph ph-lock-simple"></i></span>
+        <span class="min-w-0 flex-1 text-left">
+          <span class="block text-sm font-semibold">隐私与数据</span>
+          <span class="mt-0.5 block text-xs text-faint">导出、删除、授权管理</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </button>
+      <a href="states.html" class="ha-row">
+        <span class="ha-food"><i class="ph ph-info"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold">关于衡光</span>
+          <span class="mt-0.5 block text-xs text-faint">v1.0.0 · 演示项目</span>
+        </span>
+        <i class="ph ph-caret-right shrink-0 text-faint"></i>
+      </a>
+    </div>
+
+    <button type="button" class="ha-rise ha-rise-6 mt-3 w-full rounded-field border border-line bg-surface py-3.5 text-sm font-semibold text-coral" data-sheet-open="out-sheet">退出登录</button>
+
+    <p class="ha-rise ha-rise-6 mt-4 text-center text-[9px] text-faint">衡光 Halo · JquanUI 原子引擎演示 · 数据均为虚构</p>
+
+  </main>
+
+  <div class="ha-dock-fade" aria-hidden="true"></div>
+  <nav class="ha-dock" aria-label="主导航">
+    <a href="index.html" class="ha-tab"><i class="ph ph-house ha-tab-icon"></i>今日</a>
+    <a href="diary.html" class="ha-tab"><i class="ph ph-notebook ha-tab-icon"></i>日记</a>
+    <a href="scan.html" class="ha-dock-fab" aria-label="拍餐记录"><i class="ph ph-camera"></i></a>
+    <a href="trend.html" class="ha-tab"><i class="ph ph-chart-line-up ha-tab-icon"></i>趋势</a>
+    <a href="profile.html" class="ha-tab ha-tab-active" aria-current="page"><i class="ph ph-user ha-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="ha-veil" data-open="false"></div>
+  <div class="ha-sheet" id="out-sheet" data-open="false" role="dialog" aria-label="退出登录">
+    <div class="ha-sheet-bar" aria-hidden="true"></div>
+    <h3 class="text-sm font-semibold">退出登录？</h3>
+    <p class="mt-1 text-xs leading-relaxed text-faint">本地已同步的记录会保留，下次登录自动续上。</p>
+    <div class="mt-3 flex gap-2">
+      <button type="button" class="ha-btn-ghost flex-1" data-sheet-close>取消</button>
+      <button type="button" class="ha-btn ha-btn-danger flex-1" data-sheet-close>退出</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

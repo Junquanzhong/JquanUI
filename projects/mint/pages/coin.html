@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · MINT 行情</title>
+<meta name="description" content="MINT 价格、K 线、市值与持仓明细。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="assets.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <div class="flex items-center gap-2">
+        <span class="mi-coin mi-coin-mint size-8">M</span>
+        <div>
+          <p class="text-sm font-bold leading-tight">Mint</p>
+          <p class="mt-0.5 text-xs font-semibold text-faint">MINT / USDT</p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" class="mi-icon-btn" aria-label="收藏"><i class="ph ph-star"></i></button>
+        <button type="button" class="mi-icon-btn" aria-label="更多" data-sheet-open="sheet-more"><i class="ph ph-dots-three"></i></button>
+      </div>
+    </div>
+
+    <section class="mi-rise mi-rise-2 mt-5" data-maskable>
+      <div class="flex items-baseline gap-2">
+        <span class="mi-amount text-[34px] leading-none font-bold text-ink" data-count="0.8421" data-count-fix="4" data-count-cur="$">$0.8421</span>
+        <span class="mi-badge mi-badge-up"><i class="ph ph-trend-up"></i> +12.4%</span>
+      </div>
+      <p class="mi-amount mt-2 text-xs font-semibold text-faint">≈ ¥6.04 · 24h 量 $4.28M</p>
+    </section>
+
+    <div class="mi-rise mi-rise-2 mt-4 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="mi-kline">
+        <div class="mi-kbar"><i data-bar="42"></i></div>
+        <div class="mi-kbar"><i data-bar="58"></i></div>
+        <div class="mi-kbar mi-kbar-down"><i data-bar="36"></i></div>
+        <div class="mi-kbar"><i data-bar="66"></i></div>
+        <div class="mi-kbar mi-kbar-down"><i data-bar="48"></i></div>
+        <div class="mi-kbar"><i data-bar="74"></i></div>
+        <div class="mi-kbar"><i data-bar="62"></i></div>
+        <div class="mi-kbar mi-kbar-down"><i data-bar="54"></i></div>
+        <div class="mi-kbar"><i data-bar="82"></i></div>
+        <div class="mi-kbar"><i data-bar="70"></i></div>
+        <div class="mi-kbar mi-kbar-down"><i data-bar="60"></i></div>
+        <div class="mi-kbar mi-kbar-on"><i data-bar="94"></i></div>
+      </div>
+      <div class="mt-3 flex items-center justify-between text-xs font-semibold text-faint">
+        <span>10:00</span>
+        <span>14:00</span>
+        <span>18:00</span>
+        <span>现在</span>
+      </div>
+    </div>
+
+    <div class="mi-seg mi-rise mi-rise-3 mt-3" role="tablist" aria-label="时间范围" data-seg="range">
+      <button type="button" role="tab" aria-selected="false" data-filter="1h">1H</button>
+      <button type="button" role="tab" aria-selected="true" data-filter="24h">24H</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="1w">1W</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="1m">1M</button>
+    </div>
+
+    <div class="mi-metrics mi-rise mi-rise-3 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">市值</p>
+        <p class="mi-metric-v">$84.2M</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">24h 量</p>
+        <p class="mi-metric-v">$4.28M</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">持币地址</p>
+        <p class="mi-metric-v">18,420</p>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4">
+      <h2 class="mi-section-title">我的持仓</h2>
+      <span class="mi-section-link">成本 $0.6820</span>
+    </div>
+
+    <section class="mi-glass mi-rise mi-rise-4 mt-3 p-4" data-maskable>
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-xs font-semibold text-muted">持有数量</p>
+          <p class="mi-amount mt-1 text-[22px] leading-none font-bold text-ink">2,480.00</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-semibold text-muted">当前价值</p>
+          <p class="mi-amount mt-1 text-[22px] leading-none font-bold text-ink">$2,088.41</p>
+        </div>
+      </div>
+      <div class="mt-3.5">
+        <div class="mi-bar"><i data-bar="76"></i></div>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-xs font-semibold text-faint">未实现盈亏</p>
+          <p class="mi-amount mt-1 text-sm font-bold text-up">+$396.79</p>
+        </div>
+        <div class="rounded-field border border-line bg-surface px-3 py-2.5">
+          <p class="text-xs font-semibold text-faint">收益率</p>
+          <p class="mi-amount mt-1 text-sm font-bold text-up">+23.5%</p>
+        </div>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-faint">成本价 $0.6820，本月累计买入 3 次，最近一次在 12 月 22 日。</p>
+    </section>
+
+    <div class="mi-section mi-rise mi-rise-5">
+      <h2 class="mi-section-title">最近成交</h2>
+      <a href="history.html" class="mi-section-link">全部记录</a>
+    </div>
+
+    <div class="mi-rise mi-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="mi-row">
+        <i class="ph ph-arrow-down-left text-up"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">买入 500 MINT</p>
+          <p class="mi-amount mt-0.5 text-xs text-faint">今天 08:12 · $421.05</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+      <a href="tx.html" class="mi-row">
+        <i class="ph ph-arrow-up-right text-down"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">卖出 120 MINT</p>
+          <p class="mi-amount mt-0.5 text-xs text-faint">12 月 26 日 · $99.60</p>
+        </div>
+        <i class="ph ph-caret-right text-faint"></i>
+      </a>
+    </div>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 grid grid-cols-[1fr_1fr_1.5fr] gap-2.5 px-5 pb-6">
+    <a href="swap.html" class="mi-btn-ghost py-3.5"><i class="ph ph-arrows-left-right"></i> 兑换</a>
+    <a href="send.html" class="mi-btn-ghost py-3.5"><i class="ph ph-arrow-up-right"></i> 转账</a>
+    <a href="swap.html" class="mi-btn py-3.5">买入</a>
+  </div>
+
+  <div class="mi-veil" data-open="false"></div>
+  <div class="mi-sheet" id="sheet-more" data-open="false" role="dialog" aria-label="更多操作">
+    <div class="mi-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">MINT 操作</h2>
+    <div class="mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="stake.html" class="mi-row"><i class="ph ph-lightning text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">质押拿年化 8.4%</p><i class="ph ph-caret-right text-faint"></i></a>
+      <a href="receive.html" class="mi-row"><i class="ph ph-arrow-down-left text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">收款地址</p><i class="ph ph-caret-right text-faint"></i></a>
+      <a href="markets.html" class="mi-row"><i class="ph ph-chart-line-up text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">加入自选</p><i class="ph ph-caret-right text-faint"></i></a>
+      <a href="security.html" class="mi-row"><i class="ph ph-shield-check text-muted"></i><p class="min-w-0 flex-1 text-sm font-semibold">合约地址已验签</p><span class="mi-badge mi-badge-primary">安全</span></a>
+    </div>
+    <button type="button" class="mi-btn-ghost mt-4 w-full" data-sheet-close>关闭</button>
+  </div>
+</div>
+
+</body>
+</html>

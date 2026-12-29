@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 助手市场</title>
+<meta name="description" content="脉冲 Pulse 助手市场：按场景挑选专业助手，一键开始对话。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-end justify-between gap-3 px-5 pb-3 pt-1">
+    <div>
+      <p class="pl-eyebrow">Agents</p>
+      <h1 class="mt-1 text-[24px] font-semibold tracking-tight">助手市场</h1>
+    </div>
+    <a href="history.html" class="pl-icon-btn" aria-label="我的助手">
+      <i class="ph ph-folder-open"></i>
+    </a>
+  </header>
+
+  <main class="pl-screen relative z-10">
+
+    <div class="pl-rise pl-rise-1 flex items-center gap-2.5 rounded-pill border border-line bg-surface/70 px-4 py-2.5">
+      <i class="ph ph-magnifying-glass text-[15px] text-faint"></i>
+      <input class="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-faint" placeholder="搜助手、场景或行业" type="search">
+    </div>
+
+    <div class="pl-scroll-x pl-rise pl-rise-2 mt-3 flex gap-1.5 overflow-x-auto">
+      <button type="button" class="pl-chip pl-chip-on">全部</button>
+      <button type="button" class="pl-chip pl-chip-off">写作</button>
+      <button type="button" class="pl-chip pl-chip-off">编程</button>
+      <button type="button" class="pl-chip pl-chip-off">运营</button>
+      <button type="button" class="pl-chip pl-chip-off">学习</button>
+      <button type="button" class="pl-chip pl-chip-off">生活</button>
+    </div>
+
+    <a href="agent-detail.html" class="pl-glass pl-rise pl-rise-3 mt-4 flex items-center gap-3.5 rounded-card p-4">
+      <span class="pl-orb pl-orb-mini shrink-0" aria-hidden="true"></span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-[14px] font-semibold">Pulse 4 · 通用助手</span>
+        <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">会记住上下文，能读图、能生成，适合大多数日常问题</span>
+        <span class="mt-2 flex items-center gap-2 text-[10px] text-cyan">
+          <i class="ph ph-seal-check"></i> 官方 · 本月 12.4 万次对话
+        </span>
+      </span>
+      <i class="ph ph-caret-right shrink-0 text-[13px] text-faint"></i>
+    </a>
+
+    <section class="pl-rise pl-rise-4">
+      <div class="pl-section">
+        <h2 class="pl-section-title">按场景</h2>
+        <span class="pl-section-link">共 12 个</span>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-cyan/15 text-cyan"><i class="ph ph-pencil-simple text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">文案打磨</span>
+          <span class="text-[11px] leading-relaxed text-muted">标题、口播稿、详情页</span>
+        </a>
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary"><i class="ph ph-code text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">代码搭子</span>
+          <span class="text-[11px] leading-relaxed text-muted">读仓库、改 Bug、写测试</span>
+        </a>
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-violet/15 text-violet"><i class="ph ph-chart-line-up text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">数据解读</span>
+          <span class="text-[11px] leading-relaxed text-muted">拆指标、找异动原因</span>
+        </a>
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-amber/15 text-amber"><i class="ph ph-translate text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">语言润色</span>
+          <span class="text-[11px] leading-relaxed text-muted">中英互译与语气调整</span>
+        </a>
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-mint/15 text-mint"><i class="ph ph-book-open text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">学习教练</span>
+          <span class="text-[11px] leading-relaxed text-muted">拆知识点、出练习</span>
+        </a>
+        <a href="agent-detail.html" class="pl-card flex flex-col gap-2 active:bg-surface-soft">
+          <span class="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary"><i class="ph ph-images text-[16px]"></i></span>
+          <span class="text-[13px] font-semibold">视觉提案</span>
+          <span class="text-[11px] leading-relaxed text-muted">海报、包装、店铺视觉</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-5">
+      <div class="pl-section">
+        <h2 class="pl-section-title">最近使用</h2>
+        <a href="history.html" class="pl-section-link">全部</a>
+      </div>
+      <div class="mt-2 rounded-card border border-line bg-surface/50 px-4">
+        <a href="chat.html" class="pl-row border-t-0">
+          <span class="pl-avatar bg-cyan/15 text-cyan"><i class="ph ph-chart-line-up"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">数据解读</span>
+            <span class="block truncate text-[11px] text-faint">12 分钟前 · 24 条消息</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="pl-row">
+          <span class="pl-avatar bg-primary/15 text-primary"><i class="ph ph-code"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[13px] font-medium">代码搭子</span>
+            <span class="block truncate text-[11px] text-faint">昨天 · 18 条消息</span>
+          </span>
+          <i class="ph ph-caret-right text-[13px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="pl-dock-fade" aria-hidden="true"></div>
+  <nav class="pl-dock" aria-label="主导航">
+    <a href="index.html" class="pl-tab">
+      <i class="ph ph-house pl-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="history.html" class="pl-tab pl-tab-active" aria-current="page">
+      <i class="ph ph-chat-circle-dots pl-tab-icon"></i>
+      <span>会话</span>
+    </a>
+    <a href="voice.html" class="pl-dock-fab" aria-label="语音对话">
+      <i class="ph ph-waveform"></i>
+    </a>
+    <a href="vision.html" class="pl-tab">
+      <i class="ph ph-images pl-tab-icon"></i>
+      <span>创作</span>
+    </a>
+    <a href="profile.html" class="pl-tab">
+      <i class="ph ph-user pl-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>
+

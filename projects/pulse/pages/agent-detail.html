@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脉冲 Pulse · 助手详情</title>
+<meta name="description" content="脉冲 Pulse 助手详情：能力说明、示例提问与一键开始。">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/pulse-theme.css?v=20261228-a7">
+<script src="../design-system/tokens/pulse.config.js?v=20261228-a7"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/pl-shell.js?v=20261228-a7" defer></script>
+</head>
+<body class="pl-app">
+
+<div class="pl-phone">
+  <div class="pl-notch" aria-hidden="true"></div>
+  <div class="pl-ambient" aria-hidden="true"></div>
+
+  <div class="pl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="relative z-20 flex items-center gap-3 px-5 pb-2 pt-1">
+    <a href="agents.html" class="pl-icon-btn" aria-label="返回">
+      <i class="ph ph-caret-left"></i>
+    </a>
+    <p class="flex-1 text-center text-[13px] font-semibold">助手详情</p>
+    <a href="states.html" class="pl-icon-btn" aria-label="分享">
+      <i class="ph ph-share-network"></i>
+    </a>
+  </header>
+
+  <main class="pl-screen relative z-10">
+
+    <section class="pl-glass pl-rise pl-rise-1 mt-1 rounded-card px-5 pb-5 pt-6 text-center">
+      <div class="relative mx-auto flex size-[112px] items-center justify-center">
+        <span class="pl-orb-halo" aria-hidden="true"></span>
+        <div class="pl-orb pl-orb-sm" aria-hidden="true"></div>
+      </div>
+      <p class="mt-3.5 text-[17px] font-semibold tracking-tight">数据解读</p>
+      <p class="mt-1 inline-flex items-center gap-1.5 text-[11px] text-cyan">
+        <i class="ph ph-seal-check"></i> 官方 · 已验证
+      </p>
+      <p class="mt-2 text-[12px] leading-relaxed text-muted">
+        把报表、截图和口径丢进来，直接给结论和下一步动作，不铺垫。
+      </p>
+      <div class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4">
+        <div>
+          <p class="text-[15px] font-semibold">12.4 万</p>
+          <p class="text-[10px] text-faint">本月对话</p>
+        </div>
+        <div class="border-x border-line">
+          <p class="text-[15px] font-semibold">4.9</p>
+          <p class="text-[10px] text-faint">用户评分</p>
+        </div>
+        <div>
+          <p class="text-[15px] font-semibold">8 秒</p>
+          <p class="text-[10px] text-faint">平均响应</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-2">
+      <div class="pl-section">
+        <h2 class="pl-section-title">能做什么</h2>
+      </div>
+      <div class="mt-2 flex flex-col gap-2">
+        <div class="flex items-start gap-2.5 rounded-card border border-line bg-surface/50 p-3.5">
+          <i class="ph ph-check-circle mt-0.5 text-[14px] text-mint"></i>
+          <p class="text-[12px] leading-relaxed text-muted"><span class="text-ink">拆指标异动</span>：按分母、结构、渠道、履约四层排查，给出可证伪的下一步。</p>
+        </div>
+        <div class="flex items-start gap-2.5 rounded-card border border-line bg-surface/50 p-3.5">
+          <i class="ph ph-check-circle mt-0.5 text-[14px] text-mint"></i>
+          <p class="text-[12px] leading-relaxed text-muted"><span class="text-ink">读图与表格</span>：截图、Excel、SQL 结果都能读，会先确认口径再算。</p>
+        </div>
+        <div class="flex items-start gap-2.5 rounded-card border border-line bg-surface/50 p-3.5">
+          <i class="ph ph-check-circle mt-0.5 text-[14px] text-mint"></i>
+          <p class="text-[12px] leading-relaxed text-muted"><span class="text-ink">写结论页</span>：把分析压缩成一页，结论在前、证据在后。</p>
+        </div>
+        <div class="flex items-start gap-2.5 rounded-card border border-line bg-surface/50 p-3.5">
+          <i class="ph ph-info mt-0.5 text-[14px] text-faint"></i>
+          <p class="text-[12px] leading-relaxed text-muted">不替代 BI 权限，无法直接连你的数仓；需要你提供导出或截图。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-rise pl-rise-3">
+      <div class="pl-section">
+        <h2 class="pl-section-title">试一句</h2>
+        <a href="chat.html" class="pl-section-link">直接对话</a>
+      </div>
+      <div class="mt-2 flex flex-col gap-2">
+        <a href="chat.html" class="flex items-center gap-2.5 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <i class="ph ph-chart-line-up text-[14px] text-cyan"></i>
+          <span class="flex-1 text-[12px]">上季度复购率掉了 6 个点，按优先级拆给我</span>
+          <i class="ph ph-arrow-right text-[12px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="flex items-center gap-2.5 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <i class="ph ph-image text-[14px] text-violet"></i>
+          <span class="flex-1 text-[12px]">这张报表里哪个指标最值得先看</span>
+          <i class="ph ph-arrow-right text-[12px] text-faint"></i>
+        </a>
+        <a href="chat.html" class="flex items-center gap-2.5 rounded-card border border-line bg-surface/40 px-4 py-3">
+          <i class="ph ph-code text-[14px] text-primary"></i>
+          <span class="flex-1 text-[12px]">给我一个能跑的数仓 SQL 口径</span>
+          <i class="ph ph-arrow-right text-[12px] text-faint"></i>
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-4 text-center text-[10px] text-faint">由 Pulse 官方维护 · 最近更新 12 月 20 日</p>
+  </main>
+
+  <div class="pl-bottom">
+    <div class="flex items-center gap-2.5 px-5 pb-5 pt-3">
+      <button type="button" class="pl-icon-btn" aria-label="收藏" aria-pressed="false">
+        <i class="ph ph-star"></i>
+      </button>
+      <a href="chat.html" class="pl-btn flex-1">
+        <i class="ph ph-chat-circle-dots"></i> 开始对话
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的 · 绿循 GreenLoop</title>
+<meta name="description" content="查看会员等级、累计回收与碳减排、环保成就，以及深色模式等偏好设置。">
+<meta name="theme-color" content="#16B45A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../design-system/tokens/greenloop-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/greenloop.config.js?v=20261227-a2"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/gl-shell.js?v=20261227-a2" defer></script>
+</head>
+<body class="gl-app">
+
+<div class="gl-phone">
+  <div class="gl-notch" aria-hidden="true"></div>
+
+  <div class="gl-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <header class="flex h-11 shrink-0 items-center justify-between px-4">
+    <span class="size-9" aria-hidden="true"></span>
+    <p class="text-sm font-semibold">我的</p>
+    <button type="button" class="gl-icon-btn size-9 bg-transparent shadow-none dark:bg-transparent" aria-label="设置">
+      <i class="ph ph-gear-six text-xl"></i>
+    </button>
+  </header>
+
+  <main class="gl-screen pb-6">
+
+    <section class="mt-2 rounded-card bg-surface p-4 shadow-card dark:bg-[#14211B]">
+      <div class="flex items-center gap-3.5">
+        <span class="gl-avatar size-14 text-lg">林</span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-2 text-base font-semibold">
+            林女士
+            <span class="gl-chip gl-chip-warm">银卡会员</span>
+          </p>
+          <p class="mt-1 text-[11px] text-muted dark:text-[#9BB0A4]">138****6621 · 云鹭湾 3 期</p>
+        </div>
+        <div class="gl-ring shrink-0" data-pct="68" role="img" aria-label="距离金卡会员进度 68%">
+          <span class="text-center">
+            <span class="block text-base font-semibold leading-none">68<span class="text-[10px] font-normal">%</span></span>
+            <span class="mt-1 block text-[9px] text-muted dark:text-[#9BB0A4]">等级进度</span>
+          </span>
+        </div>
+      </div>
+      <div class="mt-3 border-t border-line pt-3 dark:border-[#27392F]">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-muted dark:text-[#9BB0A4]">距离金卡会员还差 21.4 kg</span>
+          <span class="font-medium text-primary">128.6 / 150 kg</span>
+        </div>
+        <div class="gl-progress mt-2"><div class="gl-progress-bar" data-step="2"></div></div>
+      </div>
+    </section>
+
+    <section class="mt-3 grid grid-cols-3 gap-2.5">
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">1,280</p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">可用积分</p>
+      </div>
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">82.4<span class="text-[10px] font-normal"> kg</span></p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">累计碳减排</p>
+      </div>
+      <div class="gl-card px-2 py-3 text-center">
+        <p class="text-lg font-semibold text-primary">26</p>
+        <p class="mt-1 text-[10px] text-muted dark:text-[#9BB0A4]">完成订单</p>
+      </div>
+    </section>
+
+    <div class="gl-section">
+      <h2 class="gl-section-title">我的服务</h2>
+    </div>
+    <nav class="mt-3 grid grid-cols-4 gap-2.5" aria-label="我的服务">
+      <button type="button" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-map-trifold"></i></span><span>地址管理</span></button>
+      <a href="orders.html" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-clock-counter-clockwise"></i></span><span>回收记录</span></a>
+      <a href="mall.html" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-ticket"></i></span><span>优惠券</span></a>
+      <a href="mall.html" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-gift"></i></span><span>积分商城</span></a>
+      <button type="button" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-users-three"></i></span><span>邀请好友</span></button>
+      <button type="button" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-receipt"></i></span><span>开具发票</span></button>
+      <a href="chat.html" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-headset"></i></span><span>联系客服</span></a>
+      <a href="report.html" class="gl-quick"><span class="gl-quick-icon"><i class="ph ph-chart-line-up"></i></span><span>环保年报</span></a>
+    </nav>
+
+    <div class="gl-section">
+      <h2 class="gl-section-title">环保成就</h2>
+      <button type="button" class="gl-section-link">全部 12 枚</button>
+    </div>
+    <div class="gl-seg mt-3 gap-2" aria-label="已获得的环保徽章">
+      <div class="gl-medal">
+        <span class="gl-medal-icon"><i class="ph ph-plant"></i></span>
+        首次回收
+      </div>
+      <div class="gl-medal">
+        <span class="gl-medal-icon"><i class="ph ph-fire"></i></span>
+        连续 30 天
+      </div>
+      <div class="gl-medal">
+        <span class="gl-medal-icon"><i class="ph ph-trophy"></i></span>
+        社区 TOP 10
+      </div>
+      <div class="gl-medal" data-locked="true">
+        <span class="gl-medal-icon"><i class="ph ph-lock-simple"></i></span>
+        碳减排达人
+      </div>
+      <div class="gl-medal" data-locked="true">
+        <span class="gl-medal-icon"><i class="ph ph-lock-simple"></i></span>
+        百公斤
+      </div>
+    </div>
+
+    <div class="gl-section">
+      <h2 class="gl-section-title">偏好设置</h2>
+    </div>
+    <div class="mt-1 rounded-card bg-surface px-4 shadow-card dark:bg-[#14211B]">
+      <div class="gl-setrow">
+        <i class="ph ph-moon text-lg text-muted dark:text-[#9BB0A4]"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px]">深色模式</p>
+          <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">夜间上门回收更省电</p>
+        </div>
+        <button type="button" class="gl-switch" role="switch" aria-checked="false" aria-label="深色模式" data-gl-theme></button>
+      </div>
+      <div class="gl-setrow">
+        <i class="ph ph-bell-ringing text-lg text-muted dark:text-[#9BB0A4]"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px]">上门提醒</p>
+          <p class="mt-0.5 text-[10px] text-muted dark:text-[#9BB0A4]">回收员出发前 10 分钟推送</p>
+        </div>
+        <button type="button" class="gl-switch" role="switch" aria-checked="true" aria-label="上门提醒"></button>
+      </div>
+      <button type="button" class="gl-setrow w-full text-left">
+        <i class="ph ph-translate text-lg text-muted dark:text-[#9BB0A4]"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px]">语言</p>
+        </div>
+        <span class="text-[11px] text-muted dark:text-[#9BB0A4]">简体中文</span>
+        <i class="ph ph-caret-right text-faint dark:text-[#6C8277]"></i>
+      </button>
+      <a href="chat.html" class="gl-setrow">
+        <i class="ph ph-question text-lg text-muted dark:text-[#9BB0A4]"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px]">帮助与客服</p>
+        </div>
+        <i class="ph ph-caret-right text-faint dark:text-[#6C8277]"></i>
+      </a>
+      <button type="button" class="gl-setrow w-full text-left">
+        <i class="ph ph-info text-lg text-muted dark:text-[#9BB0A4]"></i>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px]">关于绿循</p>
+        </div>
+        <span class="text-[11px] text-muted dark:text-[#9BB0A4]">v1.0.0</span>
+        <i class="ph ph-caret-right text-faint dark:text-[#6C8277]"></i>
+      </button>
+    </div>
+
+    <p class="mt-5 text-center text-[10px] text-faint dark:text-[#6C8277]">绿循 GreenLoop · 宁波江北试点</p>
+  </main>
+
+  <nav class="gl-tabbar" aria-label="主导航">
+    <a href="index.html" class="gl-tab"><i class="ph ph-house gl-tab-icon"></i><span>首页</span></a>
+    <a href="orders.html" class="gl-tab"><i class="ph ph-receipt gl-tab-icon"></i><span>订单</span></a>
+    <a href="scan.html" class="gl-scan" aria-label="扫码回收"><i class="ph ph-scan"></i></a>
+    <a href="messages.html" class="gl-tab"><i class="ph ph-chat-circle gl-tab-icon"></i><span>消息</span></a>
+    <a href="profile.html" class="gl-tab gl-tab-active" aria-current="page"><i class="ph ph-user gl-tab-icon"></i><span>我的</span></a>
+  </nav>
+</div>
+
+</body>
+</html>

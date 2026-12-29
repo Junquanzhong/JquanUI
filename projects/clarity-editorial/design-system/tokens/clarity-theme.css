@@ -1,0 +1,542 @@
+/* Clarity 主题层
+   只做两件引擎不管的事：
+   1) 深色下「页面里裸用的颜色工具类」映射——结构性容器已经写在 shortcut 的 dark: 变体里，
+      这里是给 text-ink / bg-white 这类直接出现在页面上的原子类兜底，所以不带 !important。
+   2) 克制的进入动效：这个主题的关键词是留白与安静，位移一律 ≤8px，不用回弹曲线。 */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body.ce-page {
+  background-color: #0E161E;
+  color: #EEF4FA;
+}
+
+html.dark .text-ink { color: #EEF4FA; }
+html.dark .text-muted { color: #9FB0C0; }
+html.dark .text-faint { color: #63748A; }
+
+html.dark .bg-white,
+html.dark .bg-surface { background-color: #172331; }
+html.dark .bg-surface-soft { background-color: #1B2836; }
+
+html.dark .border-line { border-color: #273646; }
+html.dark .bg-line { background-color: #273646; }
+
+/* 组件自己生成 DOM 时用的是 tailwind 的 slate 系列（分页按钮、总数…），
+   深色下只有底色被 .bg-white 映射换掉了，文字还是 slate 深灰 → 深底深字不可读。
+   这里把组件会用到的 slate 档位统一映射到主题 token。 */
+html.dark .text-slate-700 { color: #C7D4E2; }
+html.dark .text-slate-600 { color: #B4C3D2; }
+html.dark .text-slate-500 { color: #9FB0C0; }
+html.dark .border-slate-200,
+html.dark .border-slate-300 { border-color: #273646; }
+html.dark .bg-slate-100 { background-color: #1B2836; }
+html.dark .hover\:bg-slate-100:hover { background-color: #1B2836; }
+html.dark .jq-pagination-button:disabled { opacity: 0.4; }
+
+html.dark [jq-select-trigger],
+html.dark [jq-select-panel] {
+  border-color: #273646;
+  background-color: #172331;
+  color: #EEF4FA;
+}
+
+/* select 组件自带 14px 圆角，与本主题「方角编辑感」（按钮、面板、输入框都是 0–4px）冲突；
+   组件样式是运行时注入到 head 末尾的，所以靠更高特异性（两个属性选择器 > 组件的一个属性 + 元素）
+   压过去，不用 !important。 */
+[jq-select-wrap] > [jq-select-trigger] {
+  border-radius: 4px;
+}
+[jq-select-wrap] [jq-select-panel],
+html [jq-select-panel] {
+  border-radius: 6px;
+}
+[jq-select-wrap] [jq-select-search],
+[jq-select-wrap] [jq-select-option] {
+  border-radius: 4px;
+}
+
+/* select 面板里的选项不走 class（没有 .text-* 可覆盖），自带 #0F172A 深字 + 白圆点，
+   深色下必须按组件自己的属性钩子重写：data-active 是高亮项，data-selected 是已选项。 */
+html.dark [jq-select-option] {
+  color: #DCE7F2;
+}
+html.dark [jq-select-option] [jq-select-option-label] {
+  color: #DCE7F2;
+}
+html.dark [jq-select-option][data-active="true"] {
+  background-color: #1B2836;
+}
+html.dark [jq-select-option][data-active="true"] [jq-select-option-label] {
+  color: #FFFFFF;
+}
+html.dark [jq-select-check] {
+  background-color: #0E161E;
+  border-color: #3A4C5F;
+}
+html.dark [jq-select-option][data-selected="true"] [jq-select-check] {
+  background-color: #4A9BFF;
+  border-color: #4A9BFF;
+}
+html.dark [jq-select-option-meta] {
+  color: #63748A;
+}
+html.dark [jq-select-search] {
+  background-color: #0E161E;
+  border-color: #273646;
+  color: #EEF4FA;
+}
+
+/* 中文标题不加字距，拉丁小标题保留 */
+html:lang(zh-CN) .ce-title,
+html:lang(zh-CN) h1,
+html:lang(zh-CN) h2 {
+  letter-spacing: 0;
+}
+
+/* 窄屏把偏好控件挪到操作组末尾，避免挤在搜索框旁边 */
+@media (max-width: 760px) {
+  .ce-preferences {
+    order: 8;
+  }
+}
+
+/* 开关：父元素状态要影响子元素（轨道换色 + 滑块位移），原子类表达不了跨层级联动，
+   所以这一处留在 CSS，状态由 JS 写在 data-on 上。 */
+.ce-switch {
+  position: relative;
+  display: inline-flex;
+  width: 38px;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: #E1E8F0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ce-switch[data-on="true"] {
+  background: #4A9BFF;
+}
+
+html.dark .ce-switch {
+  background: #2B3B4D;
+}
+
+.ce-switch-knob {
+  position: absolute;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ce-switch[data-on="true"] .ce-switch-knob {
+  transform: translateX(16px);
+}
+
+/* 正文段落间距交给容器，页面里就不用给每段加 margin */
+.ce-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.ce-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: #354252;
+  letter-spacing: -0.01em;
+}
+
+html.dark .ce-prose h2 {
+  color: #EEF4FA;
+}
+
+/* 编辑器正文获得焦点时不要画出默认轮廓，用外层卡片的 focus-within 提示 */
+.ce-prose:focus {
+  outline: none;
+}
+
+/* 素材选中：勾选角标跨了两层（卡片状态 → 内部徽标），原子类表达不了，留在这里 */
+.ce-asset {
+  position: relative;
+}
+
+.ce-asset-check {
+  display: none;
+}
+
+.ce-asset[data-selected="true"] .ce-asset-check {
+  display: inline-flex;
+}
+
+.ce-asset[data-selected="true"] .ce-photo {
+  outline: 2px solid #4A9BFF;
+  outline-offset: 2px;
+}
+
+/* ---- 进入动效 ---- */
+
+@keyframes ce-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ce-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 列表/网格整块淡入，元素上不加 transform，避免影响内部 sticky 与 hover */
+.ce-enter {
+  animation: ce-fade 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* 交给 IntersectionObserver 的滚动渐进：默认先藏，进场后播一次 */
+.ce-reveal {
+  opacity: 0;
+}
+
+.ce-reveal.is-in {
+  animation: ce-rise 0.52s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* 图片解码后才显形，避免大图逐块弹出 */
+.ce-photo-img {
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ce-photo-img.is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-enter,
+  .ce-reveal.is-in {
+    animation: none;
+  }
+  .ce-reveal {
+    opacity: 1;
+  }
+  .ce-photo-img {
+    opacity: 1;
+    transition: none;
+  }
+  .ce-photo-img,
+  .ce-photo-img.is-loaded {
+    transform: none;
+  }
+}
+
+/* ---- 编辑器工具条：命令生效态 ---- */
+
+.ce-tool[data-active="true"] {
+  background-color: #EFF6FF;
+  color: #287FE5;
+}
+
+html.dark .ce-tool[data-active="true"] {
+  background-color: #1B2836;
+  color: #8CC2FF;
+}
+
+/* 工具条提示（选中为空、浏览器不支持命令时用）；role=status 已在 JS 上 */
+.ce-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 90;
+  transform: translate(-50%, 8px);
+  padding: 10px 16px;
+  border: 1px solid #E7ECF2;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #354252;
+  font-size: 13px;
+  box-shadow: 0 16px 40px rgba(71, 93, 117, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ce-toast[data-open="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+html.dark .ce-toast {
+  border-color: #273646;
+  background: #172331;
+  color: #EEF4FA;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-toast {
+    transition: opacity 0.01s linear;
+  }
+}
+
+/* ---- 正文里由工具条生成的内容 ---- */
+
+.ce-prose blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid #E7ECF2;
+  color: #5A6A7B;
+  font-style: normal;
+}
+
+html.dark .ce-prose blockquote {
+  border-color: #273646;
+  color: #9FB0C0;
+}
+
+.ce-prose figure {
+  margin: 0;
+}
+
+.ce-prose figure img {
+  display: block;
+  width: 100%;
+  max-height: 30rem;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.ce-prose figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: #98A6B6;
+}
+
+html.dark .ce-prose figcaption {
+  color: #63748A;
+}
+
+/* ---- 打印：内容站的核心用途，只留正文 ----
+   打印时不做深色，统一白底黑字；侧栏/头部/偏好条/工具条都不进纸。 */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body.ce-page {
+    background: #FFFFFF !important;
+    color: #1F2933 !important;
+  }
+
+  .ce-sidebar,
+  .ce-header,
+  .ce-preferences,
+  [data-ce-tools],
+  [data-ce-print-hide],
+  .ce-toolbar,
+  .ce-asset-check,
+  [data-ce-feedback],
+  .ce-toast,
+  .ce-tag-remove,
+  [jq-select-wrap] {
+    display: none !important;
+  }
+
+  .ce-stage,
+  .ce-screen,
+  .ce-shell,
+  .ce-workspace,
+  .ce-content {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .ce-main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .ce-panel,
+  .ce-panel-padded,
+  .ce-auth-card {
+    border: 1px solid #E7ECF2 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .ce-prose,
+  .ce-prose p,
+  .ce-prose h2,
+  .ce-prose blockquote {
+    color: #1F2933 !important;
+    break-inside: avoid;
+  }
+
+  .ce-prose figure,
+  .ce-prose img,
+  .ce-asset,
+  .ce-card {
+    break-inside: avoid;
+  }
+
+  /* 列表页：只印台账本身。
+     筛选行 / 批量操作条 / 分页 / 顶部动作按钮（新建、导出）都是屏幕上的控制件，
+     印在纸上没有意义，还会把表头挤下去。 */
+  .ce-main > div:first-child:has(h1) > .ce-button,
+  .ce-main > div:first-child:has(h1) > a,
+  .ce-main > div:first-child:has(h1) > button,
+  [data-ce-filter-root] > div:first-child,
+  [data-ce-bulk] > div:first-child,
+  [jq-pagination],
+  .ce-pagination {
+    display: none !important;
+  }
+
+  /* 表格：取消横向滚动（否则打印会把滚动条画成一条灰杠），
+     撑满纸宽，表头每页重复，复选框列与操作列不印。 */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  table th:has(input),
+  table td:has(input),
+  table th:has(button),
+  table td:has(button),
+  table th:has([jq-select-wrap]),
+  table td:has([jq-select-wrap]) {
+    display: none !important;
+  }
+
+  .ce-prose img {
+    max-width: 100% !important;
+  }
+}
+
+/* 键盘焦点：浏览器默认轮廓在浅色灰底上太淡、在深色里几乎看不见。
+   统一成一圈主色环，只在键盘导航（:focus-visible）出现，鼠标点击不打扰。
+   :where() 把特异性压到 0，页面/组件自己的焦点样式仍可覆盖。 */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #4A9BFF;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+html.dark :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #8CC2FF;
+}
+
+/* 台账在手机上变卡片：同一份 table，只由 CSS 换形态，不复制第二套 DOM。
+   刻意限定在 screen + 窄屏：打印时纸宽约 700 CSS px，用 print 媒体里的表格规则；
+   桌面仍是标准台账。列名用真实文本节点（.ce-cell-label），i18n 能一起翻译。 */
+
+.ce-cell-label {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  [data-ce-card-table] {
+    min-width: 0 !important;
+  }
+
+  [data-ce-card-table] thead {
+    display: none;
+  }
+
+  [data-ce-card-table] tbody tr {
+    position: relative;
+    display: block;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: 1px solid #E7ECF2;
+    border-radius: 4px;
+    background: #FFFFFF;
+  }
+
+  [data-ce-card-table] td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0 !important;
+  }
+
+  [data-ce-card-table] .ce-cell-label {
+    display: block;
+    flex: 0 0 auto;
+    color: #98A6B6;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* 标题占满整行，不显示自己的列名 */
+  [data-ce-card-table] td[data-ce-card-primary] {
+    display: block;
+    padding-bottom: 10px !important;
+    font-size: 16px;
+  }
+
+  /* 只有带勾选框的行才给标题右侧留出位置（订阅者 / 分类表没有勾选框） */
+  [data-ce-card-table] tbody tr:has(input[type="checkbox"]) td[data-ce-card-primary] {
+    padding-right: 28px !important;
+  }
+
+  [data-ce-card-table] td[data-ce-card-primary] .ce-cell-label {
+    display: none;
+  }
+
+  /* 勾选框挪到卡片右上角，不占行 */
+  [data-ce-card-table] td:has(input[type="checkbox"]) {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    padding: 0 !important;
+  }
+
+  /* 操作列做卡片底部工具条 */
+  [data-ce-card-table] td[data-ce-card-actions] {
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px !important;
+    border-top: 1px solid #F1F4F8;
+  }
+
+  html.dark [data-ce-card-table] tbody tr {
+    border-color: #273646;
+    background: #172331;
+  }
+
+  html.dark [data-ce-card-table] .ce-cell-label {
+    color: #63748A;
+  }
+
+  html.dark [data-ce-card-table] td[data-ce-card-actions] {
+    border-top-color: #273646;
+  }
+}

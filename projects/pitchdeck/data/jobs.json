@@ -1,0 +1,165 @@
+{
+  "posts": [
+    {
+      "slug": "senior-product-engineer",
+      "title": "Senior product engineer",
+      "team": "Platform",
+      "location": "Rotterdam · hybrid",
+      "type": "Full-time",
+      "level": "Senior",
+      "summary": "You own the record layer — the order, the visit, the document — and the API three surfaces read from it. Most of your work is deciding what a field means before writing the code that stores it.",
+      "reports": "Reports to the platform lead. Sits with one designer and one delivery engineer per surface.",
+      "owns": [
+        "The order, visit and document models, plus every migration that touches them.",
+        "The write path: one queued API, idempotency keys, and the failure modes we promise customers.",
+        "The parts of the portal that are hard to make boring — offline merge, price resolution, document versioning."
+      ],
+      "needs": [
+        "Five or more years building server-rendered products where the database outlives the framework.",
+        "Comfort reading an ERP's data model and saying no to a field that has no owner.",
+        "A habit of writing the test that reproduces the bug before the patch."
+      ],
+      "nice": "Prior work on multi-tenant systems, SQL beyond the ORM, or anything that had to keep running while the customer's network did not.",
+      "salary": "€84,000 – €104,000",
+      "closing": "31 January 2027"
+    },
+    {
+      "slug": "design-engineer",
+      "title": "Design engineer",
+      "team": "Studio",
+      "location": "Berlin · hybrid",
+      "type": "Full-time",
+      "level": "Mid",
+      "summary": "You work where the design system and the shipped page are the same artifact. A pattern is not done when it looks right in Figma; it is done when it is a token, an atom and a page that survives a real customer's data.",
+      "reports": "Reports to the studio lead. Pairs daily with platform engineers rather than handing work over.",
+      "owns": [
+        "The component layer: atoms, states, and the documentation that keeps them honest.",
+        "Page builds from wireframe to shipped markup, including the responsive behaviour nobody drew.",
+        "The visual QA pass — the one that catches the 3px that only appears at 1024."
+      ],
+      "needs": [
+        "Fluency in CSS as a language, not a build step: cascade, containment, custom properties.",
+        "Enough JavaScript to build the interaction yourself and know when not to.",
+        "A portfolio where at least one page is a system, not a screen."
+      ],
+      "nice": "Type design, motion, or experience maintaining a design system that other people shipped against.",
+      "salary": "€62,000 – €78,000",
+      "closing": "28 February 2027"
+    },
+    {
+      "slug": "integration-engineer",
+      "title": "Integration engineer",
+      "team": "Delivery",
+      "location": "Remote · EU",
+      "type": "Full-time",
+      "level": "Mid",
+      "summary": "You are the person who makes a customer's ERP and our portal agree. Half the job is reading someone else's schema; the other half is writing the connector, the fixture and the failure note that lets the next customer skip the surprise.",
+      "reports": "Reports to the delivery lead. Works inside a two-to-three person pod per customer.",
+      "owns": [
+        "Connectors: SAP, Dynamics, Infor, Odoo, and the long tail of whatever the customer actually runs.",
+        "Reconciliation: the nightly pass, the drift report, and the decision about which side wins.",
+        "The go-live runbook, including the rollback that has to fit in one afternoon."
+      ],
+      "needs": [
+        "Hands-on experience with at least one ERP's data model and its API or export format.",
+        "Patience for a customer's naming conventions, and the discipline to map them once.",
+        "Written English good enough that a customer's IT lead forwards your notes internally."
+      ],
+      "nice": "SQL, queues, or a previous life on the customer side of an integration project.",
+      "salary": "€66,000 – €84,000",
+      "closing": "31 January 2027"
+    },
+    {
+      "slug": "support-engineer",
+      "title": "Support engineer",
+      "team": "Customer",
+      "location": "Rotterdam · on-site",
+      "type": "Full-time",
+      "level": "Mid",
+      "summary": "You are the first reader of every record that goes wrong, and the person who decides whether it is a bug, a data problem or a missing sentence in the interface. Support here is a product role with a ticket queue attached.",
+      "reports": "Reports to the customer lead. Sits in the same room as the engineers who fix what you find.",
+      "owns": [
+        "Tier-two support for portal, field and integration questions, with a same-day first reply.",
+        "The reproduction: the export, the record id and the three lines that make the bug obvious.",
+        "The knowledge base article that means nobody asks the same question twice."
+      ],
+      "needs": [
+        "Two or more years supporting a B2B product where the customer's data was the hard part.",
+        "Comfort in SQL, browser dev tools and a log viewer, without needing an engineer to open them.",
+        "Clear written Dutch and English; German is a bonus."
+      ],
+      "nice": "Experience in manufacturing, logistics or field service — the vocabulary saves weeks.",
+      "salary": "€48,000 – €60,000",
+      "closing": "14 February 2027"
+    },
+    {
+      "slug": "technical-writer",
+      "title": "Technical writer",
+      "team": "Platform",
+      "location": "Remote · EU",
+      "type": "Contract",
+      "level": "Senior",
+      "summary": "You write the documentation that decides whether an integration takes a day or a month: the connector contract, the API reference, and the migration note that stops a customer from guessing.",
+      "reports": "Reports to the platform lead. Six-month contract with the option to extend; roughly 24 hours a week.",
+      "owns": [
+        "The connector contract — read path, write path, failure modes, ownership.",
+        "API reference and changelog entries, written in the same week the change ships.",
+        "The migration notes customers actually read before a go-live."
+      ],
+      "needs": [
+        "A portfolio of developer documentation, not marketing copy.",
+        "Ability to read code and an OpenAPI file well enough to spot the lie.",
+        "Experience documenting a product whose behaviour you cannot change."
+      ],
+      "nice": "Docs-as-code, static site builds, or a background in support engineering.",
+      "salary": "€520 per day",
+      "closing": "20 January 2027"
+    },
+    {
+      "slug": "solutions-architect",
+      "title": "Solutions architect",
+      "team": "Delivery",
+      "location": "Austin · hybrid",
+      "type": "Full-time",
+      "level": "Senior",
+      "summary": "You take the customer's first export, their worst support subject and their ERP's ceiling, and turn it into a scope with a date on it. Then you stay until the pilot proves or disproves it.",
+      "reports": "Reports to the delivery lead. Partners with one sales lead and one integration engineer per deal.",
+      "owns": [
+        "Scoping: the four-day audit that ends in one chart and a fixed-price estimate.",
+        "The scope document customers sign — including what we are explicitly not doing.",
+        "The pilot's success metric, agreed before a line of code is written."
+      ],
+      "needs": [
+        "Experience scoping B2B software delivery in the US market, ideally in manufacturing or distribution.",
+        "Ability to run a technical conversation with an IT director and a commercial one the same afternoon.",
+        "Willingness to write the estimate yourself rather than delegating it to an engineer."
+      ],
+      "nice": "Prior consulting or systems-integrator background, or a customer-side ERP migration scar.",
+      "salary": "$128,000 – $156,000",
+      "closing": "28 February 2027"
+    },
+    {
+      "slug": "operations-generalist",
+      "title": "Operations generalist",
+      "team": "Operations",
+      "location": "Berlin · on-site",
+      "type": "Full-time",
+      "level": "Mid",
+      "summary": "You keep a nineteen-person studio running: contracts, invoicing, hiring logistics, the offsite, and the small systems that stop those things from becoming someone's evening.",
+      "reports": "Reports to the founders. Owns the operations budget and the vendor list.",
+      "owns": [
+        "Commercial admin: order forms, invoices, subscriptions and the renewal calendar.",
+        "Hiring operations: scheduling, contracts, onboarding and the first-week checklist.",
+        "The internal tools nobody notices until they break."
+      ],
+      "needs": [
+        "Two or more years in operations at a software company of ten to fifty people.",
+        "German and English at working level; Dutch is a bonus.",
+        "Comfort building a small internal tool instead of buying a platform."
+      ],
+      "nice": "Experience with EU contracting, payroll providers, or office moves.",
+      "salary": "€52,000 – €64,000",
+      "closing": "7 February 2027"
+    }
+  ]
+}

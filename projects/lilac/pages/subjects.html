@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 科目</title>
+<meta name="description" content="各科目掌握度、考点覆盖与薄弱环节。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <div class="min-w-0">
+        <p class="li-eyebrow">4 个科目 · 58 个考点</p>
+        <h1 class="li-title mt-1">科目</h1>
+      </div>
+      <button type="button" class="li-icon-btn" aria-label="添加科目"><i class="ph ph-plus"></i></button>
+    </header>
+
+    <section class="li-hero li-rise li-rise-2 mt-4 p-4">
+      <div class="flex items-center gap-4">
+        <div class="li-ring-wrap shrink-0" data-arc="68">
+          <svg class="li-arc" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+            <circle class="li-arc-track" cx="52" cy="52" r="43" stroke-width="10"></circle>
+            <circle class="li-arc-fill" cx="52" cy="52" r="43" stroke-width="10"></circle>
+          </svg>
+          <div class="li-ring-center">
+            <span class="li-num-lg text-[24px] font-bold" data-count="68">0</span>
+            <span class="text-[10px] font-semibold text-faint">掌握度</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold text-muted">整体进度</p>
+          <p class="mt-1 text-sm font-semibold">数学最强，政治最拖后腿</p>
+          <p class="mt-1 text-[11px] text-muted">建议本周把政治马原的 3 个薄弱考点补上</p>
+        </div>
+      </div>
+      <div class="li-dist mt-4">
+        <i class="li-dist-40 bg-primary"></i>
+        <i class="li-dist-35 bg-lime"></i>
+        <i class="li-dist-15 bg-sky"></i>
+        <i class="li-dist-10 bg-coral"></i>
+      </div>
+    </section>
+
+    <div class="li-rise li-rise-3 mt-4">
+      <div class="li-seg" data-seg="subj">
+        <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="active">进行中</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="weak">薄弱</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="done">已掌握</button>
+      </div>
+    </div>
+
+    <div class="li-rise li-rise-4 mt-4 flex flex-col gap-3">
+
+      <a href="subject.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="subj" data-tag="active">
+        <div class="flex items-center gap-3">
+          <span class="li-tile-i li-tint-violet"><i class="ph ph-function"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">线性代数</p>
+            <p class="mt-0.5 text-[10px] text-faint">42 / 58 考点 · 平均正确率 81%</p>
+          </div>
+          <span class="li-badge li-badge-violet">78%</span>
+        </div>
+        <div class="li-bar li-bar-thin mt-3"><i data-bar="78"></i></div>
+      </a>
+
+      <a href="subject.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="subj" data-tag="active">
+        <div class="flex items-center gap-3">
+          <span class="li-tile-i li-tint-lime"><i class="ph ph-translate"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">英语 · 词汇与阅读</p>
+            <p class="mt-0.5 text-[10px] text-faint">3,240 / 5,000 词 · 阅读正确率 74%</p>
+          </div>
+          <span class="li-badge li-badge-lime">64%</span>
+        </div>
+        <div class="li-bar li-bar-thin li-bar-lime mt-3"><i data-bar="64"></i></div>
+      </a>
+
+      <a href="subject.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="subj" data-tag="weak">
+        <div class="flex items-center gap-3">
+          <span class="li-tile-i li-tint-sky"><i class="ph ph-bank"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">政治 · 马原</p>
+            <p class="mt-0.5 text-[10px] text-faint">9 / 22 考点 · 3 个考点未掌握</p>
+          </div>
+          <span class="li-badge li-badge-sky">41%</span>
+        </div>
+        <div class="li-bar li-bar-thin li-bar-sky mt-3"><i data-bar="41"></i></div>
+      </a>
+
+      <a href="subject.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="subj" data-tag="weak">
+        <div class="flex items-center gap-3">
+          <span class="li-tile-i li-tint-coral"><i class="ph ph-cpu"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">专业课 · 408 综合</p>
+            <p class="mt-0.5 text-[10px] text-faint">26 / 48 考点 · 数据结构较弱</p>
+          </div>
+          <span class="li-badge li-badge-coral">53%</span>
+        </div>
+        <div class="li-bar li-bar-thin li-bar-amber mt-3"><i data-bar="53"></i></div>
+      </a>
+
+      <a href="subject.html" class="li-card block transition-transform active:scale-[0.99]" data-seg-key="subj" data-tag="done">
+        <div class="flex items-center gap-3">
+          <span class="li-tile-i li-tint-mint"><i class="ph ph-scroll"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">近代史纲要</p>
+            <p class="mt-0.5 text-[10px] text-faint">18 / 18 考点 · 已全部通过</p>
+          </div>
+          <span class="li-badge li-badge-mint">92%</span>
+        </div>
+        <div class="li-bar li-bar-thin mt-3"><i data-bar="92"></i></div>
+      </a>
+
+    </div>
+
+    <div class="li-section li-rise li-rise-5">
+      <h2 class="li-section-title">最该补的考点</h2>
+      <a href="review.html" class="li-section-link">去复习</a>
+    </div>
+
+    <div class="li-card li-rise li-rise-5 mt-3 flex flex-col gap-3.5">
+      <div class="flex items-center gap-3">
+        <span class="li-ord">1</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">矩阵的相似对角化</p>
+          <p class="mt-0.5 text-[10px] text-faint">线性代数 · 正确率 46%</p>
+        </div>
+        <span class="li-num text-xs font-bold text-coral">46%</span>
+      </div>
+      <div class="flex items-center gap-3 border-t border-line pt-3">
+        <span class="li-ord">2</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">剩余价值率的计算</p>
+          <p class="mt-0.5 text-[10px] text-faint">政治马原 · 正确率 38%</p>
+        </div>
+        <span class="li-num text-xs font-bold text-coral">38%</span>
+      </div>
+      <div class="flex items-center gap-3 border-t border-line pt-3">
+        <span class="li-ord">3</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">二叉树的遍历还原</p>
+          <p class="mt-0.5 text-[10px] text-faint">专业课 408 · 正确率 52%</p>
+        </div>
+        <span class="li-num text-xs font-bold text-amber">52%</span>
+      </div>
+    </div>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab"><i class="ph ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab"><i class="ph ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab li-tab-active"><i class="ph-fill ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

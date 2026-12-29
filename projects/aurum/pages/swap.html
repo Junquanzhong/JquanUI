@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 兑换</title>
+<meta name="description" content="曜金 Aurum 兑换页：双卡翻转、实时汇率、滑点与网络费明细。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+  <div class="au-grid" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10 pb-32">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="index.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">兑换</p>
+      <a href="history.html" class="au-icon-btn" aria-label="兑换记录"><i class="ph ph-clock-counter-clockwise"></i></a>
+    </header>
+
+    <div class="au-rise au-rise-2 mt-5 flex items-center justify-between rounded-field border border-line bg-surface px-4 py-2.5">
+      <span class="flex items-center gap-2 text-[11px] text-muted">
+        <i class="ph ph-shield-check text-primary"></i> 聚合最优路由
+      </span>
+      <span class="au-num text-[11px] text-faint">Gas $0.42</span>
+    </div>
+
+    <section class="au-rise au-rise-3 mt-4">
+      <div id="swapWrap" class="au-swap-wrap">
+        <div class="au-swap-card">
+          <div class="flex items-center justify-between text-[10px] text-faint">
+            <span>支付</span>
+            <span class="au-num">余额 17,984.65</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between gap-3">
+            <p class="au-num text-[27px] font-semibold leading-none">1,200.00</p>
+            <button type="button" class="flex shrink-0 items-center gap-1.5 rounded-pill border border-line bg-surface px-2.5 py-1.5">
+              <span class="au-coin au-coin-usdt au-coin-sm">₮</span>
+              <span class="text-[12px] font-semibold">USDT</span>
+              <i class="ph ph-caret-down text-[10px] text-faint"></i>
+            </button>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[10px]">
+            <span class="text-faint">≈ $1,200.00</span>
+            <button type="button" class="font-semibold text-primary">全部</button>
+          </div>
+        </div>
+
+        <button type="button" class="au-flip z-10 -my-2 self-center" data-flip="#swapWrap" aria-label="切换方向">
+          <i class="ph ph-arrows-down-up"></i>
+        </button>
+
+        <div class="au-swap-card">
+          <div class="flex items-center justify-between text-[10px] text-faint">
+            <span>获得</span>
+            <span class="au-num">余额 0.1842</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between gap-3">
+            <p class="au-num text-[27px] font-semibold leading-none text-primary">0.000000</p>
+            <button type="button" class="flex shrink-0 items-center gap-1.5 rounded-pill border border-line bg-surface px-2.5 py-1.5">
+              <span class="au-coin au-coin-btc au-coin-sm">₿</span>
+              <span class="text-[12px] font-semibold">BTC</span>
+              <i class="ph ph-caret-down text-[10px] text-faint"></i>
+            </button>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[10px]">
+            <span class="text-faint">≈ $1,196.80</span>
+            <span class="au-badge au-badge-up">-0.27% 滑点</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-4 rounded-card border border-line bg-surface px-4">
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">实时汇率</span>
+        <span class="au-num text-[11px]" data-flip-rate data-rate-a="1 USDT ≈ 0.00000326 BTC" data-rate-b="1 BTC ≈ 306,860 USDT">1 USDT ≈ 0.00000326 BTC</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">兑换路径</span>
+        <span class="flex items-center gap-1 text-[11px]">
+          <span>USDT</span>
+          <i class="ph ph-arrow-right text-[9px] text-faint"></i>
+          <span>AUR</span>
+          <i class="ph ph-arrow-right text-[9px] text-faint"></i>
+          <span class="font-semibold text-primary">BTC</span>
+        </span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">网络费</span>
+        <span class="au-num text-[11px]">$0.42</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">最小到账（防滑点）</span>
+        <span class="au-num text-[11px]">0.00000325 BTC</span>
+      </div>
+    </section>
+
+    <div class="au-rise au-rise-5 mt-4 flex items-center justify-between rounded-field border border-line bg-surface px-4 py-2.5">
+      <span class="text-[11px] text-muted">滑点容忍</span>
+      <div class="au-seg w-[176px]">
+        <button type="button" data-seg-group="slip" aria-selected="true">0.5%</button>
+        <button type="button" data-seg-group="slip" aria-selected="false">1%</button>
+        <button type="button" data-seg-group="slip" aria-selected="false">2%</button>
+      </div>
+    </div>
+
+    <p class="au-rise au-rise-6 mt-4 text-center text-[10px] leading-relaxed text-faint">
+      汇率每 8 秒刷新，报价 30 秒内有效
+    </p>
+  </main>
+
+  <div class="au-bottom">
+    <a href="tx.html" class="au-btn">确认兑换</a>
+    <p class="mt-2 text-center text-[10px] text-faint">预估到账 0.00000326 BTC · $1,196.80</p>
+  </div>
+</div>
+
+</body>
+</html>

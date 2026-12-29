@@ -1,0 +1,45 @@
+# 观澜台 · 运行时文案白名单
+# 一行一条，精确匹配（不做正则）。这里只放「演示数据」与「技术标识」——客户名、公司名、询盘原文、
+# 文章标题、tag slug 这类本来就该保持英文的业务数据。
+# 千万不要把界面文案（按钮、列头、提示语）写进来：那说明它缺 i18n 词条，应该在 guanlan-preferences.js 里补。
+Northline Systems
+Kessler Werkstoffe
+Harbour Marine
+Bengal Textiles
+Sierra Foods
+Meridian Labs
+Aurora Ceramics
+Delta Plastics
+Northwind Trading · Japan
+Lagos Freight · Nigeria
+Studio Rossi · Italy
+Kochi Systems · India
+Made in China Directory
+Industrial Weekly
+Atlas Analytics Suite
+The New Operating Model
+Signal Mapping API
+Q2 Regional Review
+Legacy product notes
+Mina Chen
+Alex Wu
+Sam Rivera
+Jia Liu
+Leo Wu
+Amir Hossain
+Ji-woo Park
+Priya Raman
+Jonas Stefánsson
+Mika Tanaka
+Daniel Okafor
+Elena Rossi
+Priya Nair
+Jordan Lee
+REST webhook
+6.8 GB / 10 GB
+Need a quote for 40 seats in Q1, plus onboarding.
+Warranty claim for the 2.4.0 rollout, two units affected.
+Can we get the API docs in Italian?
+Interested in the partner program, please send terms.
+Hello, we plan to roll out your platform to 40 seats in Q1. Could you send pricing plus onboarding scope? We are also interested in the APAC data region.
+40 seats in Q1, APAC region

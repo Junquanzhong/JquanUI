@@ -1,0 +1,620 @@
+/* ==========================================================
+   Lumen 浮光 · 音乐播放器主题层
+   变量 = 三套主题（aurora / tide / ember）；结构 = 手机框与组件。
+   页面内不写 style，全部收在这里。
+   ========================================================== */
+
+:root {
+  --lp-canvas: #0B0910;
+  --lp-surface: #171221;
+  --lp-soft: #201A2C;
+  --lp-line: #2E2440;
+  --lp-ink: #F4F0FF;
+  --lp-muted: #A99FC4;
+  --lp-faint: #776C93;
+  --lp-field: #120E1A;
+  --lp-primary: #B14BFF;
+  --lp-primary-deep: #8B2BE0;
+  --lp-accent: #FF5FB0;
+  --lp-cyan: #35D6E8;
+  --lp-amber: #FFB347;
+  --lp-danger: #FF5A5F;
+  --lp-g1: #C05CFF;
+  --lp-g2: #FF64B4;
+  --lp-glow: rgba(177, 75, 255, 0.45);
+  --lp-glow-2: rgba(255, 95, 176, 0.34);
+  --lp-ambient: rgba(192, 92, 255, 0.28);
+}
+
+html[data-theme="tide"] {
+  --lp-canvas: #070B14;
+  --lp-surface: #101724;
+  --lp-soft: #18202F;
+  --lp-line: #24304A;
+  --lp-ink: #EEF4FF;
+  --lp-muted: #9EB0CE;
+  --lp-faint: #6E7E9C;
+  --lp-field: #0A101B;
+  --lp-primary: #4C7BFF;
+  --lp-primary-deep: #2E5BE0;
+  --lp-accent: #22D3EE;
+  --lp-g1: #4C7BFF;
+  --lp-g2: #22D3EE;
+  --lp-glow: rgba(76, 123, 255, 0.45);
+  --lp-glow-2: rgba(34, 211, 238, 0.32);
+  --lp-ambient: rgba(76, 123, 255, 0.3);
+}
+
+html[data-theme="ember"] {
+  --lp-canvas: #100A0B;
+  --lp-surface: #1C1214;
+  --lp-soft: #261A1C;
+  --lp-line: #3A282B;
+  --lp-ink: #FFF2EE;
+  --lp-muted: #C9A9A2;
+  --lp-faint: #94756F;
+  --lp-field: #140D0F;
+  --lp-primary: #FF7A3D;
+  --lp-primary-deep: #E4562A;
+  --lp-accent: #FF4FA0;
+  --lp-g1: #FF9A3D;
+  --lp-g2: #FF4FA0;
+  --lp-glow: rgba(255, 122, 61, 0.42);
+  --lp-glow-2: rgba(255, 79, 160, 0.3);
+  --lp-ambient: rgba(255, 122, 61, 0.26);
+}
+
+/* ---------- 桌面壳：环境光 + 手机框 ---------- */
+body.lp-app {
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--lp-ambient) 0%, transparent 55%),
+    radial-gradient(90% 60% at 85% 105%, var(--lp-glow-2) 0%, transparent 60%),
+    var(--lp-canvas);
+}
+
+body.lp-app .lp-phone {
+  box-shadow: var(--lp-shadow-phone, 0 50px 110px rgba(0, 0, 0, 0.6));
+  border: 9px solid #0A0710;
+  isolation: isolate;
+}
+
+html[data-theme="tide"] body.lp-app .lp-phone { border-color: #05080F; }
+html[data-theme="ember"] body.lp-app .lp-phone { border-color: #0C0607; }
+
+.lp-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 30;
+  width: 112px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #05030A;
+  pointer-events: none;
+}
+
+@media (max-width: 460px) {
+  body.lp-app { display: block; }
+  body.lp-app .lp-phone {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .lp-notch { display: none; }
+}
+
+/* ---------- 入场动画 ---------- */
+.lp-rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: lp-rise-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.lp-rise-1 { animation-delay: 0.04s; }
+.lp-rise-2 { animation-delay: 0.1s; }
+.lp-rise-3 { animation-delay: 0.16s; }
+.lp-rise-4 { animation-delay: 0.22s; }
+.lp-rise-5 { animation-delay: 0.28s; }
+.lp-rise-6 { animation-delay: 0.34s; }
+
+@keyframes lp-rise-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 封面：8 组抽象渐层（无位图，跨页统一） ---------- */
+.lp-cover {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--lp-g1), var(--lp-g2));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  isolation: isolate;
+}
+
+/* 封面上的一层柔光与斜纹，避免大色块太平 */
+.lp-cover::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+.lp-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px);
+  opacity: 0.5;
+}
+
+.lp-cover[data-art="1"] { background: linear-gradient(150deg, #C05CFF 0%, #FF64B4 62%, #FFB36B 100%); }
+.lp-cover[data-art="2"] { background: linear-gradient(160deg, #35D6E8 0%, #4C7BFF 58%, #8B5CFF 100%); }
+.lp-cover[data-art="3"] { background: linear-gradient(145deg, #FF8A3D 0%, #FF4FA0 70%, #B14BFF 100%); }
+.lp-cover[data-art="4"] { background: linear-gradient(135deg, #1F1B3A 0%, #4C2A78 55%, #B14BFF 100%); }
+.lp-cover[data-art="5"] { background: linear-gradient(140deg, #0F5E6B 0%, #22D3EE 55%, #A8FFE8 100%); }
+.lp-cover[data-art="6"] { background: linear-gradient(155deg, #F6D365 0%, #FDA085 55%, #FF5F8F 100%); }
+.lp-cover[data-art="7"] { background: linear-gradient(150deg, #6D3BD6 0%, #2D1B69 60%, #0F0A24 100%); }
+.lp-cover[data-art="8"] { background: linear-gradient(145deg, #FF5A5F 0%, #FF8A3D 55%, #FFD16B 100%); }
+
+/* 封面内的唱片纹路（播放页大封面用） */
+.lp-cover[data-ring="1"]::after {
+  background-image:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 10px);
+  opacity: 0.9;
+}
+
+/* ---------- Hero 大卡：模糊光晕 + 玻璃前景 ---------- */
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 20px;
+  isolation: isolate;
+  background: linear-gradient(150deg, var(--lp-g1), var(--lp-g2));
+  box-shadow: 0 22px 50px var(--lp-glow);
+}
+
+.lp-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 78% 18%, rgba(255, 255, 255, 0.62), transparent),
+    radial-gradient(closest-side at 12% 92%, rgba(255, 255, 255, 0.34), transparent);
+  filter: blur(18px);
+  opacity: 0.85;
+}
+
+.lp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(110deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 8px);
+}
+
+.lp-hero-glass {
+  border-radius: 18px;
+  background: rgba(10, 6, 18, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- 均衡器：3 根跳动柱 ---------- */
+.lp-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.lp-eq span {
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: lp-eq-bounce 0.9s ease-in-out infinite;
+}
+.lp-eq span:nth-child(1) { height: 60%; animation-delay: 0s; }
+.lp-eq span:nth-child(2) { height: 100%; animation-delay: 0.18s; }
+.lp-eq span:nth-child(3) { height: 45%; animation-delay: 0.36s; }
+.lp-eq[data-paused="1"] span { animation-play-state: paused; }
+
+@keyframes lp-eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- 进度条 ---------- */
+.lp-progress {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: visible;
+}
+.lp-progress > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 32%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lp-g1), var(--lp-g2));
+}
+.lp-progress > b {
+  position: absolute;
+  top: 50%;
+  left: var(--p, 32%);
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px var(--lp-glow);
+}
+
+/* 进度档位：避免每张卡都停在同一个位置 */
+.lp-progress[data-p="18"] { --p: 18%; }
+.lp-progress[data-p="34"] { --p: 34%; }
+.lp-progress[data-p="47"] { --p: 47%; }
+.lp-progress[data-p="62"] { --p: 62%; }
+.lp-progress[data-p="78"] { --p: 78%; }
+.lp-progress[data-p="91"] { --p: 91%; }
+
+/* 细线版进度（21 小时内的小卡用，不显示拖点） */
+.lp-progress-thin > b { display: none; }
+
+/* ---------- 波形（播放页装饰） ---------- */
+.lp-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 34px;
+  color: var(--lp-primary);
+}
+.lp-wave i {
+  flex: 1;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.55;
+  height: var(--h, 40%);
+}
+.lp-wave i:nth-child(4n + 1) { opacity: 0.9; }
+.lp-wave i:nth-child(3n) { height: calc(var(--h, 40%) * 1.35); }
+
+/* 横向铺满的等式波形（hero 里用，柱子窄一点才像波形） */
+.lp-wave-bars { justify-content: space-between; gap: 0; }
+.lp-wave-bars i { flex: 0 0 7px; border-radius: 3px; }
+
+/* 12 根柱的默认起伏（避免页面写 inline 变量） */
+.lp-wave i:nth-child(1) { --h: 30%; }
+.lp-wave i:nth-child(2) { --h: 62%; }
+.lp-wave i:nth-child(3) { --h: 44%; }
+.lp-wave i:nth-child(4) { --h: 84%; }
+.lp-wave i:nth-child(5) { --h: 52%; }
+.lp-wave i:nth-child(6) { --h: 96%; }
+.lp-wave i:nth-child(7) { --h: 38%; }
+.lp-wave i:nth-child(8) { --h: 70%; }
+.lp-wave i:nth-child(9) { --h: 48%; }
+.lp-wave i:nth-child(10) { --h: 88%; }
+.lp-wave i:nth-child(11) { --h: 34%; }
+.lp-wave i:nth-child(12) { --h: 58%; }
+
+/* ---------- 播放页：封面光雾 + 呼吸光 ---------- */
+.lp-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 34% at 22% 6%, var(--lp-glow) 0%, transparent 72%),
+    radial-gradient(52% 30% at 84% 26%, var(--lp-glow-2) 0%, transparent 74%),
+    radial-gradient(70% 34% at 50% 96%, var(--lp-glow) 0%, transparent 78%);
+  opacity: 0.85;
+}
+
+.lp-breathe {
+  animation: lp-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes lp-breathe {
+  0%, 100% { box-shadow: 0 20px 54px var(--lp-glow); }
+  50% { box-shadow: 0 26px 76px var(--lp-glow), 0 0 0 8px var(--lp-glow-2); }
+}
+
+.lp-disc {
+  animation: lp-spin 18s linear infinite;
+  transform-origin: 50% 50%;
+}
+.lp-disc[data-paused="1"] { animation-play-state: paused; }
+
+@keyframes lp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 歌词 ---------- */
+.lp-lyrics {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+.lp-lyric {
+  color: var(--lp-faint);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-lyric[data-on="1"] {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 600;
+  transform: translateX(4px);
+  text-shadow: 0 0 22px var(--lp-glow);
+}
+
+/* ---------- 播放控制 ---------- */
+.lp-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 30px;
+  background: linear-gradient(140deg, var(--lp-g1), var(--lp-g2));
+  box-shadow: 0 14px 34px var(--lp-glow);
+  transition: transform 0.18s ease;
+}
+.lp-play:active { transform: scale(0.94); }
+
+.lp-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--lp-muted);
+  font-size: 22px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.lp-ctrl[aria-pressed="true"] { color: var(--lp-primary); }
+.lp-ctrl:active { background: var(--lp-soft); }
+
+/* ---------- 迷你播放条 ---------- */
+.lp-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 4px 8px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--lp-line);
+  background: linear-gradient(120deg, var(--lp-soft), var(--lp-surface));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 曲目行 ---------- */
+.lp-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 0;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+.lp-track:active { background: var(--lp-soft); }
+.lp-track[aria-current="true"] .lp-track-name { color: var(--lp-primary); }
+
+/* ---------- 横滑 ---------- */
+.lp-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-inline: -20px;
+  padding: 2px 20px 4px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.lp-rail::-webkit-scrollbar { display: none; }
+.lp-rail > * { flex: 0 0 auto; }
+
+/* ---------- 底部渐隐（滚动到底由脚本摘除） ---------- */
+.lp-screen[data-more] {
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 46px), transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 46px), transparent 100%);
+}
+
+/* ---------- 骨架屏 ---------- */
+.lp-skeleton {
+  background: linear-gradient(100deg, var(--lp-soft) 30%, var(--lp-line) 50%, var(--lp-soft) 70%);
+  background-size: 220% 100%;
+  animation: lp-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes lp-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+
+/* ---------- 旋转（加载中） ---------- */
+.lp-spin {
+  display: inline-block;
+  animation: lp-spin 1s linear infinite;
+}
+
+/* ---------- 加高波形（年度报告的时段分布） ---------- */
+.lp-wave-tall { height: 74px; gap: 6px; justify-content: space-between; }
+.lp-wave-tall i { flex: 0 0 13px; border-radius: 5px; opacity: 0.72; }
+
+/* ---------- 七日均值柱（听歌统计） ---------- */
+.lp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 58px;
+}
+.lp-bars i {
+  flex: 1;
+  border-radius: 6px 6px 4px 4px;
+  background: linear-gradient(180deg, var(--lp-g1), var(--lp-g2));
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+.lp-bars i[data-on="1"] {
+  opacity: 1;
+  box-shadow: 0 0 18px var(--lp-glow);
+}
+.lp-bars i:nth-child(1) { height: 38%; }
+.lp-bars i:nth-child(2) { height: 56%; }
+.lp-bars i:nth-child(3) { height: 44%; }
+.lp-bars i:nth-child(4) { height: 72%; }
+.lp-bars i:nth-child(5) { height: 50%; }
+.lp-bars i:nth-child(6) { height: 86%; }
+.lp-bars i:nth-child(7) { height: 100%; }
+
+/* ---------- 主题选择卡（设置页） ---------- */
+.lp-theme-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--lp-line);
+  background: var(--lp-surface);
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.lp-theme-opt[aria-pressed="true"] {
+  border-color: var(--lp-primary);
+  box-shadow: 0 0 0 3px var(--lp-glow);
+}
+.lp-theme-opt .lp-theme-swatch {
+  height: 46px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--s1), var(--s2));
+}
+.lp-theme-opt[data-theme-opt="aurora"] .lp-theme-swatch { --s1: #C05CFF; --s2: #FF64B4; }
+.lp-theme-opt[data-theme-opt="tide"] .lp-theme-swatch { --s1: #4C7BFF; --s2: #22D3EE; }
+.lp-theme-opt[data-theme-opt="ember"] .lp-theme-swatch { --s1: #FF9A3D; --s2: #FF4FA0; }
+
+/* ---------- 开关 ---------- */
+.lp-switch {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--lp-line);
+  background: var(--lp-field);
+  transition: background-color 0.24s ease, border-color 0.24s ease;
+}
+.lp-switch > i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--lp-faint);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+}
+.lp-switch[aria-checked="true"] {
+  background: linear-gradient(120deg, var(--lp-g1), var(--lp-g2));
+  border-color: transparent;
+}
+.lp-switch[aria-checked="true"] > i {
+  transform: translateX(19px);
+  background: #FFFFFF;
+}
+
+/* ---------- 滚动条：细、克制、悬停才亮 ---------- */
+body.lp-app,
+body.lp-app * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+body.lp-app ::-webkit-scrollbar,
+body.lp-app::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+body.lp-app ::-webkit-scrollbar-track,
+body.lp-app::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.lp-app ::-webkit-scrollbar-thumb,
+body.lp-app::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+body.lp-app ::-webkit-scrollbar-thumb:hover,
+body.lp-app::-webkit-scrollbar-thumb:hover {
+  background: var(--lp-primary);
+}
+
+body.lp-app ::-webkit-scrollbar-corner { background: transparent; }
+
+/* 滚动条落在 padding 区内，视觉上贴住手机框右缘，不挤压内容 */
+body.lp-app .lp-screen {
+  scrollbar-gutter: auto;
+}
+
+/* 真机模式：手机里的滚动区本来就没有常驻滚动条，桌面预览也跟真机一致 */
+body.lp-app .lp-screen,
+body.lp-app .lp-rail,
+body.lp-app .lp-scroll-x,
+body.lp-app .lp-lyrics {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body.lp-app .lp-screen::-webkit-scrollbar,
+body.lp-app .lp-rail::-webkit-scrollbar,
+body.lp-app .lp-scroll-x::-webkit-scrollbar,
+body.lp-app .lp-lyrics::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 横向 chip 条不需要可见滚动条 */
+.lp-scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lp-scroll-x::-webkit-scrollbar { height: 0; }
+
+/* ---------- 焦点环 ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--lp-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lp-rise { opacity: 1; transform: none; animation: none; }
+  .lp-eq span, .lp-disc { animation: none; }
+  .lp-lyric { transition: none; }
+}

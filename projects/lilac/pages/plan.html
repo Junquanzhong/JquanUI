@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac 丁香 · 计划</title>
+<meta name="description" content="按日、周、月安排学习任务与目标。">
+<meta name="theme-color" content="#F7F5FF">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/li-theme.css?v=20261228-l3">
+<link rel="stylesheet" href="../design-system/tokens/li-ui.css?v=20261228-l3">
+<script src="../design-system/tokens/li.config.js?v=20261228-l3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/li-shell.js?v=20261228-l3" defer></script>
+</head>
+<body class="li-app">
+
+<div class="li-phone">
+  <div class="li-notch" aria-hidden="true"></div>
+  <div class="li-ambient" aria-hidden="true"></div>
+
+  <div class="li-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="li-screen relative z-10">
+
+    <header class="li-top li-rise li-rise-1">
+      <div class="min-w-0">
+        <p class="li-eyebrow">12 月 28 日 · 本周第 5 天</p>
+        <h1 class="li-title mt-1">学习计划</h1>
+      </div>
+      <button type="button" class="li-icon-btn" data-sheet-open="sheet-task" aria-label="新建任务"><i class="ph ph-plus"></i></button>
+    </header>
+
+    <div class="li-rise li-rise-2 mt-4">
+      <div class="li-seg" data-seg="planview">
+        <button type="button" role="tab" aria-selected="true">今天</button>
+        <button type="button" role="tab" aria-selected="false">本周</button>
+        <button type="button" role="tab" aria-selected="false">本月</button>
+      </div>
+    </div>
+
+    <section class="li-hero li-rise li-rise-2 mt-4 p-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold text-muted">本周目标</p>
+          <p class="li-num-lg mt-1.5 text-[32px] font-bold"><span data-count="8.4" data-count-dec="1"></span><span class="ml-1 text-sm font-semibold text-muted">/ 12 时</span></p>
+        </div>
+        <span class="li-badge li-badge-teal">已完成 70%</span>
+      </div>
+      <div class="li-bar mt-3.5"><i data-bar="70"></i></div>
+      <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold">
+        <span class="text-muted">还差 3.6 小时</span>
+        <span class="text-primary-deep">按当前节奏可提前 1 天完成</span>
+      </div>
+    </section>
+
+    <div class="li-rise li-rise-3 mt-4" data-week>
+      <div class="li-week">
+        <button type="button" class="li-week-day" data-week-day data-done="true" aria-selected="false"><span>一</span><b>22</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="true" aria-selected="false"><span>二</span><b>23</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="true" aria-selected="false"><span>三</span><b>24</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="false" aria-selected="false"><span>四</span><b>25</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="true" aria-selected="false"><span>五</span><b>26</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="false" aria-selected="false"><span>六</span><b>27</b></button>
+        <button type="button" class="li-week-day" data-week-day data-done="true" aria-selected="true"><span>日</span><b>28</b></button>
+      </div>
+    </div>
+
+    <div class="li-section li-rise li-rise-4">
+      <h2 class="li-section-title">今日安排</h2>
+      <span class="li-section-link">5 项 · 2 项已完成</span>
+    </div>
+
+    <div class="li-card li-rise li-rise-4 mt-3">
+
+      <div class="flex items-center gap-3 pb-3.5" data-checkable>
+        <span class="li-ord li-ord-on"><i class="ph ph-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold text-muted line-through">复习：矩阵特征值 · 12 题</p>
+          <p class="mt-0.5 text-[10px] font-semibold text-faint">08:30 – 08:55 · 25 分钟</p>
+        </div>
+        <button type="button" class="li-check" data-check aria-checked="true"><i class="ph ph-check"></i></button>
+      </div>
+
+      <div class="flex items-center gap-3 border-t border-line py-3.5" data-checkable>
+        <span class="li-ord li-ord-lime">2</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">第 3 章 · 向量空间精讲</p>
+          <p class="mt-0.5 text-[10px] font-semibold text-faint">11:00 – 11:45 · 视频 45 分钟</p>
+        </div>
+        <span class="li-badge li-badge-mint">进行中</span>
+      </div>
+
+      <div class="flex items-center gap-3 border-t border-line py-3.5" data-checkable>
+        <span class="li-ord">3</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">课后练习：特征向量 20 题</p>
+          <p class="mt-0.5 text-[10px] font-semibold text-faint">14:00 – 14:40 · 40 分钟</p>
+        </div>
+        <button type="button" class="li-check" data-check aria-checked="false"><i class="ph ph-check"></i></button>
+      </div>
+
+      <div class="flex items-center gap-3 border-t border-line py-3.5" data-checkable>
+        <span class="li-ord">4</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">英语阅读 · 真题两篇</p>
+          <p class="mt-0.5 text-[10px] font-semibold text-faint">19:30 – 20:15 · 45 分钟</p>
+        </div>
+        <button type="button" class="li-check" data-check aria-checked="false"><i class="ph ph-check"></i></button>
+      </div>
+
+      <div class="flex items-center gap-3 border-t border-line pt-3.5" data-checkable>
+        <span class="li-ord">5</span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">背诵：高频词 40 个</p>
+          <p class="mt-0.5 text-[10px] font-semibold text-faint">21:00 – 21:20 · 20 分钟</p>
+        </div>
+        <button type="button" class="li-check" data-check aria-checked="false"><i class="ph ph-check"></i></button>
+      </div>
+
+    </div>
+
+    <div class="li-section li-rise li-rise-5">
+      <h2 class="li-section-title">本周待办</h2>
+      <a href="calendar.html" class="li-section-link">打卡日历</a>
+    </div>
+
+    <div class="li-card li-rise li-rise-5 mt-3 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <span class="li-tile-i li-tint-violet"><i class="ph ph-book-open"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">完成第 3 章全部 12 讲</p>
+          <p class="mt-0.5 text-[10px] text-faint">还差 4 讲 · 周五前</p>
+        </div>
+        <span class="li-badge li-badge-violet">32%</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="li-tile-i li-tint-lime"><i class="ph ph-cards"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">清空错题本 24 题</p>
+          <p class="mt-0.5 text-[10px] text-faint">每日 6 题 · 周日复盘</p>
+        </div>
+        <span class="li-badge li-badge-lime">58%</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="li-tile-i li-tint-sky"><i class="ph ph-notebook"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold">整理线性代数知识卡片</p>
+          <p class="mt-0.5 text-[10px] text-faint">已写 14 张 · 目标 20 张</p>
+        </div>
+        <span class="li-badge li-badge-sky">70%</span>
+      </div>
+    </div>
+
+    <button type="button" class="li-btn li-rise li-rise-6 mt-5 w-full" data-sheet-open="sheet-task">
+      <i class="ph ph-plus"></i> 新建学习任务
+    </button>
+
+    <div class="h-20" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="li-dock-fade" aria-hidden="true"></div>
+  <nav class="li-dock" aria-label="主导航">
+    <a href="index.html" class="li-tab"><i class="ph ph-house li-tab-icon"></i>今日</a>
+    <a href="plan.html" class="li-tab li-tab-active"><i class="ph-fill ph-list-checks li-tab-icon"></i>计划</a>
+    <a href="focus.html" class="li-dock-fab" aria-label="开始专注"><i class="ph ph-play"></i></a>
+    <a href="stats.html" class="li-tab"><i class="ph ph-chart-line-up li-tab-icon"></i>数据</a>
+    <a href="profile.html" class="li-tab"><i class="ph ph-user li-tab-icon"></i>我的</a>
+  </nav>
+
+  <div class="li-veil" data-open="false"></div>
+
+  <section class="li-sheet" id="sheet-task" data-open="false" aria-label="新建学习任务">
+    <div class="li-sheet-bar" aria-hidden="true"></div>
+    <div class="flex items-center justify-between">
+      <h2 class="text-md font-semibold">新建学习任务</h2>
+      <button type="button" class="li-icon-btn size-8" data-sheet-close aria-label="关闭"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="mt-4">
+      <label class="text-xs font-semibold text-muted" for="task-title">任务名称</label>
+      <input id="task-title" class="li-field mt-1.5" type="text" placeholder="例如：复习矩阵特征值 12 题">
+    </div>
+
+    <div class="mt-3.5">
+      <p class="text-xs font-semibold text-muted">所属科目</p>
+      <div class="mt-1.5 grid grid-cols-3 gap-2">
+        <button type="button" class="li-chip justify-center">线性代数</button>
+        <button type="button" class="li-chip justify-center">英语</button>
+        <button type="button" class="li-chip justify-center">政治</button>
+      </div>
+    </div>
+
+    <div class="mt-3.5 grid grid-cols-2 gap-2">
+      <div>
+        <label class="text-xs font-semibold text-muted" for="task-start">开始</label>
+        <input id="task-start" class="li-field mt-1.5" type="time" value="14:00">
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-muted" for="task-len">时长</label>
+        <input id="task-len" class="li-field mt-1.5" type="text" value="40 分钟">
+      </div>
+    </div>
+
+    <div class="mt-3.5 flex items-center justify-between rounded-field border border-line bg-field px-4 py-3">
+      <span class="flex items-center gap-2 text-xs font-semibold text-ink-soft"><i class="ph ph-bell text-primary"></i> 开始前提醒我</span>
+      <button type="button" class="li-switch" data-switch role="switch" aria-checked="true"><i></i></button>
+    </div>
+
+    <button type="button" class="li-btn mt-4 w-full" data-sheet-close><i class="ph ph-check"></i> 加入今日计划</button>
+    <div class="h-2" aria-hidden="true"></div>
+  </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mint 薄荷 · 交易记录</title>
+<meta name="description" content="按日期分组的全部链上交易记录。">
+<meta name="theme-color" content="#06110C">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/mi-theme.css?v=20261228-m6">
+<link rel="stylesheet" href="../design-system/tokens/mi-ui.css?v=20261228-m6">
+<script src="../design-system/tokens/mi.config.js?v=20261228-m6"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/mi-shell.js?v=20261228-m6" defer></script>
+</head>
+<body class="mi-app">
+
+<div class="mi-phone">
+  <div class="mi-notch" aria-hidden="true"></div>
+  <div class="mi-ambient" aria-hidden="true"></div>
+
+  <div class="mi-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="mi-screen relative z-10">
+
+    <div class="mi-top mi-rise mi-rise-1">
+      <a href="index.html" class="mi-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-md font-semibold">交易记录</p>
+      <button type="button" class="mi-icon-btn" aria-label="筛选" data-sheet-open="sheet-txfilter"><i class="ph ph-funnel"></i></button>
+    </div>
+
+    <div class="mi-seg mi-rise mi-rise-2 mt-4" role="tablist" aria-label="交易类型" data-seg="tx">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="in">转入</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="out">转出</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="swap">兑换</button>
+    </div>
+
+    <div class="mi-metrics mi-rise mi-rise-3 mt-3">
+      <div class="mi-metric">
+        <p class="mi-metric-k">本月净流入</p>
+        <p class="mi-metric-v text-up">+$1,284.02</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">笔数</p>
+        <p class="mi-metric-v">38</p>
+      </div>
+      <div class="mi-metric">
+        <p class="mi-metric-k">手续费合计</p>
+        <p class="mi-metric-v">$1.42</p>
+      </div>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-3">
+      <h2 class="mi-section-title">今天</h2>
+      <span class="mi-section-link">3 笔</span>
+    </div>
+
+    <div class="mi-rise mi-rise-4 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="in">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] text-primary"><i class="ph ph-arrow-down-left"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">收到 MINT</p>
+          <p class="mt-0.5 text-xs text-faint">0x31b2…8f04 · 09:22</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-up">+520.00</p>
+      </a>
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="swap">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky/15 text-[15px] text-sky"><i class="ph ph-arrows-left-right"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">兑换 MINT → USDC</p>
+          <p class="mt-0.5 text-xs text-faint">1,200 → 1,178.42 · 08:40</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-ink">$1,178.42</p>
+      </a>
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="out">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-down/15 text-[15px] text-down"><i class="ph ph-arrow-up-right"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">转出 MINT</p>
+          <p class="mt-0.5 text-xs text-faint">0x7f3a…9c21 · 08:12</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-ink">-120.00</p>
+      </a>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-4">
+      <h2 class="mi-section-title">12 月 26 日</h2>
+      <span class="mi-section-link">2 笔</span>
+    </div>
+
+    <div class="mi-rise mi-rise-5 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="out">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-down/15 text-[15px] text-down"><i class="ph ph-arrow-up-right"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">卖出 MINT</p>
+          <p class="mt-0.5 text-xs text-faint">120 MINT → $99.60 · 17:05</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-ink">+$99.60</p>
+      </a>
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="in">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] text-primary"><i class="ph ph-lightning"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">质押奖励结算</p>
+          <p class="mt-0.5 text-xs text-faint">自动入账 · 00:00</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-lime">+6.24</p>
+      </a>
+    </div>
+
+    <div class="mi-section mi-rise mi-rise-5">
+      <h2 class="mi-section-title">12 月 24 日</h2>
+      <span class="mi-section-link">1 笔</span>
+    </div>
+
+    <div class="mi-rise mi-rise-6 mt-3 rounded-card border border-line bg-surface px-4 py-1">
+      <a href="tx.html" class="mi-row" data-seg-key="tx" data-tag="out">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-violet/15 text-[15px] text-violet"><i class="ph ph-shield-check"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold">撤销 dApp 授权</p>
+          <p class="mt-0.5 text-xs text-faint">mintswap.xyz · 14:26</p>
+        </div>
+        <p class="mi-amount text-sm font-bold text-faint">$0.00</p>
+      </a>
+    </div>
+
+    <p class="mi-rise mi-rise-6 mt-4 text-center text-xs text-faint">以上仅为最近 6 笔，历史记录按需加载</p>
+
+    <div class="h-28" data-spacer aria-hidden="true"></div>
+
+  </main>
+
+  <div class="mi-dock-fade" aria-hidden="true"></div>
+  <div class="relative z-30 grid grid-cols-2 gap-2.5 px-5 pb-6">
+    <button type="button" class="mi-btn-ghost py-3.5"><i class="ph ph-export"></i> 导出 CSV</button>
+    <a href="index.html" class="mi-btn py-3.5">回到资产</a>
+  </div>
+
+  <div class="mi-veil" data-open="false"></div>
+  <div class="mi-sheet" id="sheet-txfilter" data-open="false" role="dialog" aria-label="筛选">
+    <div class="mi-sheet-bar" aria-hidden="true"></div>
+    <h2 class="mt-1 text-md font-semibold">筛选</h2>
+    <p class="mt-3 text-xs font-semibold text-faint">网络</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <span class="mi-pill mi-pill-primary">Base</span>
+      <span class="mi-pill mi-pill-outline">以太坊</span>
+      <span class="mi-pill mi-pill-outline">Solana</span>
+      <span class="mi-pill mi-pill-outline">Bitcoin</span>
+    </div>
+    <p class="mt-4 text-xs font-semibold text-faint">状态</p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <span class="mi-pill mi-pill-teal">全部</span>
+      <span class="mi-pill mi-pill-outline">已确认</span>
+      <span class="mi-pill mi-pill-outline">待打包</span>
+      <span class="mi-pill mi-pill-outline">失败</span>
+    </div>
+    <button type="button" class="mi-btn mt-5 w-full" data-sheet-close>应用</button>
+  </div>
+</div>
+
+</body>
+</html>

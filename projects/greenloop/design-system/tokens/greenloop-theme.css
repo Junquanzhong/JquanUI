@@ -1,0 +1,1029 @@
+/* GreenLoop 主题：手机框、渐变卡、底部安全区 —— 这些是原子类表达不了的部分。
+   页面里不写 style，也不写 page-level <style>，全部收在这里。 */
+
+/* ---------- 展示壳：桌面居中手机，手机全屏 ---------- */
+body.gl-app {
+  position: relative;
+  padding: 28px 16px;
+  background-color: #0F1A14;
+  background-image:
+    radial-gradient(120% 90% at 12% 8%, rgba(18, 161, 80, 0.22), transparent 58%),
+    radial-gradient(90% 70% at 88% 92%, rgba(46, 155, 214, 0.16), transparent 60%),
+    radial-gradient(60% 50% at 50% 120%, rgba(123, 201, 111, 0.12), transparent 70%);
+}
+
+/* 桌面下手机框让位给视口高度（特异性必须压过 core 生成的 .h-\[844px\]） */
+@media (min-width: 461px) {
+  body.gl-app .gl-phone {
+    height: min(844px, calc(100dvh - 80px));
+  }
+}
+
+.gl-phone {
+  border: 9px solid #0B1410;
+  box-shadow: 0 40px 90px rgba(11, 20, 16, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  isolation: isolate;
+}
+
+/* 刘海 */
+.gl-notch {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 30;
+  width: 96px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0B1410;
+}
+
+/* 屏内容滚动条隐藏（移动端手感） */
+.gl-screen {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-y: contain;
+}
+
+.gl-screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* 折叠处渐隐：提示下方还有内容，滚到底由脚本摘掉 */
+.gl-screen[data-more='true'] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
+}
+
+/* ---------- 底部 tabbar：贴安全区 ---------- */
+.gl-tabbar {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 环保账单主卡：渐变 + 光斑 + 波纹 ---------- */
+.gl-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #16B45A 0%, #0E8A47 52%, #0A6E3A 100%);
+  box-shadow: 0 14px 30px rgba(10, 124, 59, 0.28);
+  color: #FFFFFF;
+}
+
+.gl-hero::before {
+  content: '';
+  position: absolute;
+  right: -46px;
+  top: -56px;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 68%);
+  pointer-events: none;
+}
+
+.gl-hero::after {
+  content: '';
+  position: absolute;
+  left: -30px;
+  bottom: -70px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.05), 0 0 0 46px rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+/* 账单里的小柱状图：7 天回收量 */
+.gl-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 34px;
+}
+
+.gl-spark-bar {
+  width: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.gl-spark-bar[data-peak='true'] {
+  background: #FFFFFF;
+}
+
+.gl-spark > .gl-spark-bar:nth-child(1) { height: 38%; }
+.gl-spark > .gl-spark-bar:nth-child(2) { height: 56%; }
+.gl-spark > .gl-spark-bar:nth-child(3) { height: 44%; }
+.gl-spark > .gl-spark-bar:nth-child(4) { height: 92%; }
+.gl-spark > .gl-spark-bar:nth-child(5) { height: 62%; }
+.gl-spark > .gl-spark-bar:nth-child(6) { height: 74%; }
+.gl-spark > .gl-spark-bar:nth-child(7) { height: 50%; }
+
+/* 进行中订单的进度条（三段进度用宽度表达） */
+.gl-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(18, 161, 80, 0.16);
+}
+
+.gl-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #12A150, #7BC96F);
+  transition: width 0.4s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.gl-progress-bar[data-step='1'] { width: 32%; }
+.gl-progress-bar[data-step='2'] { width: 62%; }
+.gl-progress-bar[data-step='3'] { width: 88%; }
+.gl-progress-bar[data-step='4'] { width: 100%; }
+
+/* ---------- 横滑价格卡 ---------- */
+.gl-price-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.gl-price-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 进入动效：卡片依次浮现 ---------- */
+@keyframes gl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gl-rise {
+  animation: gl-rise 0.42s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+}
+
+.gl-rise-1 { animation-delay: 0.02s; }
+.gl-rise-2 { animation-delay: 0.07s; }
+.gl-rise-3 { animation-delay: 0.12s; }
+.gl-rise-4 { animation-delay: 0.17s; }
+.gl-rise-5 { animation-delay: 0.22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-rise { animation: none; }
+}
+
+/* 明细列表：首行不留上边线 */
+.gl-list > .gl-row:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+/* ---------- 订单状态步骤条 ---------- */
+.gl-steps {
+  display: flex;
+  margin-top: 16px;
+}
+
+.gl-step {
+  position: relative;
+  flex: 1;
+  padding-top: 24px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #9AA8A0;
+}
+
+.gl-step::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #DCE6DD;
+}
+
+.gl-step:first-child::before {
+  display: none;
+}
+
+.gl-step::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: #DCE6DD;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gl-step[data-done='true'] {
+  color: #0A7C3B;
+  font-weight: 600;
+}
+
+.gl-step[data-done='true']::before,
+.gl-step[data-done='true']::after {
+  background: #12A150;
+}
+
+.gl-step[data-current='true']::after {
+  box-shadow: 0 0 0 4px rgba(18, 161, 80, 0.18);
+}
+
+html.dark .gl-step {
+  color: #6C8277;
+}
+
+html.dark .gl-step::before,
+html.dark .gl-step::after {
+  background: #2E4336;
+}
+
+html.dark .gl-step[data-done='true'] {
+  color: #8FE0AE;
+}
+
+html.dark .gl-step[data-done='true']::before,
+html.dark .gl-step[data-done='true']::after {
+  background: #12A150;
+}
+
+/* ---------- 商品缩略图（不走原子渐变） ---------- */
+.gl-thumb {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  font-size: 36px;
+}
+
+.gl-thumb[data-tone='amber'] {
+  background: linear-gradient(140deg, rgba(240, 160, 60, 0.22), rgba(240, 160, 60, 0.04));
+  color: #B87320;
+}
+
+.gl-thumb[data-tone='sky'] {
+  background: linear-gradient(140deg, rgba(46, 155, 214, 0.18), rgba(46, 155, 214, 0.04));
+  color: #2E84B4;
+}
+
+.gl-thumb[data-tone='green'] {
+  background: linear-gradient(140deg, rgba(18, 161, 80, 0.16), rgba(18, 161, 80, 0.04));
+  color: #0A7C3B;
+}
+
+.gl-thumb[data-tone='leaf'] {
+  background: linear-gradient(140deg, rgba(123, 201, 111, 0.26), rgba(123, 201, 111, 0.06));
+  color: #3F8A3C;
+}
+
+html.dark .gl-thumb[data-tone='amber'] { background: linear-gradient(140deg, rgba(240, 160, 60, 0.24), transparent); color: #F3C179; }
+html.dark .gl-thumb[data-tone='sky'] { background: linear-gradient(140deg, rgba(46, 155, 214, 0.24), transparent); color: #7FC4E8; }
+html.dark .gl-thumb[data-tone='green'] { background: linear-gradient(140deg, rgba(18, 161, 80, 0.26), transparent); color: #8FE0AE; }
+html.dark .gl-thumb[data-tone='leaf'] { background: linear-gradient(140deg, rgba(123, 201, 111, 0.26), transparent); color: #A7DE9C; }
+
+/* ---------- 七日价格走势 ---------- */
+.gl-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 76px;
+}
+
+.gl-chart > span {
+  flex: 1;
+  border-radius: 6px 6px 3px 3px;
+  background: rgba(18, 161, 80, 0.16);
+}
+
+.gl-chart > span[data-on='true'] {
+  background: linear-gradient(180deg, #16B45A, #0A7C3B);
+  box-shadow: 0 4px 12px rgba(10, 124, 59, 0.22);
+}
+
+.gl-chart > span:nth-child(1) { height: 42%; }
+.gl-chart > span:nth-child(2) { height: 58%; }
+.gl-chart > span:nth-child(3) { height: 48%; }
+.gl-chart > span:nth-child(4) { height: 66%; }
+.gl-chart > span:nth-child(5) { height: 54%; }
+.gl-chart > span:nth-child(6) { height: 72%; }
+.gl-chart > span:nth-child(7) { height: 96%; }
+
+html.dark .gl-chart > span {
+  background: rgba(18, 161, 80, 0.26);
+}
+
+/* 12 个月柱状 */
+.gl-chart[data-months='true'] > span:nth-child(1) { height: 34%; }
+.gl-chart[data-months='true'] > span:nth-child(2) { height: 46%; }
+.gl-chart[data-months='true'] > span:nth-child(3) { height: 40%; }
+.gl-chart[data-months='true'] > span:nth-child(4) { height: 58%; }
+.gl-chart[data-months='true'] > span:nth-child(5) { height: 52%; }
+.gl-chart[data-months='true'] > span:nth-child(6) { height: 66%; }
+.gl-chart[data-months='true'] > span:nth-child(7) { height: 74%; }
+.gl-chart[data-months='true'] > span:nth-child(8) { height: 62%; }
+.gl-chart[data-months='true'] > span:nth-child(9) { height: 70%; }
+.gl-chart[data-months='true'] > span:nth-child(10) { height: 84%; }
+.gl-chart[data-months='true'] > span:nth-child(11) { height: 78%; }
+.gl-chart[data-months='true'] > span:nth-child(12) { height: 96%; }
+
+/* ---------- 聊天输入栏 ---------- */
+.gl-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #E2E8E0;
+  background: #FFFFFF;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+
+html.dark .gl-composer {
+  border-color: #27392F;
+  background: #14211B;
+}
+
+.gl-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #EFF3EE;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #14201A;
+  outline: none;
+}
+
+.gl-input::placeholder {
+  color: #9AA8A0;
+}
+
+.gl-input:focus {
+  box-shadow: inset 0 0 0 1px rgba(18, 161, 80, 0.4);
+}
+
+html.dark .gl-input {
+  background: #1A2A22;
+  color: #EAF3ED;
+}
+
+/* 发送 / 圆形动作按钮
+   注意：core 的 button 基础样式会重置背景，选择器必须带元素名才稳。 */
+button.gl-send {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background-color: #12A150;
+  color: #FFFFFF;
+  font-size: 17px;
+  transition: transform 0.15s ease;
+}
+
+button.gl-send:active {
+  transform: scale(0.94);
+}
+
+/* ---------- 构成占比条 ---------- */
+.gl-bar {
+  display: block;
+  width: 92px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #EFF3EE;
+}
+
+.gl-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #12A150;
+}
+
+.gl-bar[data-v='10'] > i { width: 10%; background: #F0A03C; }
+.gl-bar[data-v='16'] > i { width: 16%; background: #7BC96F; }
+.gl-bar[data-v='28'] > i { width: 28%; background: #2E9BD6; }
+.gl-bar[data-v='46'] > i { width: 46%; background: #12A150; }
+
+html.dark .gl-bar {
+  background: #1A2A22;
+}
+
+/* 骨架宽度档位 */
+.gl-skeleton[data-w='25'] { width: 25%; }
+.gl-skeleton[data-w='40'] { width: 40%; }
+.gl-skeleton[data-w='60'] { width: 60%; }
+.gl-skeleton[data-w='80'] { width: 80%; }
+.gl-skeleton[data-w='100'] { width: 100%; }
+
+/* ---------- 设置行与开关 ---------- */
+.gl-setrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EDF1EC;
+}
+
+.gl-setrow:last-child {
+  border-bottom: 0;
+}
+
+html.dark .gl-setrow {
+  border-color: #22332A;
+}
+
+.gl-switch {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  border-radius: 999px;
+  background: #D8E2D9;
+  transition: background-color 0.2s ease;
+}
+
+.gl-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(20, 32, 26, 0.2);
+  transition: transform 0.22s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.gl-switch[aria-checked='true'] {
+  background: #12A150;
+}
+
+.gl-switch[aria-checked='true']::after {
+  transform: translateX(19px);
+}
+
+html.dark .gl-switch {
+  background: #2E4336;
+}
+
+html.dark .gl-switch[aria-checked='true'] {
+  background: #12A150;
+}
+
+/* ---------- 成就徽章 ---------- */
+.gl-medal {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 76px;
+  text-align: center;
+  font-size: 10px;
+  color: #6B7A72;
+}
+
+.gl-medal-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, #16B45A, #0A6E3A);
+  box-shadow: 0 8px 18px rgba(10, 124, 59, 0.24);
+}
+
+.gl-medal[data-locked='true'] .gl-medal-icon {
+  background: #E7EFE6;
+  color: #A9BBA9;
+  box-shadow: none;
+}
+
+html.dark .gl-medal {
+  color: #9BB0A4;
+}
+
+html.dark .gl-medal[data-locked='true'] .gl-medal-icon {
+  background: #1A2A22;
+  color: #4F6659;
+}
+
+/* ---------- 分段筛选 chip ---------- */
+.gl-seg {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.gl-seg::-webkit-scrollbar {
+  display: none;
+}
+
+.gl-seg-item {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #EFF3EE;
+  font-size: 12px;
+  color: #6B7A72;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.gl-seg-item[aria-selected='true'] {
+  background: #12A150;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+html.dark .gl-seg-item {
+  background: #1A2A22;
+  color: #9BB0A4;
+}
+
+html.dark .gl-seg-item[aria-selected='true'] {
+  background: #12A150;
+  color: #FFFFFF;
+}
+
+/* ---------- 消息 / 会话项 ---------- */
+.gl-msg {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EDF1EC;
+}
+
+.gl-msg:last-child {
+  border-bottom: 0;
+}
+
+html.dark .gl-msg {
+  border-color: #22332A;
+}
+
+.gl-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E5573F;
+}
+
+/* 未读角标：列表里走流内，不依赖绝对定位 */
+.gl-unread {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #E5573F;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+/* ---------- 聊天气泡 ---------- */
+.gl-bubble {
+  max-width: 78%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.gl-bubble-in {
+  border-bottom-left-radius: 5px;
+  background: #FFFFFF;
+  color: #14201A;
+  box-shadow: 0 1px 4px rgba(20, 32, 26, 0.05);
+}
+
+.gl-bubble-out {
+  margin-left: auto;
+  border-bottom-right-radius: 5px;
+  background: #12A150;
+  color: #FFFFFF;
+}
+
+html.dark .gl-bubble-in {
+  background: #14211B;
+  color: #EAF3ED;
+}
+
+/* ---------- 扫码取景框 ---------- */
+.gl-scanbox {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(80% 60% at 50% 20%, rgba(18, 161, 80, 0.22), transparent 70%),
+    linear-gradient(160deg, #1B2C22, #0C1611);
+}
+
+.gl-scanbox::before {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gl-scanline {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #7BC96F, transparent);
+  box-shadow: 0 0 18px rgba(123, 201, 111, 0.8);
+  animation: gl-scan 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+@keyframes gl-scan {
+  from { top: 22%; }
+  to { top: 76%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-scanline { animation: none; top: 48%; }
+}
+
+.gl-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #7BC96F;
+}
+
+.gl-corner-tl { left: 16%; top: 16%; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.gl-corner-tr { right: 16%; top: 16%; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.gl-corner-bl { left: 16%; bottom: 16%; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.gl-corner-br { right: 16%; bottom: 16%; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+/* ---------- 环形进度（等级 / 年报） ---------- */
+.gl-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: conic-gradient(#12A150 var(--gl-ring, 68%), #E3ECE3 0);
+}
+
+.gl-ring::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.gl-ring > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gl-ring[data-pct='25'] { --gl-ring: 25%; }
+.gl-ring[data-pct='50'] { --gl-ring: 50%; }
+.gl-ring[data-pct='68'] { --gl-ring: 68%; }
+.gl-ring[data-pct='75'] { --gl-ring: 75%; }
+.gl-ring[data-pct='90'] { --gl-ring: 90%; }
+
+html.dark .gl-ring {
+  background: conic-gradient(#12A150 var(--gl-ring, 68%), #22332A 0);
+}
+
+html.dark .gl-ring::after {
+  background: #14211B;
+}
+
+/* ---------- 骨架屏 ---------- */
+.gl-skeleton {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #EDF1EC 25%, #F6F8F5 37%, #EDF1EC 63%);
+  background-size: 400% 100%;
+  animation: gl-shimmer 1.4s ease infinite;
+}
+
+html.dark .gl-skeleton {
+  background: linear-gradient(90deg, #1A2A22 25%, #22332A 37%, #1A2A22 63%);
+  background-size: 400% 100%;
+}
+
+@keyframes gl-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* 地图占位：网格 + 道路 */
+.gl-map {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #E9F0E8, #DDE9DF 60%, #D3E3D6);
+}
+
+.gl-map::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.7) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transform: rotate(-8deg);
+}
+
+.gl-map-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 6px;
+  transform: rotate(-45deg);
+  background: #12A150;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(10, 124, 59, 0.35);
+}
+
+.gl-map-pin > i {
+  transform: rotate(45deg);
+  font-size: 15px;
+}
+
+.gl-map-pin[data-muted='true'] {
+  background: #FFFFFF;
+  color: #12A150;
+}
+
+/* ---------- 品类选择：可点选的方块 ---------- */
+.gl-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 12px;
+  border: 1px solid #E2E8E0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  font-size: 11px;
+  color: #6B7A72;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.gl-pick:active {
+  transform: scale(0.97);
+}
+
+.gl-pick .gl-pick-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(18, 161, 80, 0.1);
+  color: #12A150;
+  font-size: 18px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.gl-pick[aria-pressed='true'] {
+  border-color: #12A150;
+  background: rgba(18, 161, 80, 0.06);
+  color: #0A7C3B;
+  box-shadow: 0 0 0 3px rgba(18, 161, 80, 0.12);
+}
+
+.gl-pick[aria-pressed='true'] .gl-pick-icon {
+  background: #12A150;
+  color: #FFFFFF;
+}
+
+html.dark .gl-pick {
+  border-color: #27392F;
+  background: #14211B;
+  color: #9BB0A4;
+}
+
+html.dark .gl-pick[aria-pressed='true'] {
+  border-color: #12A150;
+  background: rgba(18, 161, 80, 0.16);
+  color: #8FE0AE;
+}
+
+/* ---------- 时段/日期 chip ---------- */
+.gl-time {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 4px;
+  border: 1px solid #E2E8E0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  font-size: 12px;
+  color: #6B7A72;
+  transition: all 0.18s ease;
+}
+
+.gl-time[aria-pressed='true'] {
+  border-color: #12A150;
+  background: #12A150;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+html.dark .gl-time {
+  border-color: #27392F;
+  background: #14211B;
+  color: #9BB0A4;
+}
+
+html.dark .gl-time[aria-pressed='true'] {
+  border-color: #12A150;
+  background: #12A150;
+  color: #FFFFFF;
+}
+
+/* ---------- 底部固定操作条 ---------- */
+.gl-actionbar {
+  border-top: 1px solid #E2E8E0;
+  background: #FFFFFF;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+
+html.dark .gl-actionbar {
+  border-color: #27392F;
+  background: #14211B;
+}
+
+/* 步进器 */
+.gl-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #E2E8E0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.gl-stepper button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #6B7A72;
+  transition: background-color 0.15s ease;
+}
+
+.gl-stepper button:active {
+  background: #EFF3EE;
+}
+
+.gl-stepper output {
+  min-width: 52px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #14201A;
+}
+
+html.dark .gl-stepper {
+  border-color: #27392F;
+  background: #101C16;
+}
+
+html.dark .gl-stepper output {
+  color: #EAF3ED;
+}
+
+/* 上传占位格 */
+.gl-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  border: 1px dashed #C9D4CB;
+  border-radius: 14px;
+  background: #FAFCF9;
+  color: #9AA8A0;
+  font-size: 10px;
+}
+
+html.dark .gl-upload {
+  border-color: #2E4336;
+  background: #101C16;
+  color: #6C8277;
+}
+
+/* 已上传照片位：浅绿渐层 + 居中主体 + 底部文件名条 */
+.gl-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #EAF2E8 0%, #CFE2CF 100%);
+  color: #4C7A58;
+}
+
+.gl-photo figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 4px 0;
+  background: rgba(6, 22, 14, 0.42);
+  color: #FFFFFF;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+html.dark .gl-photo {
+  background: linear-gradient(150deg, #16241D 0%, #1E3327 100%);
+  color: #9BD0AE;
+}
+
+/* ---------- 深色兜底：页面里裸用的白底/分割线走 token ---------- */
+body.ce-page,
+html.dark body {
+  background-color: #0B1410;
+  color: #EAF3ED;
+}
+
+html.dark .bg-white,
+html.dark .bg-surface { background-color: #14211B; }
+html.dark .bg-surface-soft { background-color: #1A2A22; }
+html.dark .border-line { border-color: #27392F; }
+html.dark .bg-line { background-color: #27392F; }
+html.dark .text-ink { color: #EAF3ED; }
+html.dark .text-muted { color: #9BB0A4; }
+html.dark .text-faint { color: #6C8277; }
+
+/* ---------- 键盘焦点：移动端也不该看不见 ---------- */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #12A150;
+  outline-offset: 2px;
+}
+
+html.dark :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #7BC96F;
+}
+
+/* ---------- 手机全屏：小屏去掉展示壳 ---------- */
+@media (max-width: 460px) {
+  body.gl-app {
+    padding: 0;
+    background-color: #F5F7F4;
+    background-image: none;
+  }
+
+  html.dark body.gl-app {
+    background-color: #0B1410;
+  }
+
+  body.gl-app .gl-phone {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .gl-notch {
+    display: none;
+  }
+}

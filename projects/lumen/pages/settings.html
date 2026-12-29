@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮光 Lumen · 外观与设置</title>
+<meta name="description" content="浮光 Lumen 设置页：三套主题实时切换、无损音质、离线下载与定时关闭。">
+<meta name="theme-color" content="#0B0910">
+<script>try{var t=localStorage.getItem("lp-theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/lumen-theme.css?v=20261227-a4">
+<script src="../design-system/tokens/lumen.config.js?v=20261227-a1"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/lp-shell.js?v=20261227-a1" defer></script>
+</head>
+<body class="lp-app">
+
+<div class="lp-phone">
+  <div class="lp-notch" aria-hidden="true"></div>
+
+  <div class="lp-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="lp-screen">
+
+    <header class="lp-top lp-rise lp-rise-1">
+      <a href="profile.html" class="lp-icon-btn" aria-label="返回我的">
+        <i class="ph ph-caret-left text-lg"></i>
+      </a>
+      <h1 class="text-[15px] font-semibold">设置</h1>
+      <span class="size-10" aria-hidden="true"></span>
+    </header>
+
+    <!-- 外观：三套主题 -->
+    <section class="lp-rise lp-rise-2 mt-6" aria-labelledby="theme-title">
+      <div class="lp-section mt-0">
+        <h2 id="theme-title" class="lp-section-title">外观</h2>
+        <span class="lp-section-link">即时生效</span>
+      </div>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-faint">三套渐变跟随整屏切换：背景光、进度条、播放键、封面光雾一起变。</p>
+
+      <div class="mt-3 grid grid-cols-3 gap-2.5" role="group" aria-label="主题选择">
+        <button type="button" class="lp-theme-opt" data-theme-opt="aurora" aria-pressed="true">
+          <span class="lp-theme-swatch" aria-hidden="true"></span>
+          <span class="text-[12px] font-medium">极光</span>
+          <span class="text-[10px] text-faint">粉紫</span>
+        </button>
+        <button type="button" class="lp-theme-opt" data-theme-opt="tide" aria-pressed="false">
+          <span class="lp-theme-swatch" aria-hidden="true"></span>
+          <span class="text-[12px] font-medium">潮汐</span>
+          <span class="text-[10px] text-faint">蓝青</span>
+        </button>
+        <button type="button" class="lp-theme-opt" data-theme-opt="ember" aria-pressed="false">
+          <span class="lp-theme-swatch" aria-hidden="true"></span>
+          <span class="text-[12px] font-medium">余烬</span>
+          <span class="text-[10px] text-faint">橙粉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 音质 -->
+    <section class="lp-rise lp-rise-3 mt-7" aria-labelledby="quality-title">
+      <h2 id="quality-title" class="lp-section-title">音质与播放</h2>
+      <div class="lp-card mt-3 p-0">
+        <div class="flex items-center justify-between gap-3 px-4 py-3.5">
+          <div>
+            <p class="text-[13px] font-medium">无损音质</p>
+            <p class="mt-0.5 text-[11px] text-faint">FLAC 24bit / 48kHz，每小时约 180MB</p>
+          </div>
+          <span class="lp-switch" role="switch" aria-checked="true" aria-label="无损音质" data-switch>
+            <i></i>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3.5">
+          <div>
+            <p class="text-[13px] font-medium">Wi-Fi 下自动续播</p>
+            <p class="mt-0.5 text-[11px] text-faint">从上次中断的位置继续</p>
+          </div>
+          <span class="lp-switch" role="switch" aria-checked="true" aria-label="Wi-Fi 下自动续播" data-switch>
+            <i></i>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3.5">
+          <div>
+            <p class="text-[13px] font-medium">仅 Wi-Fi 下载</p>
+            <p class="mt-0.5 text-[11px] text-faint">已用 1.2 GB · 剩余 8.4 GB</p>
+          </div>
+          <span class="lp-switch" role="switch" aria-checked="false" aria-label="仅 Wi-Fi 下载" data-switch>
+            <i></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 定时关闭 -->
+    <section class="mt-7" aria-labelledby="timer-title">
+      <h2 id="timer-title" class="lp-section-title">定时关闭</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" class="lp-chip lp-chip-off">关闭</button>
+        <button type="button" class="lp-chip lp-chip-on">30 分钟</button>
+        <button type="button" class="lp-chip lp-chip-off">60 分钟</button>
+        <button type="button" class="lp-chip lp-chip-off">播完本张专辑</button>
+      </div>
+    </section>
+
+    <!-- 账号与关于 -->
+    <section class="mt-7" aria-labelledby="about-title">
+      <h2 id="about-title" class="lp-section-title">账号与关于</h2>
+      <div class="lp-card mt-3 p-0">
+        <a href="profile.html" class="flex items-center justify-between gap-3 px-4 py-3.5">
+          <span class="text-[13px]">会员与订阅</span>
+          <span class="flex items-center gap-1 text-[11px] text-faint">Lumen Plus · 2027-03 到期 <i class="ph ph-caret-right"></i></span>
+        </a>
+        <a href="states.html" class="flex items-center justify-between gap-3 border-t border-line px-4 py-3.5">
+          <span class="text-[13px]">离线与存储</span>
+          <span class="flex items-center gap-1 text-[11px] text-faint">1.2 GB <i class="ph ph-caret-right"></i></span>
+        </a>
+        <div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3.5">
+          <span class="text-[13px]">版本</span>
+          <span class="text-[11px] text-faint">1.0.0 (20261227)</span>
+        </div>
+      </div>
+      <p class="mt-4 text-center text-[10px] leading-relaxed text-faint">浮光 Lumen · 演示项目<br>JquanUI 4.75 构建</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* 开关演示：点击切换 aria-checked，样式由 .lp-switch 负责 */
+(function () {
+  var list = document.querySelectorAll('[data-switch]');
+  for (var i = 0; i < list.length; i++) {
+    list[i].addEventListener('click', function () {
+      var on = this.getAttribute('aria-checked') === 'true';
+      this.setAttribute('aria-checked', String(!on));
+    });
+  }
+})();
+</script>
+</body>
+</html>

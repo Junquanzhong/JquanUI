@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伏特 Volt · 通知</title>
+<meta name="description" content="伏特 Volt 消息中心：充电完成、占位提醒、优惠活动与系统通知。">
+<meta name="theme-color" content="#050A14">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/volt-theme.css?v=20261227-v5">
+<script src="../design-system/tokens/volt.config.js?v=20261227-v5"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/vt-shell.js?v=20261227-v5" defer></script>
+</head>
+<body class="vt-app">
+
+<div class="vt-phone">
+  <div class="vt-notch" aria-hidden="true"></div>
+  <div class="vt-ambient" aria-hidden="true"></div>
+
+  <div class="vt-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="vt-screen relative z-10">
+
+    <header class="vt-top vt-rise vt-rise-1">
+      <a href="index.html" class="vt-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="text-[15px] font-semibold">通知</h1>
+      <button type="button" class="vt-icon-btn" aria-label="全部已读"><i class="ph ph-checks"></i></button>
+    </header>
+
+    <div class="vt-seg vt-rise vt-rise-2 mt-4" data-seg>
+      <button type="button" aria-selected="true">全部</button>
+      <button type="button" aria-selected="false">充电</button>
+      <button type="button" aria-selected="false">活动</button>
+      <button type="button" aria-selected="false">系统</button>
+    </div>
+
+    <p class="vt-eyebrow vt-rise vt-rise-3 mt-5">今天</p>
+
+    <div class="vt-rise vt-rise-3 mt-2 flex flex-col gap-2.5">
+
+      <a href="receipt.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-volt/12 text-[15px] text-volt"><i class="ph ph-check-circle"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">充电完成</p>
+            <span class="size-1.5 shrink-0 rounded-full bg-primary"></span>
+            <span class="ml-auto text-[9.5px] text-faint">21:46</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">观海路超充站 A1 已充电 41.28 kWh，实付 ¥28.74，已从钱包扣款。</p>
+        </div>
+      </a>
+
+      <a href="charging.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-amber/12 text-[15px] text-amber"><i class="ph ph-timer"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">占位费提醒</p>
+            <span class="size-1.5 shrink-0 rounded-full bg-primary"></span>
+            <span class="ml-auto text-[9.5px] text-faint">21:12</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">您的车辆已充满 15 分钟仍未移车，10 分钟后将按 0.5 元/分钟计费。</p>
+        </div>
+      </a>
+
+      <a href="coupons.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[15px] text-primary"><i class="ph ph-ticket"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">4 张优惠券即将到期</p>
+            <span class="ml-auto text-[9.5px] text-faint">09:30</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">服务费 5 折券与夜充专享价将于 12 月 31 日过期，记得使用。</p>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="vt-eyebrow vt-rise vt-rise-4 mt-5">更早</p>
+
+    <div class="vt-rise vt-rise-4 mt-2 flex flex-col gap-2.5">
+
+      <a href="plan.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-[15px] text-primary"><i class="ph ph-crown-simple"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">会员额度已用 72%</p>
+            <span class="ml-auto text-[9.5px] text-faint">12 月 25 日</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">本月已用 144 / 200 kWh，超出部分按普通价计费。</p>
+        </div>
+      </a>
+
+      <div class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/6 text-[15px] text-muted"><i class="ph ph-device-mobile"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">新设备登录</p>
+            <span class="ml-auto text-[9.5px] text-faint">12 月 23 日</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">iPhone 16 Pro · 宁波 · 若非本人操作请立即修改密码。</p>
+        </div>
+      </div>
+
+      <a href="wallet.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-volt/12 text-[15px] text-volt"><i class="ph ph-plus"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">充值成功</p>
+            <span class="ml-auto text-[9.5px] text-faint">12 月 25 日</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">钱包充值 ¥200.00 已到账，当前余额 ¥328.60。</p>
+        </div>
+      </a>
+
+      <a href="support.html" class="vt-card flex items-start gap-3">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/6 text-[15px] text-muted"><i class="ph ph-wrench"></i></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <p class="text-[12.5px] font-semibold">B1 桩维护公告</p>
+            <span class="ml-auto text-[9.5px] text-faint">12 月 20 日</span>
+          </div>
+          <p class="mt-1 text-[10.5px] leading-relaxed text-muted">观海路超充站 B1 桩因模块故障暂停服务，预计 12 月 30 日恢复。</p>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="mt-5 text-center text-[10px] text-faint">仅显示最近 30 天通知</p>
+
+  </main>
+
+  <div class="vt-dock-fade" aria-hidden="true"></div>
+  <nav class="vt-dock" aria-label="主导航">
+    <a href="index.html" class="vt-tab vt-tab-active" aria-current="page"><i class="ph ph-house vt-tab-icon"></i>首页</a>
+    <a href="map.html" class="vt-tab"><i class="ph ph-navigation-arrow vt-tab-icon"></i>地图</a>
+    <a href="scan.html" class="vt-dock-fab" aria-label="扫码充电"><i class="ph ph-qr-code"></i></a>
+    <a href="history.html" class="vt-tab"><i class="ph ph-clock-counter-clockwise vt-tab-icon"></i>记录</a>
+    <a href="me.html" class="vt-tab"><i class="ph ph-user vt-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

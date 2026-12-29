@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡光 Halo · 体重与体成分</title>
+<meta name="description" content="体重曲线、体脂率、BMI 与目标进度。">
+<meta name="theme-color" content="#F2F6FC">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/halo-theme.css?v=20261227-h9">
+<script src="../design-system/tokens/halo.config.js?v=20261227-h9"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ha-shell.js?v=20261227-h9" defer></script>
+</head>
+<body class="ha-app">
+
+<div class="ha-phone">
+  <div class="ha-notch" aria-hidden="true"></div>
+  <div class="ha-ambient" aria-hidden="true"></div>
+
+  <div class="ha-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-sm">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="ha-screen relative z-10 pb-28">
+
+    <header class="ha-top ha-rise ha-rise-1">
+      <a href="index.html" class="ha-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <h1 class="ha-title">体重</h1>
+      <button type="button" class="ha-icon-btn" aria-label="历史"><i class="ph ph-clock-counter-clockwise"></i></button>
+    </header>
+
+    <section class="ha-rise ha-rise-2 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-xs text-faint">今早空腹</p>
+          <p class="ha-num mt-1 text-[34px] font-semibold leading-none">68.4<span class="ml-1 text-sm font-normal text-faint">kg</span></p>
+        </div>
+        <div class="text-right">
+          <span class="ha-badge ha-badge-mint"><i class="ph ph-trend-down"></i> 7 天 −0.6</span>
+          <p class="mt-1.5 text-[9.5px] text-faint">目标 65.0 · 还差 3.4 kg</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="ha-seg" data-seg>
+          <button type="button" data-key="week" aria-selected="true">7 天</button>
+          <button type="button" data-key="month" aria-selected="false">30 天</button>
+          <button type="button" data-key="year" aria-selected="false">半年</button>
+        </div>
+      </div>
+
+      <div class="relative mt-3 h-[132px]">
+        <svg viewBox="0 0 308 120" class="h-full w-full" preserveAspectRatio="none" role="img" aria-label="体重趋势曲线">
+          <defs>
+            <linearGradient id="haArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2F6BFF" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2F6BFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path data-series-area d="M0,24 C22,28 34,46 58,54 C82,62 104,56 128,66 C152,76 176,80 200,74 C224,68 246,82 270,88 C288,92 300,94 308,96 L308,120 L0,120 Z" fill="url(#haArea)"/>
+          <path data-series-path d="M0,24 C22,28 34,46 58,54 C82,62 104,56 128,66 C152,76 176,80 200,74 C224,68 246,82 270,88 C288,92 300,94 308,96" fill="none" stroke="#2F6BFF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="308" cy="96" r="4" fill="#2F6BFF"/>
+          <circle cx="308" cy="96" r="8" fill="#2F6BFF" opacity="0.16"/>
+        </svg>
+      </div>
+      <div class="mt-1 flex justify-between text-[9px] text-faint">
+        <span>12/21</span><span>12/23</span><span>12/25</span><span>今早</span>
+      </div>
+    </section>
+
+    <div class="ha-rise ha-rise-3 mt-3 grid grid-cols-3 gap-2 ha-stat-tight">
+      <div class="ha-stat">
+        <span class="ha-stat-k"><i class="ph ph-gauge"></i> BMI</span>
+        <span class="ha-stat-v">22.1</span>
+        <span class="text-[9px] text-mint">正常</span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k"><i class="ph ph-drop-half"></i> 体脂</span>
+        <span class="ha-stat-v">18.6<span class="ha-stat-u">%</span></span>
+        <span class="text-[9px] text-faint">较上次 −0.3</span>
+      </div>
+      <div class="ha-stat">
+        <span class="ha-stat-k"><i class="ph ph-barbell"></i> 骨骼肌</span>
+        <span class="ha-stat-v">31.2<span class="ha-stat-u"> kg</span></span>
+        <span class="text-[9px] text-mint">+0.2</span>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-4">
+      <h2 class="ha-section-title">体成分</h2>
+      <span class="text-xs text-faint">体脂秤同步</span>
+    </div>
+
+    <div class="ha-rise ha-rise-4 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center gap-4">
+        <div class="ha-ring size-[118px]">
+          <svg viewBox="0 0 120 120" role="img" aria-label="体脂 18.6%，目标区间 15–20%">
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="52" stroke-width="8" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-violet" cx="60" cy="60" r="52" stroke-width="8" pathLength="100" data-arc="62"/>
+            <circle class="ha-arc ha-arc-track" cx="60" cy="60" r="40" stroke-width="8" pathLength="100" stroke-dasharray="100 100"/>
+            <circle class="ha-arc ha-arc-sky" cx="60" cy="60" r="40" stroke-width="8" pathLength="100" data-arc="74"/>
+          </svg>
+          <div class="ha-ring-center">
+            <p class="ha-num text-[17px] font-semibold leading-none">18.6</p>
+            <p class="mt-0.5 text-[8.5px] text-faint">% 体脂</p>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1 flex flex-col gap-2.5">
+          <div>
+            <p class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-[8px] text-violet"></i> 体脂率</span>
+              <span class="ha-num font-semibold">18.6%</span>
+            </p>
+            <div class="ha-bar ha-bar-thin mt-1.5"><i data-bar="62"></i></div>
+            <p class="mt-1 text-[9px] text-faint">目标区间 15–20%，目前在区间内</p>
+          </div>
+          <div>
+            <p class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1.5 text-muted"><i class="ph-fill ph-circle text-[8px] text-sky"></i> 肌肉量</span>
+              <span class="ha-num font-semibold">31.2 kg</span>
+            </p>
+            <div class="ha-bar ha-bar-thin mt-1.5"><i data-bar="74"></i></div>
+            <p class="mt-1 text-[9px] text-faint">近 30 天稳步上升，减脂没有掉肌肉</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-5">
+      <h2 class="ha-section-title">目标进度</h2>
+      <a href="plan.html" class="ha-section-link">改目标 <i class="ph ph-caret-right"></i></a>
+    </div>
+
+    <div class="ha-rise ha-rise-5 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center justify-between text-xs text-faint">
+        <span>起点 72.0 kg</span>
+        <span>目标 65.0 kg</span>
+      </div>
+      <div class="relative mt-2.5">
+        <div class="ha-bar"><i data-bar="51"></i></div>
+      </div>
+      <div class="mt-2 flex items-center justify-between text-xs">
+        <span class="ha-num font-semibold text-ink">已完成 3.6 kg</span>
+        <span class="text-faint">预计 03/18 达成</span>
+      </div>
+    </div>
+
+    <div class="ha-section ha-rise ha-rise-6">
+      <h2 class="ha-section-title">记录体重</h2>
+    </div>
+
+    <div class="ha-rise ha-rise-6 mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2" data-step="0.1" data-step-min="30" data-step-max="200" data-step-dec="1">
+          <button type="button" class="ha-icon-btn border border-line bg-surface" data-step-dir="down" aria-label="减少"><i class="ph ph-minus"></i></button>
+          <p class="ha-num min-w-[92px] text-center text-[24px] font-semibold"><span data-step-value>68.4</span><span class="ml-0.5 text-xs font-normal text-faint">kg</span></p>
+          <button type="button" class="ha-icon-btn border border-line bg-surface" data-step-dir="up" aria-label="增加"><i class="ph ph-plus"></i></button>
+        </div>
+        <button type="button" class="ha-btn"><i class="ph ph-check"></i> 保存</button>
+      </div>
+      <p class="mt-2.5 text-[9.5px] leading-relaxed text-faint">建议固定在早起、空腹、排空后称重，同一天波动超过 0.5 kg 多为水分。</p>
+    </div>
+
+  </main>
+
+  <div class="ha-dock-fade" aria-hidden="true"></div>
+  <nav class="ha-dock" aria-label="主导航">
+    <a href="index.html" class="ha-tab"><i class="ph ph-house ha-tab-icon"></i>今日</a>
+    <a href="diary.html" class="ha-tab"><i class="ph ph-notebook ha-tab-icon"></i>日记</a>
+    <a href="scan.html" class="ha-dock-fab" aria-label="拍餐记录"><i class="ph ph-camera"></i></a>
+    <a href="trend.html" class="ha-tab"><i class="ph ph-chart-line-up ha-tab-icon"></i>趋势</a>
+    <a href="profile.html" class="ha-tab"><i class="ph ph-user ha-tab-icon"></i>我的</a>
+  </nav>
+</div>
+
+</body>
+</html>

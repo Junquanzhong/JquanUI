@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "version": "4.75",
+      "date": "12 Dec 2026",
+      "kind": "Shipped",
+      "title": "Per-tenant theming without a rebuild",
+      "items": [
+        "Brand tokens resolve at request time, so a new customer subdomain ships in minutes instead of a build.",
+        "Favicon, sender identity and document letterhead follow the same token set — one place to change, three places that obey."
+      ]
+    },
+    {
+      "version": "4.74",
+      "date": "21 Nov 2026",
+      "kind": "Improved",
+      "title": "Queue depth is now an alarm, not a graph",
+      "items": [
+        "Alerts fire at 40% of capacity, with the offending connector named in the payload.",
+        "Backlog drains are logged as an event on the customer's own status timeline."
+      ]
+    },
+    {
+      "version": "4.73",
+      "date": "7 Nov 2026",
+      "kind": "Fixed",
+      "title": "Connector retry storm, cause and cap",
+      "items": [
+        "Exponential backoff with a jittered per-connector cap, shipped the day after the incident.",
+        "Regression fixture replayed the exact batch that saturated the queue; it now drains in ninety seconds."
+      ]
+    },
+    {
+      "version": "4.72",
+      "date": "17 Oct 2026",
+      "kind": "Shipped",
+      "title": "Offline visit merge, additive by default",
+      "items": [
+        "Field evidence queues locally and merges additively on reconnect; only two fields can disagree, and both raise a banner.",
+        "Conflict resolution is a screen with both values and a timestamp, not a support ticket."
+      ]
+    },
+    {
+      "version": "4.71",
+      "date": "2 Oct 2026",
+      "kind": "Shipped",
+      "title": "Invoice archives stream instead of buffer",
+      "items": [
+        "Archive reads pre-warm on portal session start and fall back to streaming after twenty seconds.",
+        "Cold-storage regions no longer block a PDF behind an eight-second budget."
+      ]
+    },
+    {
+      "version": "4.70",
+      "date": "19 Sep 2026",
+      "kind": "Improved",
+      "title": "The audit trail names the person",
+      "items": [
+        "Every write records the human, the group and the session — not just the service account.",
+        "Exports carry the same identity, so a customer's own auditor can follow one order end to end."
+      ]
+    }
+  ]
+}

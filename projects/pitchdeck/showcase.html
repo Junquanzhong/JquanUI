@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="pd-i18n-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study — Pitch Deck Studio</title>
+  <meta name="description" content="How an eight-slide pitch deck became a thirty-four-page enterprise portal on JquanUI atoms — with 95% atomic class coverage and zero visual drift across four breakpoints.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2b46ff">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource-variable/inter@5.0.20/index.css">
+  <link rel="stylesheet" href="./css/main.css?v=2e4309b3">
+  <link rel="stylesheet" href="./css/motion.css?v=f25b1728">
+  <link rel="stylesheet" href="./css/overlay.css?v=e8a1ee29">
+  <link rel="stylesheet" href="./css/inner.css?v=618c8519">
+  <link rel="stylesheet" href="./css/collection.css?v=8cf4d7c7">
+
+  <script src="./js/jquan-config.js?v=87f9a90b"></script>
+  <script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+
+  <!-- seo:generated -->
+  <link rel="canonical" href="https://pitchdeck.studio/showcase.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pitch Deck Studio">
+  <meta property="og:title" content="Case study — Pitch Deck Studio">
+  <meta property="og:description" content="How an eight-slide pitch deck became a thirty-four-page enterprise portal on JquanUI atoms — with 95% atomic class coverage and zero visual drift across four breakpoints.">
+  <meta property="og:url" content="https://pitchdeck.studio/showcase.html">
+  <meta property="og:image" content="https://pitchdeck.studio/assets/hero-ribbon.jpg">
+  <meta property="og:image:alt" content="Pitch Deck Studio — blue ribbon fold on light grey.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case study — Pitch Deck Studio">
+  <meta name="twitter:description" content="How an eight-slide pitch deck became a thirty-four-page enterprise portal on JquanUI atoms — with 95% atomic class coverage and zero visual drift across four breakpoints.">
+  <meta name="twitter:image" content="https://pitchdeck.studio/assets/hero-ribbon.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/jquanui@4.75.0/dist/print.css">
+  <link rel="stylesheet" href="./css/print.css?v=b6779ced">
+</head>
+
+<body class="bg-white text-ink" data-components="overlayManager modal toast tooltip">
+
+  <div class="pd-progress" aria-hidden="true"><span id="pdProgressBar"></span></div>
+  <header class="pd-header" id="pdHeader">
+    <div class="shell flex h-[72px] items-center justify-between gap-4">
+      <a class="pd-brand inline-flex items-center gap-[10px]" href="index.html" aria-label="Pitch Deck Studio — home">
+        <svg class="pd-mark text-brand [transition:transform_.5s_var(--pd-ease)]" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 15V5l7 7 7-7v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="pd-brand-name text-xs font-[600] tracking-[0.14em] uppercase whitespace-nowrap">Pitch Deck</span>
+      </a>
+
+      <nav class="pd-nav text-sm" aria-label="Site">
+        <div class="pd-menu" data-nav-menu>
+          <button class="pd-nav-link pd-nav-trigger" type="button" aria-expanded="false" aria-controls="navProducts">Products<svg class="pd-nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pd-menu-panel">
+            <div class="pd-menu-card grid gap-[2px]">
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="products.html"><span class="block text-sm font-[520] text-ink">Products overview</span><span class="mt-[2px] block text-xs leading-normal text-muted">Two surfaces, one record.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="product-portal.html"><span class="block text-sm font-[520] text-ink">Customer portal</span><span class="mt-[2px] block text-xs leading-normal text-muted">What the buyer sees on a phone.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="product-field.html"><span class="block text-sm font-[520] text-ink">Field app</span><span class="mt-[2px] block text-xs leading-normal text-muted">What the engineer carries on site.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="integrations.html"><span class="block text-sm font-[520] text-ink">Integrations</span><span class="mt-[2px] block text-xs leading-normal text-muted">Reads the ERP, never owns it.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="industries.html"><span class="block text-sm font-[520] text-ink">Industries</span><span class="mt-[2px] block text-xs leading-normal text-muted">Where the same shape repeats.</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pd-menu" data-nav-menu>
+          <button class="pd-nav-link pd-nav-trigger" type="button" aria-expanded="false" aria-controls="navPlatform" data-active="on" aria-current="page">Platform<svg class="pd-nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pd-menu-panel">
+            <div class="pd-menu-card grid gap-[2px]">
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="enterprise.html"><span class="block text-sm font-[520] text-ink">Platform overview</span><span class="mt-[2px] block text-xs leading-normal text-muted">One record, three surfaces, one API.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="trust.html"><span class="block text-sm font-[520] text-ink">Trust &amp; security</span><span class="mt-[2px] block text-xs leading-normal text-muted">Hosting, data handling, the audit trail.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="status.html"><span class="block text-sm font-[520] text-ink">System status</span><span class="mt-[2px] block text-xs leading-normal text-muted">Live components and past incidents.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="changelog.html"><span class="block text-sm font-[520] text-ink">Changelog</span><span class="mt-[2px] block text-xs leading-normal text-muted">Every release, dated and scoped.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="system.html"><span class="block text-sm font-[520] text-ink">How this site is built</span><span class="mt-[2px] block text-xs leading-normal text-muted">The engine, the layers, the rules.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="showcase.html"><span class="block text-sm font-[520] text-ink">The build, audited</span><span class="mt-[2px] block text-xs leading-normal text-muted">34 pages, 95% atoms, zero drift.</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pd-menu" data-nav-menu>
+          <button class="pd-nav-link pd-nav-trigger" type="button" aria-expanded="false" aria-controls="navCases">Cases<svg class="pd-nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pd-menu-panel">
+            <div class="pd-menu-card grid gap-[2px]">
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="cases.html"><span class="block text-sm font-[520] text-ink">All case studies</span><span class="mt-[2px] block text-xs leading-normal text-muted">Three cases, one shape.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="case-northline.html"><span class="block text-sm font-[520] text-ink">Northline</span><span class="mt-[2px] block text-xs leading-normal text-muted">Precision parts · replies down 41%.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="case-vantage.html"><span class="block text-sm font-[520] text-ink">Vantage</span><span class="mt-[2px] block text-xs leading-normal text-muted">Distribution · 2.4× order volume.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="case-helio.html"><span class="block text-sm font-[520] text-ink">Helio Group</span><span class="mt-[2px] block text-xs leading-normal text-muted">Field services · six weeks to live.</span></a>
+            </div>
+          </div>
+        </div>
+
+        <a class="pd-nav-link" href="pricing.html">Pricing</a>
+
+        <div class="pd-menu" data-nav-menu>
+          <button class="pd-nav-link pd-nav-trigger" type="button" aria-expanded="false" aria-controls="navCompany">Company<svg class="pd-nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pd-menu-panel">
+            <div class="pd-menu-card grid gap-[2px]">
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="about.html"><span class="block text-sm font-[520] text-ink">About</span><span class="mt-[2px] block text-xs leading-normal text-muted">Twelve people, two studios.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="careers.html"><span class="block text-sm font-[520] text-ink">Careers</span><span class="mt-[2px] block text-xs leading-normal text-muted">Seven roles open now.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="partners.html"><span class="block text-sm font-[520] text-ink">Partners</span><span class="mt-[2px] block text-xs leading-normal text-muted">The people who install it.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="gallery.html"><span class="block text-sm font-[520] text-ink">Honours &amp; studios</span><span class="mt-[2px] block text-xs leading-normal text-muted">Certificates, rooms, material.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="photos.html"><span class="block text-sm font-[520] text-ink">Photo library</span><span class="mt-[2px] block text-xs leading-normal text-muted">Six frames, nothing staged.</span></a>
+              <a class="block rounded-lg px-[12px] py-[9px] no-underline [transition:background_120ms_var(--pd-ease),transform_240ms_var(--pd-ease)] hover:bg-[#f4f6fd] hover:translate-x-[2px]" href="legal.html"><span class="block text-sm font-[520] text-ink">Legal</span><span class="mt-[2px] block text-xs leading-normal text-muted">Terms, privacy, imprint.</span></a>
+            </div>
+          </div>
+        </div>
+
+        <a class="pd-nav-link" href="news.html">News</a>
+        <a class="pd-nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="pd-lang inline-flex items-center gap-[2px] rounded-full border border-line bg-white/70 p-[2px]" role="group" aria-label="Language">
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] tracking-[0.02em] text-muted [transition:color_.2s_var(--pd-ease),background_.2s_var(--pd-ease)] aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white hover:text-ink" type="button" data-i18n-switcher="zh-CN" aria-pressed="false">中文</button>
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] tracking-[0.02em] text-muted [transition:color_.2s_var(--pd-ease),background_.2s_var(--pd-ease)] aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white hover:text-ink" type="button" data-i18n-switcher="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="pd-btn pd-btn--dark" type="button" data-open-contact>Book a call</button>
+        <button class="pd-menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="pdDrawer">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pd-drawer" id="pdDrawer" data-open="off">
+      <nav aria-label="Site">
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="index.html">Deck 2026 <span>01</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="products.html">Products <span>02</span></a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="product-portal.html">Customer portal</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="product-field.html">Field app</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="integrations.html">Integrations</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="industries.html">Industries</a>
+
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="enterprise.html">Platform <span>03</span></a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="trust.html">Trust &amp; security</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="status.html">System status</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="changelog.html">Changelog</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="system.html">How this site is built</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="showcase.html">The build, audited</a>
+
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="cases.html">Cases <span>04</span></a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-northline.html">Northline · precision parts</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-vantage.html">Vantage · distribution</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="case-helio.html">Helio Group · field services</a>
+
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="pricing.html">Pricing <span>05</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="news.html">News <span>06</span></a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="about.html">Company <span>07</span></a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="careers.html">Careers</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="partners.html">Partners</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="gallery.html">Honours &amp; studios</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="photos.html">Photo library</a>
+        <a class="block [padding:9px_2px_9px_16px] border-b border-line text-sm text-[#5b6178] no-underline [transition:color_240ms_var(--pd-ease)] hover:text-brand" href="legal.html">Legal</a>
+        <a class="pd-drawer-link flex items-baseline justify-between gap-4 [padding:15px_2px] border-b border-b-line text-md font-[500] tracking-[-0.01em] text-ink [transition:color_.3s_var(--pd-ease),padding-left_.3s_var(--pd-ease)]" href="contact.html">Contact <span>08</span></a>
+      </nav>
+      <div class="pd-drawer-foot flex flex-wrap items-center gap-[10px] [margin-top:18px]">
+        <button class="pd-btn pd-btn--dark" type="button" data-open-contact>Book a call</button>
+        <a class="pd-drawer-page inline-flex items-center gap-[6px] [padding:7px_13px] border border-line rounded-full text-xs text-ink [transition:border-color_.3s_var(--pd-ease),color_.3s_var(--pd-ease),background_.3s_var(--pd-ease)]" href="contact.html">Contact →</a>
+        <div class="pd-lang inline-flex items-center gap-[2px] rounded-full border border-line p-[2px]" role="group" aria-label="Language">
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] text-muted aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white" type="button" data-i18n-switcher="zh-CN" aria-pressed="false">中文</button>
+          <button class="pd-lang-btn inline-flex h-[26px] min-w-[42px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs font-[560] text-muted aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white" type="button" data-i18n-switcher="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <main id="top">
+
+    <!-- ============================================ hero -->
+    <section class="shell [padding-top:calc(var(--pd-header-h)_+_clamp(52px,6.4vw,96px))] pb-[clamp(30px,3.4vw,50px)]">
+      <div class="grid grid-cols-1 gap-[clamp(28px,4vw,64px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
+        <div>
+          <p class="m-0 flex items-center gap-3 text-xs font-[560] uppercase tracking-[0.2em] text-brand leading-normal">
+            <span class="inline-block h-px w-8 bg-brand" aria-hidden="true"></span>
+            Case study · 2026
+          </p>
+          <h1 class="mt-6 mb-0 text-[clamp(38px,5.2vw,78px)] font-[600] leading-none tracking-[-0.04em] [text-wrap:balance]">One deck. Thirty-four pages. Zero drift.</h1>
+          <p class="mt-6 mb-0 max-w-[56ch] text-[clamp(15px,1.1vw,17px)] leading-relaxed text-muted">An eight-slide pitch deck turned into a working enterprise portal — products, pricing, newsroom, honours, status, 404 — built entirely on JquanUI 4.75 atoms, then migrated class by class until the custom CSS layer lost a third of its weight.</p>
+        </div>
+
+        <dl class="m-0 grid grid-cols-2 gap-[10px]">
+          <div class="rounded-md border border-line p-[14px_16px]">
+            <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Scope</dt>
+            <dd class="m-0 mt-[6px] text-sm leading-normal">34 pages · 7 CSS layers · 13 JS modules</dd>
+          </div>
+          <div class="rounded-md border border-line p-[14px_16px]">
+            <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Engine</dt>
+            <dd class="m-0 mt-[6px] text-sm leading-normal">JquanUI 4.75 — atoms + 5 components</dd>
+          </div>
+          <div class="rounded-md border border-line p-[14px_16px]">
+            <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Source</dt>
+            <dd class="m-0 mt-[6px] text-sm leading-normal">8-slide deck, blue on light grey</dd>
+          </div>
+          <div class="rounded-md border border-line p-[14px_16px]">
+            <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Result</dt>
+            <dd class="m-0 mt-[6px] text-sm leading-normal">95% atom tokens · 0 visual diffs</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================ numbers -->
+    <section class="shell pb-[clamp(30px,3.6vw,54px)]">
+      <dl class="m-0 grid grid-cols-2 gap-[10px] lg:grid-cols-4">
+        <div class="rounded-lg bg-mist p-[clamp(16px,1.8vw,24px)]">
+          <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Pages shipped</dt>
+          <dd class="m-0 mt-[10px] text-[clamp(30px,3.4vw,46px)] font-[600] leading-none tracking-[-0.04em] [font-variant-numeric:tabular-nums]">34</dd>
+          <p class="mt-[8px] mb-0 text-xs text-muted leading-normal">32 content · system · showcase</p>
+        </div>
+        <div class="rounded-lg bg-mist p-[clamp(16px,1.8vw,24px)]">
+          <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Class tokens</dt>
+          <dd class="m-0 mt-[10px] text-[clamp(30px,3.4vw,46px)] font-[600] leading-none tracking-[-0.04em] [font-variant-numeric:tabular-nums]">56,583</dd>
+          <p class="mt-[8px] mb-0 text-xs text-muted leading-normal">57,760 atoms · 3,097 semantic hooks</p>
+        </div>
+        <div class="rounded-lg bg-mist p-[clamp(16px,1.8vw,24px)]">
+          <dt class="m-0 text-xs uppercase tracking-[0.16em] text-muted leading-normal">Custom CSS</dt>
+          <dd class="m-0 mt-[10px] text-[clamp(30px,3.4vw,46px)] font-[600] leading-none tracking-[-0.04em] [font-variant-numeric:tabular-nums]">2,947</dd>
+          <p class="mt-[8px] mb-0 text-xs text-muted leading-normal">lines, down from 3,895 (−24%)</p>
+        </div>
+        <div class="rounded-lg bg-brand p-[clamp(16px,1.8vw,24px)] text-white">
+          <dt class="m-0 text-xs uppercase tracking-[0.16em] text-[rgba(255,255,255,0.7)] leading-normal">Visual drift</dt>
+          <dd class="m-0 mt-[10px] text-[clamp(30px,3.4vw,46px)] font-[600] leading-none tracking-[-0.04em] [font-variant-numeric:tabular-nums]">0</dd>
+          <p class="mt-[8px] mb-0 text-xs text-[rgba(255,255,255,0.75)] leading-normal">52 snapshots · 4 widths · 1.5px tolerance</p>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============================================ css weight -->
+    <section class="shell pt-[clamp(20px,2.4vw,36px)]">
+      <div class="grid grid-cols-1 gap-[12px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+
+        <div class="rounded-lg border border-line bg-white p-[clamp(18px,2.2vw,28px)]">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="m-0 text-[clamp(18px,1.7vw,23px)] font-[600] tracking-[-0.02em]">Where the weight went</h2>
+            <p class="m-0 flex items-center gap-[12px] text-xs text-muted leading-normal">
+              <span class="inline-flex items-center gap-[5px]"><span class="h-[6px] w-[10px] rounded-sm bg-line"></span>before</span>
+              <span class="inline-flex items-center gap-[5px]"><span class="h-[6px] w-[10px] rounded-sm bg-brand"></span>after</span>
+            </p>
+          </div>
+          <ul class="mt-[18px] mb-0 grid list-none gap-[11px] p-0">
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">enterprise.css</span><span class="text-xs text-muted">1,211 → 623</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[100%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[62.7%]"></span>
+            </li>
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">collection.css</span><span class="text-xs text-muted">828 → 532</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[68.4%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[50.1%]"></span>
+            </li>
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">inner.css</span><span class="text-xs text-muted">700 → 485</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[57.8%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[45.4%]"></span>
+            </li>
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">main.css</span><span class="text-xs text-muted">518 → 464</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[42.8%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[34.4%]"></span>
+            </li>
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">motion · overlay · sections</span><span class="text-xs text-muted">638 → 570</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[52.7%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[22.5%]"></span>
+            </li>
+            <li>
+              <p class="m-0 flex items-baseline justify-between text-xs leading-normal"><span class="font-[560]">print.css</span><span class="text-xs text-muted">new · 273</span></p>
+              <span class="mt-[5px] block h-[5px] w-full overflow-hidden rounded-full bg-mist"><span class="block h-full w-[0%] bg-line"></span></span>
+              <span class="mt-[3px] block h-[5px] rounded-full bg-brand w-[22.5%]"></span>
+            </li>
+          </ul>
+          <p class="mt-[16px] mb-0 text-xs leading-relaxed text-muted">The effect layer moved onto tokens: 101 CSS duration literals and 479 in markup collapsed to five steps (120 / 240 / 400 / 800 / 1 200 ms). Pseudo-elements, keyframes and state selectors are still not atom-shaped, so they stay in CSS — +53 lines spent on consistency, not on layout.</p>
+        </div>
+
+        <div class="rounded-lg border border-line bg-[#0a0d1a] p-[clamp(16px,2vw,24px)] text-[#c9d2ff]">
+          <p class="m-0 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[rgba(255,255,255,0.5)] leading-normal"><span>Same block, two dialects</span><span>ep-band</span></p>
+          <p class="mt-[16px] mb-0 text-xs uppercase tracking-[0.16em] text-[rgba(255,255,255,0.42)] leading-normal">Before — one bespoke rule</p>
+          <pre class="mt-[6px] mb-0 overflow-x-auto rounded bg-[rgba(255,255,255,0.05)] p-[12px] text-xs leading-[1.75]"><code>.ep-band {
+  margin-top: clamp(52px,5.6vw,92px);
+  padding: clamp(40px,4.6vw,68px) 0;
+  background: var(--pd-blue);
+  color: #fff;
+}</code></pre>
+          <p class="mt-[16px] mb-0 text-xs uppercase tracking-[0.16em] text-[rgba(255,255,255,0.42)] leading-normal">After — the same look, no rule</p>
+          <pre class="mt-[6px] mb-0 overflow-x-auto rounded-[4px] bg-[rgba(255,255,255,0.05)] p-[12px] text-[11px] leading-[1.75]"><code>&lt;section class="ep-band
+  mt-[clamp(52px,5.6vw,92px)]
+  py-[clamp(40px,4.6vw,68px)]
+  px-0 bg-brand text-white"&gt;</code></pre>
+          <p class="mt-[14px] mb-0 text-xs leading-relaxed text-[rgba(201,210,255,0.75)]">The semantic token survives as a hook for hover, modifier and media rules — that is what makes the swap safe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ method -->
+    <section class="shell pt-[clamp(50px,5.6vw,90px)]">
+      <p class="m-0 text-xs uppercase tracking-[0.2em] text-muted leading-normal">01 — Method</p>
+      <h2 class="mt-3 mb-0 max-w-[24ch] text-[clamp(28px,3.2vw,48px)] font-[600] leading-none tracking-[-0.035em]">Four passes, each one provable.</h2>
+
+      <ol class="mt-[clamp(22px,2.6vw,38px)] grid list-none grid-cols-1 gap-[12px] p-0 md:grid-cols-2 lg:grid-cols-4">
+        <li class="rounded-lg border-t-2 border-brand bg-white p-[20px] shadow-[0_1px_0_var(--pd-line)]">
+          <p class="m-0 text-xs tracking-[0.18em] text-muted leading-normal">01</p>
+          <p class="mt-[8px] mb-0 text-md font-[560] tracking-[-0.01em] leading-normal">Audit</p>
+          <p class="mt-[6px] mb-0 text-sm leading-relaxed text-muted">Parse every rule, split it into “atom-expressible” and “pseudo / state / keyframe”. 52% of 3,895 lines qualified.</p>
+        </li>
+        <li class="rounded-lg border-t-2 border-brand bg-white p-[20px] shadow-[0_1px_0_var(--pd-line)]">
+          <p class="m-0 text-xs tracking-[0.18em] text-muted leading-normal">02</p>
+          <p class="mt-[8px] mb-0 text-md font-[560] tracking-[-0.01em] leading-normal">Map</p>
+          <p class="mt-[6px] mb-0 text-sm leading-relaxed text-muted">A class → atom table. Each property becomes the closest utility, arbitrary syntax where the scale has no step.</p>
+        </li>
+        <li class="rounded-lg border-t-2 border-brand bg-white p-[20px] shadow-[0_1px_0_var(--pd-line)]">
+          <p class="m-0 text-xs tracking-[0.18em] text-muted leading-normal">03</p>
+          <p class="mt-[8px] mb-0 text-md font-[560] tracking-[-0.01em] leading-normal">Replace</p>
+          <p class="mt-[6px] mb-0 text-sm leading-relaxed text-muted">Append atoms to every matching element, then delete only the base rule. Overrides, media and modifiers keep working.</p>
+        </li>
+        <li class="rounded-lg border-t-2 border-ink bg-white p-[20px] shadow-[0_1px_0_var(--pd-line)]">
+          <p class="m-0 text-xs tracking-[0.18em] text-muted leading-normal">04</p>
+          <p class="mt-[8px] mb-0 text-md font-[560] tracking-[-0.01em] leading-normal">Prove</p>
+          <p class="mt-[6px] mb-0 text-sm leading-relaxed text-muted">Computed-style snapshots before and after, per page per width. Ship only at zero differences.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============================================ proof -->
+    <section class="mt-[clamp(44px,5vw,80px)] bg-mist py-[clamp(44px,5vw,78px)]">
+      <div class="shell grid grid-cols-1 gap-[12px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div>
+          <p class="m-0 text-xs uppercase tracking-[0.2em] text-muted leading-normal">02 — Proof</p>
+          <h2 class="mt-3 mb-0 text-[clamp(26px,3vw,44px)] font-[600] leading-none tracking-[-0.035em]">Trust the diff, not the eye.</h2>
+          <p class="mt-[14px] mb-0 max-w-[46ch] text-sm leading-[1.75] text-muted">Every element on thirteen pages is measured for 26 computed properties at four viewport widths, with the HTTP cache disabled so the loaded stylesheet is the one on disk. A migration only lands when the diff reads zero.</p>
+          <ul class="mt-[18px] mb-0 grid list-none gap-[8px] p-0 text-xs text-muted">
+            <li class="flex items-center gap-[8px]"><span class="h-[5px] w-[5px] rounded-full bg-brand"></span>13 pages × 4 widths = 52 snapshots</li>
+            <li class="flex items-center gap-[8px]"><span class="h-[5px] w-[5px] rounded-full bg-brand"></span>26 properties, 1.5px tolerance</li>
+            <li class="flex items-center gap-[8px]"><span class="h-[5px] w-[5px] rounded-full bg-brand"></span>cache disabled — a stale sheet would fake a pass</li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-line bg-white p-[clamp(16px,2vw,24px)]">
+          <p class="m-0 text-xs uppercase tracking-[0.18em] text-muted leading-normal">Snapshot output</p>
+          <div class="mt-[12px] font-[ui-monospace] text-xs leading-[1.9]">
+            <p class="m-0 flex justify-between gap-4 border-b border-line py-[5px]"><span>enterprise.html · 1440</span><span class="text-[#12855b]">DIFFS: 0</span></p>
+            <p class="m-0 flex justify-between gap-4 border-b border-line py-[5px]"><span>enterprise.html · 390</span><span class="text-[#12855b]">DIFFS: 0</span></p>
+            <p class="m-0 flex justify-between gap-4 border-b border-line py-[5px]"><span>pricing.html · 1440</span><span class="text-[#12855b]">DIFFS: 0</span></p>
+            <p class="m-0 flex justify-between gap-4 border-b border-line py-[5px]"><span>products.html · 768</span><span class="text-[#12855b]">DIFFS: 0</span></p>
+            <p class="m-0 flex justify-between gap-4 border-b border-line py-[5px]"><span>news.html · 560</span><span class="text-[#c98a00]">2 diffs → intended</span></p>
+            <p class="m-0 flex justify-between gap-4 py-[5px]"><span>status.html · 390</span><span class="text-[#12855b]">DIFFS: 0</span></p>
+          </div>
+          <p class="mt-[12px] mb-0 text-xs leading-relaxed text-muted">The one non-zero row is a fix, not a regression: the newsroom category tag is authored to disappear on small screens, and the atom layer had been out-ranking that media rule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ motion + next -->
+    <section class="shell pt-[clamp(50px,5.6vw,90px)]">
+      <div class="grid grid-cols-1 gap-[12px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div class="rounded-lg border border-line bg-white p-[clamp(18px,2.2vw,28px)]">
+          <p class="m-0 text-xs uppercase tracking-[0.2em] text-muted leading-normal">03 — Motion inventory</p>
+          <ul class="mt-[16px] mb-0 grid list-none gap-0 p-0">
+            <li class="flex items-baseline justify-between gap-4 border-b border-line py-[10px] text-sm leading-normal"><span>Cursor dot + ring</span><span class="text-xs text-muted">js/cursor.js · lerp 0.16</span></li>
+            <li class="flex items-baseline justify-between gap-4 border-b border-line py-[10px] text-sm leading-normal"><span>WebGL ribbon hero</span><span class="text-xs text-muted">js/hero-webgl.js · three.js</span></li>
+            <li class="flex items-baseline justify-between gap-4 border-b border-line py-[10px] text-sm leading-normal"><span>Parallax + tilt + flip</span><span class="text-xs text-muted">js/motion.js · data-*</span></li>
+            <li class="flex items-baseline justify-between gap-4 border-b border-line py-[10px] text-sm leading-normal"><span>Magnetic buttons</span><span class="text-xs text-muted">strength 0.28</span></li>
+            <li class="flex items-baseline justify-between gap-4 border-b border-line py-[10px] text-sm leading-normal"><span>Lightbox</span><span class="text-xs text-muted">native dialog + arrows</span></li>
+            <li class="flex items-baseline justify-between gap-4 py-[10px] text-sm leading-normal"><span>Reveal + count-up</span><span class="text-xs text-muted">IntersectionObserver</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-line bg-white p-[clamp(18px,2.2vw,28px)]">
+          <p class="m-0 text-xs uppercase tracking-[0.2em] text-muted leading-normal">04 — Next</p>
+          <ol class="mt-[16px] mb-0 grid list-none gap-[12px] p-0">
+            <li class="flex gap-[12px]"><span class="mt-[3px] text-xs tracking-[0.14em] text-brand">01</span><p class="m-0 text-sm leading-relaxed text-muted"><span class="font-[560] text-ink">Three case stories</span> — <a class="text-ink [border-bottom:1px_solid_var(--pd-line)]" href="case-northline.html">Northline</a>, <a class="text-ink [border-bottom:1px_solid_var(--pd-line)]" href="case-vantage.html">Vantage</a> and <a class="text-ink [border-bottom:1px_solid_var(--pd-line)]" href="case-helio.html">Helio</a> are generated from one file, so each new story is a content pass, not a redesign.</p></li>
+            <li class="flex gap-[12px]"><span class="mt-[3px] text-xs tracking-[0.14em] text-brand">02</span><p class="m-0 text-sm leading-relaxed text-muted"><span class="font-[560] text-ink">Trust centre</span> — SSO, audit trail, data residency and sub-processors, owned by the status page.</p></li>
+            <li class="flex gap-[12px]"><span class="mt-[3px] text-xs tracking-[0.14em] text-brand">03</span><p class="m-0 text-sm leading-relaxed text-muted"><span class="font-[560] text-ink">Content out of markup</span> — five files in <code class="text-xs">data/</code> drive the site: newsroom, product grid, the three case pages, pricing with its comparison table, and the status board.</p></li>
+          </ol>
+          <a class="mt-[18px] inline-flex items-center gap-2 rounded-full border border-line px-[18px] py-[10px] text-xs no-underline [transition:border-color_var(--pd-dur-2)_var(--pd-ease),transform_var(--pd-dur-2)_var(--pd-ease)] hover:border-ink hover:-translate-y-[2px]" href="system.html">Walk the system →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ cta -->
+    <section class="mt-[clamp(50px,5.6vw,90px)] bg-[#070b1d] py-[clamp(44px,5vw,80px)] text-white">
+      <div class="shell flex flex-wrap items-end justify-between gap-[26px]">
+        <div class="max-w-[48ch]">
+          <p class="m-0 text-xs uppercase tracking-[0.2em] text-[rgba(255,255,255,0.55)] leading-normal">See it running</p>
+          <h2 class="mt-3 mb-0 text-[clamp(28px,3.4vw,52px)] font-[600] leading-none tracking-[-0.035em]">A deck you can click.</h2>
+          <p class="mt-[14px] mb-0 text-sm leading-[1.75] text-[rgba(255,255,255,0.68)]">Thirty-four pages, one engine, no page that looks like an afterthought — status and 404 included.</p>
+        </div>
+        <div class="flex flex-wrap gap-[10px]">
+          <a class="inline-flex items-center gap-2 rounded-full bg-white px-[22px] py-[13px] text-sm font-[520] text-ink no-underline [transition:transform_var(--pd-dur-2)_var(--pd-ease)] hover:-translate-y-[2px]" href="index.html">Open the cover →</a>
+          <a class="inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.28)] px-[22px] py-[13px] text-sm text-white no-underline [transition:border-color_var(--pd-dur-2)_var(--pd-ease)] hover:border-white" href="system.html">Design system</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-line bg-white">
+    <div class="shell">
+      <div class="flex flex-wrap items-center justify-between gap-[10px_18px] border-b border-line py-[14px]">
+        <p class="m-0 flex flex-wrap items-center gap-[10px] text-xs leading-relaxed tracking-[0.04em] text-muted">
+          <span class="inline-flex items-center gap-[6px] rounded-full border border-line px-[9px] py-[3px] text-xs uppercase tracking-[0.14em] text-ink">JquanUI 4.75</span>
+          An atom-first build — 95% utility tokens, five components loaded on demand.
+        </p>
+        <span class="flex items-center gap-4 text-xs">
+          <a class="text-muted no-underline [transition:color_.25s_var(--pd-ease)] hover:text-ink" href="system.html">Design system</a>
+          <a class="text-muted no-underline [transition:color_.25s_var(--pd-ease)] hover:text-ink" href="showcase.html">Case study</a>
+        </span>
+      </div>
+      <div class="grid grid-cols-1 gap-[28px_22px] py-[40px_30px] md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-[34px_28px] lg:py-[52px_38px]">
+        <div class="flex max-w-[34ch] flex-col gap-4 md:col-span-full lg:col-span-1">
+          <a class="pd-brand inline-flex items-center gap-[10px]" href="index.html" aria-label="Pitch Deck Studio — home">
+            <svg class="pd-mark text-brand [transition:transform_.5s_var(--pd-ease)]" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 15V5l7 7 7-7v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="pd-brand-name text-xs font-[600] tracking-[0.14em] uppercase whitespace-nowrap">Pitch Deck</span>
+          </a>
+          <p class="m-0 text-sm leading-relaxed text-muted">A portal layer for manufacturers: one record, three surfaces, live in six weeks.</p>
+          <button class="footer-mail inline-flex items-center gap-2 [padding:0_0_4px] border-0 [border-bottom:1px_solid_rgba(255,255,255,0.3)] bg-transparent text-sm text-[rgba(255,255,255,0.88)] cursor-pointer [transition:border-color_.3s_var(--pd-ease),color_.3s_var(--pd-ease)]" type="button" data-copy-email>
+            hello@pitchdeck.studio
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <rect x="1.5" y="3.5" width="7" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M5 1.5h7.5V9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-[10px]" aria-label="Product">
+          <p class="m-0 mb-1 text-xs font-[560] uppercase tracking-[0.14em] text-muted leading-normal">Product</p>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="products.html">All products</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="product-portal.html">Customer portal</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="product-field.html">Field service</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="enterprise.html">Platform</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="pricing.html">Pricing</a>
+        </nav>
+
+        <nav class="flex flex-col gap-[10px]" aria-label="Company">
+          <p class="m-0 mb-1 text-xs font-[560] uppercase tracking-[0.14em] text-muted leading-normal">Company</p>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="about.html">About</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="cases.html">Case studies</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="gallery.html">Honours &amp; studios</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="photos.html">Photo library</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="news.html">Newsroom</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="careers.html">Careers</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="contact.html">Contact</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="status.html">System status</a>
+        </nav>
+
+        <nav class="flex flex-col gap-[10px]" aria-label="Resources">
+          <p class="m-0 mb-1 text-xs font-[560] uppercase tracking-[0.14em] text-muted leading-normal">Resources</p>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="trust.html">Trust centre</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="integrations.html">Integrations</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="industries.html">Industries</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="partners.html">Partners</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="changelog.html">Changelog</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="careers.html">Careers</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="legal.html">Legal</a>
+        </nav>
+
+        <nav class="flex flex-col gap-[10px]" aria-label="Deck">
+          <p class="m-0 mb-1 text-xs font-[560] uppercase tracking-[0.14em] text-muted leading-normal">Deck</p>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="index.html">Cover</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="index.html#roadmap">Roadmap</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="index.html#market">Market</a>
+          <a class="w-[fit-content] text-sm text-muted transition-[color,transform] duration-[250ms] hover:translate-x-[2px] hover:text-ink" href="index.html#product">Product</a>
+        </nav>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-[10px_22px] border-t border-line pt-[18px] pb-[26px] text-xs text-muted leading-normal">
+        <span>© 2026 Pitch Deck Studio — Rotterdam · Berlin · Austin</span>
+        <span class="flex flex-wrap items-center gap-5">
+          <a class="text-muted transition-colors duration-[250ms] hover:text-ink" href="trust.html">Trust centre</a>
+          <a class="text-muted transition-colors duration-[250ms] hover:text-ink" href="legal.html">Privacy &amp; terms</a>
+          <a class="text-muted transition-colors duration-[250ms] hover:text-ink" href="status.html">All systems operational</a>
+          <a class="text-muted transition-colors duration-[250ms] hover:text-ink" href="#top">Back to top ↑</a>
+          <button type="button" class="no-print m-0 flex items-center gap-[5px] border-0 bg-transparent p-0 text-xs text-muted [font:inherit] [cursor:pointer] transition-colors duration-[250ms] hover:text-ink" data-print-page>
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 5.6V1.8h7.2v3.8"></path><path d="M4.4 11.6H2.6V5.6h10.8v6h-1.8"></path><path d="M4.4 9.4h7.2v4.8H4.4z"></path></svg>
+            <span>Print this page</span>
+          </button>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="./js/site.js?v=a07d4835"></script>
+  <script src="./js/i18n-site.js?v=e0f6c4b3"></script>
+  <script src="./js/motion.js?v=1c404c76"></script>
+  <script src="./js/cursor.js?v=d5a8da0f"></script>
+</body>
+</html>

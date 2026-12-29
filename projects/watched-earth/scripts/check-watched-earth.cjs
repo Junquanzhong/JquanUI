@@ -13,7 +13,8 @@ const scene = read('js/earth-scene.js');
 const readme = read('README.md');
 const skill = fs.readFileSync(path.join(root, 'skills/jquanui/SKILL.md'), 'utf8');
 
-assert.match(html, /\.\.\/\.\.\/dist\/core\/JquanUI@Core\.js/);
+assert.match(html, /https:\/\/unpkg\.com\/jquanui@4\.75\.0\/dist\/core\/JquanUI@Core\.min\.js/);
+assert.match(html, /window\.JquanUI\|\|document\.write\('<script src="\.\.\/\.\.\/dist\/core\/JquanUI@Core\.min\.js">/);
 assert.match(html, /<main\b[^>]*aria-label=/);
 assert.match(html, /class="[^"]*fixed inset-0 h-screen w-screen/);
 assert.match(html, /<h1 class="sr-only">/);

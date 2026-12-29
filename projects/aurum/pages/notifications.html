@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 通知</title>
+<meta name="description" content="曜金 Aurum 通知中心：价格提醒、安全告警与活动消息。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="index.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">通知</p>
+      <button type="button" class="au-icon-btn" aria-label="全部已读"><i class="ph ph-checks"></i></button>
+    </header>
+
+    <div class="au-seg au-rise au-rise-2 mt-4">
+      <button type="button" data-seg-group="nt" aria-selected="true">全部</button>
+      <button type="button" data-seg-group="nt" aria-selected="false">价格</button>
+      <button type="button" data-seg-group="nt" aria-selected="false">安全</button>
+      <button type="button" data-seg-group="nt" aria-selected="false">活动</button>
+    </div>
+
+    <section class="au-rise au-rise-3 mt-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[12px] font-semibold text-muted">今天</h2>
+        <span class="text-[10px] text-faint">3 条未读</span>
+      </div>
+      <div class="mt-2 space-y-2">
+        <a href="tx.html" class="flex items-start gap-3 rounded-card border border-primary/20 bg-primary/10 px-4 py-3.5">
+          <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[15px] text-primary"><i class="ph ph-arrow-down-left"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center gap-1.5 text-[12px] font-semibold">
+              收到 1,842.60 USDT
+              <span class="size-1.5 rounded-full bg-primary"></span>
+            </span>
+            <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">来自白名单地址 0x2c…90ab，已 24 个确认。</span>
+            <span class="au-num mt-1 block text-[10px] text-faint">10:24</span>
+          </span>
+        </a>
+        <a href="coin.html" class="flex items-start gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
+          <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-up/12 text-[15px] text-up"><i class="ph ph-trend-up"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center gap-1.5 text-[12px] font-semibold">
+              价格提醒 · BTC 触及 $306,000
+              <span class="size-1.5 rounded-full bg-primary"></span>
+            </span>
+            <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">你设置的目标价已触发，当前 24h 涨幅 +2.14%。</span>
+            <span class="au-num mt-1 block text-[10px] text-faint">09:58</span>
+          </span>
+        </a>
+        <a href="security.html" class="flex items-start gap-3 rounded-card border border-warn/25 bg-warn/10 px-4 py-3.5">
+          <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-warn/15 text-[15px] text-warn"><i class="ph ph-shield-warning"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center gap-1.5 text-[12px] font-semibold">
+              新设备登录请求
+              <span class="size-1.5 rounded-full bg-primary"></span>
+            </span>
+            <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">Chrome · Windows · 杭州。若非本人操作请立即修改密码。</span>
+            <span class="au-num mt-1 flex items-center gap-2 text-[10px] text-faint">
+              08:12
+              <span class="text-primary">查看详情</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-5">
+      <h2 class="text-[12px] font-semibold text-muted">更早</h2>
+      <div class="mt-2 space-y-2">
+        <a href="earn.html" class="flex items-start gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
+          <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-violet/12 text-[15px] text-violet"><i class="ph ph-gift"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">理财收益已发放</span>
+            <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">USDT 活期昨日收益 +0.47，已自动复投。</span>
+            <span class="au-num mt-1 block text-[10px] text-faint">昨天 08:00</span>
+          </span>
+        </a>
+        <a href="nft.html" class="flex items-start gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
+          <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lime/12 text-[15px] text-lime"><i class="ph ph-sparkle"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-semibold">空投已到账</span>
+            <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">AUR 生态空投 120 枚已发放至主钱包。</span>
+            <span class="au-num mt-1 block text-[10px] text-faint">12 月 25 日</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-5 rounded-card border border-line bg-surface px-4 py-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[12px] font-semibold">免打扰</p>
+          <p class="mt-0.5 text-[10px] text-faint">23:00 - 08:00 仅推送安全告警</p>
+        </div>
+        <button type="button" class="au-switch" role="switch" aria-checked="true" aria-label="免打扰"><i></i></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="au-dock-fade" aria-hidden="true"></div>
+
+  <nav class="au-dock" aria-label="主导航">
+    <a href="index.html" class="au-tab au-tab-active" aria-current="page">
+      <i class="ph-fill ph-house au-tab-icon"></i>
+      <span>首页</span>
+    </a>
+    <a href="market.html" class="au-tab">
+      <i class="ph ph-chart-line-up au-tab-icon"></i>
+      <span>行情</span>
+    </a>
+    <a href="swap.html" class="au-dock-fab" aria-label="兑换">
+      <i class="ph ph-arrows-left-right"></i>
+    </a>
+    <a href="earn.html" class="au-tab">
+      <i class="ph ph-lightning au-tab-icon"></i>
+      <span>理财</span>
+    </a>
+    <a href="me.html" class="au-tab">
+      <i class="ph ph-user au-tab-icon"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

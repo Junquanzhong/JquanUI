@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曜金 Aurum · 交易详情</title>
+<meta name="description" content="曜金 Aurum 交易详情：确认进度时间线、哈希与链上明细。">
+<meta name="theme-color" content="#05060A">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/aurum-theme.css?v=20261227-a3">
+<script src="../design-system/tokens/aurum.config.js?v=20261227-a3"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/au-shell.js?v=20261227-a3" defer></script>
+</head>
+<body class="au-app">
+
+<div class="au-phone">
+  <div class="au-notch" aria-hidden="true"></div>
+  <div class="au-ambient" aria-hidden="true"></div>
+
+  <div class="au-status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="flex items-center gap-1.5 text-[13px]">
+      <i class="ph ph-cell-signal-full"></i>
+      <i class="ph ph-wifi-high"></i>
+      <i class="ph ph-battery-full"></i>
+    </span>
+  </div>
+
+  <main class="au-screen relative z-10 pb-32">
+
+    <header class="au-top au-rise au-rise-1">
+      <a href="history.html" class="au-icon-btn" aria-label="返回"><i class="ph ph-caret-left"></i></a>
+      <p class="text-[14px] font-semibold">交易详情</p>
+      <button type="button" class="au-icon-btn" aria-label="分享"><i class="ph ph-share-network"></i></button>
+    </header>
+
+    <section class="au-rise au-rise-2 mt-6 flex flex-col items-center">
+      <span class="flex size-16 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-[28px] text-primary shadow-lime">
+        <i class="ph ph-check"></i>
+      </span>
+      <p class="au-num mt-4 text-[30px] font-semibold leading-none">-120.00 USDT</p>
+      <p class="mt-1.5 text-[11px] text-muted">≈ $120.00 · TRC-20</p>
+      <span class="au-badge au-badge-up mt-2">已完成 · 24 个确认</span>
+    </section>
+
+    <section class="au-rise au-rise-3 mt-6 rounded-card border border-line bg-surface px-4 py-4">
+      <div class="au-timeline">
+        <div class="au-step au-step-done">
+          <p class="text-[12px] font-semibold">已提交</p>
+          <p class="au-num mt-0.5 text-[10px] text-faint">08:05:12 · 已签名并广播</p>
+        </div>
+        <div class="au-step au-step-done">
+          <p class="text-[12px] font-semibold">已上链</p>
+          <p class="au-num mt-0.5 text-[10px] text-faint">08:05:39 · 区块 #78,204,116</p>
+        </div>
+        <div class="au-step au-step-now">
+          <p class="text-[12px] font-semibold">已确认</p>
+          <p class="au-num mt-0.5 text-[10px] text-faint">08:07:44 · 24 / 24 确认</p>
+        </div>
+      </div>
+      <div class="au-bar mt-1"><i class="block w-full"></i></div>
+    </section>
+
+    <section class="au-rise au-rise-4 mt-4 rounded-card border border-line bg-surface px-4">
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">类型</span>
+        <span class="text-[11px] font-medium">转出 · 链上转账</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">发送方</span>
+        <span class="au-num text-[11px]">0x8f…3a21（我）</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">接收方</span>
+        <span class="au-num text-[11px]">0x2c…90ab</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">网络费</span>
+        <span class="au-num text-[11px]">1.00 USDT</span>
+      </div>
+      <div class="au-row justify-between">
+        <span class="text-[11px] text-muted">Nonce</span>
+        <span class="au-num text-[11px]">1,284</span>
+      </div>
+      <div class="au-row items-start justify-between">
+        <span class="shrink-0 text-[11px] text-muted">交易哈希</span>
+        <button type="button" class="au-copy min-w-0 text-right" data-copy="0x9a4c2e7f1b83d05ca6e92f4d7b1800c53ee7a6d24f9b31c5e8a07d62b4f19c3e">
+          <span class="au-num block break-all text-[10px] leading-relaxed text-primary" data-copy-label>0x9a4c…19c3e</span>
+          <span class="mt-1 inline-flex items-center gap-1 text-[10px] text-faint"><i class="ph ph-copy"></i> 复制</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="au-rise au-rise-5 mt-4 rounded-field border border-line bg-surface px-4 py-3">
+      <p class="flex items-start gap-2 text-[10px] leading-relaxed text-faint">
+        <i class="ph ph-info mt-0.5 shrink-0 text-primary"></i>
+        该笔交易已不可撤销。若收款方未到账，可凭哈希联系对方或交易所客服核查。
+      </p>
+    </section>
+
+    <section class="au-rise au-rise-6 mt-4 flex items-center gap-2">
+      <button type="button" class="au-btn-ghost flex-1 justify-center py-3"><i class="ph ph-link"></i> 区块浏览器</button>
+      <a href="send.html" class="au-btn-ghost flex-1 justify-center py-3 border-primary/35 text-primary"><i class="ph ph-arrow-clockwise"></i> 再次转账</a>
+    </section>
+  </main>
+
+  <div class="au-bottom">
+    <button type="button" class="au-btn-ghost w-full justify-center py-3"><i class="ph ph-receipt"></i> 保存交易凭证</button>
+  </div>
+</div>
+
+</body>
+</html>
