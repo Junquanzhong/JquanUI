@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户中心 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="我的订单、冷链状态、优惠券与常用功能：收货地址、发票、批次溯源与专属回购清单。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>用户中心</span>
+    </nav>
+    <span class="ti-eyebrow">ACCOUNT</span>
+    <h1 class="ti-h1 ti-h2-tight">我的账户</h1>
+    <p class="ti-lead">订单、冷链、优惠券和常买的那一口，都放在这里。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+
+    <div class="ti-panel ti-acc-hero">
+      <div class="ti-acc-id">
+        <div class="ti-acc-avatar" aria-hidden="true">王</div>
+        <div class="ti-acc-meta">
+          <div class="ti-acc-name-row">
+            <span class="ti-acc-name">王先生</span>
+            <span class="ti-badge ti-badge-gift">金锚会员</span>
+          </div>
+          <p class="ti-acc-phone">138****8000 · 浙江宁波鄞州</p>
+          <div class="ti-acc-perks">
+            <span class="ti-badge ti-badge-dark">满 199 免冷链运费</span>
+            <span class="ti-badge ti-badge-dark">专属客服 8:00–21:00</span>
+            <span class="ti-badge ti-badge-dark">生日月双倍积分</span>
+          </div>
+        </div>
+      </div>
+      <div class="ti-acc-stats">
+        <div class="ti-acc-stat"><span class="ti-acc-num">2,480</span><span class="ti-acc-label">积分</span></div>
+        <div class="ti-acc-stat"><span class="ti-acc-num">3</span><span class="ti-acc-label">优惠券</span></div>
+        <div class="ti-acc-stat"><span class="ti-acc-num">¥0</span><span class="ti-acc-label">余额</span></div>
+        <div class="ti-acc-stat"><span class="ti-acc-num">12</span><span class="ti-acc-label">收藏</span></div>
+      </div>
+    </div>
+
+    <div class="ti-acc-head">
+      <h2 class="ti-h3">我的订单</h2>
+      <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">全部订单</a>
+    </div>
+    <div class="ti-acc-quick">
+      <a class="ti-acc-q" href="./orders.html">
+        <span class="ti-acc-q-ic"><i class="ph ph-currency-cny"></i></span>
+        <span class="ti-acc-q-tx">待付款</span>
+      </a>
+      <a class="ti-acc-q" href="./orders.html">
+        <span class="ti-acc-q-ic"><i class="ph ph-receipt"></i><span class="ti-acc-dot">1</span></span>
+        <span class="ti-acc-q-tx">待发货</span>
+      </a>
+      <a class="ti-acc-q" href="./orders.html">
+        <span class="ti-acc-q-ic"><i class="ph ph-truck"></i></span>
+        <span class="ti-acc-q-tx">待收货</span>
+      </a>
+      <a class="ti-acc-q" href="./orders.html">
+        <span class="ti-acc-q-ic"><i class="ph ph-seal-check"></i></span>
+        <span class="ti-acc-q-tx">已完成</span>
+      </a>
+      <a class="ti-acc-q" href="./orders.html">
+        <span class="ti-acc-q-ic"><i class="ph ph-chat-circle-dots"></i></span>
+        <span class="ti-acc-q-tx">退款 / 售后</span>
+      </a>
+    </div>
+
+    <div class="ti-acc-head">
+      <h2 class="ti-h3">最近订单</h2>
+      <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">查看全部</a>
+    </div>
+    <div class="ti-panel">
+      <div class="ti-trace-head">
+        <div>
+          <p class="ti-cart-meta">TI-20261230-8842 · 2026-12-30</p>
+          <p class="ti-cart-name">挪威冰鲜三文鱼中段 × 2 · 北极甜虾 × 1</p>
+        </div>
+        <span class="ti-badge ti-badge-fresh">待发货</span>
+      </div>
+      <div class="ti-sum-total"><span>合计</span><span>¥465.00</span></div>
+    </div>
+    <div class="ti-panel">
+      <div class="ti-trace-head">
+        <div>
+          <p class="ti-cart-meta">TI-20261218-C3 · 2026-12-18</p>
+          <p class="ti-cart-name">深海六品礼盒 × 1</p>
+        </div>
+        <span class="ti-badge ti-badge-frozen">已签收</span>
+      </div>
+      <div class="ti-sum-total"><span>合计</span><span>¥499.00</span></div>
+    </div>
+
+    <div class="ti-acc-head">
+      <h2 class="ti-h3">常用功能</h2>
+    </div>
+    <div class="ti-acc-grid">
+      <button class="ti-acc-app" type="button" data-demo-tip="收货地址"><i class="ph ph-map-pin"></i><span>收货地址</span></button>
+      <button class="ti-acc-app" type="button" data-demo-tip="优惠券"><i class="ph ph-hand-coins"></i><span>优惠券</span></button>
+      <button class="ti-acc-app" type="button" data-demo-tip="发票管理"><i class="ph ph-receipt"></i><span>发票管理</span></button>
+      <button class="ti-acc-app" type="button" data-demo-tip="支付方式"><i class="ph ph-credit-card"></i><span>支付方式</span></button>
+      <a class="ti-acc-app" href="./trace.html"><i class="ph ph-qr-code"></i><span>批次溯源</span></a>
+      <a class="ti-acc-app" href="./cold-chain.html"><i class="ph ph-truck"></i><span>冷链进度</span></a>
+      <a class="ti-acc-app" href="./contact.html"><i class="ph ph-chat-circle-dots"></i><span>联系客服</span></a>
+      <a class="ti-acc-app" href="./contact.html"><i class="ph ph-bank"></i><span>企业采购</span></a>
+    </div>
+
+    <div class="ti-acc-head">
+      <h2 class="ti-h3">常买回购</h2>
+      <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./products.html">去商城逛逛</a>
+    </div>
+    <div class="ti-grid-shop">
+      <article class="ti-card" data-cat="fresh">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-salmon.jpg" alt="冰鲜三文鱼中段切片" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-fresh">冰鲜</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=salmon">挪威冰鲜三文鱼中段</a>
+          <span class="ti-card-sub">300 g / 份 · 空运 48h</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">168</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="salmon" data-name="挪威冰鲜三文鱼中段" data-spec="300g" data-price="168">+</button>
+          </div>
+        </div>
+      </article>
+      <article class="ti-card" data-cat="frozen">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-shrimp.jpg" alt="覆霜的北极甜虾" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-frozen">冷冻</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=shrimp">北极甜虾</a>
+          <span class="ti-card-sub">1 kg / 袋 · 船冻熟虾</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">129</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="shrimp" data-name="北极甜虾" data-spec="1kg" data-price="129">+</button>
+          </div>
+        </div>
+      </article>
+      <article class="ti-card" data-cat="fresh">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-yellow-croaker.jpg" alt="碎冰上的舟山小黄鱼" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-fresh">冰鲜</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=croaker">舟山野生小黄鱼</a>
+          <span class="ti-card-sub">500 g / 约 8 尾 · 东海当日</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">89</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="croaker" data-name="舟山野生小黄鱼" data-spec="500g" data-price="89">+</button>
+          </div>
+        </div>
+      </article>
+      <article class="ti-card" data-cat="gift">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-giftbox.jpg" alt="深蓝礼盒与橙色丝带" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-gift">礼盒</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=gift">深海六品礼盒</a>
+          <span class="ti-card-sub">6 品 / 3.2 kg · 送礼首选</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">499</span><span class="ti-price-dec">.00</span><span class="ti-price-old">¥628</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="gift" data-name="深海六品礼盒" data-spec="3.2kg" data-price="499">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

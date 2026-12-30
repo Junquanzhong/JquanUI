@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船队与港口 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="12 艘自有渔船、两个分拣中心。了解潮 Tide 的作业方式、港口与冷链节点。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html" aria-current="page">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>船队与港口</span>
+    </nav>
+    <span class="ti-eyebrow">ABOUT</span>
+    <h1 class="ti-h1 ti-h2-tight">船是我们的，冷库也是</h1>
+    <p class="ti-lead">不做贸易商，只做捕捞与冷链。中间那两道批发环节省掉的钱，一部分变成价格，一部分变成船上那台急冻机。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-pdp">
+      <div class="ti-pdp-media" data-frost="soft" data-dew="glass">
+        <img src="../assets/img/dive-tunnel.jpg" alt="船载急冻舱内部，金属壁面覆霜" loading="lazy" width="1200" height="900">
+      </div>
+      <div>
+        <span class="ti-eyebrow">作业方式</span>
+        <h2 class="ti-h2 ti-h2-tight">出水 90 分钟内进冻</h2>
+        <p class="ti-lead">船上配 4 台 −45℃ 急冻机。鱼出水后先分级、再称重、再进舱，全程不超过 90 分钟。回到港口只做分装，不再冷冻。</p>
+        <div class="ti-values ti-mt-16">
+          <div class="ti-value"><i class="ph ph-boat"></i><h3>12 艘</h3><p>自有渔船，其中 3 艘具备深海拖网能力。</p></div>
+          <div class="ti-value"><i class="ph ph-warehouse"></i><h3>2 个</h3><p>舟山、宁波分拣中心，合计 4,200 吨冷库。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <h2 class="ti-h3">港口与节点</h2>
+    <table class="ti-table">
+      <thead><tr><th scope="col">节点</th><th scope="col">位置</th><th scope="col">温度</th><th scope="col">停留</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">舟山码头</th><td>浙江舟山 · 沈家门</td><td>−18 ℃ 冷库</td><td>6–10 小时</td></tr>
+        <tr><th scope="row">宁波分拣中心</th><td>浙江宁波 · 鄞州</td><td>−18 ℃ / 0–4 ℃</td><td>4–8 小时</td></tr>
+        <tr><th scope="row">上海中转</th><td>上海 · 浦东</td><td>−18 ℃</td><td>2–4 小时</td></tr>
+        <tr><th scope="row">城市冷链车</th><td>长三角</td><td>−18 ℃ 车厢</td><td>按配送时段</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <h2 class="ti-h3">我们怎么走到今天</h2>
+    <div class="ti-timeline ti-mt-14">
+      <li data-done="true"><span class="ti-tl-time">2019</span><p class="ti-tl-title">第一艘船</p><p class="ti-tl-desc">从一艘二手近海船开始，只做小黄鱼与鲳鱼。</p></li>
+      <li data-done="true"><span class="ti-tl-time">2021</span><p class="ti-tl-title">上船冻机</p><p class="ti-tl-desc">把岸冻改成船冻，退货率从 11% 降到 2.4%。</p></li>
+      <li data-done="true"><span class="ti-tl-time">2023</span><p class="ti-tl-title">宁波分拣中心</p><p class="ti-tl-desc">长三角次日达成为可能，开始做礼盒线。</p></li>
+      <li data-done="true"><span class="ti-tl-time">2026</span><p class="ti-tl-title">批次溯源上线</p><p class="ti-tl-desc">每箱一码，扫码可见船号、海域与温度曲线。</p></li>
+    </div>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-trace-cta">
+      <div class="ti-trace-copy">
+        <span class="ti-eyebrow">下一批</span>
+        <h2 class="ti-h2 ti-mt-14">想看看船什么时候靠港？</h2>
+        <p class="ti-lead">我们每周三更新船期。冰鲜按船期上架，卖完就等下一船。</p>
+      </div>
+      <div class="ti-trace-form">
+        <a class="ti-btn ti-btn-lg" href="./products.html">看本周船期</a>
+        <a class="ti-btn ti-btn-ghost ti-btn-lg ti-mt-14" href="./contact.html">联系我们</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

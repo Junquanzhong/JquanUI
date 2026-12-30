@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>条款与隐私 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="演示站点说明、交易条款、退换规则与隐私处理方式。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>条款与隐私</span>
+    </nav>
+    <h1 class="ti-h1 ti-h2-tight">条款与隐私</h1>
+    <p class="ti-lead">这是一份演示站点的条款，不是真实商事主体的合同文本。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-prose">
+      <h2>一、关于本站</h2>
+      <p>潮 Tide 是用于展示 <strong>JquanUI 4.75</strong> 与水下 WebGL 视觉能力的前端演示站点。站内商品、价格、船期、批次、订单与温度曲线均为虚构示例，<strong>不构成任何要约</strong>。所有"支付"环节均为界面模拟，不会产生真实扣款，也不会发货。</p>
+
+      <h2>二、数据保存在哪</h2>
+      <p>购物车内容保存在你浏览器的 <strong>localStorage</strong> 里，键名为 <em>ti-cart-v1</em>。数据不会上传到任何服务器。清除浏览器数据即可删除。</p>
+      <ul>
+        <li>不收集手机号、地址等表单内容——它们只存在于当前页面，刷新即丢失。</li>
+        <li>不使用第三方统计脚本，不设置追踪 Cookie。</li>
+        <li>若通过 CDN 加载 JquanUI 引擎，会向该 CDN 发起一次普通静态资源请求。</li>
+      </ul>
+
+      <h2>三、退款与售后（示例条款）</h2>
+      <p>生鲜商品不支持无理由退货。以下情形全额退款且无需寄回：</p>
+      <ul>
+        <li>箱内温度标签变色，说明全程温度曾经超标；</li>
+        <li>包装破损导致内容物受污染；</li>
+        <li>到货时已变质、有异味。</li>
+      </ul>
+      <p>申请方式：签收后 2 小时内拍照提交，客服核验后原路退回。</p>
+
+      <h2>四、知识产权</h2>
+      <p>站内文案、图形与页面结构为该演示项目的一部分。商品图片为演示生成的示意图，不代表真实商品外观。</p>
+
+      <h2>五、免责</h2>
+      <p>站内一切营养、保存与烹饪建议仅供参考，不构成医疗或食品安全意见。实际食用请遵循当地法规与包装标注。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>批次溯源 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="输入箱体侧面的批次号，查看船号、海域坐标、捕捞与进冻时间、冷链温度曲线。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app ti-dark-top">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html" aria-current="page">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head-dark">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>批次溯源</span>
+    </nav>
+    <span class="ti-eyebrow">BATCH TRACE</span>
+    <h1 class="ti-h1 ti-h2-tight">一箱一码，码上有船号</h1>
+    <p class="ti-lead">每箱侧面印着一个批次号。输入它，看到的是我们后台看到的同一份记录——不加工、不美化。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-panel">
+      <form class="ti-form-2" data-demo="查询批次">
+        <div class="ti-field"><label class="ti-label" for="bno">批次号</label><input class="ti-input" id="bno" value="TI-2026-1218-C3"></div>
+        <div><button class="ti-btn ti-btn-sea" type="submit"><i class="ph ph-magnifying-glass"></i>查询</button></div>
+      </form>
+      <p class="ti-note">示例批次：TI-2026-1218-C3 · TI-2026-1226-N7 · TI-2026-1205-A1</p>
+    </div>
+
+    <div class="ti-trace-panel ti-mt-14">
+      <div class="ti-trace-head">
+        <div>
+          <span class="ti-eyebrow">批次 TI-2026-1218-C3</span>
+          <h2 class="ti-h3 ti-h2-tight">「北光号」· 第六次作业</h2>
+          <p class="ti-note">深海六品礼盒 · 3.2 kg · 2026-12-18 出货</p>
+        </div>
+        <span class="ti-badge ti-badge-fresh"><i class="ph ph-seal-check"></i>链路完整</span>
+      </div>
+
+      <div class="ti-trace-grid">
+        <div class="ti-trace-cell"><div class="ti-trace-k">船号</div><div class="ti-trace-v">TI-NO-07</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">海域</div><div class="ti-trace-v">62.4°N 5.1°E</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">捕捞日期</div><div class="ti-trace-v">2026-12-15</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">出水 → 进冻</div><div class="ti-trace-v">86 分钟</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">船冻温度</div><div class="ti-trace-v">−45.2 ℃</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">靠港</div><div class="ti-trace-v">2026-12-17 舟山</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">检验</div><div class="ti-trace-v">HACCP 通过</div></div>
+        <div class="ti-trace-cell"><div class="ti-trace-k">去向</div><div class="ti-trace-v">宁波分拣中心</div></div>
+      </div>
+
+      <div class="ti-chart">
+        <svg viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="该批次从出水到签收的温度曲线，最低 -45.2 摄氏度">
+          <line class="ti-chart-base" x1="0" y1="22" x2="600" y2="22"></line>
+          <polygon class="ti-chart-fill" points="0,118 42,112 84,104 126,64 168,30 210,22 252,20 294,22 336,21 378,22 420,21 462,22 504,21 546,22 600,21 600,140 0,140"></polygon>
+          <polyline points="0,118 42,112 84,104 126,64 168,30 210,22 252,20 294,22 336,21 378,22 420,21 462,22 504,21 546,22 600,21"></polyline>
+        </svg>
+        <div class="ti-chart-legend">
+          <span>出水 06:40</span>
+          <span>进冻 08:06</span>
+          <span>靠港 12-17</span>
+          <span>签收 12-19</span>
+        </div>
+      </div>
+
+      <div class="ti-timeline ti-mt-16">
+        <li data-done="true"><span class="ti-tl-time">12-15 06:40</span><p class="ti-tl-title">拖网出水</p><p class="ti-tl-desc">作业深度 −412 m，单次拖网，未重复翻搅海底。</p></li>
+        <li data-done="true"><span class="ti-tl-time">12-15 08:06</span><p class="ti-tl-title">进入船冻舱</p><p class="ti-tl-desc">中心温度降至 −45.2 ℃，保持 4 小时后转冷藏舱。</p></li>
+        <li data-done="true"><span class="ti-tl-time">12-17 09:20</span><p class="ti-tl-title">靠港与检验</p><p class="ti-tl-desc">舟山码头，HACCP 抽检合格，转冷链车。</p></li>
+        <li data-done="true"><span class="ti-tl-time">12-19 10:35</span><p class="ti-tl-title">签收</p><p class="ti-tl-desc">箱内温度 −17.8 ℃，温度标签未变色。</p></li>
+      </div>
+    </div>
+
+    <div class="ti-mt-16">
+      <details class="ti-acc"><summary>批次号印在哪里？</summary><p>箱体侧面标签下方的一行小字，格式为 TI-年份-日期-船次，例如 TI-2026-1218-C3。礼盒的批次号印在盒盖内侧。</p></details>
+      <details class="ti-acc"><summary>查不到批次号怎么办</summary><p>可能是录入时漏扫。把你的订单号发给我们，后台可以按订单反查批次，一般 10 分钟内回复。</p></details>
+      <details class="ti-acc"><summary>温度曲线为什么会有小抖动</summary><p>开关舱门、装卸货时会短暂升温 1–2 ℃，属正常。连续 30 分钟超过 −12 ℃ 才会触发预警，那种批次不会出库。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

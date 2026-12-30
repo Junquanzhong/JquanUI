@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冷链与配送 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="从 −45℃ 船冻到 −18℃ 冷链车再到你家冰箱：温度节点、配送时效、退换规则与常见问题。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html" aria-current="page">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>冷链说明</span>
+    </nav>
+    <span class="ti-eyebrow">COLD CHAIN</span>
+    <h1 class="ti-h1 ti-h2-tight">温度不掉链子，味道才不掉</h1>
+    <p class="ti-lead">从船上到你家，一共只有四个温度节点。每个节点都有记录，出问题能查到是哪一段。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-values">
+      <div class="ti-value"><i class="ph ph-snowflake"></i><h3>−45 ℃ · 船冻</h3><p>出水 90 分钟内急冻，细胞内冰晶极小，解冻后不出水。</p></div>
+      <div class="ti-value"><i class="ph ph-warehouse"></i><h3>−18 ℃ · 冷库</h3><p>靠港后进入 −18 ℃ 冷库，分装作业在 20 分钟内完成。</p></div>
+      <div class="ti-value"><i class="ph ph-truck"></i><h3>−18 ℃ · 冷链车</h3><p>车厢独立制冷，每 30 分钟回传温度，超阈值自动告警。</p></div>
+      <div class="ti-value"><i class="ph ph-map-pin"></i><h3>−12 ℃ 内 · 到家</h3><p>保温箱加足量冰袋，箱内温度贴未变色即可签收；冰鲜立即冷藏、冷冻尽快入冻。</p></div>
+    </div>
+
+    <h2 class="ti-h3 ti-mt-16">时效</h2>
+    <table class="ti-table">
+      <thead><tr><th scope="col">区域</th><th scope="col">时效</th><th scope="col">运费</th><th scope="col">备注</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">宁波 / 舟山</th><td>当日或次日达</td><td>¥12，满 199 免</td><td>可自提</td></tr>
+        <tr><th scope="row">长三角其他城市</th><td>次日达</td><td>¥18，满 199 免</td><td>冰鲜限次日达区域</td></tr>
+        <tr><th scope="row">华东其他</th><td>48 小时</td><td>¥26，满 299 免</td><td>仅冷冻品</td></tr>
+        <tr><th scope="row">全国其他</th><td>48–72 小时</td><td>¥38，满 399 免</td><td>仅冷冻品，偏远地区另议</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <h2 class="ti-h3">常见问题</h2>
+    <div class="ti-mt-14">
+      <details class="ti-acc"><summary>收到的冰袋化了，还能吃吗</summary><p>看箱内温度标签。标签没变色（仍是深蓝）说明全程没超过 −12 ℃，可以吃；标签变粉或变白就拍照提交，全额退款，不用寄回。</p></details>
+      <details class="ti-acc"><summary>冰鲜为什么只发长三角</summary><p>冰鲜是 0–2 ℃，不是冷冻，超过 36 小时品质就明显下降。与其发出去让你失望，不如只发能保证的区域。</p></details>
+      <details class="ti-acc"><summary>可以指定到货时间吗</summary><p>可以，结算时选配送时段（上午 / 下午两档）。临时改时间请在发货前 2 小时联系客服。</p></details>
+      <details class="ti-acc"><summary>公司采购能开专票吗</summary><p>可以。结算页选择「增值税专用发票」并填写抬头与税号，财务会在发货后 3 个工作日内开出。</p></details>
+      <details class="ti-acc"><summary>礼盒能代写卡片吗</summary><p>能。下单备注里写卡片内容，我们手写放进去，不加费用。</p></details>
+      <details class="ti-acc"><summary>退货怎么算</summary><p>生鲜不支持无理由退货，但品质问题（温差超标、破损、变质）一律全额退，且不需要寄回。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

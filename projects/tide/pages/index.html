@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮 Tide · 深海生鲜，从 −800 米到餐桌</title>
+<meta name="description" content="潮 Tide：深海生鲜独立站演示。船冻直采、−45℃ 冷链、批次可溯源，附完整商城选购与在线支付流程。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="../scripts/ti-fish3d.js?v=20261230-u15"></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="false">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./products.html">进入商城</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-sea-stage">
+  <div class="ti-sea-veil" aria-hidden="true"></div>
+
+  <div class="ti-sea-content">
+    <div class="ti-wrap ti-sea-grid">
+      <div class="ti-sea-copy">
+      <span class="ti-sea-kicker"><i class="ph ph-anchor"></i>MSC 认证 · 自有船队 12 艘</span>
+      <h1 class="ti-sea-title">深海的东西，<em>不该有腥味</em>。</h1>
+      <p class="ti-sea-sub">我们只做一件事——把船上急冻的那一刻原样送到你厨房。从 −800 米拖网出水，到 −45℃ 船冻锁鲜，再到你家门铃响起，全程可查船号与海域。</p>
+      <div class="ti-sea-actions">
+        <a class="ti-btn ti-btn-lg" href="./products.html">选购当季</a>
+        <a class="ti-btn ti-btn-ghost ti-btn-lg" href="./trace.html">查我的批次</a>
+      </div>
+      <div class="ti-sea-facts">
+        <div>
+          <div class="ti-fact-k">急冻温度</div>
+          <div class="ti-fact-v">−45 ℃</div>
+        </div>
+        <div>
+          <div class="ti-fact-k">到餐桌</div>
+          <div class="ti-fact-v">48 小时</div>
+        </div>
+        <div>
+          <div class="ti-fact-k">自有渔船</div>
+          <div class="ti-fact-v">12 艘</div>
+        </div>
+        <div>
+          <div class="ti-fact-k">批次可查</div>
+          <div class="ti-fact-v">100 %</div>
+        </div>
+      </div>
+      </div><!-- /.ti-sea-copy -->
+
+      <div class="ti-hero-visual" data-hero-tilt>
+        <div class="ti-hero-glow" aria-hidden="true"></div>
+        <div class="ti-hero-float">
+          <div class="ti-hero-tilt">
+            <div class="ti-hero-card" data-frost="soft">
+              <img src="../assets/img/p-salmon.jpg" alt="碎冰上的挪威冰鲜三文鱼中段" width="1200" height="900" fetchpriority="high">
+              <div class="ti-hero-shine" aria-hidden="true"></div>
+              <span class="ti-hero-tag ti-hero-tag-tl"><i class="ti-hero-dot" aria-hidden="true"></i>−45 ℃ 船冻锁鲜</span>
+              <div class="ti-hero-tag ti-hero-tag-bl">
+                <p class="ti-hero-name">挪威冰鲜三文鱼中段</p>
+                <p class="ti-hero-meta">TI-NO-07「北光号」 · 空运 48h 到港</p>
+              </div>
+            </div>
+            <div class="ti-hero-chip"><i class="ti-hero-dot" aria-hidden="true"></i>MSC · 全程冷链</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="ti-sea-divehint" href="#ti-dive">
+        <span class="ti-sea-divehint-label">继续下潜</span>
+        <span class="ti-sea-divehint-line" aria-hidden="true"></span>
+        <span class="ti-sea-divehint-val">−12 m</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ti-depth" data-show="false" aria-hidden="true">
+  <span class="ti-depth-read">−0 m</span>
+  <div class="ti-depth-track"><div class="ti-depth-fill"></div></div>
+</div>
+
+<section class="ti-dive" id="ti-dive" aria-label="下潜">
+
+  <aside class="ti-dive-rail" aria-hidden="true">
+    <span class="ti-rail-dot" data-rail="1"><b>−12</b><i>m</i></span>
+    <span class="ti-rail-dot" data-rail="2"><b>−120</b><i>m</i></span>
+    <span class="ti-rail-dot" data-rail="3"><b>−800</b><i>m</i></span>
+    <span class="ti-rail-dot" data-rail="4"><b>−45</b><i>℃</i></span>
+  </aside>
+
+  <article class="ti-dive-panel" data-layer="1" data-layout="a" data-depth="−12 m" data-depth-next="−120 m">
+    <span class="ti-dive-mark" aria-hidden="true">−12</span>
+    <div class="ti-dive-glow" aria-hidden="true"></div>
+    <div class="ti-wrap">
+      <div class="ti-dive-wrap">
+        <div class="ti-dive-col">
+          <span class="ti-dive-kicker"><i class="ph ph-sun"></i>浅海 · 0 – 40 m · 阳光带</span>
+          <h2 class="ti-dive-title">阳光还在，<br>我们在这里收网。</h2>
+          <p class="ti-dive-copy">近岸冷水团的含氧量最高，小黄鱼和鲳鱼在这个深度成群。网具在这里只停留 40 分钟，出水即进冰舱。</p>
+          <dl class="ti-dive-stats">
+            <div><dt>水温</dt><dd>14 ℃</dd></div>
+            <div><dt>含氧量</dt><dd>7.2 mg/L</dd></div>
+            <div><dt>网具停留</dt><dd>40 分钟</dd></div>
+          </dl>
+        </div>
+        <figure class="ti-dive-figure" data-fish-window data-fish-theme="shallow">
+          <img src="../assets/img/dive-shallow.jpg" alt="浅海冷色水层中的鱼群剪影" loading="lazy" width="1200" height="900">
+          <figcaption class="ti-dive-caption">东海渔场 · 0–40 m</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ti-dive-panel" data-layer="2" data-layout="b" data-depth="−120 m" data-depth-next="−800 m">
+    <span class="ti-dive-mark" aria-hidden="true">−120</span>
+    <div class="ti-dive-glow" aria-hidden="true"></div>
+    <div class="ti-wrap">
+      <div class="ti-dive-wrap">
+        <div class="ti-dive-col">
+          <span class="ti-dive-kicker"><i class="ph ph-waves"></i>中层水域 · 40 – 400 m</span>
+          <h2 class="ti-dive-title">冷流在这里转弯，<br>鱼群跟着走。</h2>
+          <p class="ti-dive-copy">中层水域的水温常年 4–8℃。我们的船长按水温跃层找鱼，而不是按坐标——所以每一船的捕捞日期都不同。</p>
+          <dl class="ti-dive-stats">
+            <div><dt>水温</dt><dd>4 – 8 ℃</dd></div>
+            <div><dt>跃层深度</dt><dd>60 m</dd></div>
+            <div><dt>单网时长</dt><dd>3.5 小时</dd></div>
+          </dl>
+        </div>
+        <figure class="ti-dive-figure" data-fish-window data-fish-theme="mid">
+          <img src="../assets/img/dive-mid.jpg" alt="中层水域中的鱼群与光柱" loading="lazy" width="1200" height="900">
+          <figcaption class="ti-dive-caption">中层水域 · 4–8 ℃</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ti-dive-panel" data-layer="3" data-layout="c" data-depth="−800 m" data-depth-next="−45 ℃">
+    <span class="ti-dive-mark" aria-hidden="true">−800</span>
+    <div class="ti-dive-glow" aria-hidden="true"></div>
+    <div class="ti-wrap">
+      <div class="ti-dive-deep">
+        <div class="ti-dive-col">
+          <span class="ti-dive-kicker"><i class="ph ph-moon"></i>深海 · 400 m 以下 · 无光层</span>
+          <h2 class="ti-dive-title ti-dive-title-xl">80 个大气压，<br>只剩深色和冷。</h2>
+          <p class="ti-dive-copy">深海鱼生长慢、肌肉纤维紧，这也是它们贵的原因。拖网在这个深度只做单次作业，避免反复翻搅海底。</p>
+          <dl class="ti-dive-stats">
+            <div><dt>静水压</dt><dd>80 atm</dd></div>
+            <div><dt>作业次数</dt><dd>单次</dd></div>
+            <div><dt>可用光</dt><dd>0 lux</dd></div>
+          </dl>
+        </div>
+        <figure class="ti-dive-figure ti-dive-figure-sm">
+          <img src="../assets/img/dive-deep.jpg" alt="深海无光水层中的微弱生物微光" loading="lazy" width="1200" height="900">
+          <figcaption class="ti-dive-caption">深海 · 800 m 实拍</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ti-dive-panel" data-layer="4" data-layout="d" data-depth="−45 ℃" data-depth-next="到餐桌">
+    <span class="ti-dive-mark" aria-hidden="true">−45</span>
+    <figure class="ti-dive-coldfig" data-frost aria-hidden="true">
+      <img src="../assets/img/dive-tunnel.jpg" alt="船载急冻舱内的霜面与冷雾" loading="lazy" width="1200" height="900">
+    </figure>
+    <div class="ti-dive-glow" aria-hidden="true"></div>
+    <div class="ti-wrap">
+      <div class="ti-dive-meter">
+        <span class="ti-dive-kicker"><i class="ph ph-snowflake"></i>船载急冻 · 出水后 90 分钟</span>
+        <div class="ti-dive-therm">
+          <span class="ti-dive-therm-num">−45</span>
+          <span class="ti-dive-therm-unit">℃</span>
+        </div>
+        <h2 class="ti-dive-title ti-dive-title-center">锁住的不是温度，<br class="ti-only-mobile">是那<span class="ti-nowrap"> 90 分钟</span>。</h2>
+        <p class="ti-dive-copy ti-dive-copy-center">出水后 90 分钟内进入船冻舱，细胞里的水分来不及结成大冰晶。解冻后切开，肉还是紧的——这是冻品和冻品之间唯一的区别。</p>
+        <dl class="ti-dive-stats ti-dive-stats-center">
+          <div><dt>舱温</dt><dd>−45 ℃</dd></div>
+          <div><dt>入舱时限</dt><dd>≤ 90 分钟</dd></div>
+          <div><dt>冰晶尺度</dt><dd>&lt; 0.1 mm</dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="ti-section" id="shop">
+  <div class="ti-wrap">
+    <div class="ti-section-head">
+      <div>
+        <span class="ti-eyebrow">今日船期</span>
+        <h2 class="ti-h2 ti-h2-tight">当季四品</h2>
+      </div>
+      <a class="ti-link-more" href="./products.html">全部商品<i class="ph ph-arrow-right"></i></a>
+    </div>
+
+    <div class="ti-grid-shop">
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-salmon.jpg" alt="冰鲜三文鱼中段切片" loading="lazy" width="900" height="675">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-fresh">冰鲜</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=salmon">挪威冰鲜三文鱼中段</a>
+          <span class="ti-card-sub">300 g / 份 · 空运 48h</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">168</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="salmon" data-name="挪威冰鲜三文鱼中段" data-spec="300g" data-price="168">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-yellow-croaker.jpg" alt="舟山野生小黄鱼铺在碎冰上" loading="lazy" width="900" height="675">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-fresh">冰鲜</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=croaker">舟山野生小黄鱼</a>
+          <span class="ti-card-sub">500 g / 约 8 尾 · 东海当日</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">89</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="croaker" data-name="舟山野生小黄鱼" data-spec="500g" data-price="89">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-shrimp.jpg" alt="北极甜虾冷冻特写" loading="lazy" width="900" height="675">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-frozen">冷冻</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=shrimp">北极甜虾</a>
+          <span class="ti-card-sub">1 kg / 袋 · 船冻熟虾</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">129</span><span class="ti-price-dec">.00</span></div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="shrimp" data-name="北极甜虾" data-spec="1kg" data-price="129">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-giftbox.jpg" alt="深海礼盒外观" loading="lazy" width="900" height="675">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-gift">礼盒</span></div>
+        </div>
+        <div class="ti-card-body">
+          <a class="ti-card-title" href="./product.html?sku=gift">深海六品礼盒</a>
+          <span class="ti-card-sub">6 品 / 3.2 kg · 送礼首选</span>
+          <div class="ti-card-foot">
+            <div class="ti-price"><span class="ti-price-cur">¥</span><span class="ti-price-int">499</span><span class="ti-price-dec">.00</span>
+              <span class="ti-price-old">¥628</span>
+            </div>
+            <button class="ti-add" type="button" aria-label="加入购物车" data-add-cart data-id="gift" data-name="深海六品礼盒" data-spec="3.2kg" data-price="499">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-values">
+      <div class="ti-value">
+        <i class="ph ph-boat"></i>
+        <h3>船队直采，不经中间商</h3>
+        <p>12 艘自有渔船，靠港直接进我们的分拣中心。省掉的两道批发环节，变成你手里的价格。</p>
+      </div>
+      <div class="ti-value">
+        <i class="ph ph-snowflake"></i>
+        <h3>−45℃ 船冻，不是岸冻</h3>
+        <p>急冻发生在船上，不是回到港口才冻。这 90 分钟的差别，决定解冻后肉是散还是紧。</p>
+      </div>
+      <div class="ti-value">
+        <i class="ph ph-qr-code"></i>
+        <h3>一盒一码，码上有船号</h3>
+        <p>每箱侧面印着批次号，扫码能看到船号、海域、捕捞日期与冷链温度曲线。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ti-section">
+  <div class="ti-wrap">
+    <div class="ti-trace-cta">
+      <div class="ti-trace-copy">
+        <span class="ti-eyebrow">批次溯源</span>
+        <h2 class="ti-h2 ti-mt-14">这箱鱼，是哪条船捞的？</h2>
+        <p class="ti-lead">输入箱体侧面的批次号，我们看到的是同一份数据：船号、海域坐标、捕捞时间、进冻时间、全程温度。</p>
+      </div>
+      <div class="ti-trace-form">
+        <div class="ti-field">
+          <label class="ti-label ti-label-on-dark" for="trace-input">批次号</label>
+          <input class="ti-input ti-input-dark" id="trace-input" name="batch" placeholder="例如 TI-2026-1218-C3" autocomplete="off">
+        </div>
+        <a class="ti-btn ti-btn-lg" href="./trace.html">查询这一批</a>
+        <p class="ti-note ti-note-on-dark">演示站点：可填入任意批次号查看示例数据。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

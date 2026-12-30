@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单已提交 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="订单提交成功：查看订单号、冷链配送时间线与后续操作。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-steps">
+      <div class="ti-step" data-done="true"><span class="ti-step-n">1</span><span>购物车</span></div>
+      <span class="ti-step-sep"></span>
+      <div class="ti-step" data-done="true"><span class="ti-step-n">2</span><span>填写信息</span></div>
+      <span class="ti-step-sep"></span>
+      <div class="ti-step" data-done="true"><span class="ti-step-n">3</span><span>支付</span></div>
+      <span class="ti-step-sep"></span>
+      <div class="ti-step" data-current="true"><span class="ti-step-n">4</span><span>完成</span></div>
+    </div>
+    <div class="ti-success">
+      <div class="ti-success-icon"><i class="ph ph-check"></i></div>
+      <h1 class="ti-h2">订单已提交</h1>
+      <p class="ti-lead">冷链车会在你选择的时段到达。签收时先看箱内温度标签，变色就拒收，我们全额退款。</p>
+      <div class="ti-order-no">TI-20261230-8842</div>
+      <p class="ti-note">演示订单号 · 不会真实发货</p>
+      <div class="ti-actions-center">
+        <a class="ti-btn ti-btn-sea" href="./orders.html">查看我的订单</a>
+        <a class="ti-btn ti-btn-ghost" href="./products.html">继续选购</a>
+      </div>
+    </div>
+
+    <div class="ti-pay-grid">
+      <div>
+        <div class="ti-panel">
+          <h2 class="ti-panel-title"><i class="ph ph-truck"></i>配送进度</h2>
+          <div class="ti-timeline">
+            <li data-done="true"><span class="ti-tl-time">12-30 21:04</span><p class="ti-tl-title">订单已提交</p><p class="ti-tl-desc">库存锁定，等待分拣。</p></li>
+            <li><span class="ti-tl-time">12-31 06:30</span><p class="ti-tl-title">分拣与装箱</p><p class="ti-tl-desc">泡沫箱 + 冰袋 + 温度标签，装箱后拍照存证。</p></li>
+            <li><span class="ti-tl-time">12-31 08:00</span><p class="ti-tl-title">冷链车发出</p><p class="ti-tl-desc">车厢 -18 ℃，全程温度记录可查。</p></li>
+            <li><span class="ti-tl-time">12-31 09:00–12:00</span><p class="ti-tl-title">送达</p><p class="ti-tl-desc">你选择的时段：明天 09:00–12:00。</p></li>
+          </div>
+        </div>
+      </div>
+      <aside class="ti-summary">
+        <h2 class="ti-summary-title">订单摘要</h2>
+        <div class="ti-sum-row"><span>收货人</span><span>王先生</span></div>
+        <div class="ti-sum-row"><span>地址</span><span>宁波市鄞州区</span></div>
+        <div class="ti-sum-row"><span>配送时段</span><span>明天 09:00–12:00</span></div>
+        <div class="ti-sum-row"><span>支付方式</span><span>微信支付</span></div>
+        <div class="ti-sum-total"><span>已付</span><span>¥<b data-cart-total>0.00</b></span></div>
+        <p class="ti-note">演示站点：以上信息仅用于界面展示。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

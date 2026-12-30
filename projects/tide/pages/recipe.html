@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做法与菜谱 | 潮 Tide 深海生鲜</title>
+<meta name="description" content="三种最省事的深海生鲜做法：低温慢烤三文鱼、白灼甜虾、姜葱炒蟹。附火候与时间。">
+<meta name="theme-color" content="#03121d">
+<link rel="stylesheet" href="../../../assets/phosphor/regular/style.css">
+<link rel="stylesheet" href="../../../assets/phosphor/fill/style.css">
+<link rel="stylesheet" href="../design-system/tokens/tide-theme.css?v=20261230-u15">
+<script src="../design-system/tokens/tide.config.js?v=20261230-u15"></script>
+<script src="https://unpkg.com/jquanui@4.75.0/dist/core/JquanUI@Core.min.js"></script>
+<script>window.JquanUI||document.write('<script src="../../../dist/core/JquanUI@Core.min.js"><\/script>');</script>
+<script src="../scripts/ti-shell.js?v=20261230-u15" defer></script>
+<script src="../scripts/ti-sea.js?v=20261230-u15" defer></script>
+</head>
+<body class="ti-app">
+
+<header class="ti-header" data-stuck="true">
+  <div class="ti-wrap">
+    <nav class="ti-nav" aria-label="主导航">
+      <a class="ti-logo" href="./index.html">
+        <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+          <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+        </svg>
+        潮 Tide
+      </a>
+      <div class="ti-menu" id="ti-menu">
+        <a href="./products.html">商城</a>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./about.html">船队与港口</a>
+        <a href="./recipe.html" aria-current="page">做法</a>
+        <a href="./cold-chain.html">冷链说明</a>
+      </div>
+      <button class="ti-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="ti-menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="ti-tools">
+        <a class="ti-cart-btn" href="./cart.html" aria-label="购物车">
+          <i class="ph ph-shopping-cart"></i>
+          <span class="ti-cart-badge" data-cart-count data-show="false">0</span>
+        </a>
+        <a class="ti-cart-btn" href="./account.html" aria-label="用户中心">
+          <i class="ph ph-user-circle"></i>
+        </a>
+        <a class="ti-btn ti-btn-ghost ti-btn-sm" href="./orders.html">订单查询</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="ti-page-head">
+  <div class="ti-wrap">
+    <nav class="ti-crumb" aria-label="面包屑">
+      <a href="./index.html">首页</a>
+      <i class="ph ph-caret-right"></i>
+      <span>做法</span>
+    </nav>
+    <span class="ti-eyebrow">RECIPE</span>
+    <h1 class="ti-h1 ti-h2-tight">好食材，做法越短越好</h1>
+    <p class="ti-lead">只要火候和时间对，深海鱼不需要腌、不需要去腥。下面三种做法都在 20 分钟内。</p>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <div class="ti-grid-3">
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-salmon.jpg" alt="三文鱼中段" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-dark">18 分钟</span></div>
+        </div>
+        <div class="ti-card-body">
+          <span class="ti-card-title">低温慢烤三文鱼</span>
+          <span class="ti-card-sub">烤箱 120 ℃ / 2 人份</span>
+          <p class="ti-note">中心温度到 46 ℃ 就出，余温会继续加热。</p>
+          <a class="ti-btn ti-btn-ghost ti-mt-14" href="#recipe-1" data-recipe-jump="1">查看做法步骤</a>
+        </div>
+      </article>
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-shrimp.jpg" alt="北极甜虾" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-dark">6 分钟</span></div>
+        </div>
+        <div class="ti-card-body">
+          <span class="ti-card-title">白灼甜虾</span>
+          <span class="ti-card-sub">沸水 90 秒 / 冰镇 3 分钟</span>
+          <p class="ti-note">虾本来就是熟的，只是回温。煮久了肉会散。</p>
+          <a class="ti-btn ti-btn-ghost ti-mt-14" href="#recipe-2" data-recipe-jump="2">查看做法步骤</a>
+        </div>
+      </article>
+      <article class="ti-card">
+        <div class="ti-card-media">
+          <img src="../assets/img/p-crab.jpg" alt="雪蟹" loading="lazy" width="1200" height="900">
+          <div class="ti-card-tags"><span class="ti-badge ti-badge-dark">15 分钟</span></div>
+        </div>
+        <div class="ti-card-body">
+          <span class="ti-card-title">姜葱炒蟹</span>
+          <span class="ti-card-sub">大火 / 2 人份</span>
+          <p class="ti-note">蟹先拍碎再下锅，姜葱爆香后 3 分钟内出锅。</p>
+          <a class="ti-btn ti-btn-ghost ti-mt-14" href="#recipe-3" data-recipe-jump="3">查看做法步骤</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ti-section-tight">
+  <div class="ti-wrap">
+    <h2 class="ti-h3">详细步骤</h2>
+    <div class="ti-mt-14">
+      <details class="ti-acc" id="recipe-1"><summary>低温慢烤三文鱼 · 18 分钟</summary>
+        <p>1. 三文鱼从冷藏取出回温 10 分钟，厨房纸吸干表面水分。
+2. 撒盐与黑胡椒，静置 5 分钟，再次吸干析出的水。
+3. 烤箱预热 120 ℃，鱼皮朝下放在烘焙纸上，烤 12–14 分钟。
+4. 中心温度 46 ℃ 取出，静置 3 分钟。此时切开是半透明橘色，不生也不柴。
+5. 出锅前挤半颗柠檬，只此一味。</p>
+      </details>
+      <details class="ti-acc" id="recipe-2"><summary>白灼甜虾 · 6 分钟</summary>
+        <p>1. 甜虾从冷冻室转到冷藏室解冻 4 小时，不要用水冲。
+2. 水烧开，加两片姜、一勺料酒，虾下锅 90 秒即捞。
+3. 立刻进冰水 3 分钟，让虾肉收紧。
+4. 沥干装盘，配芥末酱油或直接蘸盐。</p>
+      </details>
+      <details class="ti-acc" id="recipe-3"><summary>姜葱炒蟹 · 15 分钟</summary>
+        <p>1. 雪蟹解冻后拆开蟹壳，蟹身对半切，蟹钳用刀背拍裂。
+2. 热锅冷油，姜片与葱白爆香，下蟹块煎 2 分钟定型。
+3. 加一勺料酒、半碗水，盖盖焖 5 分钟。
+4. 开盖收汁，下葱绿，淋一点生抽，翻匀出锅。</p>
+      </details>
+      <details class="ti-acc"><summary>解冻的规矩</summary>
+        <p>冷冻品一律走冷藏室慢解冻（4–8 小时），不要室温放、不要热水冲。室温解冻会让外层升温到 10 ℃ 以上，细菌繁殖速度是冷藏的十倍。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="ti-footer">
+  <div class="ti-wrap">
+    <div class="ti-footer-grid">
+      <div>
+        <a class="ti-footer-logo" href="./index.html">
+          <svg class="ti-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 19c4.6 0 5.4-4 9-4s4.4 4 9 4 4.6-4 10-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+            <path d="M2 25c4.6 0 5.4-3 9-3s4.4 3 9 3 4.6-3 10-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <path d="M9 10.5c2.6-3.2 6.4-4.8 10.6-4.2 2.6.3 4.8 1.5 6.4 3.2-1.9.7-3.4 1.9-4.4 3.4-2.3 3.5-6.4 5-10.2 3.4-1.4-.6-2.4-1.6-3-3 .3-.9.5-1.9.6-2.8Z" fill="currentColor" opacity=".92"/>
+          </svg>
+          潮 Tide
+        </a>
+        <p class="ti-footer-blurb">深海生鲜，船冻直采。舟山、宁波两个分拣中心，长三角次日达。</p>
+      </div>
+      <div>
+        <h4>商城</h4>
+        <a href="./products.html">全部商品</a>
+        <a href="./products.html?cat=fresh">冰鲜</a>
+        <a href="./products.html?cat=frozen">冷冻</a>
+        <a href="./product.html?sku=gift">礼盒</a>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <a href="./trace.html">批次溯源</a>
+        <a href="./cold-chain.html">冷链与配送</a>
+        <a href="./recipe.html">做法与菜谱</a>
+        <a href="./orders.html">订单查询</a>
+        <a href="./account.html">用户中心</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="./about.html">船队与港口</a>
+        <a href="./contact.html">联系我们</a>
+        <a href="./legal.html">条款与隐私</a>
+      </div>
+    </div>
+    <div class="ti-footer-bottom">
+      <span>© 2026 潮 Tide 深海生鲜 · 演示站点，不产生真实交易</span>
+      <span>JquanUI 4.75 · 水下焦散 WebGL2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
